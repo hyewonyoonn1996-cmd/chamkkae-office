@@ -639,7 +639,7 @@
       <h2>참깨가 챙기는 루틴</h2>
       <span class="head-sub" id="routineHeadSub">2개 가동 중</span>
     </div>
-    <ul class="routines" id="routines">
+    <ul class="routines" id="routineList">
       <li class="routine">
         <span class="routine-ico" aria-hidden="true">☀️</span>
         <div class="routine-body">
@@ -1448,7 +1448,7 @@
     }
 
     /* 루틴 목록 */
-    var routineList = byId("routines");
+    var routineList = byId("routineList");
     if (routineList) {
       routineList.innerHTML = "";
       routines.forEach(function (routine) {
