@@ -1,0 +1,98 @@
+{
+  "updatedAt": "2026-12-01 07:58",
+  "planDate": "2026-12-01",
+  "dateLabel": "12.01",
+  "weekdayLabel": "화요일",
+  "greeting": "안녕하세요 혜원 님! 12월 첫날(12/1)인데 오늘 일정은 비어 있어 여유로워요. 주말 김장 전까지 편하게 보내세요 🐾",
+  "todayCount": 0,
+  "todaySummary": "여유로운 하루",
+  "nextEventTitle": "김장의날",
+  "nextEventDate": "2026-12-05",
+  "nextEventRange": "12/5(토)~12/6(일)",
+  "nextEventMeta": "종일 · 오전 9시 알림",
+  "events": [
+    {
+      "date": "2026-12-05",
+      "endDate": "2026-12-06",
+      "dateLabel": "12/5",
+      "weekday": "토",
+      "title": "김장의날",
+      "meta": "12/6(일)까지 · 종일 · 오전 9시 알림",
+      "accent": "mustard"
+    },
+    {
+      "date": "2026-12-10",
+      "dateLabel": "12/10",
+      "weekday": "목",
+      "title": "인천큰아빠",
+      "meta": "종일 · 매년 반복",
+      "accent": "lav"
+    },
+    {
+      "date": "2026-12-12",
+      "dateLabel": "12/12",
+      "weekday": "토",
+      "title": "홍연미지점장딸 결혼",
+      "meta": "11:30 · 같은 날 \"만반잘부\"",
+      "accent": "pink"
+    },
+    {
+      "date": "2026-12-16",
+      "dateLabel": "12/16",
+      "weekday": "수",
+      "title": "연차예정",
+      "meta": "종일",
+      "accent": "sage"
+    },
+    {
+      "date": "2026-12-19",
+      "dateLabel": "12/19",
+      "weekday": "토",
+      "title": "둥이생파 🎂",
+      "meta": "종일",
+      "accent": "pink"
+    },
+    {
+      "date": "2026-12-25",
+      "dateLabel": "12/25",
+      "weekday": "금",
+      "title": "크리스마스 🎄",
+      "meta": "종일",
+      "accent": "sage"
+    },
+    {
+      "date": "2026-12-26",
+      "dateLabel": "12/26",
+      "weekday": "토",
+      "title": "KMI강남 검사",
+      "meta": "오전 6:00",
+      "accent": "sage"
+    }
+  ],
+  "routines": [
+    {
+      "icon": "☀️",
+      "title": "매일 아침 브리핑",
+      "short": "아침",
+      "meta": "매일 오전 7:58 · 타임블록스 스캔",
+      "status": "가동 중",
+      "state": "on"
+    },
+    {
+      "icon": "🗓️",
+      "title": "주간 일정 브리핑",
+      "short": "주간",
+      "meta": "매주 일요일 오전 9:00",
+      "status": "가동 중",
+      "state": "on"
+    },
+    {
+      "icon": "🥕",
+      "title": "당근마켓 비즈프로필 소식",
+      "short": "당근 비즈프로필",
+      "meta": "매일 오전 11시 · 100자 요약 업로드",
+      "status": "로그인 방식 확인 대기",
+      "state": "wait"
+    }
+  ]
+}
