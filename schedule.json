@@ -1,16 +1,41 @@
 {
-  "updatedAt": "2026-12-01 07:58",
-  "planDate": "2026-12-01",
-  "dateLabel": "12.01",
-  "weekdayLabel": "화요일",
-  "greeting": "안녕하세요 혜원 님! 12월 첫날(12/1)인데 오늘 일정은 비어 있어 여유로워요. 주말 김장 전까지 편하게 보내세요 🐾",
-  "todayCount": 0,
-  "todaySummary": "여유로운 하루",
-  "nextEventTitle": "김장의날",
-  "nextEventDate": "2026-12-05",
-  "nextEventRange": "12/5(토)~12/6(일)",
-  "nextEventMeta": "종일 · 오전 9시 알림",
+  "updatedAt": "2026-12-02 08:08",
+  "planDate": "2026-12-02",
+  "dateLabel": "12.02",
+  "weekdayLabel": "수요일",
+  "greeting": "좋은 아침이에요 혜원 님! 오늘 12:30 줌미팅 1건 있고, 내일부터 12월 DM 준비랑 금요일 다송언니 선물 구매가 이어져요 🐾",
+  "todayCount": 1,
+  "todaySummary": "12:30 줌미팅",
+  "nextEventTitle": "12월 DM 준비",
+  "nextEventDate": "2026-12-03",
+  "nextEventRange": "12/3(목)~12/4(금)",
+  "nextEventMeta": "구간 일정",
   "events": [
+    {
+      "date": "2026-12-02",
+      "dateLabel": "12/2",
+      "weekday": "수",
+      "title": "줌미팅",
+      "meta": "12:30",
+      "accent": "lav"
+    },
+    {
+      "date": "2026-12-03",
+      "endDate": "2026-12-04",
+      "dateLabel": "12/3",
+      "weekday": "목",
+      "title": "12월 DM 준비",
+      "meta": "12/4(금)까지",
+      "accent": "mustard"
+    },
+    {
+      "date": "2026-12-04",
+      "dateLabel": "12/4",
+      "weekday": "금",
+      "title": "다송언니 선물 구매",
+      "meta": "할일: 신세계상품권 교환",
+      "accent": "pink"
+    },
     {
       "date": "2026-12-05",
       "endDate": "2026-12-06",
@@ -24,24 +49,32 @@
       "date": "2026-12-10",
       "dateLabel": "12/10",
       "weekday": "목",
-      "title": "인천큰아빠",
-      "meta": "종일 · 매년 반복",
+      "title": "본부장대표님 본사미팅",
+      "meta": "오전 9시 알림",
       "accent": "lav"
+    },
+    {
+      "date": "2026-12-10",
+      "dateLabel": "12/10",
+      "weekday": "목",
+      "title": "인천큰아빠 기일",
+      "meta": "매년 반복 · 오전 9시 알림",
+      "accent": "sage"
     },
     {
       "date": "2026-12-12",
       "dateLabel": "12/12",
       "weekday": "토",
       "title": "홍연미지점장딸 결혼",
-      "meta": "11:30 · 같은 날 \"만반잘부\"",
+      "meta": "11:30 · 같은 날 \"20:00 만반잘부\"",
       "accent": "pink"
     },
     {
       "date": "2026-12-16",
       "dateLabel": "12/16",
       "weekday": "수",
-      "title": "연차예정",
-      "meta": "종일",
+      "title": "고모건강검진",
+      "meta": "오전 9시 알림",
       "accent": "sage"
     },
     {
@@ -49,7 +82,7 @@
       "dateLabel": "12/19",
       "weekday": "토",
       "title": "둥이생파 🎂",
-      "meta": "종일",
+      "meta": "19:00 · 오전 9시 알림",
       "accent": "pink"
     },
     {
@@ -57,7 +90,7 @@
       "dateLabel": "12/25",
       "weekday": "금",
       "title": "크리스마스 🎄",
-      "meta": "종일",
+      "meta": "공휴일",
       "accent": "sage"
     },
     {
@@ -91,8 +124,8 @@
       "title": "당근마켓 비즈프로필 소식",
       "short": "당근 비즈프로필",
       "meta": "매일 오전 11시 · 100자 요약 업로드",
-      "status": "로그인 방식 확인 대기",
-      "state": "wait"
+      "status": "가동 중",
+      "state": "on"
     }
   ]
 }
