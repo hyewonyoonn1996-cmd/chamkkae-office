@@ -1,0 +1,36 @@
+{
+  "name": "참깨 회계부",
+  "short_name": "참깨 회계부",
+  "description": "비밀번호로 잠그고, 내 GitHub 비공개 저장소에 암호화해 동기화하는 살림 장부",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/chamkkae-office/accounting/",
+  "start_url": "/chamkkae-office/accounting/",
+  "scope": "/chamkkae-office/accounting/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait",
+  "background_color": "#FAF7F2",
+  "theme_color": "#FAF7F2",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
