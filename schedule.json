@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-02 08:08",
+  "updatedAt": "2026-12-02 12:01",
   "planDate": "2026-12-02",
   "dateLabel": "12.02",
   "weekdayLabel": "수요일",
-  "greeting": "좋은 아침이에요 혜원 님! 오늘 12:30 줌미팅 1건 있고, 내일부터 12월 DM 준비랑 금요일 다송언니 선물 구매가 이어져요 🐾",
-  "todayCount": 1,
-  "todaySummary": "12:30 줌미팅",
+  "greeting": "안녕하세요 혜원 님! 오늘은 14:30 줌미팅에 18:30 타이어교체, 피임약구매까지 3건이에요. 내일부터 12월 DM 준비가 시작되고 금요일엔 다송언니 선물 구매가 있어요 🐾",
+  "todayCount": 3,
+  "todaySummary": "14:30 줌미팅 · 18:30 타이어교체 · 피임약구매",
   "nextEventTitle": "12월 DM 준비",
   "nextEventDate": "2026-12-03",
   "nextEventRange": "12/3(목)~12/4(금)",
@@ -16,8 +16,24 @@
       "dateLabel": "12/2",
       "weekday": "수",
       "title": "줌미팅",
-      "meta": "12:30",
+      "meta": "14:30",
       "accent": "lav"
+    },
+    {
+      "date": "2026-12-02",
+      "dateLabel": "12/2",
+      "weekday": "수",
+      "title": "타이어교체",
+      "meta": "18:30",
+      "accent": "lav"
+    },
+    {
+      "date": "2026-12-02",
+      "dateLabel": "12/2",
+      "weekday": "수",
+      "title": "피임약구매",
+      "meta": "종일 · 오전 9시 알림",
+      "accent": "mustard"
     },
     {
       "date": "2026-12-03",
@@ -73,6 +89,14 @@
       "date": "2026-12-16",
       "dateLabel": "12/16",
       "weekday": "수",
+      "title": "단대",
+      "meta": "오전 8:00",
+      "accent": "lav"
+    },
+    {
+      "date": "2026-12-16",
+      "dateLabel": "12/16",
+      "weekday": "수",
       "title": "고모건강검진",
       "meta": "오전 9시 알림",
       "accent": "sage"
@@ -100,6 +124,23 @@
       "title": "KMI강남 검사",
       "meta": "오전 6:00",
       "accent": "sage"
+    },
+    {
+      "date": "2027-01-01",
+      "dateLabel": "1/1",
+      "weekday": "금",
+      "title": "새해 첫날",
+      "meta": "공휴일",
+      "accent": "sage"
+    },
+    {
+      "date": "2027-01-01",
+      "endDate": "2027-01-03",
+      "dateLabel": "1/1",
+      "weekday": "금",
+      "title": "가족여행",
+      "meta": "1/3(일)까지",
+      "accent": "pink"
     }
   ],
   "routines": [
@@ -107,7 +148,7 @@
       "icon": "☀️",
       "title": "매일 아침 브리핑",
       "short": "아침",
-      "meta": "매일 오전 7:58 · 타임블록스 스캔",
+      "meta": "매일 오전 6:00 · 타임블록스 스캔",
       "status": "가동 중",
       "state": "on"
     },
