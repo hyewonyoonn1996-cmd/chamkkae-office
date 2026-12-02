@@ -21,7 +21,12 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys();
-      await Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)));
+      // 이 서비스 워커의 옛 캐시만 지웁니다. /accounting/·/crm/ 하위 앱 캐시는 건드리지 않습니다.
+      await Promise.all(
+        keys
+          .filter((key) => key.startsWith("chamkkae-office-") && key !== CACHE)
+          .map((key) => caches.delete(key))
+      );
       await self.clients.claim();
     })()
   );
