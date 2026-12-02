@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f2744">
 <title>맞춤 보장 안내서 · 스마트 제안서</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <style>
 :root{
   --navy:#102a4d;
@@ -93,8 +94,13 @@ button{font-family:inherit}
 .banner.warn{background:#fff6e5;border-color:#f0d3a2;color:#7a510f}
 .banner.err{background:#fdeeee;border-color:#efc3c3;color:#8a2b2b}
 .banner.info{background:#eef4fd;border-color:#c3d6ef;color:#1f4a7d}
+.banner[hidden]{display:none!important}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.banner .banner-msg{flex:1 1 220px;min-width:0}
 .banner b{font-weight:800}
 .banner .sub{display:block;margin-top:3px;font-size:11.5px;opacity:.85}
+.btn-clear-attach{flex:0 0 auto;border:1px solid #c98282;background:#fff;color:#9b2c2c;border-radius:8px;padding:6px 11px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.btn-clear-attach:hover{background:#fdeeee}
 
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
@@ -326,16 +332,16 @@ table.cover-table{width:100%;border-collapse:collapse;table-layout:fixed}
 .cover-table tr.total td{background:#fffaf0;border-top:.8pt solid #eed7b4;color:#8a5a16;font-weight:800}
 .cover-table tr.total td.r{color:#8a5a16}
 .cover-table .empty{color:#a8b6c6;font-weight:500}
-.cover-art{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding:4mm 0 2mm;gap:4mm}
-.cover-tagline{margin:0;text-align:center;font-size:var(--s4);line-height:1.5;color:var(--navy2);font-weight:700;letter-spacing:-.01em}
-.cover-art svg{width:112mm;height:auto;max-height:100%;display:block}
-.cover-points{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm;margin-bottom:4mm}
-.cover-points .cp{border:.7pt solid #e3e9f1;border-radius:1.8mm;padding:2.2mm 2.6mm;background:#fbfdff}
-.cover-points b{display:block;font-size:var(--s2);color:var(--navy);margin-bottom:.6mm;letter-spacing:-.01em}
-.cover-points span{display:block;font-size:var(--s1);color:#7b8ca1;line-height:1.4}
-.cover-notice{border-top:.7pt solid #e3e9f1;padding-top:3mm;font-size:var(--s1);color:#8798ab;line-height:1.55}
-.cover-bottom{display:flex;align-items:center;justify-content:space-between;gap:6mm;margin-top:4mm;padding-top:2.4mm;border-top:.7pt solid #e3e9f1}
-.cover-bottom span{font-size:var(--s1);font-weight:800;letter-spacing:.24em;color:#a7b6c6}
+.cover-art{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding:3mm 0 2mm;gap:3.5mm}
+.cover-tagline{margin:0;text-align:center;font-size:calc(13pt * var(--fs));line-height:1.45;color:var(--navy);font-weight:800;letter-spacing:-.015em}
+.cover-art svg{width:102mm;height:auto;max-height:84mm;display:block}
+.cover-points{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm;margin-bottom:3.6mm}
+.cover-points .cp{border:.8pt solid #d4dfec;border-radius:1.8mm;padding:2.5mm 2.8mm;background:#f8fbff}
+.cover-points b{display:block;font-size:calc(9.4pt * var(--fs));font-weight:800;color:var(--navy);margin-bottom:.8mm;letter-spacing:-.01em}
+.cover-points span{display:block;font-size:calc(7.8pt * var(--fs));font-weight:500;color:#2c4159;line-height:1.45}
+.cover-notice{border-top:.8pt solid #d8e2ee;padding-top:3mm;font-size:calc(7.6pt * var(--fs));font-weight:500;color:#3d5168;line-height:1.55}
+.cover-bottom{display:flex;align-items:center;justify-content:space-between;gap:6mm;margin-top:3.4mm;padding-top:2.4mm;border-top:.7pt solid #d8e2ee}
+.cover-bottom span{font-size:calc(7.6pt * var(--fs));font-weight:800;letter-spacing:.22em;color:#627890}
 .cover-bottom .pnum{font-weight:800;color:var(--navy);letter-spacing:.06em}
 
 @media (max-width:720px){
@@ -859,6 +865,106 @@ table.cover-table{width:100%;border-collapse:collapse;table-layout:fixed}
 .o-page .o-tt-value span, .o-page .o-surg-money span, .o-page .o-vascular-value span, .o-page .o-brain-case-amount span { white-space:nowrap;flex-shrink:0 }
 .o-page .o-tt-value input, .o-page .o-surg-money input, .o-page .o-vascular-value input, .o-page .o-brain-case-amount input { min-width:0;flex:1 1 0 }
 .sheet .o-page{display:flex!important;flex-direction:column;justify-content:space-between;height:100%;min-height:0}.sheet .o-page>*{flex:0 0 auto}.sheet .o-page .o-section{margin:2.6mm 0 0}.sheet .o-page .o-section h3{font-size:8.4pt;padding:1.2mm 2.6mm;border-radius:0 3.2mm 0 0;line-height:1.2}.sheet .o-page .o-foot{margin-top:2.4mm;padding-top:1.6mm;border-top:1.2px solid #e4a73e;font-size:5.6pt;line-height:1.45}.sheet .o-page .o-page-head{padding:2mm 0 1.8mm;border-top:2.6mm solid #102a4d}.sheet .o-page .o-page-head .o-page-title-inline{font-size:11pt}.sheet .o-page .o-page-warning{padding:1mm 2.2mm;gap:1.4mm;border-radius:6mm;max-width:72mm;flex:0 0 auto}.sheet .o-page .o-page-warning-text{font-size:5.9pt;line-height:1.3;white-space:normal}.sheet .o-page .o-page-warning-mark{font-size:8pt}.sheet .o-page .o-cancer-diag-heading{gap:3mm;flex-wrap:nowrap}.sheet .o-page .o-cancer-diag-heading h3{flex:0 0 30mm;font-size:8.4pt;padding:1.2mm 2.6mm}.sheet .o-page .o-cancer-diag-heading p{font-size:6.6pt;line-height:1.45}.sheet .o-page .o-cancer-context{gap:3mm;flex-wrap:nowrap}.sheet .o-page .o-cancer-context h3{min-width:30mm;font-size:8.4pt;padding:1.2mm 2.6mm;border-radius:0 3.4mm 0 0}.sheet .o-page .o-cancer-context p{font-size:6.6pt;line-height:1.45;flex:1 1 auto;min-width:0}.sheet .o-page .o-cancer-diag-grid{grid-template-columns:20mm repeat(4,minmax(0,1fr))}.sheet .o-page .o-cancer-diag-grid>div{padding:1.1mm .8mm}.sheet .o-page .o-cancer-diag-grid .o-diag-title{font-size:7pt}.sheet .o-page .o-cancer-diag-grid .o-diag-details{font-size:6.2pt;line-height:1.4}.sheet .o-page .o-cancer-diag-grid .o-diag-visual svg{height:15mm;max-height:15mm}.sheet .o-page .o-cancer-diag-grid .o-diag-row-title{font-size:7pt}.sheet .o-page .o-cancer-diag-grid input{font-size:9pt;width:78%}.sheet .o-page .o-cancer-diag-grid .o-diag-amount span{font-size:5.8pt}.sheet .o-page .o-cancer-diag-note{font-size:5.6pt;line-height:1.4;margin:1mm 0 0}.sheet .o-page .o-surg-grid{grid-template-columns:minmax(70px,.62fr) repeat(4,minmax(0,1fr))}.sheet .o-page .o-surg-cell{padding:1mm .8mm}.sheet .o-page .o-surg-grid:not(.o-four-surgeries) .o-surg-head{grid-template-rows:auto 13mm auto;gap:1mm}.sheet .o-page .o-surg-head strong{font-size:7.4pt}.sheet .o-page .o-surg-head small{font-size:5.8pt;line-height:1.3}.sheet .o-page .o-surg-art{height:13mm}.sheet .o-page .o-surg-label{font-size:7pt}.sheet .o-page .o-surg-money input{font-size:9pt;padding:.4mm 0}.sheet .o-page .o-surg-money span{font-size:5.8pt}.sheet .o-page .o-surg-disclaimer{font-size:5.6pt;line-height:1.4;margin:1mm 0 0}.sheet .o-page .o-treatment-table{grid-template-columns:minmax(70px,.62fr) repeat(4,minmax(0,1fr))}.sheet .o-page .o-tt-cell{padding:1mm .8mm}.sheet .o-page .o-tt-visual svg{height:13mm;max-width:100%;width:auto}.sheet .o-page .o-tt-title{justify-content:flex-start;gap:0;padding:0}.sheet .o-page .o-tt-title>strong{display:flex;align-items:center;justify-content:center;min-height:5.4mm;background:#eee5d9;border-bottom:1px solid #ded2c5;font-size:7.4pt;padding:.6mm}.sheet .o-page .o-tt-title>small{font-size:5.8pt;line-height:1.3;padding:.8mm .8mm 0}.sheet .o-page .o-therapy-extra{font-size:5.6pt;line-height:1.3;margin-top:.4mm;padding:0 .8mm .8mm}.sheet .o-page .o-tt-row{font-size:7pt}.sheet .o-page .o-tt-value input{font-size:9pt;padding:.4mm 0}.sheet .o-page .o-tt-value span{font-size:5.8pt}.sheet .o-page .o-tt-note{font-size:5.6pt;line-height:1.4;margin:.8mm 0 0}.sheet .o-page .o-therapy-icon svg{max-height:13mm}.sheet .o-page .o-brain-diagnostic-grid{grid-template-columns:20mm repeat(4,minmax(0,1fr))}.sheet .o-page .o-brain-diagnostic-grid>.o-vascular-leading{padding:1mm}.sheet .o-page .o-brain-diagnostic-grid>.o-vascular-leading svg{max-height:20mm}.sheet .o-page .o-brain-diagnostic-grid .o-tt-title{padding:0!important;gap:0;justify-items:stretch;align-content:start}.sheet .o-page .o-brain-diagnostic-grid .o-tt-title>strong{min-height:5.4mm;font-size:7.4pt;padding:.6mm 2mm}.sheet .o-page .o-brain-diagnostic-grid .o-tt-title>.o-vascular-art{height:16mm;margin:0;width:100%;border-radius:0}.sheet .o-page .o-brain-diagnostic-grid .o-tt-title>small{font-size:5.8pt;line-height:1.25;padding:.6mm .8mm}.sheet .o-page .o-brain-diagnostic-grid .o-tt-title>.o-brain-incidence{font-size:6pt;margin:0;padding:0 .8mm .8mm}.sheet .o-page .o-brain-diagnostic-grid .o-brain-diagnosis-label{font-size:7.4pt}.sheet .o-page .o-brain-diagnostic-grid .o-tt-value{padding:1mm .8mm}.sheet .o-page .o-brain-diagnostic-grid .o-tt-value input{font-size:9pt}.sheet .o-page .o-brain-incidence-note{font-size:5.6pt;margin:1mm 0 0}.sheet .o-page .o-vascular-unified{grid-template-columns:20mm repeat(4,minmax(0,1fr))}.sheet .o-page .o-vascular-unified .o-vascular-leading{padding:1mm}.sheet .o-page .o-vascular-unified .o-vascular-leading svg{max-height:20mm}.sheet .o-page .o-vascular-unified .o-vascular-card>strong{min-height:5.4mm;font-size:7.4pt;padding:.6mm;background:#eee5d9;border-bottom:1px solid #ded2c5}.sheet .o-page .o-vascular-unified .o-vascular-card{padding:0;gap:0}.sheet .o-page .o-vascular-unified .o-vascular-card .o-vascular-art{height:15mm;border-radius:0;width:100%}.sheet .o-page .o-vascular-unified .o-vascular-card .o-treatment-note, .sheet .o-page .o-vascular-unified .o-vascular-card .o-method-note{font-size:5.6pt;line-height:1.3;padding:.8mm}.sheet .o-page .o-vascular-unified .o-vascular-row-title{font-size:7pt;padding:1mm}.sheet .o-page .o-vascular-unified .o-vascular-value{padding:1mm .8mm}.sheet .o-page .o-vascular-unified .o-vascular-value input{font-size:9pt}.sheet .o-page .o-vascular-unified .o-vascular-value span{font-size:5.8pt}.sheet .o-page .o-brain-hospital-head{padding:0;gap:0}.sheet .o-page .o-brain-hospital-head>strong{min-height:5.4mm;font-size:7.4pt}.sheet .o-page .o-brain-hospital-head>small{font-size:5.8pt;min-height:5.4mm;padding:.8mm}.sheet .o-page .o-brain-surgery-notes{font-size:5.6pt;line-height:1.4;margin:1mm 0 0}.sheet .o-page .o-brain-case{margin:2.4mm 0 0}.sheet .o-page .o-brain-case-banner{padding:1.2mm 2.4mm;gap:2mm;border-radius:0 6mm 0 0}.sheet .o-page .o-brain-case-banner strong{font-size:8pt}.sheet .o-page .o-brain-case-banner span{font-size:6.4pt}.sheet .o-page .o-brain-case-grid{margin-top:1.6mm;min-width:0;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,.8fr)}.sheet .o-page .o-brain-case-step{font-size:7pt;padding:1.1mm .4mm;margin-right:0}.sheet .o-page .o-brain-case-description{font-size:6pt;min-height:4.4mm;padding:1mm .6mm;line-height:1.3}.sheet .o-page .o-brain-case-amount{padding:1mm .6mm;gap:.4mm}.sheet .o-page .o-brain-case-amount input{font-size:8.6pt;width:58%;min-width:0}.sheet .o-page .o-brain-case-amount span{font-size:5.6pt}.sheet .o-page .o-brain-case-note{font-size:5.4pt;margin:.8mm 0 0}.sheet .o-female-reference .o-section, .sheet .o-male-reference .o-section{margin:2.2mm 0 0}.sheet .o-female-reference .o-section h3, .sheet .o-male-reference .o-section h3{font-size:8pt;padding:1mm 2.4mm;border-radius:0 3.2mm 0 0;width:auto}.sheet .o-female-reference .o-df-layout, .sheet .o-male-reference .o-df-layout{grid-template-columns:34mm minmax(0,1fr) 42mm;align-items:stretch;border-top:1px solid #d9cbbd;border-bottom:1px solid #d9cbbd}.sheet .o-female-reference .o-df-info, .sheet .o-male-reference .o-df-info{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#fffdfa;padding:1mm .8mm;gap:.6mm;border-right:1px solid #ded4c7}.sheet .o-female-reference .o-df-info strong, .sheet .o-male-reference .o-df-info strong{font-size:6.8pt;margin:0;line-height:1.25}.sheet .o-female-reference .o-df-info p, .sheet .o-male-reference .o-df-info p{font-size:5.6pt;line-height:1.35;margin:0}.sheet .o-female-reference .o-df-cost-example, .sheet .o-male-reference .o-df-cost-example{font-size:5.4pt;padding:.6mm .8mm;line-height:1.3}.sheet .o-female-reference .o-df-list, .sheet .o-male-reference .o-df-list{display:block;background:#fffdfa;border-right:1px solid #ded4c7}.sheet .o-female-reference .o-df-list .o-df-item, .sheet .o-male-reference .o-df-list .o-df-item{display:grid;grid-template-columns:27mm 12mm minmax(0,1fr);min-height:5.4mm;padding:0;align-items:stretch;border-bottom:1px solid #e5dcd2}.sheet .o-female-reference .o-df-list .o-df-item:last-child, .sheet .o-male-reference .o-df-list .o-df-item:last-child{border-bottom:0}.sheet .o-female-reference .o-df-list .o-df-item>b, .sheet .o-male-reference .o-df-list .o-df-item>b{display:flex;align-items:center;justify-content:center;text-align:center;background:#eee8df;padding:0 .6mm;min-height:5.4mm;color:#102a4d;border-right:1px solid #dfd4c8;font-size:6.4pt;line-height:1.2;overflow:hidden}.sheet .o-female-reference .o-df-qualifier, .sheet .o-male-reference .o-df-qualifier{display:flex;align-items:center;justify-content:center;font-size:5.6pt;padding:0 .4mm;color:#76685c;line-height:1.2}.sheet .o-female-reference .o-df-qualifier.o-first-only, .sheet .o-male-reference .o-df-qualifier.o-first-only{color:#dc7b00;font-weight:700}.sheet .o-female-reference .o-df-list .o-df-amount, .sheet .o-male-reference .o-df-list .o-df-amount{padding:0 .8mm;display:flex;align-items:center;justify-content:flex-end;gap:.4mm}.sheet .o-female-reference .o-df-amount input, .sheet .o-male-reference .o-df-amount input{font-size:8.4pt;height:4.4mm;padding:0;border:0!important;border-bottom:1px solid #cdb9a3!important;background:transparent!important;text-align:right;width:24mm;min-width:0;flex:0 0 auto}.sheet .o-female-reference .o-df-amount span, .sheet .o-male-reference .o-df-amount span{font-size:5.6pt;white-space:nowrap}.sheet .o-female-reference .o-df-summary, .sheet .o-male-reference .o-df-summary{display:flex;flex-direction:column;justify-content:center;padding:.8mm;background:#fffdfa}.sheet .o-female-reference .o-df-summary h4, .sheet .o-male-reference .o-df-summary h4{text-align:center;font-size:6.6pt;margin:0 0 .8mm;color:#102a4d}.sheet .o-female-reference .o-df-summary-grid, .sheet .o-male-reference .o-df-summary-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid #e1d7cc;width:100%}.sheet .o-female-reference .o-df-summary-grid .o-df-item, .sheet .o-male-reference .o-df-summary-grid .o-df-item{display:flex;flex-direction:column;justify-content:center;gap:.4mm;width:auto;margin:0;padding:0;border:0;border-right:1px solid #e1d7cc;background:#fffdfa}.sheet .o-female-reference .o-df-summary-grid .o-df-item:last-child, .sheet .o-male-reference .o-df-summary-grid .o-df-item:last-child{border-right:0}.sheet .o-female-reference .o-df-summary-grid .o-df-item>b, .sheet .o-male-reference .o-df-summary-grid .o-df-item>b{min-height:4mm;display:flex;justify-content:center;align-items:center;margin:0;padding:0 .4mm;background:#f4ecdf;font-size:5.8pt;line-height:1.2}.sheet .o-female-reference .o-df-summary-grid .o-df-amount, .sheet .o-male-reference .o-df-summary-grid .o-df-amount{padding:.5mm .4mm;justify-content:center}.sheet .o-female-reference .o-df-summary-grid .o-df-amount input, .sheet .o-male-reference .o-df-summary-grid .o-df-amount input{font-size:8pt;height:4mm;width:12mm}.sheet .o-female-reference .o-df-note, .sheet .o-male-reference .o-df-note{font-size:5.2pt;line-height:1.3;margin:.8mm 0 0;color:#75695e}.sheet .o-female-reference .o-df-disclaimer, .sheet .o-male-reference .o-df-disclaimer{font-size:5.2pt;margin:1.2mm 0 0;line-height:1.35}.sheet .o-page .o-medical-group{margin:2.4mm 0 0}.sheet .o-page .o-medical-group>h3{font-size:8pt;padding:1mm 2.6mm;border-radius:0 3.4mm 0 0;min-width:48mm}.sheet .o-page .o-medical-pair{border-top:1px solid #d9cbbd;border-bottom:1px solid #d9cbbd}.sheet .o-page .o-medical-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sheet .o-page .o-medical-info, .sheet .o-page .o-medical-benefits{padding:1mm}.sheet .o-page .o-medical-info{gap:.6mm}.sheet .o-page .o-medical-info-title{font-size:7pt;line-height:1.2}.sheet .o-page .o-medical-info .o-medical-organ{height:13mm;flex:0 0 13mm}.sheet .o-page .o-medical-info .o-medical-procedure{font-size:6.2pt;line-height:1.25}.sheet .o-page .o-medical-info p{font-size:5.6pt;line-height:1.3}.sheet .o-page .o-medical-cost{font-size:5.4pt;padding:.6mm;line-height:1.25}.sheet .o-page .o-medical-benefits>h4{font-size:6pt;min-height:4.4mm;padding:.6mm;line-height:1.2;margin:0 0 .8mm}.sheet .o-page .o-medical-benefit-rows{display:grid;grid-auto-rows:auto;align-content:start;gap:0;border-top:0}.sheet .o-page .o-medical-benefit-row{grid-template-columns:minmax(0,1fr) 16mm;min-height:5.2mm;align-items:stretch;border:1px solid #e5dacf;border-bottom:0}.sheet .o-page .o-medical-benefit-rows .o-medical-benefit-row:last-child{border-bottom:1px solid #e5dacf}.sheet .o-page .o-medical-benefit-name{font-size:5.5pt;line-height:1.2;padding:.3mm .6mm;min-height:5.2mm;height:auto;box-sizing:border-box}.sheet .o-page .o-medical-benefit-value{padding:0 .6mm;min-height:5.2mm;box-sizing:border-box;display:flex;align-items:center;gap:.3mm}.sheet .o-page .o-medical-benefit-value input{font-size:7.6pt;height:3.3mm;width:100%;flex:1 1 auto;min-width:8mm;padding:0;border:0!important;border-bottom:1px solid #cdb9a3!important;background:transparent!important}.sheet .o-page .o-medical-benefit-value span{font-size:5.4pt}.sheet .o-page .o-medical-benefit-total{min-height:4.6mm;flex:0 0 4.6mm;grid-template-columns:minmax(0,1fr) 16mm;margin-top:0;border-top:1px solid #d8cabc;padding-top:0;font-size:6.4pt;align-items:center}.sheet .o-page .o-medical-benefit-total .o-medical-benefit-value input{font-size:8pt;height:3.4mm}.sheet .o-page .o-medical-reference-note{font-size:5.4pt;line-height:1.4;margin:1mm 0 0}.sheet .o-diag-amount, .sheet .o-tt-value, .sheet .o-surg-money, .sheet .o-vascular-value, .sheet .o-brain-case-amount, .sheet .o-medical-benefit-value, .sheet .o-df-amount{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:.6mm;min-width:0;overflow:hidden}.sheet .o-diag-amount input, .sheet .o-tt-value input, .sheet .o-surg-money input, .sheet .o-vascular-value input, .sheet .o-brain-case-amount input, .sheet .o-medical-benefit-value input, .sheet .o-df-amount input{flex:1 1 0%!important;width:auto!important;min-width:0!important}.sheet .o-diag-amount span, .sheet .o-tt-value span, .sheet .o-surg-money span, .sheet .o-vascular-value span, .sheet .o-brain-case-amount span, .sheet .o-medical-benefit-value span, .sheet .o-df-amount span{flex:0 0 auto!important;white-space:nowrap}.sheet .o-cancer-diag-grid .o-diag-amount{justify-content:center}.sheet .o-cancel{color:inherit}.sheet .o-female-reference .o-df-list .o-df-amount, .sheet .o-male-reference .o-df-list .o-df-amount{justify-content:flex-end}.sheet .o-female-reference .o-df-amount input, .sheet .o-male-reference .o-df-amount input{max-width:24mm}.sheet .o-medical-benefit-row{grid-template-columns:minmax(0,1fr) 17mm}.sheet .o-medical-benefit-total{grid-template-columns:minmax(0,1fr) 17mm}.sheet .o-brain-case-grid{width:100%}.sheet .o-brain-case-amount{min-width:0}.sheet .o-female-reference .o-df-summary, .sheet .o-male-reference .o-df-summary{min-width:0;overflow:hidden}.sheet .o-female-reference .o-df-summary-grid, .sheet .o-male-reference .o-df-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.sheet .o-female-reference .o-df-summary-grid .o-df-item, .sheet .o-male-reference .o-df-summary-grid .o-df-item{min-width:0;width:auto!important}.sheet .o-female-reference .o-df-summary-grid .o-df-amount input, .sheet .o-male-reference .o-df-summary-grid .o-df-amount input{max-width:11mm!important;min-width:0!important}.sheet .o-medical-benefit-value{padding-right:1mm!important}.sheet .o-medical-benefit-value span{font-size:5pt!important;letter-spacing:-.02em}.sheet .o-medical-benefit-row{grid-template-columns:minmax(0,1fr) 18mm}.sheet .o-medical-benefit-total{grid-template-columns:minmax(0,1fr) 18mm}.sheet .o-tt-value, .sheet .o-surg-money, .sheet .o-vascular-value, .sheet .o-brain-case-amount, .sheet .o-diag-amount{padding-right:1.2mm!important}.sheet .o-female-reference .o-df-list .o-df-amount, .sheet .o-male-reference .o-df-list .o-df-amount{padding-right:1.4mm!important}.sheet .o-diag-amount, .sheet .o-tt-value, .sheet .o-surg-money, .sheet .o-vascular-value, .sheet .o-brain-case-amount, .sheet .o-medical-benefit-value, .sheet .o-df-amount{overflow:visible!important}.sheet .o-diag-amount span, .sheet .o-tt-value span, .sheet .o-surg-money span, .sheet .o-vascular-value span, .sheet .o-brain-case-amount span, .sheet .o-medical-benefit-value span, .sheet .o-df-amount span{min-width:5.6mm;text-align:center;font-size:5.8pt!important}.sheet .o-medical-benefit-value span{font-size:5pt!important;min-width:5mm}
+
+
+/* ---------- 가독성 · 대비 · 신의료치료 작은 표 균등 높이 보완 ---------- */
+.sheet[data-sheet="p1"] .s1-badge{font-size:calc(9.6pt * var(--fs))}
+.sheet[data-sheet="p1"] .s1-note{font-size:calc(7.4pt * var(--fs));font-weight:600;color:#24364b}
+.sheet[data-sheet="p1"] .s1-grid thead th{font-size:calc(8.8pt * var(--fs));font-weight:800}
+.sheet[data-sheet="p1"] .s1-label{font-size:calc(8.8pt * var(--fs));font-weight:700;color:#102a4d}
+.sheet[data-sheet="p1"] .s1-amt input.amount{font-size:calc(9.4pt * var(--fs));font-weight:800}
+.sheet[data-sheet="p1"] .s1-unit{font-size:calc(6.8pt * var(--fs));font-weight:600;color:#2b3a4b}
+.sheet[data-sheet="p1"] .s1-op-head{font-size:calc(8.2pt * var(--fs))}
+.sheet[data-sheet="p1"] .s1-op-method{font-size:calc(7.2pt * var(--fs));color:#386785}
+.sheet[data-sheet="p1"] .s1-op-setting{font-size:calc(6.6pt * var(--fs));font-weight:600;color:#2b3a4b}
+.sheet[data-sheet="p1"] .s1-op-amt input.amount{font-size:calc(9pt * var(--fs))}
+.sheet[data-sheet="p1"] .s1-side h4{font-size:calc(8.2pt * var(--fs))}
+.sheet[data-sheet="p1"] .s1-foot{font-size:calc(6.5pt * var(--fs));font-weight:500;color:#2b3d52}
+
+/* 3~8번 시트: 인쇄 대비 및 표 안 글씨 키우기 */
+.sheet.restored .o-page{color:#102a4d}
+.sheet.restored .o-page .o-section h3{font-size:9pt;font-weight:800}
+.sheet.restored .o-page .o-cancer-diag-heading p,
+.sheet.restored .o-page .o-cancer-context p{font-size:7.3pt;font-weight:600;color:#1b324b}
+.sheet.restored .o-page .o-cancer-diag-grid .o-diag-title,
+.sheet.restored .o-page .o-cancer-diag-grid .o-diag-row-title,
+.sheet.restored .o-page .o-surg-head strong,
+.sheet.restored .o-page .o-tt-title>strong,
+.sheet.restored .o-page .o-vascular-card>strong,
+.sheet.restored .o-page .o-brain-hospital-head>strong,
+.sheet.restored .o-page .o-brain-diagnostic-grid .o-brain-diagnosis-label,
+.sheet.restored .o-page .o-vascular-unified .o-vascular-row-title,
+.sheet.restored .o-page .o-surg-label,
+.sheet.restored .o-page .o-tt-row{font-size:7.8pt;font-weight:800;color:#102a4d}
+.sheet.restored .o-page .o-cancer-diag-grid .o-diag-details{font-size:6.9pt;font-weight:500;color:#1c3148}
+.sheet.restored .o-page .o-surg-head small,
+.sheet.restored .o-page .o-tt-title>small,
+.sheet.restored .o-page .o-therapy-extra,
+.sheet.restored .o-page .o-vascular-card .o-treatment-note,
+.sheet.restored .o-page .o-vascular-card .o-method-note,
+.sheet.restored .o-page .o-brain-hospital-head>small,
+.sheet.restored .o-page .o-brain-diagnostic-grid .o-tt-title>small,
+.sheet.restored .o-page .o-brain-diagnostic-grid .o-tt-title>.o-brain-incidence{font-size:6.5pt;font-weight:500;color:#22384f}
+.sheet.restored .o-page .o-cancer-diag-note,
+.sheet.restored .o-page .o-surg-disclaimer,
+.sheet.restored .o-page .o-tt-note,
+.sheet.restored .o-page .o-brain-incidence-note,
+.sheet.restored .o-page .o-brain-surgery-notes,
+.sheet.restored .o-page .o-brain-case-note,
+.sheet.restored .o-page .o-foot{font-size:6.2pt;font-weight:500;color:#2c3f55}
+.sheet.restored .o-page .o-cancer-diag-grid input,
+.sheet.restored .o-page .o-surg-money input,
+.sheet.restored .o-page .o-tt-value input,
+.sheet.restored .o-page .o-brain-diagnostic-grid .o-tt-value input,
+.sheet.restored .o-page .o-vascular-unified .o-vascular-value input,
+.sheet.restored .o-page .o-brain-case-amount input{font-size:9.8pt;font-weight:800}
+.sheet.restored .o-page .o-diag-amount span,
+.sheet.restored .o-page .o-tt-value span,
+.sheet.restored .o-page .o-surg-money span,
+.sheet.restored .o-page .o-vascular-value span,
+.sheet.restored .o-page .o-brain-case-amount span{font-size:6.4pt!important;font-weight:600;color:#25384d}
+
+/* 다빈도 여성·남성 가독성 보완 */
+.sheet.restored .o-female-reference .o-df-info strong,
+.sheet.restored .o-male-reference .o-df-info strong{font-size:7.6pt;font-weight:800;color:#102a4d}
+.sheet.restored .o-female-reference .o-df-info p,
+.sheet.restored .o-male-reference .o-df-info p,
+.sheet.restored .o-female-reference .o-df-cost-example,
+.sheet.restored .o-male-reference .o-df-cost-example{font-size:6.2pt;font-weight:500;color:#22364d}
+.sheet.restored .o-female-reference .o-df-list .o-df-item>b,
+.sheet.restored .o-male-reference .o-df-list .o-df-item>b{font-size:7.1pt;font-weight:800;color:#102a4d}
+.sheet.restored .o-female-reference .o-df-qualifier,
+.sheet.restored .o-male-reference .o-df-qualifier{font-size:6.2pt;font-weight:600;color:#3d4d5e}
+.sheet.restored .o-female-reference .o-df-amount input,
+.sheet.restored .o-male-reference .o-df-amount input{font-size:9pt;font-weight:800}
+.sheet.restored .o-female-reference .o-df-summary h4,
+.sheet.restored .o-male-reference .o-df-summary h4{font-size:7.4pt;font-weight:800}
+.sheet.restored .o-female-reference .o-df-summary-grid .o-df-item>b,
+.sheet.restored .o-male-reference .o-df-summary-grid .o-df-item>b{font-size:6.5pt;font-weight:700;color:#102a4d}
+.sheet.restored .o-female-reference .o-df-note,
+.sheet.restored .o-male-reference .o-df-note,
+.sheet.restored .o-female-reference .o-df-disclaimer,
+.sheet.restored .o-male-reference .o-df-disclaimer{font-size:5.9pt;font-weight:500;color:#2f4156}
+
+/* 8번 시트 신의료치료: 큰 표 안에 있는 작은 표 높이를 좌우 균등하게 바닥까지 맞춤 */
+.sheet.restored .o-page .o-medical-pair{align-items:stretch}
+.sheet.restored .o-page .o-medical-card{height:100%;align-items:stretch}
+.sheet.restored .o-page .o-medical-info,
+.sheet.restored .o-page .o-medical-benefits{height:100%}
+.sheet.restored .o-page .o-medical-benefits{display:flex;flex-direction:column;justify-content:space-between}
+.sheet.restored .o-page .o-medical-benefit-rows{flex:1 1 0!important;display:grid!important;grid-auto-rows:minmax(0,1fr)!important;align-content:stretch!important;min-height:0!important}
+.sheet.restored .o-page .o-medical-benefit-row{height:100%!important;min-height:4.2mm}
+.sheet.restored .o-page .o-medical-benefit-name{height:100%!important;font-size:5.5pt;line-height:1.15;padding:.35mm .8mm;font-weight:700;color:#102a4d}
+.sheet.restored .o-page .o-medical-benefit-value{height:100%!important;padding:0 .8mm}
+.sheet.restored .o-page .o-medical-benefit-value input{font-size:7.8pt;height:3.2mm;font-weight:800}
+.sheet.restored .o-page .o-medical-benefit-value span{font-size:5.4pt!important;font-weight:600;color:#25384d}
+.sheet.restored .o-page .o-medical-benefit-total{margin-top:auto!important;flex:0 0 4.6mm!important;font-size:6.5pt;font-weight:800;color:#102a4d}
+.sheet.restored .o-page .o-medical-info-title{font-size:7.6pt;font-weight:800}
+.sheet.restored .o-page .o-medical-info .o-medical-procedure{font-size:6.8pt;font-weight:700}
+.sheet.restored .o-page .o-medical-info p,
+.sheet.restored .o-page .o-medical-cost{font-size:6.1pt;font-weight:500;color:#22364d}
+.sheet.restored .o-page .o-medical-benefits>h4{font-size:6.6pt;font-weight:800;color:#102a4d}
+.sheet.restored .o-page .o-medical-reference-note{font-size:6pt;font-weight:500;color:#2c3f55}
 
 </style>
 </head>
@@ -1980,6 +2086,33 @@ function autoFillText(text){
   return best;
 }
 
+let attachSnapshot=null;
+function saveAttachSnapshot(){
+  attachSnapshot={
+    customer: state.customer,
+    note: state.note,
+    products: JSON.parse(JSON.stringify(state.products)),
+    values: Object.assign({}, state.values)
+  };
+}
+function clearAttachment(){
+  if(attachSnapshot){
+    state.customer = attachSnapshot.customer;
+    state.note = attachSnapshot.note;
+    state.products = attachSnapshot.products;
+    state.values = attachSnapshot.values;
+    attachSnapshot = null;
+    $('#custName').value = state.customer||'';
+    $('#custNote').value = state.note||'';
+    renderProducts();
+    rebuildSheets();
+    save();
+    toast('첨부 파일 자동 입력을 취소하고 이전 상태로 되돌렸습니다.');
+  }
+  const b=$('#banner');
+  b.hidden=true; b.innerHTML='';
+}
+
 function applyFills(best, fileName){
   let n=0;
   Object.entries(best).forEach(([key,o])=>{
@@ -1990,17 +2123,20 @@ function applyFills(best, fileName){
   });
   recalc();
   if(n>0){
-    showBanner(`자동 입력 ${n}건 완료 (빈칸·세부 조건은 직접 확인·수정해 주세요)`, 'ok', fileName?`첨부 파일: ${fileName}`:'');
+    showBanner(`자동 입력 ${n}건 완료 (빈칸·세부 조건은 직접 확인·수정해 주세요)`, 'ok', fileName?`첨부 파일: ${fileName}`:'', true);
   }else{
-    showBanner('파일에서 담보 금액을 찾지 못했습니다.', 'warn', '금액과 담보명이 함께 있는지 확인하거나, 직접 입력해 주세요. (예: “일반암 3,000만원”)');
+    showBanner('파일에서 담보 금액을 찾지 못했습니다.', 'warn', '금액과 담보명이 함께 있는지 확인하거나, 직접 입력해 주세요. (예: “일반암 3,000만원”)', !!fileName);
   }
   return n;
 }
 
-function showBanner(html, kind='ok', sub=''){
+function showBanner(html, kind='ok', sub='', canClear=false){
   const b=$('#banner'); b.hidden=false;
   b.className='banner '+(kind==='ok'?'':kind);
-  b.innerHTML = `<b>${esc(html)}</b>${sub?`<span class="sub">${esc(sub)}</span>`:''}`;
+  b.innerHTML = `<div class="banner-msg"><b>${esc(html)}</b>${sub?`<span class="sub">${esc(sub)}</span>`:''}</div>` +
+    (canClear ? `<button type="button" class="btn-clear-attach" id="btnClearAttach">✕ 첨부 취소</button>` : '');
+  const clr=$('#btnClearAttach');
+  if(clr) clr.addEventListener('click', clearAttachment);
 }
 
 /* ---------- CSV ---------- */
@@ -2144,6 +2280,7 @@ async function pdfToText(file){
 /* ---------- 파일 처리 ---------- */
 async function handleFile(file){
   if(!file) return;
+  saveAttachSnapshot();
   const name=file.name||'';
   const low=name.toLowerCase();
   showBanner(`「${name}」을(를) 읽는 중입니다…`, 'info');
@@ -2167,7 +2304,7 @@ async function handleFile(file){
       const basics=extractBasics(text);
       const extra=applyBasics(basics);
       const n=applyFills(best, name);
-      if(n && extra) showBanner(`자동 입력 ${n}건 완료 (빈칸·세부 조건은 직접 확인·수정해 주세요)`, 'ok', `첨부 파일: ${name} · 고객 정보 ${extra}건도 함께 채웠습니다.`);
+      if(n && extra) showBanner(`자동 입력 ${n}건 완료 (빈칸·세부 조건은 직접 확인·수정해 주세요)`, 'ok', `첨부 파일: ${name} · 고객 정보 ${extra}건도 함께 채웠습니다.`, true);
       return;
     }
     if(low.endsWith('.pdf')){
@@ -2179,13 +2316,13 @@ async function handleFile(file){
         return;
       }
       if(!text || text.replace(/\s/g,'').length<10){
-        showBanner('PDF에서 글자를 찾지 못했습니다.', 'warn', '스캔 이미지 PDF는 자동 입력이 어렵습니다. 금액을 직접 입력해 주세요.');
+        showBanner('PDF에서 글자를 찾지 못했습니다.', 'warn', '스캔 이미지 PDF는 자동 입력이 어렵습니다. 금액을 직접 입력해 주세요.', true);
         return;
       }
       const best=autoFillText(text);
       const extra=applyBasics(extractBasics(text));
       const n=applyFills(best, name);
-      if(n && extra) showBanner(`자동 입력 ${n}건 완료 (빈칸·세부 조건은 직접 확인·수정해 주세요)`, 'ok', `첨부 파일: ${name} · 고객 정보 ${extra}건도 함께 채웠습니다.`);
+      if(n && extra) showBanner(`자동 입력 ${n}건 완료 (빈칸·세부 조건은 직접 확인·수정해 주세요)`, 'ok', `첨부 파일: ${name} · 고객 정보 ${extra}건도 함께 채웠습니다.`, true);
       return;
     }
     showBanner('지원하지 않는 파일 형식입니다.', 'warn', 'PDF · CSV · TXT · JSON 파일을 첨부해 주세요.');
@@ -2217,7 +2354,7 @@ function importJSON(text, fileName){
   applyBrand(); setFont(state.fs);
   renderProducts(); rebuildSheets();
   const n=Object.keys(state.values).length;
-  showBanner(`제안서 내용을 불러왔습니다 (입력값 ${n}건)`, 'ok', `파일: ${fileName||'JSON'} · 고객명·보험 조합도 함께 복원했습니다.`);
+  showBanner(`제안서 내용을 불러왔습니다 (입력값 ${n}건)`, 'ok', `파일: ${fileName||'JSON'} · 고객명·보험 조합도 함께 복원했습니다.`, true);
 }
 
 function exportJSON(){
