@@ -886,8 +886,8 @@
         <div class="sync-msg" id="syncMsg" hidden></div>
         <div class="setting-list" style="margin-top:12px">
           <div class="setting-row"><span>마지막 동기화</span><b id="syncLast">아직 없음</b></div>
-          <div class="setting-row"><span>동기화 상태</span><b id="syncWhere">이 기기만</b></div>
-          <div class="setting-row"><span>클라우드에 오르는 것</span><b id="infoCloud">없음</b></div>
+          <div class="setting-row"><span>동기화 상태</span><b id="syncWhereCloud">이 기기만</b></div>
+          <div class="setting-row"><span>클라우드에 오르는 것</span><b id="syncCloudInfo">없음</b></div>
         </div>
         <details class="sync-help" style="margin-top:11px">
           <summary>GitHub 토큰 받는 방법 보기</summary>
@@ -3202,8 +3202,12 @@
       if (syncRT.pendingConnect) $('#syncCreateBtn').textContent = '비공개 저장소 ' + syncRT.pendingConnect.repo + ' 만들기';
     }
     if ($('#syncLast')) $('#syncLast').textContent = relTime(sync.lastSyncAt);
-    if ($('#syncWhere')) $('#syncWhere').textContent = sync.enabled ? 'GitHub 비공개 저장소' : '이 기기만';
-    if ($('#infoCloud')) $('#infoCloud').textContent = sync.enabled ? '비밀번호로 암호화된 사본만' : '없음';
+    var where = sync.enabled ? 'GitHub 비공개 저장소' : '이 기기만';
+    if ($('#syncWhere')) $('#syncWhere').textContent = where;
+    if ($('#syncWhereCloud')) $('#syncWhereCloud').textContent = where;
+    var cloudInfo = sync.enabled ? '비밀번호로 암호화된 사본만' : '없음';
+    if ($('#infoCloud')) $('#infoCloud').textContent = cloudInfo;
+    if ($('#syncCloudInfo')) $('#syncCloudInfo').textContent = cloudInfo;
     var stc = $('#secStore');
     if (stc) stc.textContent = sync.enabled ? '이 브라우저 + GitHub(암호화)' : (storeOK ? '이 브라우저 localStorage' : '임시 메모리 (저장 막힘)');
   }
