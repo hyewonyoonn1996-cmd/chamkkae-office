@@ -158,8 +158,9 @@
     display:grid; place-items:center;
   }
   .mnav:hover{background:var(--cream-2)}
-  .month-label{flex:1 1 auto; display:flex; align-items:center; justify-content:center; gap:6px; min-width:0}
+  .month-label{flex:1 1 auto; display:flex; align-items:center; justify-content:center; gap:6px; min-width:0; flex-wrap:wrap}
   .month-label b{font-size:13.5px; font-weight:800; letter-spacing:-0.03em; white-space:nowrap}
+  .month-range{font-size:10.5px; font-weight:700; color:var(--muted); white-space:nowrap}
   .mini-pill{font-size:9.5px; font-weight:800; padding:2px 7px; border-radius:999px; background:#FDEEF2; color:var(--pink-ink); border:1px solid #F9DEE6; white-space:nowrap}
   .today-btn{
     flex:0 0 auto; font-size:10.5px; font-weight:800; padding:5px 9px; border-radius:999px;
@@ -689,6 +690,7 @@
       <button type="button" class="mnav" id="prevMonth" aria-label="이전 달">‹</button>
       <div class="month-label">
         <b id="monthLabel">2026년 12월</b>
+        <span class="month-range" id="monthRange">11.27 ~ 12.26</span>
         <span class="mini-pill" id="monthBadge">이번 달</span>
       </div>
       <button type="button" class="mnav" id="nextMonth" aria-label="다음 달">›</button>
@@ -953,6 +955,16 @@
         <p class="sync-note">토큰은 이 기기에서만, 방금 정한 비밀번호로 암호화해 보관해요. 앱 소스나 클라우드에는 토큰이 남지 않습니다. 비밀번호를 바꾸면 토큰도 새 비밀번호로 다시 감싸 드려요.</p>
       </div>
 
+      <div class="card" id="cycleCard">
+        <div class="section-head"><h2>📅 월별 시작일</h2><span class="head-sub" id="cycleBadge">매월 27일</span></div>
+        <p class="card-desc">월급날에 맞춰 한 달의 시작일을 바꿀 수 있어요. 시작일을 바꿔도 적어 둔 내역은 사라지지 않고 새 기간에 맞게 다시 모여요.</p>
+        <div class="field">
+          <label for="cycleDaySelect">한 달 시작일</label>
+          <select id="cycleDaySelect"></select>
+        </div>
+        <p class="fineprint" id="cyclePreview">예: 27일 시작이면 11월 27일 ~ 12월 26일이 ‘12월’로 집계돼요.</p>
+      </div>
+
       <div class="card">
         <div class="section-head"><h2>💾 데이터 백업</h2><span class="head-sub">이 기기 + 클라우드</span></div>
         <p class="card-desc">장부는 이 브라우저 저장 공간(localStorage)에 먼저 저장되고, 동기화를 켜 두었다면 비밀번호로 암호화한 사본만 내 GitHub 비공개 저장소에 함께 생깁니다. 폰을 바꾸거나 브라우저를 정리하기 전에 JSON 백업도 한 번씩 내려받아 두세요.</p>
@@ -973,7 +985,7 @@
       </div>
 
       <div class="card">
-        <div class="section-head"><h2>ℹ️ 참깨 회계부</h2><span class="head-sub" id="appVersion">v2.1</span></div>
+        <div class="section-head"><h2>ℹ️ 참깨 회계부</h2><span class="head-sub" id="appVersion">v2.2</span></div>
         <div class="setting-list">
           <div class="setting-row"><span>저장 위치</span><b id="infoWhere">이 브라우저 localStorage</b></div>
           <div class="setting-row"><span>외부 전송</span><b id="infoCloud">없음</b></div>
@@ -1122,12 +1134,42 @@
     var d = new Date();
     return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
   }
-  function thisMonthKey() { return todayStr().slice(0, 7); }
+  function daysInMonth(y, m1) { return new Date(y, m1, 0).getDate(); }
+  function cycleStartDay() {
+    var d = (typeof state !== "undefined" && state && state.prefs) ? Number(state.prefs.cycleStartDay) : 27;
+    return (d >= 1 && d <= 31) ? Math.floor(d) : 27;
+  }
   function shiftMonth(key, delta) {
     var y = Number(key.slice(0, 4)), m = Number(key.slice(5, 7)) - 1 + delta;
     var d = new Date(y, m, 1);
     return d.getFullYear() + "-" + p2(d.getMonth() + 1);
   }
+  function dateToCycleMonth(dateStr) {
+    var s = String(dateStr || "");
+    var ym = s.slice(0, 7);
+    if (!/^\d{4}-\d{2}$/.test(ym)) return ym;
+    var startDay = cycleStartDay();
+    if (startDay <= 1) return ym;
+    var day = Number(s.slice(8, 10)) || 1;
+    return day >= startDay ? shiftMonth(ym, 1) : ym;
+  }
+  function cycleRange(key) {
+    var startDay = cycleStartDay();
+    var y = Number(key.slice(0, 4)), m = Number(key.slice(5, 7));
+    if (startDay <= 1) {
+      return { start: key + "-01", end: key + "-" + p2(daysInMonth(y, m)) };
+    }
+    var prevKey = shiftMonth(key, -1);
+    var py = Number(prevKey.slice(0, 4)), pm = Number(prevKey.slice(5, 7));
+    var sd = Math.min(startDay, daysInMonth(py, pm));
+    var ed = Math.min(startDay - 1, daysInMonth(y, m));
+    return { start: prevKey + "-" + p2(sd), end: key + "-" + p2(ed) };
+  }
+  function cycleRangeLabel(key) {
+    var r = cycleRange(key);
+    return Number(r.start.slice(5, 7)) + "." + Number(r.start.slice(8, 10)) + " ~ " + Number(r.end.slice(5, 7)) + "." + Number(r.end.slice(8, 10));
+  }
+  function thisMonthKey() { return dateToCycleMonth(todayStr()); }
   function monthTitle(key) { return Number(key.slice(0, 4)) + "년 " + Number(key.slice(5, 7)) + "월"; }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
   function digitsOf(v) { return Number(String(v == null ? "" : v).replace(/[^0-9]/g, "")) || 0; }
@@ -1231,7 +1273,7 @@
       fixed: [],
       loans: [],
       lock: { enabled: false, hash: "", salt: "", digits: true, updatedAt: 0 },
-      prefs: { autoLock: false },
+      prefs: { autoLock: false, cycleStartDay: 27 },
       meta: { updatedAt: 0 },
       createdAt: new Date().toISOString()
     };
@@ -1297,6 +1339,8 @@
       }
       if (raw.prefs && typeof raw.prefs === "object") {
         s.prefs.autoLock = !!raw.prefs.autoLock;
+        var cd = Number(raw.prefs.cycleStartDay);
+        s.prefs.cycleStartDay = (cd >= 1 && cd <= 31) ? Math.floor(cd) : 27;
       }
       if (raw.meta && typeof raw.meta === "object") {
         s.meta.updatedAt = Number(raw.meta.updatedAt) || 0;
@@ -1390,6 +1434,7 @@
     el("headerMonth").textContent = cursor.replace("-", ".");
     el("headerMonthSub").textContent = cursor === mt ? "이번 달" : (cursor === shiftMonth(mt, -1) ? "지난 달" : "");
     el("monthLabel").textContent = monthTitle(cursor);
+    el("monthRange").textContent = cycleRangeLabel(cursor);
     el("monthBadge").hidden = cursor !== mt;
     el("thisMonthBtn").hidden = cursor === mt;
     el("fixedMonthLabel").textContent = Number(cursor.slice(5, 7)) + "월";
@@ -1409,7 +1454,7 @@
 
   /* ================= 요약 ================= */
   function entriesOfMonth(m) {
-    return state.entries.filter(function (e) { return String(e.date || "").slice(0, 7) === m; });
+    return state.entries.filter(function (e) { return dateToCycleMonth(e.date) === m; });
   }
   function monthStats(m) {
     var list = entriesOfMonth(m);
@@ -1564,8 +1609,8 @@
 
   function defaultEntryDate() {
     var t = todayStr();
-    if (t.slice(0, 7) === cursor) return t;
-    return cursor + "-01";
+    if (dateToCycleMonth(t) === cursor) return t;
+    return cycleRange(cursor).start;
   }
   function setDefaultDate(force) {
     if (editingId) return;
@@ -1778,6 +1823,22 @@
     el("infoLoans").textContent = state.loans.length + "개";
     if (el("infoCats")) {
       el("infoCats").textContent = "지출 " + state.expenseCats.length + " · 수입 " + state.incomeCats.length;
+    }
+    var cSel = el("cycleDaySelect");
+    if (cSel) {
+      if (!cSel.options.length) {
+        var optsHtml = "";
+        for (var d = 1; d <= 31; d++) {
+          optsHtml += '<option value="' + d + '">매월 ' + d + '일 시작' + (d === 1 ? ' (1일~말일)' : '') + '</option>';
+        }
+        cSel.innerHTML = optsHtml;
+      }
+      var cd = cycleStartDay();
+      cSel.value = String(cd);
+      el("cycleBadge").textContent = "매월 " + cd + "일";
+      el("cyclePreview").textContent = cd === 1
+        ? "지금 설정(매월 1일): 2026년 12월은 12.1 ~ 12.31로 계산돼요."
+        : "지금 설정(매월 " + cd + "일): " + monthTitle(cursor) + "은 " + cycleRangeLabel(cursor) + "로 계산돼요.";
     }
     renderSyncUI();
   }
@@ -2333,6 +2394,18 @@
     save();
     toast(state.prefs.autoLock ? "잠시 자리를 비우면 자동으로 잠글게요" : "자동 잠금을 껐어요");
   });
+
+  if (el("cycleDaySelect")) {
+    el("cycleDaySelect").addEventListener("change", function () {
+      var val = Math.min(31, Math.max(1, Number(el("cycleDaySelect").value) || 27));
+      state.prefs.cycleStartDay = val;
+      cursor = thisMonthKey();
+      save();
+      renderAll();
+      setDefaultDate(true);
+      toast("월 시작일을 매월 " + val + "일로 바꿨어요");
+    });
+  }
 
   // 백업
   el("exportBtn").addEventListener("click", function () {
