@@ -1,24 +1,16 @@
 {
-  "updatedAt": "2026-12-02 21:00",
-  "planDate": "2026-12-02",
-  "dateLabel": "12.02",
-  "weekdayLabel": "수요일",
-  "greeting": "안녕하세요 혜원 님! 오늘은 14:30 줌미팅 하나였고, 내일은 18:30 타이어교체에 19:30 프로필사진까지 있어요. 12월 DM 준비는 12/3~12/4 구간입니다 🐾",
-  "todayCount": 1,
-  "todaySummary": "14:30 줌미팅",
-  "nextEventTitle": "타이어교체",
-  "nextEventDate": "2026-12-03",
-  "nextEventRange": "12/3(목)",
-  "nextEventMeta": "18:30 · 오전 9시 알림",
+  "updatedAt": "2026-12-03 06:07",
+  "planDate": "2026-12-03",
+  "dateLabel": "12.03",
+  "weekdayLabel": "목요일",
+  "greeting": "좋은 아침이에요 혜원 님! 오늘은 저녁 6시 반 타이어교체, 7시 반 프로필사진 촬영 일정이 있어요. 12월 DM 준비도 오늘부터 시작입니다 🐾",
+  "todayCount": 2,
+  "todaySummary": "18:30 타이어교체 · 19:30 프로필사진",
+  "nextEventTitle": "다송언니 선물 구매",
+  "nextEventDate": "2026-12-04",
+  "nextEventRange": "12/4(금)",
+  "nextEventMeta": "종일 · 오전 9시 알림 · 신세계상품권 교환",
   "events": [
-    {
-      "date": "2026-12-02",
-      "dateLabel": "12/2",
-      "weekday": "수",
-      "title": "줌미팅",
-      "meta": "14:30",
-      "accent": "lav"
-    },
     {
       "date": "2026-12-03",
       "dateLabel": "12/3",
@@ -149,6 +141,14 @@
       "title": "가족여행",
       "meta": "1/3(일)까지 · 구간 일정",
       "accent": "pink"
+    },
+    {
+      "date": "2027-01-03",
+      "dateLabel": "1/3",
+      "weekday": "일",
+      "title": "할아버지제사",
+      "meta": "매년 반복",
+      "accent": "sage"
     }
   ],
   "todos": [
@@ -182,7 +182,7 @@
       "icon": "☀️",
       "title": "매일 아침 브리핑",
       "short": "아침",
-      "meta": "매일 오전 7:58 · 타임블록스 스캔",
+      "meta": "매일 오전 6:00 · 타임블록스 스캔",
       "status": "가동 중",
       "state": "on"
     },
