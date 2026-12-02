@@ -241,6 +241,61 @@ input.amount:focus{outline:none;border-bottom-color:var(--gold);background:#fffb
 .sheet-foot .pnum{font-weight:800;color:var(--navy);font-size:var(--s2);white-space:nowrap;font-variant-numeric:tabular-nums}
 .foot-brand{font-weight:700;color:#9aabbd;letter-spacing:.1em;white-space:nowrap}
 
+/* ---------- 한 장 요약 (원본 레이아웃 복원) ---------- */
+.sheet.s1-sheet{padding:8.6mm 10mm 6.2mm;font-size:var(--s2)}
+.s1-head{flex:0 0 auto;border-top:2.1mm solid var(--navy);padding:2.3mm 0 2.5mm;border-bottom:.7pt solid #e2e7ec;display:flex;align-items:center;justify-content:space-between;gap:5mm}
+.s1-title{font-size:calc(13.4pt * var(--fs));font-weight:800;color:var(--navy);letter-spacing:-.02em;white-space:nowrap;line-height:1.2}
+.s1-title .s1-smart{color:#e47b00}
+.s1-title .s1-sep{color:#a9b6c5;font-weight:600;margin:0 1.4mm}
+.s1-warn{flex:0 1 auto;display:flex;align-items:center;gap:1.6mm;border:1px solid #e79b31;border-radius:6mm;background:#fffdfa;padding:1.1mm 2.8mm}
+.s1-warn-mark{color:#ee8600;font-size:calc(8.6pt * var(--fs));line-height:1;flex:0 0 auto}
+.s1-warn-text{font-size:calc(6.3pt * var(--fs));line-height:1.32;color:#4a4036;white-space:nowrap}
+
+.s1-body{margin-top:3.4mm;display:flex;flex-direction:column;gap:4mm;flex:1 1 auto;min-height:0}
+.s1-block{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
+.s1-block-head{display:flex;align-items:center;gap:2.6mm;min-height:7.6mm;margin-bottom:1.5mm;flex:0 0 auto}
+.s1-badge{background:var(--navy);color:#fff;font-weight:800;font-size:calc(9pt * var(--fs));padding:1.5mm 3mm;border-radius:0 4.6mm 0 0;min-width:28mm;text-align:center;white-space:nowrap;letter-spacing:-.01em;line-height:1.25}
+.s1-note{font-size:calc(6.8pt * var(--fs));color:#34475c;line-height:1.3}
+table.s1-grid{width:100%;border-collapse:collapse;table-layout:fixed;border:.6pt solid #e2d5c3;background:#fffdfa;height:100%}
+.s1-block > table.s1-grid{flex:1 1 auto;min-height:0}
+.s1-grid th,.s1-grid td{border:.6pt solid #e2d5c3;padding:0}
+.s1-grid thead th{background:#eee5d9;color:var(--navy);font-size:calc(8pt * var(--fs));font-weight:800;text-align:center;padding:1.5mm .8mm;letter-spacing:-.01em;line-height:1.2}
+.s1-grid td{vertical-align:middle}
+.s1-cell{display:flex;align-items:center;gap:1.1mm;padding:1.2mm 2mm;min-height:8.4mm}
+.s1-label{flex:1 1 auto;min-width:0;font-size:calc(8pt * var(--fs));color:#183451;line-height:1.25;word-break:keep-all}
+.s1-amt{flex:0 0 auto;display:flex;align-items:baseline;gap:.7mm;width:21mm;justify-content:flex-end}
+.s1-amt input.amount{width:100%;min-width:0;font-size:calc(8.4pt * var(--fs))}
+.s1-unit{font-size:calc(6pt * var(--fs));color:#4b5560;white-space:nowrap;flex:0 0 auto}
+.sheet[data-sheet="p1"] input.amount{color:#df7700;font-weight:800;border-bottom:.5pt solid #d9c7b3;padding:0 0 .6mm;text-align:right}
+.sheet[data-sheet="p1"] input.amount::placeholder{color:#cbb8a2}
+.sheet[data-sheet="p1"] input.amount:focus{background:#fff8ec;border-bottom-color:var(--gold)}
+@media print{.sheet[data-sheet="p1"] input.amount{border-bottom:.5pt solid #e3d3bf!important;background:transparent!important}}
+
+.s1-bottom{display:grid;grid-template-columns:72fr 28fr;gap:4mm;align-items:stretch;min-height:0;flex:1 1 auto}
+.s1-ops{min-height:0;flex:1 1 auto}
+.s1-ops table.s1-grid{flex:1 1 auto;min-height:0}
+.s1-grid-6 td{padding:0;vertical-align:top}
+.s1-op-in{display:flex;flex-direction:column;justify-content:space-between;height:100%;min-height:19mm}
+.s1-op-head{background:#eee5d9;color:var(--navy);text-align:center;padding:1.2mm .8mm 1.3mm;font-size:calc(7.6pt * var(--fs));font-weight:800;line-height:1.2}
+.s1-op-head b{display:block;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.02em}
+.s1-rank{display:block;color:#55839d;font-size:calc(5.9pt * var(--fs));font-weight:700;margin-bottom:.25mm;letter-spacing:0}
+.s1-op-body{padding:1.4mm .6mm 0}
+.s1-op-method{text-align:center;color:#53809a;font-weight:700;font-size:calc(6.6pt * var(--fs));line-height:1.3;word-break:keep-all}
+.s1-op-setting{text-align:center;color:#4b5560;font-size:calc(6pt * var(--fs));padding:.7mm .6mm 0;line-height:1.3}
+.s1-op-amt{display:flex;align-items:baseline;justify-content:center;gap:.6mm;padding:1mm .8mm 1.6mm}
+.s1-op-amt input.amount{width:14mm;min-width:0;font-size:calc(8pt * var(--fs))}
+
+.s1-side{display:grid;grid-template-rows:auto auto 1fr auto 1fr;min-height:0}
+.s1-side-head{display:flex;align-items:center;gap:1.5mm;min-height:7.6mm;font-size:calc(9.6pt * var(--fs));font-weight:800;color:var(--navy);letter-spacing:-.01em;line-height:1.2}
+.s1-dot{color:#e9870b;font-size:calc(9pt * var(--fs));line-height:1;flex:0 0 auto}
+.s1-side h4{margin:.5mm 0 0;background:#eee5d9;color:var(--navy);text-align:center;font-size:calc(7.6pt * var(--fs));font-weight:800;padding:1.3mm .8mm;border:.6pt solid #e2d5c3;border-bottom:0;line-height:1.2}
+.s1-side table.s1-grid{border-top:0}
+.s1-side .s1-cell{padding:1.1mm 1.6mm;min-height:7.6mm}
+.s1-side .s1-amt{width:18mm}
+
+.s1-foot{flex:0 0 auto;margin-top:2.8mm;border-top:.8mm solid #e4a73e;padding-top:1.9mm;font-size:calc(5.9pt * var(--fs));line-height:1.55;color:#526171}
+.s1-foot span{display:block}
+
 /* ---------- cover ---------- */
 .sheet.cover{padding:0;display:flex;flex-direction:column}
 .cover-inner{flex:1;display:flex;flex-direction:column;padding:12mm 14mm 10mm;min-height:0}
@@ -376,7 +431,7 @@ table.cover-table{width:100%;border-collapse:collapse;table-layout:fixed}
 /* =========================================================
    데이터
    ========================================================= */
-const PAGES = [{"title":"한 장 요약","tab":"한 장 요약","groups":[{"h":"암 진단금","items":["일반암","소액암","특정암","유사암"],"desc":null},{"h":"암 수술","items":["다빈치로봇","내시경 수술","복강·흉강경","개복·개흉수술"],"desc":null},{"h":"항암약물치료","items":["화학항암약물","표적항암","면역항암","카티항암"],"desc":null},{"h":"항암방사선치료","items":["항암방사선","세기조절방사선","중입자치료","양성자치료"],"desc":null},{"h":"심·뇌혈관 진단","items":["뇌경색","뇌동맥류","협심증","부정맥"],"desc":null},{"h":"심·뇌혈관 수술 및 치료","items":["혈전제거술","코일색전술","스텐트삽입술","고주파전극"],"desc":null},{"h":"다빈도 수술","items":["백내장","디스크","치질","담석증","무릎관절수술","충수염","뇌혈관","유방양성종양","자궁근종","갑상선결절","골절수술","열린상처"],"desc":null},{"h":"입원 및 간병","items":["입원일당","종합병원 1인실","상급병원 1인실","간병인 사용 일당"],"desc":null}]},{"title":"암 보장","tab":"암 보장","groups":[{"h":"암 최초 진단","items":["일반암","소액암","특정암","유사암"],"desc":null},{"h":"전이암 진단","items":["일반암","소액암","특정암","유사암"],"desc":null},{"h":"암 수술 · 최초","items":["다빈치로봇","복강·흉강경","개복·개흉수술","내시경 수술"],"desc":null},{"h":"암 수술 · 반복 및 치료 시","items":["다빈치로봇 반복","복강·흉강경 반복","개복·개흉 반복","내시경 반복","다빈치로봇 치료마다","복강·흉강경 치료마다","개복·개흉 치료마다","내시경 치료마다"],"desc":null},{"h":"항암약물 · 최초 치료","items":["표적항암","면역항암","카티항암","화학항암"],"desc":null},{"h":"항암약물 · 반복 및 치료마다","items":["표적항암 반복","면역항암 반복","카티항암 반복","화학항암 반복","표적항암 치료마다","면역항암 치료마다","카티항암 치료마다","화학항암 치료마다"],"desc":null},{"h":"방사선 · 최초 치료","items":["세기조절방사선","양성자치료","중입자치료","항암방사선"],"desc":null},{"h":"방사선 · 반복 및 치료마다","items":["세기조절 반복","양성자 반복","중입자 반복","항암방사선 반복","세기조절 치료마다","양성자 치료마다","중입자 치료마다","항암방사선 치료마다"],"desc":null}]},{"title":"뇌혈관","tab":"뇌혈관","groups":[{"h":"뇌혈관 질환 진단","items":["뇌경색","뇌동맥류","뇌동맥 협착","뇌출혈"],"desc":null},{"h":"뇌혈관 치료 · 종합병원","items":["혈전용해치료","혈전제거치료","신의료수술","개두 수술"],"desc":null},{"h":"뇌혈관 치료 · 상급병원","items":["혈전용해치료","혈전제거치료","신의료수술","개두 수술"],"desc":null},{"h":"입원 · 종합병원","items":["중환자실 입원","간병인 사용 일당","입원일당","1인실 입원일당"],"desc":null},{"h":"입원 · 상급병원","items":["중환자실 입원","간병인 사용 일당","입원일당","1인실 입원일당"],"desc":null},{"h":"치료 사례 · 직접 입력","items":["진단","혈전치료","수술","입원","간병인 사용","사례 합계"],"desc":null}]},{"title":"심혈관","tab":"심혈관","groups":[{"h":"심혈관 질환 진단","items":["협심증","급성심근경색","부정맥","기타부정맥"],"desc":null},{"h":"심혈관 치료 · 종합병원","items":["혈전용해치료","관상동맥치료","부정맥수술","심장수술"],"desc":null},{"h":"심혈관 치료 · 상급병원","items":["혈전용해치료","관상동맥치료","부정맥수술","심장수술"],"desc":null},{"h":"입원 · 종합병원","items":["중환자실 입원","간병인 사용 일당","입원일당","1인실 입원일당"],"desc":null},{"h":"입원 · 상급병원","items":["중환자실 입원","간병인 사용 일당","입원일당","1인실 입원일당"],"desc":null},{"h":"치료 사례 · 직접 입력","items":["진단","수술","입원","재수술","재입원","사례 합계"],"desc":null}]},{"title":"다빈도 질환 · 여성","tab":"다빈도 질환·여성","groups":[{"h":"갑상선결절 · 고주파 절제술","items":["질병수술","1~5종 수술","120대수술","고주파열치료","병원 수술 합계","상급병원 수술 합계"],"desc":"초음파로 위치를 확인하며 바늘을 넣고 고주파 열로 주로 양성 갑상선 결절의 크기를 줄입니다."},{"h":"유방양성종양 · 맘모톰","items":["질병수술","1~5종 수술","120대수술","진공흡인절제치료","병원 수술 합계","상급병원 수술 합계"],"desc":"영상으로 위치를 확인하면서 바늘과 진공 장치를 이용해 유방 병변 조직을 흡인·절제합니다."},{"h":"자궁근종 · 하이푸","items":["질병수술","1~5종 수술","120대수술","고강도초음파","병원 수술 합계","상급병원 수술 합계"],"desc":"몸 밖에서 초음파 에너지를 근종에 집중해 열로 치료하는 방법입니다."},{"h":"무릎관절염 · 줄기세포 수술","items":["질병수술","1~5종 수술","다발성3대","근골격계","병원 수술 합계","상급병원 수술 합계"],"desc":"관절 연골 손상 부위에 세포 제제를 적용하는 치료입니다. 적용 방법은 환자와 의료기관에 따라 다릅니다."},{"h":"하지정맥류 · 베나실","items":["질병수술","1~5종 수술","120대수술","병원 수술 합계","상급병원 수술 합계"],"desc":"의료용 접착제를 문제가 있는 정맥에 주입해 혈관을 폐쇄하는 시술입니다."},{"h":"디스크 · 신경성형술","items":["질병수술","1~5종 수술","120대수술","추간판장애수술","병원 수술 합계","상급병원 수술 합계"],"desc":"가느다란 카테터를 이용해 신경 주변 유착을 풀거나 약물을 주입하는 시술입니다."},{"h":"치핵·치질 · 치핵절제술","items":["질병수술","1~5종 수술","120대수술","병원 수술 합계","상급병원 수술 합계"],"desc":"치핵의 상태에 따라 늘어나거나 부풀어 오른 조직을 수술로 제거합니다."}]},{"title":"다빈도 질환 · 남성","tab":"다빈도 질환·남성","groups":[{"h":"전립선비대증 · 유로리프트","items":["질병수술","1~5종 수술","다발성3대","상급병원 질병수술","남성특정비뇨기계","병원 수술 합계","상급병원 수술 합계"],"desc":"커진 전립선 조직을 작은 결찰 장치로 벌려 요도가 눌리는 것을 완화하는 시술입니다."},{"h":"대장용종 · 내시경 용종제거","items":["질병수술","1~5종 수술","대장용종제거","양성신생물·폴립","병원 수술 합계","상급병원 수술 합계"],"desc":"대장내시경으로 용종을 확인한 뒤 올가미 등의 기구를 이용해 제거합니다."},{"h":"담석증 · 복강경 담낭제거술","items":["질병수술","1~5종 수술","120대수술","상급병원 질병수술","병원 수술 합계","상급병원 수술 합계"],"desc":"복부에 작은 구멍을 내어 카메라와 기구를 넣고 담낭을 제거합니다."},{"h":"백내장 · 인공수정체 삽입","items":["질병수술","1~5종 수술","다발성3대","상급병원 질병수술","병원 수술 합계","상급병원 수술 합계"],"desc":"혼탁해진 수정체를 제거하고 인공수정체를 삽입하여 시력 회복을 돕습니다."},{"h":"축농증 · 내시경 부비동 수술","items":["질병수술","1~5종 수술","120대수술","상급병원 질병수술","병원 수술 합계","상급병원 수술 합계"],"desc":"코 안으로 내시경을 넣어 막힌 부비동의 통로를 넓히고 병변을 제거합니다."},{"h":"골절 및 열린 상처","items":["골절 병원 합계","골절 상급병원 합계","상처 병원 합계","상처 상급병원 합계"],"desc":"골절 부위는 금속판이나 나사 등으로 고정할 수 있고, 열린 상처는 상태에 따라 봉합합니다."}]},{"title":"신의료치료 · 수술","tab":"신의료치료·수술","groups":[{"h":"갑상선 양성신생물","items":["로봇·특정 치료","질병수술","1~5종 수술","120대수술","암수술","주요치료비","기타 보장","수술보장금액 합계"],"desc":"수술이 필요한 경우 로봇 수술기구를 이용해 갑상선 병변을 절제할 수 있습니다."},{"h":"갑상선암","items":["로봇·특정 치료","질병수술","1~5종 수술","120대수술","암수술","주요치료비","기타 보장","수술보장금액 합계"],"desc":"갑상선암의 위치와 상태에 따라 로봇 수술기구를 이용해 암 병변을 절제할 수 있습니다."},{"h":"자궁근종","items":["로봇·특정 치료","질병수술","1~5종 수술","120대수술","암수술","주요치료비","기타 보장","수술보장금액 합계"],"desc":"로봇 수술기구를 이용해 자궁을 보존하면서 근종을 절제할 수 있습니다."},{"h":"자궁암","items":["로봇·특정 치료","질병수술","1~5종 수술","120대수술","암수술","주요치료비","기타 보장","수술보장금액 합계"],"desc":"암의 종류와 병기에 따라 로봇 수술기구를 이용한 자궁절제 등 수술을 시행할 수 있습니다."},{"h":"방광 양성신생물","items":["로봇·특정 치료","질병수술","1~5종 수술","120대수술","암수술","주요치료비","기타 보장","수술보장금액 합계"],"desc":"필요한 경우 로봇 수술기구로 병변이 있는 방광 일부를 절제할 수 있습니다."},{"h":"전립선암","items":["로봇·특정 치료","질병수술","1~5종 수술","120대수술","암수술","주요치료비","기타 보장","수술보장금액 합계"],"desc":"로봇 수술기구를 이용해 전립선을 제거하는 수술입니다."},{"h":"유방양성종양","items":["로봇·특정 치료","질병수술","1~5종 수술","120대수술","암수술","주요치료비","기타 보장","수술보장금액 합계"],"desc":"영상으로 위치를 확인하고 진공 장치를 이용해 유방 병변 조직을 흡인·절제합니다."},{"h":"유방암","items":["로봇·특정 치료","질병수술","1~5종 수술","120대수술","암수술","주요치료비","기타 보장","수술보장금액 합계"],"desc":"일부 환자에게 로봇 수술기구를 이용한 수술이 고려될 수 있으며 적용 여부는 의료진이 판단합니다."}]}];
+const PAGES = [{"title":"한 장 요약","tab":"한 장 요약","groups":[{"h":"암 진단금","items":["일반암","소액암","특정암","유사암"],"desc":null},{"h":"암 수술","items":["다빈치로봇","내시경","복강·흉강경","개복·개흉수술"],"desc":null},{"h":"항암약물치료","items":["화학항암약물","표적항암","면역항암","카티항암"],"desc":null},{"h":"항암방사선치료","items":["항암방사선","세기조절방사선","중입자치료","양성자치료"],"desc":null},{"h":"심·뇌혈관 진단","items":["뇌경색","뇌동맥류","협심증","부정맥"],"desc":null},{"h":"심·뇌혈관 수술","items":["혈전제거술","코일색전술","스텐트삽입술","고주파전극"],"desc":null},{"h":"산정특례","items":["뇌경색","뇌동맥류","협심증","부정맥"],"desc":null},{"h":"약물치료","items":["혈전용해치료","항혈소판 주사","항혈소판 경구","항응고 경구"],"desc":null},{"h":"다빈도 수술","items":["백내장","디스크","치질","담석증","무릎관절수술","충수염","뇌혈관","유방양성종양","자궁근종","갑상선결절","골절수술","열린상처"],"desc":null},{"h":"입원일당","items":["병원","종합병원 1인실","상급병원 1인실"],"desc":null},{"h":"간병인 사용 일당","items":["병원(종합) 입원","상급병원 입원","간호간병통합"],"desc":null}]},{"title":"암 보장","tab":"암 보장","groups":[{"h":"암 최초 진단","items":["일반암","소액암","특정암","유사암"],"desc":null},{"h":"전이암 진단","items":["일반암","소액암","특정암","유사암"],"desc":null},{"h":"암 수술 · 최초","items":["다빈치로봇","복강·흉강경","개복·개흉수술","내시경 수술"],"desc":null},{"h":"암 수술 · 반복 및 치료 시","items":["다빈치로봇 반복","복강·흉강경 반복","개복·개흉 반복","내시경 반복","다빈치로봇 치료마다","복강·흉강경 치료마다","개복·개흉 치료마다","내시경 치료마다"],"desc":null},{"h":"항암약물 · 최초 치료","items":["표적항암","면역항암","카티항암","화학항암"],"desc":null},{"h":"항암약물 · 반복 및 치료마다","items":["표적항암 반복","면역항암 반복","카티항암 반복","화학항암 반복","표적항암 치료마다","면역항암 치료마다","카티항암 치료마다","화학항암 치료마다"],"desc":null},{"h":"방사선 · 최초 치료","items":["세기조절방사선","양성자치료","중입자치료","항암방사선"],"desc":null},{"h":"방사선 · 반복 및 치료마다","items":["세기조절 반복","양성자 반복","중입자 반복","항암방사선 반복","세기조절 치료마다","양성자 치료마다","중입자 치료마다","항암방사선 치료마다"],"desc":null}]},{"title":"뇌혈관","tab":"뇌혈관","groups":[{"h":"뇌혈관 질환 진단","items":["뇌경색","뇌동맥류","뇌동맥 협착","뇌출혈"],"desc":null},{"h":"뇌혈관 치료 · 종합병원","items":["혈전용해치료","혈전제거치료","신의료수술","개두 수술"],"desc":null},{"h":"뇌혈관 치료 · 상급병원","items":["혈전용해치료","혈전제거치료","신의료수술","개두 수술"],"desc":null},{"h":"입원 · 종합병원","items":["중환자실 입원","간병인 사용 일당","입원일당","1인실 입원일당"],"desc":null},{"h":"입원 · 상급병원","items":["중환자실 입원","간병인 사용 일당","입원일당","1인실 입원일당"],"desc":null},{"h":"치료 사례 · 직접 입력","items":["진단","혈전치료","수술","입원","간병인 사용","사례 합계"],"desc":null}]},{"title":"심혈관","tab":"심혈관","groups":[{"h":"심혈관 질환 진단","items":["협심증","급성심근경색","부정맥","기타부정맥"],"desc":null},{"h":"심혈관 치료 · 종합병원","items":["혈전용해치료","관상동맥치료","부정맥수술","심장수술"],"desc":null},{"h":"심혈관 치료 · 상급병원","items":["혈전용해치료","관상동맥치료","부정맥수술","심장수술"],"desc":null},{"h":"입원 · 종합병원","items":["중환자실 입원","간병인 사용 일당","입원일당","1인실 입원일당"],"desc":null},{"h":"입원 · 상급병원","items":["중환자실 입원","간병인 사용 일당","입원일당","1인실 입원일당"],"desc":null},{"h":"치료 사례 · 직접 입력","items":["진단","수술","입원","재수술","재입원","사례 합계"],"desc":null}]},{"title":"다빈도 질환 · 여성","tab":"다빈도 질환·여성","groups":[{"h":"갑상선결절 · 고주파 절제술","items":["질병수술","1~5종 수술","120대수술","고주파열치료","병원 수술 합계","상급병원 수술 합계"],"desc":"초음파로 위치를 확인하며 바늘을 넣고 고주파 열로 주로 양성 갑상선 결절의 크기를 줄입니다."},{"h":"유방양성종양 · 맘모톰","items":["질병수술","1~5종 수술","120대수술","진공흡인절제치료","병원 수술 합계","상급병원 수술 합계"],"desc":"영상으로 위치를 확인하면서 바늘과 진공 장치를 이용해 유방 병변 조직을 흡인·절제합니다."},{"h":"자궁근종 · 하이푸","items":["질병수술","1~5종 수술","120대수술","고강도초음파","병원 수술 합계","상급병원 수술 합계"],"desc":"몸 밖에서 초음파 에너지를 근종에 집중해 열로 치료하는 방법입니다."},{"h":"무릎관절염 · 줄기세포 수술","items":["질병수술","1~5종 수술","다발성3대","근골격계","병원 수술 합계","상급병원 수술 합계"],"desc":"관절 연골 손상 부위에 세포 제제를 적용하는 치료입니다. 적용 방법은 환자와 의료기관에 따라 다릅니다."},{"h":"하지정맥류 · 베나실","items":["질병수술","1~5종 수술","120대수술","병원 수술 합계","상급병원 수술 합계"],"desc":"의료용 접착제를 문제가 있는 정맥에 주입해 혈관을 폐쇄하는 시술입니다."},{"h":"디스크 · 신경성형술","items":["질병수술","1~5종 수술","120대수술","추간판장애수술","병원 수술 합계","상급병원 수술 합계"],"desc":"가느다란 카테터를 이용해 신경 주변 유착을 풀거나 약물을 주입하는 시술입니다."},{"h":"치핵·치질 · 치핵절제술","items":["질병수술","1~5종 수술","120대수술","병원 수술 합계","상급병원 수술 합계"],"desc":"치핵의 상태에 따라 늘어나거나 부풀어 오른 조직을 수술로 제거합니다."}]},{"title":"다빈도 질환 · 남성","tab":"다빈도 질환·남성","groups":[{"h":"전립선비대증 · 유로리프트","items":["질병수술","1~5종 수술","다발성3대","상급병원 질병수술","남성특정비뇨기계","병원 수술 합계","상급병원 수술 합계"],"desc":"커진 전립선 조직을 작은 결찰 장치로 벌려 요도가 눌리는 것을 완화하는 시술입니다."},{"h":"대장용종 · 내시경 용종제거","items":["질병수술","1~5종 수술","대장용종제거","양성신생물·폴립","병원 수술 합계","상급병원 수술 합계"],"desc":"대장내시경으로 용종을 확인한 뒤 올가미 등의 기구를 이용해 제거합니다."},{"h":"담석증 · 복강경 담낭제거술","items":["질병수술","1~5종 수술","120대수술","상급병원 질병수술","병원 수술 합계","상급병원 수술 합계"],"desc":"복부에 작은 구멍을 내어 카메라와 기구를 넣고 담낭을 제거합니다."},{"h":"백내장 · 인공수정체 삽입","items":["질병수술","1~5종 수술","다발성3대","상급병원 질병수술","병원 수술 합계","상급병원 수술 합계"],"desc":"혼탁해진 수정체를 제거하고 인공수정체를 삽입하여 시력 회복을 돕습니다."},{"h":"축농증 · 내시경 부비동 수술","items":["질병수술","1~5종 수술","120대수술","상급병원 질병수술","병원 수술 합계","상급병원 수술 합계"],"desc":"코 안으로 내시경을 넣어 막힌 부비동의 통로를 넓히고 병변을 제거합니다."},{"h":"골절 및 열린 상처","items":["골절 병원 합계","골절 상급병원 합계","상처 병원 합계","상처 상급병원 합계"],"desc":"골절 부위는 금속판이나 나사 등으로 고정할 수 있고, 열린 상처는 상태에 따라 봉합합니다."}]},{"title":"신의료치료 · 수술","tab":"신의료치료·수술","groups":[{"h":"갑상선 양성신생물","items":["로봇·특정 치료","질병수술","1~5종 수술","120대수술","암수술","주요치료비","기타 보장","수술보장금액 합계"],"desc":"수술이 필요한 경우 로봇 수술기구를 이용해 갑상선 병변을 절제할 수 있습니다."},{"h":"갑상선암","items":["로봇·특정 치료","질병수술","1~5종 수술","120대수술","암수술","주요치료비","기타 보장","수술보장금액 합계"],"desc":"갑상선암의 위치와 상태에 따라 로봇 수술기구를 이용해 암 병변을 절제할 수 있습니다."},{"h":"자궁근종","items":["로봇·특정 치료","질병수술","1~5종 수술","120대수술","암수술","주요치료비","기타 보장","수술보장금액 합계"],"desc":"로봇 수술기구를 이용해 자궁을 보존하면서 근종을 절제할 수 있습니다."},{"h":"자궁암","items":["로봇·특정 치료","질병수술","1~5종 수술","120대수술","암수술","주요치료비","기타 보장","수술보장금액 합계"],"desc":"암의 종류와 병기에 따라 로봇 수술기구를 이용한 자궁절제 등 수술을 시행할 수 있습니다."},{"h":"방광 양성신생물","items":["로봇·특정 치료","질병수술","1~5종 수술","120대수술","암수술","주요치료비","기타 보장","수술보장금액 합계"],"desc":"필요한 경우 로봇 수술기구로 병변이 있는 방광 일부를 절제할 수 있습니다."},{"h":"전립선암","items":["로봇·특정 치료","질병수술","1~5종 수술","120대수술","암수술","주요치료비","기타 보장","수술보장금액 합계"],"desc":"로봇 수술기구를 이용해 전립선을 제거하는 수술입니다."},{"h":"유방양성종양","items":["로봇·특정 치료","질병수술","1~5종 수술","120대수술","암수술","주요치료비","기타 보장","수술보장금액 합계"],"desc":"영상으로 위치를 확인하고 진공 장치를 이용해 유방 병변 조직을 흡인·절제합니다."},{"h":"유방암","items":["로봇·특정 치료","질병수술","1~5종 수술","120대수술","암수술","주요치료비","기타 보장","수술보장금액 합계"],"desc":"일부 환자에게 로봇 수술기구를 이용한 수술이 고려될 수 있으며 적용 여부는 의료진이 판단합니다."}]}];
 
 const PAGE_META = {
   '한 장 요약': {key:'p1', tab:'한 장 요약', sub:'핵심 보장을 한눈에 확인하세요', note:'※ 금액은 만원 단위이며, 실제 지급 여부와 금액은 가입한 특약과 약관에 따릅니다.'},
@@ -393,6 +448,7 @@ const PAGE_TABS = [
   ...PAGES.map(p=>{const m=PAGE_META[p.title]; return {id:m.key, label:m.tab};})
 ];
 const STORE = 'smart-proposal-v1';
+const STORE_VERSION = 2;
 
 /* =========================================================
    상태
@@ -402,9 +458,27 @@ const todayText = today.getFullYear()+'.'+String(today.getMonth()+1).padStart(2,
 const defaultState = () => ({
   customer:'', note:'',
   products:[{company:'',product:'',premium:''}],
-  values:{}, brand:false, fs:100, savedAt:null
+  values:{}, brand:false, fs:100, savedAt:null, v:STORE_VERSION
 });
 let state = defaultState();
+
+/* v1 → v2: 한 장 요약 시트가 원본 구조(산정특례·약물치료·간병 분리)로 바뀌면서
+   시트1의 입력 키가 이동했습니다. 예전 저장본이 다른 칸으로 밀리지 않도록 옮겁니다. */
+function migrateP1Values(values, version){
+  const out = Object.assign({}, values||{});
+  if(Number(version) >= STORE_VERSION) return out;
+  const move = (from, to) => {
+    if(out[from]==null || out[from]==='') return;
+    if(out[to]==null || out[to]==='') out[to] = out[from];
+    delete out[from];
+  };
+  for(let i=0;i<12;i++) move(`1-6-${i}`, `1-8-${i}`);   // 다빈도 수술
+  move('1-7-0','1-9-0');   // 입원일당 → 병원
+  move('1-7-1','1-9-1');   // 종합병원 1인실
+  move('1-7-2','1-9-2');   // 상급병원 1인실
+  move('1-7-3','1-10-0');  // 간병인 사용 일당 → 병원(종합) 입원
+  return out;
+}
 
 function loadState(){
   try{
@@ -416,6 +490,8 @@ function loadState(){
     if(!Array.isArray(state.products) || !state.products.length) state.products=[{company:'',product:'',premium:''}];
     state.products = state.products.map(p=>({company:p.company||'',product:p.product||'',premium:String(p.premium==null?'':p.premium)}));
     if(!state.values || typeof state.values!=='object') state.values={};
+    state.values = migrateP1Values(state.values, s.v);
+    state.v = STORE_VERSION;
     state.fs = Number(state.fs)||100;
     state.brand = !!state.brand;
   }catch(e){ console.warn('저장된 내용을 읽지 못했습니다.', e); }
@@ -533,7 +609,88 @@ function buildGroup(pageIdx, gi, group, opts={}){
 
 function groupWeight(g){ return g.items.length + 2.2 + (g.desc?1.2:0); }
 
+/* ---------- 한 장 요약 (원본 사이트 구조 복원) ---------- */
+const SUMMARY_BLOCKS = [
+  {title:'암보장', note:'세부 보장사항은 암보장 페이지에서 확인할 수 있어요.', cols:[
+    {head:'진단금', gi:0}, {head:'수술', gi:1}, {head:'항암약물치료', gi:2}, {head:'항암방사선치료', gi:3}]},
+  {title:'심·뇌보장', note:'세부 보장사항은 심·뇌혈관 보장 페이지에서 확인할 수 있어요.', cols:[
+    {head:'진단금', gi:4}, {head:'수술', gi:5}, {head:'산정특례', gi:6}, {head:'약물치료', gi:7}]}
+];
+const SUMMARY_OPS = [
+  ['1위','인공수정체 삽입','통원'],['2위','신경성형술','통원'],['3위','치핵절제술','입원'],['4위','복강경수술','입원'],
+  ['5위','줄기세포수술','입원'],['6위','충수절제술','입원'],['7위','스텐트 삽입','입원'],['8위','맘모톰','입원·통원'],
+  ['9위','하이푸','통원'],['10위','고주파절제','통원'],['상해','골절수술','입원·통원'],['상해','창상봉합술','입원·통원']
+];
+const SUMMARY_SIDE = [{head:'입원일당', gi:9}, {head:'간병인 사용 일당', gi:10}];
+
+function s1Input(key, label){
+  return `<input class="amount" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-key="${key}" value="${fmt(state.values[key])}" aria-label="${esc(label)} 보험금 만원">`;
+}
+function s1Line(gi, ii, label){
+  return `<td><div class="s1-cell"><span class="s1-label">${esc(label)}</span><span class="s1-amt">${s1Input(`1-${gi}-${ii}`, label)}<span class="s1-unit">만원</span></span></div></td>`;
+}
+function s1Block(b){
+  const groups = PAGES[0].groups;
+  const rows = [0,1,2,3].map(r=>'<tr>'+ b.cols.map(c=>s1Line(c.gi, r, groups[c.gi].items[r])).join('') +'</tr>').join('');
+  const heads = b.cols.map(c=>`<th>${esc(c.head)}</th>`).join('');
+  return `<section class="s1-block">
+    <div class="s1-block-head"><div class="s1-badge">${esc(b.title)}</div><span class="s1-note">${esc(b.note)}</span></div>
+    <table class="s1-grid s1-grid-4">
+      <colgroup><col><col><col><col></colgroup>
+      <thead><tr>${heads}</tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </section>`;
+}
+function s1Ops(){
+  const items = PAGES[0].groups[8].items;
+  const cellHtml = items.map((it,i)=>{
+    const [rank, method, setting] = SUMMARY_OPS[i];
+    return `<td class="s1-op"><div class="s1-op-in">`+
+      `<div class="s1-op-head"><span class="s1-rank">${esc(rank)}</span><b>${esc(it)}</b></div>`+
+      `<div class="s1-op-body"><div class="s1-op-method">${esc(method)}</div>`+
+      `<div class="s1-op-setting">${esc(setting)}</div></div>`+
+      `<div class="s1-op-amt">${s1Input(`1-8-${i}`, it)}<span class="s1-unit">만원</span></div>`+
+      `</div></td>`;
+  });
+  const rows = [cellHtml.slice(0,6), cellHtml.slice(6,12)].map(r=>`<tr>${r.join('')}</tr>`).join('');
+  return `<section class="s1-block s1-ops">
+    <div class="s1-block-head"><div class="s1-badge">다빈도 수술</div><span class="s1-note">세부 보장사항은 수술보장 페이지에서 확인할 수 있어요.</span></div>
+    <table class="s1-grid s1-grid-6"><colgroup>${'<col>'.repeat(6)}</colgroup><tbody>${rows}</tbody></table>
+  </section>`;
+}
+function s1Side(){
+  const groups = PAGES[0].groups;
+  const sub = s => {
+    const rows = groups[s.gi].items.map((it,i)=>`<tr>${s1Line(s.gi, i, it)}</tr>`).join('');
+    return `<h4>${esc(s.head)}</h4><table class="s1-grid s1-grid-1"><colgroup><col></colgroup><tbody>${rows}</tbody></table>`;
+  };
+  return `<section class="s1-side"><div class="s1-side-head"><span class="s1-dot" aria-hidden="true">●</span>입원보장</div>${SUMMARY_SIDE.map(sub).join('')}</section>`;
+}
+function buildSummary(){
+  const art = document.createElement('article');
+  art.className='sheet s1-sheet';
+  art.dataset.sheet='p1';
+  art.dataset.density='summary';
+  art.innerHTML = `
+    <header class="s1-head">
+      <div class="s1-title"><span class="s1-smart">스마트 제안서</span><span class="s1-sep">|</span>한 장 요약</div>
+      <div class="s1-warn"><span class="s1-warn-mark" aria-hidden="true">⚠</span><span class="s1-warn-text">예시 금액은 이해를 돕기위한 금액으로<br>실제 보험금이 다르게 지급될 수 있음</span></div>
+    </header>
+    <div class="sheet-body s1-body">
+      ${SUMMARY_BLOCKS.map(s1Block).join('')}
+      <div class="s1-bottom">${s1Ops()}${s1Side()}</div>
+    </div>
+    <footer class="s1-foot">
+      <span>※ 이 자료는 입력한 금액을 바탕으로 작성한 설명용 예시이며 실제 지급 여부와 금액은 가입한 특약, 보장 조건, 면책·감액 및 약관에 따라 달라집니다.</span>
+      <span>※ 동일한 치료의 보험금 중복 지급 여부와 지급 횟수는 각 특약의 약관과 가입설계서를 확인해 주세요.</span>
+      <span>※ 미입력 항목은 보장 여부 또는 보험금이 0원이라는 의미가 아닙니다.</span>
+    </footer>`;
+  return art;
+}
+
 function buildPage(page, pageIdx, no){
+  if(page.title==='한 장 요약') return buildSummary();
   const meta = PAGE_META[page.title] || {};
   const art = document.createElement('article');
   art.className='sheet'; art.dataset.sheet=meta.key;
@@ -574,14 +731,6 @@ function buildPage(page, pageIdx, no){
     if(caseGroup){
       const gi = page.groups.indexOf(caseGroup);
       body += buildGroup(pageIdx, gi, caseGroup);
-    }
-    if(page.title==='한 장 요약'){
-      body = `<div class="kpis">
-        <div class="kpi"><span>월 보험료 합계</span><b data-kpi="premium">0원</b></div>
-        <div class="kpi"><span>보험 구성</span><b data-kpi="count">1건</b></div>
-        <div class="kpi"><span>입력한 담보</span><b data-kpi="filled">0 / 0</b></div>
-        <div class="kpi accent"><span>대표 암 진단금</span><b data-kpi="cancer">—</b></div>
-      </div>` + body;
     }
     // 밀도: 한 단에 들어가는 항목 수에 맞춰 행 높이를 조절해 A4를 고르게 채움
     const perCol = maxRows;
@@ -903,7 +1052,8 @@ function setFont(v){
    화면 배율
    ========================================================= */
 function fitScreen(){
-  const w = Math.min(window.innerWidth - 28, 1040);
+  const vw = Math.max(320, document.documentElement.clientWidth || window.innerWidth);
+  const w = Math.min(vw - 28, 1040);
   const sheetPx = 210 * 96 / 25.4; // 793.7
   const z = Math.max(0.28, Math.min(1, w / sheetPx));
   document.documentElement.style.setProperty('--zoom', z.toFixed(4));
@@ -928,6 +1078,7 @@ const ALIAS = {
   '특정암':['특정암'],
   '유사암':['유사암','제자리암','경계성종양'],
   '다빈치로봇':['다빈치','로봇수술'],
+  '내시경':['내시경수술','내시경'],
   '내시경 수술':['내시경수술','내시경'],
   '복강·흉강경':['복강경','흉강경'],
   '개복·개흉수술':['개복','개흉'],
@@ -949,7 +1100,6 @@ const ALIAS = {
   '기타부정맥':['기타부정맥'],
   '혈전제거술':['혈전제거'],
   '혈전제거치료':['혈전제거'],
-  '혈전용해치료':['혈전용해'],
   '코일색전술':['코일색전'],
   '스텐트삽입술':['스텐트'],
   '고주파전극':['고주파전극'],
@@ -971,6 +1121,14 @@ const ALIAS = {
   '골절수술':['골절'],
   '열린상처':['열린상처','창상봉합','봉합'],
   '입원일당':['입원일당','입원일수','입원급여'],
+  '병원':['입원일당','입원일당병원','병원입원일당'],
+  '병원(종합) 입원':['병원종합입원','종합병원입원','병원입원'],
+  '상급병원 입원':['상급병원입원','상급종합병원입원'],
+  '간호간병통합':['간호간병통합','간호간병통합병동','간호간병통합서비스','간호간병'],
+  '혈전용해치료':['혈전용해'],
+  '항혈소판 주사':['항혈소판주사','항혈소판제주사'],
+  '항혈소판 경구':['항혈소판경구','항혈소판제경구','항혈소판제'],
+  '항응고 경구':['항응고경구','항응고제경구','항응고제'],
   '종합병원 1인실':['종합병원1인실','1인실'],
   '상급병원 1인실':['상급병원1인실','상급종합병원1인실'],
   '중환자실 입원':['중환자실'],
@@ -1091,6 +1249,13 @@ function contextAllows(cell, norm, lines, li){
   if(it.includes('반복') && !norm.includes('반복')) return false;
   if(it.includes('종합병원 1인실') && norm.includes('상급')) return false;
   if(/^상급병원 1인실|^상급병원1인실/.test(it) && !norm.includes('상급')) return false;
+  if(cell.page==='한 장 요약'){
+    // 산정특례·간병은 같은 질환명이 진단금과 겹치므로 문맥(소제목)을 확인
+    if(/산정특례/.test(norm) && !/산정특례/.test(g)) return false;
+    if(g==='산정특례' && !/산정특례/.test(norm)) return false;
+    if(g==='간병인 사용 일당' && !/간병|간호간병/.test(norm)) return false;
+    if(it==='병원' && !/입원일당|병원입원일당/.test(norm)) return false;
+  }
   return true;
 }
 
@@ -1388,6 +1553,7 @@ function importJSON(text, fileName){
   state.note=String(s.note||'');
   state.products=(Array.isArray(s.products)&&s.products.length?s.products:[{company:'',product:'',premium:''}]).map(p=>({company:String(p.company||''),product:String(p.product||''),premium:digits(p.premium)}));
   state.values=Object.fromEntries(Object.entries(s.values||{}).map(([k,v])=>[k,digits(v)]).filter(([,v])=>v));
+  state.values=migrateP1Values(state.values, data.version);
   state.brand=!!s.brand;
   state.fs=Number(s.fs)||100;
   $('#custName').value=state.customer;
@@ -1402,7 +1568,7 @@ function importJSON(text, fileName){
 function exportJSON(){
   formatAllAmounts();
   const payload={
-    app:'smart-proposal', version:1, exportedAt:new Date().toISOString(),
+    app:'smart-proposal', version:STORE_VERSION, exportedAt:new Date().toISOString(),
     customer:state.customer, note:state.note, products:state.products,
     values:state.values, brand:state.brand, fs:state.fs
   };
@@ -1445,7 +1611,7 @@ function contentNeed(sheet){
 }
 function autoDensity(){
   $$('.sheet').forEach(sheet=>{
-    if(sheet.dataset.sheet==='p7' || sheet.classList.contains('cover')) return;
+    if(sheet.dataset.sheet==='p7' || sheet.dataset.sheet==='p1' || sheet.classList.contains('cover')) return;
     const body=sheet.querySelector('.sheet-body'); if(!body) return;
     const avail=body.clientHeight;
     let chosen='xs';
@@ -1499,6 +1665,7 @@ function init(){
   dz.addEventListener('drop', e=>{ const f=e.dataTransfer.files&&e.dataTransfer.files[0]; if(f) handleFile(f); });
 
   window.addEventListener('resize', ()=>{ fitScreen(); });
+  window.addEventListener('load', ()=>setTimeout(fitScreen, 30));
   window.addEventListener('beforeprint', formatAllAmounts);
   if(document.fonts && document.fonts.ready){ document.fonts.ready.then(()=>autoDensity()); }
   window.addEventListener('load', ()=>setTimeout(autoDensity, 60));
