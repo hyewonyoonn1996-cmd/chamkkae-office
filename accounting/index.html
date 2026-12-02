@@ -896,7 +896,7 @@
           <div class="cm-add-title">새 카테고리 추가</div>
           <div class="cm-emoji-grid" id="cmEmojiGrid"></div>
           <div class="cm-add-row">
-            <input id="cmEmoji" class="cm-emoji-input" maxlength="4" aria-label="이모지 직접 입력" value="🍚" />
+            <input id="cmEmoji" class="cm-emoji-input" maxlength="8" aria-label="이모지 직접 입력" value="🍚" />
             <input id="cmName" class="cm-name-input" maxlength="12" placeholder="이름 (예: 반려동물)" aria-label="새 카테고리 이름" />
             <button type="button" class="btn btn-primary cm-add-btn" id="cmAddBtn">추가</button>
           </div>
@@ -1052,7 +1052,13 @@
     { bg: "#D9EDE9", fg: "#2F6B62", bar: "#8FC7BD" },
     { bg: "#F6DDE9", fg: "#8E4A6B", bar: "#D79FBB" }
   ];
-  var CAT_EMOJIS = ["🍚", "☕", "🛍️", "🚌", "📱", "💳", "🏦", "✨", "🍽️", "🐱", "🎁", "🌱", "💼", "🏠", "💊", "🎬"];
+  var CAT_EMOJIS = [
+    "🍚", "☕", "🍽️", "🍻", "🛒", "🛍️", "📦", "✨",
+    "🚌", "🚗", "⛽", "✈️", "🏨", "🎬", "🎵", "📚",
+    "💄", "💇", "👗", "👟", "💊", "🏥", "💪", "🌱",
+    "🐱", "🐶", "🐾", "🏠", "📱", "💳", "🏦", "🧾",
+    "🛡️", "🎁", "🎂", "💐", "🧧", "💼", "💰", "📈"
+  ];
   function cloneCats(list) {
     return list.map(function (c) { return { id: c.id, emoji: c.emoji, bg: c.bg, fg: c.fg, bar: c.bar }; });
   }
@@ -1803,8 +1809,14 @@
   function currentEmoji() {
     var v = String(el("cmEmoji").value || "").trim();
     if (!v) return "✨";
-    try { var chars = Array.from(v); return chars.length ? chars[0] : "✨"; }
-    catch (e) { return v.slice(0, 2) || "✨"; }
+    try {
+      if (typeof Intl !== "undefined" && Intl.Segmenter) {
+        var seg = new Intl.Segmenter("ko", { granularity: "grapheme" });
+        var first = seg.segment(v)[Symbol.iterator]().next();
+        if (first && !first.done && first.value && first.value.segment) return first.value.segment;
+      }
+      return v.slice(0, 4) || "✨";
+    } catch (e) { return v.slice(0, 4) || "✨"; }
   }
 
   function addCategory() {
