@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-02 17:00",
+  "updatedAt": "2026-12-02 21:00",
   "planDate": "2026-12-02",
   "dateLabel": "12.02",
   "weekdayLabel": "수요일",
-  "greeting": "안녕하세요 혜원 님! 오늘 저녁엔 18:30 타이어교체와 성준성범 벙개가 있어요. 내일은 12월 DM 준비와 19:30 프로필사진이 예정돼 있습니다 🐾",
-  "todayCount": 3,
-  "todaySummary": "14:30 줌미팅 · 18:30 타이어교체 · 성준성범 벙개",
-  "nextEventTitle": "12월 DM 준비",
+  "greeting": "안녕하세요 혜원 님! 오늘은 14:30 줌미팅 하나였고, 내일은 18:30 타이어교체에 19:30 프로필사진까지 있어요. 12월 DM 준비는 12/3~12/4 구간입니다 🐾",
+  "todayCount": 1,
+  "todaySummary": "14:30 줌미팅",
+  "nextEventTitle": "타이어교체",
   "nextEventDate": "2026-12-03",
-  "nextEventRange": "12/3(목)~12/4(금)",
-  "nextEventMeta": "구간 일정",
+  "nextEventRange": "12/3(목)",
+  "nextEventMeta": "18:30 · 오전 9시 알림",
   "events": [
     {
       "date": "2026-12-02",
@@ -20,20 +20,20 @@
       "accent": "lav"
     },
     {
-      "date": "2026-12-02",
-      "dateLabel": "12/2",
-      "weekday": "수",
+      "date": "2026-12-03",
+      "dateLabel": "12/3",
+      "weekday": "목",
       "title": "타이어교체",
-      "meta": "18:30",
+      "meta": "18:30 · 오전 9시 알림",
       "accent": "lav"
     },
     {
-      "date": "2026-12-02",
-      "dateLabel": "12/2",
-      "weekday": "수",
-      "title": "성준성범 벙개",
-      "meta": "저녁",
-      "accent": "pink"
+      "date": "2026-12-03",
+      "dateLabel": "12/3",
+      "weekday": "목",
+      "title": "프로필사진",
+      "meta": "19:30 · 오전 9시 알림",
+      "accent": "lav"
     },
     {
       "date": "2026-12-03",
@@ -41,23 +41,7 @@
       "dateLabel": "12/3",
       "weekday": "목",
       "title": "12월 DM 준비",
-      "meta": "12/4(금)까지",
-      "accent": "mustard"
-    },
-    {
-      "date": "2026-12-03",
-      "dateLabel": "12/3",
-      "weekday": "목",
-      "title": "프로필사진",
-      "meta": "19:30",
-      "accent": "lav"
-    },
-    {
-      "date": "2026-12-03",
-      "dateLabel": "12/3",
-      "weekday": "목",
-      "title": "피임약구매",
-      "meta": "종일 · 오전 9시 알림",
+      "meta": "12/4(금)까지 · 구간 일정",
       "accent": "mustard"
     },
     {
@@ -65,7 +49,7 @@
       "dateLabel": "12/4",
       "weekday": "금",
       "title": "다송언니 선물 구매",
-      "meta": "할일: 신세계상품권 교환",
+      "meta": "종일 · 오전 9시 알림 · 할일: 신세계상품권 교환",
       "accent": "pink"
     },
     {
@@ -82,7 +66,7 @@
       "dateLabel": "12/10",
       "weekday": "목",
       "title": "본부장대표님 본사미팅",
-      "meta": "오전 9시 알림",
+      "meta": "종일 · 오전 9시 알림",
       "accent": "lav"
     },
     {
@@ -98,7 +82,15 @@
       "dateLabel": "12/12",
       "weekday": "토",
       "title": "홍연미지점장딸 결혼",
-      "meta": "11:30 · 같은 날 \"20:00 만반잘부\"",
+      "meta": "11:30 · 오전 9시 알림",
+      "accent": "pink"
+    },
+    {
+      "date": "2026-12-12",
+      "dateLabel": "12/12",
+      "weekday": "토",
+      "title": "만반잘부",
+      "meta": "20:00 · 오전 9시 알림",
       "accent": "pink"
     },
     {
@@ -106,7 +98,7 @@
       "dateLabel": "12/16",
       "weekday": "수",
       "title": "단대",
-      "meta": "오전 8:00",
+      "meta": "8:00 · 오전 9시 알림",
       "accent": "lav"
     },
     {
@@ -114,7 +106,7 @@
       "dateLabel": "12/16",
       "weekday": "수",
       "title": "고모건강검진",
-      "meta": "오전 9시 알림",
+      "meta": "종일 · 오전 9시 알림",
       "accent": "sage"
     },
     {
@@ -138,7 +130,7 @@
       "dateLabel": "12/26",
       "weekday": "토",
       "title": "KMI강남 검사",
-      "meta": "오전 6:00",
+      "meta": "6:00 · 오전 9시 알림",
       "accent": "sage"
     },
     {
@@ -155,8 +147,34 @@
       "dateLabel": "1/1",
       "weekday": "금",
       "title": "가족여행",
-      "meta": "1/3(일)까지",
+      "meta": "1/3(일)까지 · 구간 일정",
       "accent": "pink"
+    }
+  ],
+  "todos": [
+    {
+      "date": "2026-12-03",
+      "dateLabel": "12/3",
+      "weekday": "목",
+      "title": "고양이밥",
+      "meta": "할일 · 미완료",
+      "done": false
+    },
+    {
+      "date": "2026-12-03",
+      "dateLabel": "12/3",
+      "weekday": "목",
+      "title": "피임약",
+      "meta": "할일 · 미완료",
+      "done": false
+    },
+    {
+      "date": "2026-12-04",
+      "dateLabel": "12/4",
+      "weekday": "금",
+      "title": "신세계상품권 교환",
+      "meta": "할일 · 미완료",
+      "done": false
     }
   ],
   "routines": [
@@ -164,7 +182,7 @@
       "icon": "☀️",
       "title": "매일 아침 브리핑",
       "short": "아침",
-      "meta": "매일 오전 6:00 · 타임블록스 스캔",
+      "meta": "매일 오전 7:58 · 타임블록스 스캔",
       "status": "가동 중",
       "state": "on"
     },
