@@ -883,9 +883,9 @@ table.cover-table{width:100%;border-collapse:collapse;table-layout:fixed}
 
 /* 3~8번 시트: 인쇄 대비 및 표 안 글씨 키우기 */
 .sheet.restored .o-page{color:#102a4d}
-.sheet.restored .o-page .o-section h3{font-size:9pt;font-weight:800}
+.sheet.restored .o-page .o-section h3{font-size:calc(9pt * var(--fs));font-weight:800}
 .sheet.restored .o-page .o-cancer-diag-heading p,
-.sheet.restored .o-page .o-cancer-context p{font-size:7.3pt;font-weight:600;color:#1b324b}
+.sheet.restored .o-page .o-cancer-context p{font-size:calc(7.3pt * var(--fs));font-weight:600;color:#1b324b}
 .sheet.restored .o-page .o-cancer-diag-grid .o-diag-title,
 .sheet.restored .o-page .o-cancer-diag-grid .o-diag-row-title,
 .sheet.restored .o-page .o-surg-head strong,
@@ -895,8 +895,8 @@ table.cover-table{width:100%;border-collapse:collapse;table-layout:fixed}
 .sheet.restored .o-page .o-brain-diagnostic-grid .o-brain-diagnosis-label,
 .sheet.restored .o-page .o-vascular-unified .o-vascular-row-title,
 .sheet.restored .o-page .o-surg-label,
-.sheet.restored .o-page .o-tt-row{font-size:7.8pt;font-weight:800;color:#102a4d}
-.sheet.restored .o-page .o-cancer-diag-grid .o-diag-details{font-size:6.9pt;font-weight:500;color:#1c3148}
+.sheet.restored .o-page .o-tt-row{font-size:calc(7.8pt * var(--fs));font-weight:800;color:#102a4d}
+.sheet.restored .o-page .o-cancer-diag-grid .o-diag-details{font-size:calc(6.9pt * var(--fs));font-weight:500;color:#1c3148}
 .sheet.restored .o-page .o-surg-head small,
 .sheet.restored .o-page .o-tt-title>small,
 .sheet.restored .o-page .o-therapy-extra,
@@ -904,47 +904,115 @@ table.cover-table{width:100%;border-collapse:collapse;table-layout:fixed}
 .sheet.restored .o-page .o-vascular-card .o-method-note,
 .sheet.restored .o-page .o-brain-hospital-head>small,
 .sheet.restored .o-page .o-brain-diagnostic-grid .o-tt-title>small,
-.sheet.restored .o-page .o-brain-diagnostic-grid .o-tt-title>.o-brain-incidence{font-size:6.5pt;font-weight:500;color:#22384f}
+.sheet.restored .o-page .o-brain-diagnostic-grid .o-tt-title>.o-brain-incidence{font-size:calc(6.5pt * var(--fs));font-weight:500;color:#22384f}
 .sheet.restored .o-page .o-cancer-diag-note,
 .sheet.restored .o-page .o-surg-disclaimer,
 .sheet.restored .o-page .o-tt-note,
 .sheet.restored .o-page .o-brain-incidence-note,
 .sheet.restored .o-page .o-brain-surgery-notes,
 .sheet.restored .o-page .o-brain-case-note,
-.sheet.restored .o-page .o-foot{font-size:6.2pt;font-weight:500;color:#2c3f55}
+.sheet.restored .o-page .o-foot{font-size:calc(6.2pt * var(--fs));font-weight:500;color:#2c3f55}
 .sheet.restored .o-page .o-cancer-diag-grid input,
 .sheet.restored .o-page .o-surg-money input,
 .sheet.restored .o-page .o-tt-value input,
 .sheet.restored .o-page .o-brain-diagnostic-grid .o-tt-value input,
 .sheet.restored .o-page .o-vascular-unified .o-vascular-value input,
-.sheet.restored .o-page .o-brain-case-amount input{font-size:9.8pt;font-weight:800}
+.sheet.restored .o-page .o-brain-case-amount input{font-size:calc(9.8pt * var(--fs));font-weight:800}
 .sheet.restored .o-page .o-diag-amount span,
 .sheet.restored .o-page .o-tt-value span,
 .sheet.restored .o-page .o-surg-money span,
 .sheet.restored .o-page .o-vascular-value span,
-.sheet.restored .o-page .o-brain-case-amount span{font-size:6.4pt!important;font-weight:600;color:#25384d}
+.sheet.restored .o-page .o-brain-case-amount span{font-size:calc(6.4pt * var(--fs))!important;font-weight:600;color:#25384d}
 
 /* 다빈도 여성·남성 가독성 보완 */
 .sheet.restored .o-female-reference .o-df-info strong,
-.sheet.restored .o-male-reference .o-df-info strong{font-size:7.6pt;font-weight:800;color:#102a4d}
+.sheet.restored .o-male-reference .o-df-info strong{font-size:calc(7.6pt * var(--fs));font-weight:800;color:#102a4d}
 .sheet.restored .o-female-reference .o-df-info p,
 .sheet.restored .o-male-reference .o-df-info p,
 .sheet.restored .o-female-reference .o-df-cost-example,
-.sheet.restored .o-male-reference .o-df-cost-example{font-size:6.2pt;font-weight:500;color:#22364d}
+.sheet.restored .o-male-reference .o-df-cost-example{font-size:calc(6.2pt * var(--fs));font-weight:500;color:#22364d}
 .sheet.restored .o-female-reference .o-df-list .o-df-item>b,
-.sheet.restored .o-male-reference .o-df-list .o-df-item>b{font-size:7.1pt;font-weight:800;color:#102a4d}
+.sheet.restored .o-male-reference .o-df-list .o-df-item>b{font-size:calc(7.1pt * var(--fs));font-weight:800;color:#102a4d}
 .sheet.restored .o-female-reference .o-df-qualifier,
-.sheet.restored .o-male-reference .o-df-qualifier{font-size:6.2pt;font-weight:600;color:#3d4d5e}
+.sheet.restored .o-male-reference .o-df-qualifier{font-size:calc(6.2pt * var(--fs));font-weight:600;color:#3d4d5e}
 .sheet.restored .o-female-reference .o-df-amount input,
-.sheet.restored .o-male-reference .o-df-amount input{font-size:9pt;font-weight:800}
+.sheet.restored .o-male-reference .o-df-amount input{font-size:calc(9pt * var(--fs));font-weight:800}
 .sheet.restored .o-female-reference .o-df-summary h4,
-.sheet.restored .o-male-reference .o-df-summary h4{font-size:7.4pt;font-weight:800}
+.sheet.restored .o-male-reference .o-df-summary h4{font-size:calc(7.4pt * var(--fs));font-weight:800}
 .sheet.restored .o-female-reference .o-df-summary-grid .o-df-item>b,
-.sheet.restored .o-male-reference .o-df-summary-grid .o-df-item>b{font-size:6.5pt;font-weight:700;color:#102a4d}
+.sheet.restored .o-male-reference .o-df-summary-grid .o-df-item>b{font-size:calc(6.5pt * var(--fs));font-weight:700;color:#102a4d}
 .sheet.restored .o-female-reference .o-df-note,
 .sheet.restored .o-male-reference .o-df-note,
 .sheet.restored .o-female-reference .o-df-disclaimer,
-.sheet.restored .o-male-reference .o-df-disclaimer{font-size:5.9pt;font-weight:500;color:#2f4156}
+.sheet.restored .o-male-reference .o-df-disclaimer{font-size:calc(5.9pt * var(--fs));font-weight:500;color:#2f4156}
+
+
+/* 115% 확대 시 3·6·7·8번 시트(p2·p5·p6·p7) 넘침/겹침 방지 */
+.sheet.restored{padding:5mm 8mm 4mm!important}
+.sheet.restored .sheet-head{padding-bottom:1.8mm!important;margin-bottom:1.2mm!important}
+.sheet[data-sheet="p2"] .o-page .o-section{margin:.9mm 0 0!important}
+.sheet[data-sheet="p2"] .o-page .o-cancer-diag-heading,
+.sheet[data-sheet="p2"] .o-page .o-section-head{margin-bottom:.4mm!important}
+.sheet[data-sheet="p2"] .o-page .o-section h3{padding:.85mm 2.5mm!important}
+.sheet[data-sheet="p2"] .o-page .o-cancer-diag-note,
+.sheet[data-sheet="p2"] .o-page .o-surg-disclaimer,
+.sheet[data-sheet="p2"] .o-page .o-tt-note{margin-top:.35mm!important;line-height:1.16!important}
+.sheet[data-sheet="p2"] .o-page .o-foot{margin-top:.4mm!important;padding-top:.6mm!important;line-height:1.18!important}
+.sheet[data-sheet="p2"] .o-page .o-cancer-diag-grid .o-diag-row-title,
+.sheet[data-sheet="p2"] .o-page .o-surg-label,
+.sheet[data-sheet="p2"] .o-page .o-tt-row{min-height:4.3mm!important;padding:.3mm 1.2mm!important}
+.sheet[data-sheet="p2"] .o-page .o-cancer-diag-grid .o-diag-amount,
+.sheet[data-sheet="p2"] .o-page .o-surg-money,
+.sheet[data-sheet="p2"] .o-page .o-tt-value{min-height:4.3mm!important;padding:0 1.2mm!important}
+.sheet[data-sheet="p2"] .o-page .o-cancer-diag-grid .o-diag-details{line-height:1.15!important;padding:.3mm 1mm!important}
+.sheet[data-sheet="p2"] .o-page .o-cancer-diag-grid .o-diag-figure img,
+.sheet[data-sheet="p2"] .o-page .o-surg-head img{max-height:8.5mm!important}
+.sheet[data-sheet="p2"] .o-page .o-cancer-diag-heading p,
+.sheet[data-sheet="p2"] .o-page .o-cancer-context p{margin:0!important;line-height:1.15!important}
+
+.sheet[data-sheet="p5"] .o-page .o-section,
+.sheet[data-sheet="p6"] .o-page .o-section{margin:.7mm 0 0!important}
+.sheet[data-sheet="p5"] .o-page .o-section h3,
+.sheet[data-sheet="p6"] .o-page .o-section h3{padding:.75mm 2.2mm!important;line-height:1.15!important}
+.sheet[data-sheet="p5"] .o-df-item,
+.sheet[data-sheet="p6"] .o-df-item{min-height:2.8mm!important;grid-template-columns:27mm 14.5mm minmax(0,1fr)!important}
+.sheet[data-sheet="p5"] .o-df-summary h4,
+.sheet[data-sheet="p6"] .o-df-summary h4{margin:0 0 .35mm!important}
+.sheet[data-sheet="p5"] .o-df-list .o-df-item>b{line-height:1.08!important}
+.sheet[data-sheet="p5"] .o-page .o-section{margin:.45mm 0 0!important}
+.sheet[data-sheet="p5"] .o-page .o-section h3{padding:.55mm 2mm!important}
+.sheet[data-sheet="p5"] .o-df-list .o-df-item>b,
+.sheet[data-sheet="p6"] .o-df-list .o-df-item>b,
+.sheet[data-sheet="p5"] .o-df-qualifier,
+.sheet[data-sheet="p6"] .o-df-qualifier,
+.sheet[data-sheet="p5"] .o-df-amount,
+.sheet[data-sheet="p6"] .o-df-amount{padding-top:.15mm!important;padding-bottom:.15mm!important;line-height:1.15!important}
+.sheet[data-sheet="p5"] .o-df-amount input,
+.sheet[data-sheet="p6"] .o-df-amount input{height:3mm!important}
+.sheet[data-sheet="p5"] .o-df-info,
+.sheet[data-sheet="p6"] .o-df-info{padding:.8mm 1.6mm!important}
+.sheet[data-sheet="p5"] .o-df-info p,
+.sheet[data-sheet="p6"] .o-df-info p{line-height:1.12!important;margin:.15mm 0!important}
+.sheet[data-sheet="p5"] .o-df-info{padding:.55mm 1.5mm!important}
+.sheet[data-sheet="p5"] .o-df-summary{margin-top:.35mm!important;padding:.55mm 1.5mm!important}
+.sheet[data-sheet="p5"] .o-df-cost-example{margin-top:.15mm!important}
+.sheet[data-sheet="p5"] .o-df-list .o-df-item>b,
+.sheet[data-sheet="p5"] .o-df-qualifier,
+.sheet[data-sheet="p5"] .o-df-amount{padding-top:.05mm!important;padding-bottom:.05mm!important}
+.sheet[data-sheet="p5"] .o-df-summary,
+.sheet[data-sheet="p6"] .o-df-summary{margin-top:.6mm!important;padding:.8mm 1.6mm!important}
+.sheet[data-sheet="p5"] .o-df-summary-grid .o-df-item,
+.sheet[data-sheet="p6"] .o-df-summary-grid .o-df-item{grid-template-columns:1fr auto!important}
+.sheet[data-sheet="p5"] .o-df-note,
+.sheet[data-sheet="p6"] .o-df-note,
+.sheet[data-sheet="p5"] .o-df-disclaimer,
+.sheet[data-sheet="p6"] .o-df-disclaimer{margin-top:.35mm!important;line-height:1.15!important}
+.sheet[data-sheet="p5"] .o-page .o-foot,
+.sheet[data-sheet="p6"] .o-page .o-foot{margin-top:.5mm!important;padding-top:.6mm!important;line-height:1.15!important}
+
+.sheet[data-sheet="p7"] .o-medical-benefit-row{min-height:3.1mm!important;grid-template-columns:minmax(0,1.42fr) minmax(0,.85fr)!important}
+.sheet[data-sheet="p7"] .o-medical-benefit-name{font-size:calc(4.35pt * var(--fs))!important;line-height:1.02!important;padding:.05mm .4mm!important}
+.sheet[data-sheet="p7"] .o-medical-benefit-value input{font-size:calc(6.5pt * var(--fs))!important;height:2.4mm!important}
 
 /* 8번 시트 신의료치료: 큰 표 안에 있는 작은 표 높이를 좌우 균등하게 바닥까지 맞춤 */
 .sheet.restored .o-page .o-medical-pair{align-items:stretch}
@@ -954,17 +1022,17 @@ table.cover-table{width:100%;border-collapse:collapse;table-layout:fixed}
 .sheet.restored .o-page .o-medical-benefits{display:flex;flex-direction:column;justify-content:space-between}
 .sheet.restored .o-page .o-medical-benefit-rows{flex:1 1 0!important;display:grid!important;grid-auto-rows:minmax(0,1fr)!important;align-content:stretch!important;min-height:0!important}
 .sheet.restored .o-page .o-medical-benefit-row{height:100%!important;min-height:4.2mm}
-.sheet.restored .o-page .o-medical-benefit-name{height:100%!important;font-size:5.5pt;line-height:1.15;padding:.35mm .8mm;font-weight:700;color:#102a4d}
+.sheet.restored .o-page .o-medical-benefit-name{height:100%!important;font-size:calc(5.5pt * var(--fs));line-height:1.15;padding:.35mm .8mm;font-weight:700;color:#102a4d}
 .sheet.restored .o-page .o-medical-benefit-value{height:100%!important;padding:0 .8mm}
-.sheet.restored .o-page .o-medical-benefit-value input{font-size:7.8pt;height:3.2mm;font-weight:800}
-.sheet.restored .o-page .o-medical-benefit-value span{font-size:5.4pt!important;font-weight:600;color:#25384d}
-.sheet.restored .o-page .o-medical-benefit-total{margin-top:auto!important;flex:0 0 4.6mm!important;font-size:6.5pt;font-weight:800;color:#102a4d}
-.sheet.restored .o-page .o-medical-info-title{font-size:7.6pt;font-weight:800}
-.sheet.restored .o-page .o-medical-info .o-medical-procedure{font-size:6.8pt;font-weight:700}
+.sheet.restored .o-page .o-medical-benefit-value input{font-size:calc(7.8pt * var(--fs));height:3.2mm;font-weight:800}
+.sheet.restored .o-page .o-medical-benefit-value span{font-size:calc(5.4pt * var(--fs))!important;font-weight:600;color:#25384d}
+.sheet.restored .o-page .o-medical-benefit-total{margin-top:auto!important;flex:0 0 4.6mm!important;font-size:calc(6.5pt * var(--fs));font-weight:800;color:#102a4d}
+.sheet.restored .o-page .o-medical-info-title{font-size:calc(7.6pt * var(--fs));font-weight:800}
+.sheet.restored .o-page .o-medical-info .o-medical-procedure{font-size:calc(6.8pt * var(--fs));font-weight:700}
 .sheet.restored .o-page .o-medical-info p,
-.sheet.restored .o-page .o-medical-cost{font-size:6.1pt;font-weight:500;color:#22364d}
-.sheet.restored .o-page .o-medical-benefits>h4{font-size:6.6pt;font-weight:800;color:#102a4d}
-.sheet.restored .o-page .o-medical-reference-note{font-size:6pt;font-weight:500;color:#2c3f55}
+.sheet.restored .o-page .o-medical-cost{font-size:calc(6.1pt * var(--fs));font-weight:500;color:#22364d}
+.sheet.restored .o-page .o-medical-benefits>h4{font-size:calc(6.6pt * var(--fs));font-weight:800;color:#102a4d}
+.sheet.restored .o-page .o-medical-reference-note{font-size:calc(6pt * var(--fs));font-weight:500;color:#2c3f55}
 
 </style>
 </head>
@@ -1764,11 +1832,11 @@ function applyBrand(){
 }
 
 function setFont(v){
-  state.fs = Math.max(85, Math.min(105, Math.round(v/5)*5));
+  state.fs = Math.max(85, Math.min(115, Math.round(v/5)*5));
   document.documentElement.style.setProperty('--fs', state.fs/100);
   $('#fsLabel').textContent = state.fs+'%';
   $('#fsMinus').disabled = state.fs<=85;
-  $('#fsPlus').disabled = state.fs>=105;
+  $('#fsPlus').disabled = state.fs>=115;
   save();
   setTimeout(()=>{ autoDensity(); fitCheck(); }, 30);
 }
