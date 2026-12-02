@@ -278,19 +278,27 @@
   #formCard{scroll-margin-top:74px}
   .field > label,.field > .label{display:block; font-size:10.5px; font-weight:800; color:var(--muted); margin-bottom:5px; letter-spacing:.01em}
   .field input,.field select,.mf-input{
-    width:100%; min-width:0;
+    width:100%; max-width:100%; min-width:0; box-sizing:border-box;
+    -webkit-appearance:none; appearance:none;
     border:1.5px solid var(--line); background:var(--cream-3);
     border-radius:12px; padding:10px 12px;
     font-family:inherit; font-size:14px; color:var(--ink); letter-spacing:-0.01em;
     transition:border-color .15s, box-shadow .15s, background .15s;
   }
+  .field input[type="date"]{
+    display:block; width:100%; max-width:100%; min-width:0;
+    height:42px; line-height:20px;
+  }
+  .field input[type="date"]::-webkit-date-and-time-value{text-align:left}
+  .field select{height:42px}
   .field input::placeholder,.mf-input::placeholder{color:#BCB2A4}
   .field input:focus,.field select:focus,.mf-input:focus{
     outline:none; border-color:#EFC3CE; background:#fff;
     box-shadow:0 0 0 4px rgba(228,137,159,.12);
   }
   select{appearance:none; background-image:linear-gradient(45deg,transparent 50%,#B5A997 50%),linear-gradient(135deg,#B5A997 50%,transparent 50%); background-position:calc(100% - 16px) 52%,calc(100% - 11px) 52%; background-size:5px 5px,5px 5px; background-repeat:no-repeat; padding-right:30px}
-  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:9px}
+  .field-row{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:9px}
+  .field-row > *{min-width:0}
   .money-field{position:relative; display:flex; align-items:center}
   .money-field input{text-align:right; padding-right:30px; font-weight:800; font-size:16.5px; font-variant-numeric:tabular-nums}
   .money-field span{position:absolute; right:12px; font-size:11.5px; color:var(--muted); font-weight:700; pointer-events:none}
@@ -309,7 +317,8 @@
 
   /* ---------- filters & entries ---------- */
   .filters{display:flex; flex-direction:column; gap:7px; margin-bottom:4px}
-  .filter-row{display:grid; grid-template-columns:1fr 1fr; gap:7px}
+  .filter-row{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:7px}
+  .filter-row > *{min-width:0}
   .filter-row select{width:100%; min-width:0; border:1.5px solid var(--line); background:var(--cream-3); border-radius:12px; padding:9px 10px; font-family:inherit; font-size:12px; color:var(--ink-soft); font-weight:700}
   .search input{width:100%; border:1.5px solid var(--line); background:var(--cream-3); border-radius:12px; padding:9px 12px; font-family:inherit; font-size:12.5px; color:var(--ink)}
   .search input::placeholder{color:#BCB2A4}
@@ -541,7 +550,8 @@
   .sync-msg[data-tone="error"]{background:var(--red-soft); border-color:#F5D3CE; color:var(--red-ink)}
   .sync-msg[data-tone="ok"]{background:#F6FAF3; border-color:#E2EEDB; color:var(--sage-ink)}
   .sync-msg code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10.5px; background:#fff; border:1px solid var(--line); border-radius:5px; padding:1px 4px}
-  .sync-field-row{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .sync-field-row{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px}
+  .sync-field-row > *{min-width:0}
   .sync-field-row.one{grid-template-columns:1fr}
   .sync-card .field input{font-size:12.5px; padding:9px 11px}
   .sync-card .field input[type="password"]{letter-spacing:0.02em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px}
