@@ -1,0 +1,1517 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2744">
+<title>맞춤 보장 안내서 · 스마트 제안서</title>
+<style>
+:root{
+  --navy:#102a4d;
+  --navy2:#1b3e63;
+  --gold:#e0942a;
+  --gold-2:#c97c17;
+  --ink:#17293f;
+  --muted:#5f7390;
+  --line:#dde5ee;
+  --soft:#f4f7fb;
+  --fs:1;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:#e9eef5;color:var(--ink);
+  font-family:'Pretendard','Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+button{font-family:inherit}
+
+/* ---------- app chrome (screen only) ---------- */
+.appbar{
+  position:sticky;top:0;z-index:60;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:10px 18px;background:linear-gradient(180deg,#102a4d,#0d2340);color:#fff;
+  box-shadow:0 2px 14px rgba(9,24,44,.28);
+}
+.app-title{display:flex;align-items:baseline;gap:8px;font-weight:800;font-size:16px;letter-spacing:-.01em;min-width:0}
+.app-title .mark{width:10px;height:10px;border-radius:50%;background:var(--gold);display:inline-block;align-self:center;box-shadow:0 0 0 3px rgba(224,148,42,.22)}
+.app-title small{font-weight:600;font-size:11.5px;color:#a9c0dc;letter-spacing:.06em}
+.app-title .bmark{color:#f6c987}
+.app-tools{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}
+.brand-toggle{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#dbe6f3;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:6px 10px;border-radius:999px;cursor:pointer;user-select:none}
+.brand-toggle input{accent-color:var(--gold);width:15px;height:15px;margin:0;cursor:pointer}
+.fontctl{display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:3px}
+.fontctl button{background:transparent;border:0;color:#eaf1fa;font-size:12.5px;font-weight:700;padding:4px 8px;border-radius:999px;cursor:pointer;line-height:1}
+.fontctl button:hover{background:rgba(255,255,255,.14)}
+.fontctl span{font-size:11.5px;color:#b9cbe0;min-width:34px;text-align:center;font-variant-numeric:tabular-nums}
+.btn{border:0;border-radius:8px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
+.btn.primary{background:var(--gold);color:#26190a}
+.btn.primary:hover{background:#ef9f34}
+.btn.ghost{background:#fff;color:var(--navy)}
+.btn.ghost:hover{background:#eef3f9}
+.btn.line{background:transparent;color:#dbe6f3;border:1px solid rgba(255,255,255,.28)}
+.btn.line:hover{background:rgba(255,255,255,.1)}
+.btn.mini{padding:6px 11px;font-size:12px;border-radius:7px}
+.btn.dark{background:var(--navy);color:#fff}
+
+.app-main{max-width:1040px;margin:0 auto;padding:16px 14px 70px}
+
+.setup{background:#fff;border-radius:14px;padding:18px 18px 16px;box-shadow:0 8px 26px rgba(20,42,70,.08);border:1px solid #e4eaf2}
+.setup-head h2{margin:0;font-size:16px;color:var(--navy);letter-spacing:-.01em}
+.setup-head p{margin:5px 0 0;font-size:12.5px;line-height:1.55;color:#6d8098}
+.fields{display:grid;grid-template-columns:1.1fr 1fr;gap:10px;margin-top:14px}
+.field label{display:block;font-size:12px;font-weight:800;color:#48607c;margin-bottom:5px}
+.field input{width:100%;border:1px solid #d3dce8;border-radius:9px;padding:10px 11px;font-size:14px;color:#16283d;background:#fff;font-family:inherit}
+.field input:focus{outline:2px solid rgba(224,148,42,.35);border-color:var(--gold)}
+
+.products{margin-top:14px;border:1px solid #e2e9f2;border-radius:11px;padding:12px 12px 10px;background:#fbfdff}
+.prod-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.prod-head b{font-size:13px;color:var(--navy)}
+.prod-head small{display:block;font-size:11.5px;font-weight:500;color:#8798ad;margin-top:2px}
+.prod-row{display:grid;grid-template-columns:1fr 1.45fr 1fr 34px;gap:8px;margin-top:8px;align-items:center}
+.prod-row input{width:100%;border:1px solid #d7e0ec;border-radius:8px;padding:9px 10px;font-size:13.5px;font-family:inherit;color:#16283d;background:#fff}
+.prod-row input:focus{outline:2px solid rgba(224,148,42,.3);border-color:var(--gold)}
+.prod-row .prem{position:relative}
+.prod-row .prem input{padding-right:26px;text-align:right;font-variant-numeric:tabular-nums}
+.prod-row .prem span{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:11.5px;color:#8fa0b5}
+.prod-row .del{border:0;background:#f2f5fa;color:#8b9cb0;border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:14px;line-height:1}
+.prod-row .del:hover{background:#fbe9e9;color:#b64848}
+.prod-row .del:disabled{opacity:.35;cursor:not-allowed}
+.prod-total{display:flex;justify-content:flex-end;align-items:baseline;gap:8px;margin-top:10px;font-size:12.5px;color:#5f7390}
+.prod-total b{font-size:15px;color:var(--navy);font-variant-numeric:tabular-nums}
+
+.attach-row{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:12px;align-items:stretch}
+.dropzone{display:flex;align-items:center;gap:10px;border:1.6px dashed #b9c8da;border-radius:11px;padding:11px 14px;background:#f7fafd;cursor:pointer;transition:.15s;min-width:0}
+.dropzone:hover{border-color:#9fb4cc;background:#f2f7fc}
+.dropzone.over{border-color:var(--gold);background:#fff8ec}
+.dropzone .ic{font-size:19px;line-height:1}
+.dropzone b{display:block;font-size:13px;color:var(--navy)}
+.dropzone small{display:block;font-size:11.5px;color:#8fa0b5;margin-top:2px;line-height:1.4}
+.attach-note{display:flex;align-items:center;font-size:11.5px;color:#8fa0b5}
+
+.banner{margin-top:11px;border-radius:10px;padding:10px 13px;font-size:12.8px;line-height:1.5;background:#eef8ef;border:1px solid #bfe0c3;color:#1c5a2b}
+.banner.warn{background:#fff6e5;border-color:#f0d3a2;color:#7a510f}
+.banner.err{background:#fdeeee;border-color:#efc3c3;color:#8a2b2b}
+.banner.info{background:#eef4fd;border-color:#c3d6ef;color:#1f4a7d}
+.banner b{font-weight:800}
+.banner .sub{display:block;margin-top:3px;font-size:11.5px;opacity:.85}
+
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;border:1px solid #d7e0eb;background:#fff;color:#3b5574;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s}
+.tabs button:hover{border-color:#b9c9dc;background:#f7fafd}
+.tabs button.active{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 4px 12px rgba(16,42,77,.22)}
+.tabs .sep{flex:0 0 auto;width:1px;background:#d7e0eb;margin:7px 4px}
+
+.sheets{display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:16px}
+.sheet-wrap{position:relative;width:calc(210mm * var(--zoom,1));height:calc(297mm * var(--zoom,1));flex:0 0 auto}
+.sheet-wrap{position:relative}
+.hint{max-width:1040px;margin:10px auto 0;font-size:11.5px;color:#7e90a6;text-align:center;line-height:1.5}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#102a4d;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;box-shadow:0 8px 24px rgba(9,24,44,.3);z-index:100;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+
+/* ---------- A4 sheet ---------- */
+.sheet{
+  --s1:calc(6.7pt * var(--fs));
+  --s2:calc(7.5pt * var(--fs));
+  --s3:calc(8.5pt * var(--fs));
+  --s4:calc(9.8pt * var(--fs));
+  --s5:calc(12.4pt * var(--fs));
+  --s6:calc(18pt * var(--fs));
+  --s7:calc(31pt * var(--fs));
+  position:relative;
+  width:210mm;height:297mm;min-height:297mm;max-height:297mm;
+  padding:8.6mm 10mm 6.6mm;box-sizing:border-box;
+  overflow:hidden;background:#fff;color:var(--ink);
+  page-break-after:always;break-after:page;
+  display:flex;flex-direction:column;
+  font-size:var(--s3);line-height:1.35;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+@media screen{
+  .sheet{position:absolute;top:0;left:0;transform:scale(var(--zoom,1));transform-origin:top left;box-shadow:0 12px 34px rgba(16,42,77,.16);border-radius:2px}
+  .sheet[hidden],.sheet-wrap:has(.sheet[hidden]){display:none}
+}
+@page{size:A4 portrait;margin:0}
+@media print{
+  .no-print{display:none!important}
+  html,body{background:#fff!important;margin:0!important;padding:0!important}
+  .app-main{max-width:none!important;padding:0!important;margin:0!important}
+  .sheets{display:block!important;margin:0!important;gap:0!important}
+  .toast{display:none!important}
+  .sheet-wrap{display:contents!important}
+  .sheet{transform:none!important;position:relative!important;box-shadow:none!important;border-radius:0!important;margin:0!important;display:flex!important;page-break-after:always;break-after:page;page-break-inside:avoid;break-inside:avoid}
+  .sheet[hidden]{display:flex!important}
+  .sheet:last-child{page-break-after:auto;break-after:auto}
+}
+
+.sheet:last-child{page-break-after:auto;break-after:auto}
+.sheet-head{flex:0 0 auto}
+.head-top{display:flex;align-items:center;justify-content:space-between;gap:6mm;padding-bottom:2mm;border-bottom:.7pt solid var(--line)}
+.brandline{display:flex;align-items:center;gap:1.8mm;font-size:var(--s2);font-weight:800;letter-spacing:.13em;color:var(--navy);white-space:nowrap}
+.brandline .dot{width:2.5mm;height:2.5mm;border-radius:50%;background:var(--gold);display:inline-block;flex:0 0 auto}
+.brandline .bmark{color:var(--gold-2);letter-spacing:.02em;margin-right:1mm}
+.page-tag{font-size:var(--s1);color:var(--muted);letter-spacing:.12em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.title-row{display:flex;align-items:baseline;justify-content:space-between;gap:4mm;margin-top:3.2mm}
+.title-row h2{margin:0;font-size:var(--s6);line-height:1.05;color:var(--navy);letter-spacing:-.02em}
+.title-row p{margin:0;font-size:var(--s2);color:var(--muted);text-align:right}
+.meta-strip{display:grid;grid-template-columns:1.05fr 1.5fr 1fr .85fr;margin-top:2.8mm;border:.7pt solid var(--line);border-radius:1.6mm;overflow:hidden;background:var(--soft)}
+.meta-strip .m{padding:1.6mm 2.4mm;border-left:.6pt solid var(--line);min-width:0}
+.meta-strip .m:first-child{border-left:0}
+.meta-strip .k{display:block;font-size:var(--s1);color:var(--muted);margin-bottom:.3mm;letter-spacing:.02em}
+.meta-strip .v{display:block;font-size:var(--s2);font-weight:800;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.sheet-body{flex:1 1 auto;min-height:0;margin-top:3.2mm;display:flex;flex-direction:column;gap:2.8mm}
+.sheet-body>*{flex:0 0 auto}
+.sheet-body>.cols>.col{flex:0 0 auto}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:2.8mm;align-items:start}
+.col{display:flex;flex-direction:column;gap:2.8mm;min-width:0}
+
+.group{border:.7pt solid var(--line);border-radius:1.8mm;overflow:hidden;background:#fff;break-inside:avoid}
+.group h3{margin:0;padding:1.35mm 2.3mm;background:linear-gradient(180deg,#f8fbfe,#eef4fa);border-bottom:.6pt solid var(--line);font-size:var(--s2);font-weight:800;color:var(--navy);display:flex;align-items:center;gap:1.5mm;letter-spacing:-.01em}
+.group h3::before{content:"";width:1.1mm;height:3.2mm;border-radius:.5mm;background:var(--gold);display:block;flex:0 0 auto}
+.group .g-desc{margin:0;padding:1.1mm 2.3mm .1mm;font-size:var(--s1);color:var(--muted);line-height:1.4;background:#fff}
+.group table{width:100%;border-collapse:collapse;table-layout:fixed}
+.group col.c-item{width:auto}
+.group col.c-amt{width:25mm}
+.group thead th{font-size:var(--s1);font-weight:700;color:#7b8ca1;text-align:left;padding:.85mm 2.3mm;border-bottom:.6pt solid var(--line);background:#fcfdff;letter-spacing:.02em}
+.group thead th.r{text-align:right;padding-right:2.2mm}
+.group td{padding:.9mm 2.3mm;border-top:.5pt solid #f0f4f8;font-size:var(--s3);line-height:1.32}
+.group tbody tr:first-child td{border-top:0}
+.sheet[data-density="xl"] .group td{padding:2.7mm 2.5mm}
+.sheet[data-density="lg"] .group td{padding:1.9mm 2.5mm}
+.sheet[data-density="lg2"] .group td{padding:2.3mm 2.5mm}
+.sheet[data-density="md"] .group td{padding:1.2mm 2.4mm}
+.sheet[data-density="sm"] .group td{padding:.7mm 2.3mm}
+.group td.amt{padding-right:1.8mm;text-align:right;font-variant-numeric:tabular-nums}
+.group tr.sum td{background:#fffaf0;font-weight:800;color:#8a5a16}
+
+input.amount{
+  width:100%;border:0;border-bottom:.5pt dotted #c3cfdd;background:transparent;
+  text-align:right;font:inherit;font-weight:700;color:var(--ink);
+  padding:0 0 .35mm;border-radius:0;font-variant-numeric:tabular-nums;
+  min-width:0;
+}
+input.amount::placeholder{color:#b6c2d1;font-weight:500}
+input.amount:focus{outline:none;border-bottom-color:var(--gold);background:#fffbf3}
+@media print{input.amount{border-bottom:0!important;background:transparent!important}}
+.calc{display:block;text-align:right;font-weight:800;color:#8a5a16;font-variant-numeric:tabular-nums}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm}
+.kpi{border:.7pt solid var(--line);border-radius:1.8mm;padding:2.1mm 2.6mm;background:linear-gradient(180deg,#fff,#f8fbfe)}
+.kpi span{display:block;font-size:var(--s1);color:var(--muted);margin-bottom:.7mm;letter-spacing:.02em}
+.kpi b{display:block;font-size:var(--s4);color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi.accent{background:linear-gradient(180deg,#fff8ec,#fdeedb);border-color:#eed7b4}
+.kpi.accent b{color:#a9661a}
+
+.matrix{width:100%;border-collapse:collapse;table-layout:fixed;border:.8pt solid #cdd9e7;border-radius:2mm;overflow:hidden}
+.matrix th,.matrix td{border:.5pt solid #e2eaf4;padding:.75mm .8mm;font-size:var(--s2);text-align:center;vertical-align:middle}
+.matrix thead th{background:var(--navy);color:#fff;font-weight:700;font-size:var(--s1);line-height:1.35;padding:2mm .5mm;letter-spacing:-.02em;word-break:keep-all;vertical-align:middle}
+.matrix thead th:first-child{background:var(--navy2);text-align:left;padding-left:2mm}
+.matrix tbody th{background:#f6f9fc;color:var(--navy);text-align:left;padding-left:2mm;font-size:var(--s2);font-weight:800;letter-spacing:-.01em}
+.matrix td.amt{padding:.5mm .8mm}
+.matrix td.amt input{font-size:var(--s2);padding-bottom:.2mm}
+.matrix tfoot th,.matrix tfoot td{background:#fdf5e8;color:#8a5a16;font-weight:800;font-size:var(--s2)}
+.matrix tfoot th{text-align:left;padding-left:2mm}
+
+.desc-list{display:grid;grid-template-columns:1fr 1fr;gap:1.6mm 5mm;margin:0;padding:0}
+.desc-item{display:flex;gap:1.8mm;font-size:var(--s1);line-height:1.42;color:#4c6077;min-width:0}
+.desc-item b{color:var(--navy);white-space:nowrap}
+.desc-item span{color:#657a92}
+
+.note{margin-top:1mm;border-left:1.6mm solid #e8d3ae;background:#fffaf2;border-radius:0 1.4mm 1.4mm 0;padding:2mm 3mm;font-size:var(--s1);color:#6c5a3d;line-height:1.5}
+.note b{color:#8a5a16}
+.points{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4mm}
+.points .pt{border:.7pt solid var(--line);border-radius:1.8mm;padding:2.4mm 2.8mm;background:#f8fbfe}
+.points b{display:block;font-size:var(--s2);color:var(--navy);margin-bottom:.8mm}
+.side-note{border:.7pt solid #e6dcc9;border-radius:1.8mm;overflow:hidden;background:#fffdf8}
+.side-note h3{margin:0;padding:1.5mm 2.4mm;background:#fbf3e4;border-bottom:.6pt solid #efe2cc;font-size:var(--s2);font-weight:800;color:#8a5a16;display:flex;align-items:center;gap:1.5mm}
+.side-note h3::before{content:"";width:1.1mm;height:3.2mm;border-radius:.5mm;background:var(--gold);display:block}
+.side-note ul{margin:0;padding:0;list-style:none}
+.side-note li{padding:2mm 2.4mm;border-top:.5pt solid #f2ead9;font-size:var(--s1);line-height:1.5;color:#6b5a41}
+.side-note li:first-child{border-top:0}
+.side-note li b{display:block;font-size:var(--s2);color:#8a5a16;margin-bottom:.4mm}
+.points span{display:block;font-size:var(--s1);color:#60748c;line-height:1.45}
+[data-sheet="p7"] .matrix td{padding:4.8mm .8mm}
+[data-sheet="p7"] .desc-list{grid-template-columns:1fr;gap:1.6mm;margin-top:.2mm}
+[data-sheet="p7"] .desc-item{font-size:var(--s2);line-height:1.55;padding:1.8mm 0;border-top:.5pt solid #eef2f7}
+
+.sheet-foot{flex:0 0 auto;margin-top:2.2mm;padding-top:1.6mm;border-top:.6pt solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;font-size:var(--s1);color:#8798ab;line-height:1.45}
+.sheet-foot .pnum{font-weight:800;color:var(--navy);font-size:var(--s2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.foot-brand{font-weight:700;color:#9aabbd;letter-spacing:.1em;white-space:nowrap}
+
+/* ---------- cover ---------- */
+.sheet.cover{padding:0;display:flex;flex-direction:column}
+.cover-inner{flex:1;display:flex;flex-direction:column;padding:12mm 14mm 10mm;min-height:0}
+.cover-top{display:flex;align-items:center;justify-content:space-between;gap:6mm;padding-bottom:3mm;border-bottom:.8pt solid #e3e9f1}
+.cover-top .date{font-size:var(--s2);color:#8798ab;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.cover-hero{margin-top:11mm}
+.cover-lead{margin:0;font-size:var(--s1);font-weight:800;letter-spacing:.32em;color:var(--gold-2)}
+.cover-hero h1{margin:3.4mm 0 0;font-size:var(--s7);line-height:1.16;color:var(--navy);letter-spacing:-.03em;font-weight:800}
+.cover-hero h1 em{font-style:normal;color:var(--navy2);position:relative}
+.cover-hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-1.2mm;height:1.6mm;background:linear-gradient(90deg,#f0c078,#e0942a);border-radius:1mm;opacity:.85}
+.cover-sub{margin:4.6mm 0 0;font-size:var(--s3);color:#63788f;letter-spacing:.01em}
+.cover-info{margin-top:7mm;border:.8pt solid #dbe4ee;border-radius:2.4mm;overflow:hidden;background:#fff}
+.cover-info-head{display:flex;align-items:center;justify-content:space-between;gap:4mm;padding:2.4mm 3.4mm;background:linear-gradient(180deg,#f7fafd,#eef4fa);border-bottom:.6pt solid #e2e9f1}
+.cover-info-head b{font-size:var(--s2);color:var(--navy);letter-spacing:.08em}
+.cover-info-head span{font-size:var(--s1);color:var(--muted);font-variant-numeric:tabular-nums}
+.cover-info .cust{display:flex;align-items:baseline;gap:2.4mm;padding:2.6mm 3.4mm 2mm}
+.cover-info .cust span{font-size:var(--s1);color:var(--muted)}
+.cover-info .cust b{font-size:var(--s5);color:var(--navy);letter-spacing:-.01em}
+table.cover-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.cover-table col.c1{width:27%}
+.cover-table col.c2{width:47%}
+.cover-table col.c3{width:26%}
+.cover-table th{font-size:var(--s1);color:#7b8ca1;font-weight:700;text-align:left;padding:1.4mm 3.4mm;border-top:.5pt solid #edf2f7;border-bottom:.5pt solid #edf2f7;background:#fcfdff;letter-spacing:.02em}
+.cover-table th.r{text-align:right}
+.cover-table td{padding:2.4mm 3.4mm;font-size:var(--s2);border-top:.5pt solid #f0f4f8;color:var(--ink);vertical-align:middle}
+.cover-table td.r{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;color:var(--navy)}
+.cover-table td.ins{font-weight:800;color:var(--navy)}
+.cover-table tr.total td{background:#fffaf0;border-top:.8pt solid #eed7b4;color:#8a5a16;font-weight:800}
+.cover-table tr.total td.r{color:#8a5a16}
+.cover-table .empty{color:#a8b6c6;font-weight:500}
+.cover-art{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding:4mm 0 2mm;gap:4mm}
+.cover-tagline{margin:0;text-align:center;font-size:var(--s4);line-height:1.5;color:var(--navy2);font-weight:700;letter-spacing:-.01em}
+.cover-art svg{width:112mm;height:auto;max-height:100%;display:block}
+.cover-points{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm;margin-bottom:4mm}
+.cover-points .cp{border:.7pt solid #e3e9f1;border-radius:1.8mm;padding:2.2mm 2.6mm;background:#fbfdff}
+.cover-points b{display:block;font-size:var(--s2);color:var(--navy);margin-bottom:.6mm;letter-spacing:-.01em}
+.cover-points span{display:block;font-size:var(--s1);color:#7b8ca1;line-height:1.4}
+.cover-notice{border-top:.7pt solid #e3e9f1;padding-top:3mm;font-size:var(--s1);color:#8798ab;line-height:1.55}
+.cover-bottom{display:flex;align-items:center;justify-content:space-between;gap:6mm;margin-top:4mm;padding-top:2.4mm;border-top:.7pt solid #e3e9f1}
+.cover-bottom span{font-size:var(--s1);font-weight:800;letter-spacing:.24em;color:#a7b6c6}
+.cover-bottom .pnum{font-weight:800;color:var(--navy);letter-spacing:.06em}
+
+@media (max-width:720px){
+  .appbar{padding:9px 12px;gap:8px}
+  .app-title{font-size:14px}
+  .app-title small{display:none}
+  .app-tools{gap:6px;width:100%;margin-left:0}
+  .brand-toggle{padding:5px 9px;font-size:12px}
+  .btn{padding:8px 11px;font-size:12.5px}
+  .app-main{padding:12px 10px 60px}
+  .setup{padding:14px 13px}
+  .fields{grid-template-columns:1fr}
+  .prod-row{grid-template-columns:1fr 1fr 30px;grid-template-areas:"c p d" "pre pre pre"}
+  .prod-row .p-company{grid-area:c}
+  .prod-row .p-product{grid-area:p}
+  .prod-row .prem{grid-area:pre}
+  .prod-row .del{grid-area:d;width:30px;height:30px}
+  .attach-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="appbar no-print">
+  <div class="app-title"><span class="mark"></span><span id="appBrand">맞춤 보장 안내서</span><small>스마트 제안서</small></div>
+  <div class="app-tools">
+    <label class="brand-toggle" title="회사 공용으로 쓸 때는 체크를 해제하세요">
+      <input type="checkbox" id="brandToggle"><span>보담 브랜드 표시</span>
+    </label>
+    <div class="fontctl" role="group" aria-label="글씨 크기">
+      <button type="button" id="fsMinus" title="글씨 작게">가−</button>
+      <span id="fsLabel">100%</span>
+      <button type="button" id="fsPlus" title="글씨 크게">가+</button>
+      <button type="button" id="fsReset" title="기본 크기">기본</button>
+    </div>
+    <button type="button" class="btn line" id="btnNew">새 고객 작성</button>
+    <button type="button" class="btn primary" id="btnPrint">PDF 저장 · 인쇄</button>
+  </div>
+</header>
+
+<noscript><p style="max-width:1000px;margin:16px auto;padding:14px 18px;background:#fff6e5;border:1px solid #f0d3a2;border-radius:10px;font-size:13px;color:#7a510f">이 안내서는 자바스크립트가 필요합니다. 브라우저에서 자바스크립트를 허용한 뒤 다시 열어 주세요.</p></noscript>
+<main class="app-main">
+  <section class="setup no-print" aria-labelledby="setupTitle">
+    <div class="setup-head">
+      <h2 id="setupTitle">고객 정보와 보장 금액을 입력하세요</h2>
+      <p>고객명과 보험 조합을 입력하면 표지와 모든 페이지에 바로 반영됩니다. 금액은 <b>만원</b> 단위로 적어 주세요. 입력한 내용은 이 브라우저에 자동으로 임시 저장됩니다.</p>
+    </div>
+
+    <div class="fields">
+      <div class="field">
+        <label for="custName">고객명</label>
+        <input id="custName" type="text" autocomplete="off" placeholder="예: 김보담">
+      </div>
+      <div class="field">
+        <label for="custNote">메모 (선택 · 인쇄에는 표시되지 않음)</label>
+        <input id="custNote" type="text" autocomplete="off" placeholder="예: 12월 갱신 상담">
+      </div>
+    </div>
+
+    <div class="products">
+      <div class="prod-head">
+        <div>
+          <b>보험 조합 설계</b>
+          <small>여러 보험사·상품을 조합한 경우 행을 추가하세요.</small>
+        </div>
+        <button type="button" class="btn dark mini" id="addProduct">+ 보험상품 추가</button>
+      </div>
+      <div id="productRows"></div>
+      <div class="prod-total">총 월 보험료 <b id="premTotal">0원</b></div>
+    </div>
+
+    <div class="attach-row">
+      <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="가입설계서 첨부하기">
+        <span class="ic">📎</span>
+        <div style="min-width:0">
+          <b>가입설계서 첨부하기</b>
+          <small>PDF · CSV · TXT · JSON — PDF는 인터넷 연결이 필요하고, TXT·CSV·JSON은 오프라인에서도 됩니다.</small>
+        </div>
+        <input type="file" id="fileInput" accept=".pdf,.csv,.txt,.json,application/pdf,text/plain,text/csv,application/json" hidden>
+      </div>
+      <button type="button" class="btn ghost" id="btnExport" title="현재 입력값을 JSON 파일로 저장">제안서 JSON 내보내기</button>
+    </div>
+    <div id="banner" class="banner" role="status" hidden></div>
+  </section>
+
+  <nav class="tabs no-print" id="tabs" aria-label="페이지 이동"></nav>
+  <div class="sheets" id="sheets"></div>
+  <p class="hint no-print">화면에서는 A4 한 장이 화면 폭에 맞게 축소되어 보입니다. 실제 크기는 <b>PDF 저장 · 인쇄</b>에서 A4 1장씩 확인하세요.</p>
+</main>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* =========================================================
+   데이터
+   ========================================================= */
+const PAGES = [{"title":"한 장 요약","tab":"한 장 요약","groups":[{"h":"암 진단금","items":["일반암","소액암","특정암","유사암"],"desc":null},{"h":"암 수술","items":["다빈치로봇","내시경 수술","복강·흉강경","개복·개흉수술"],"desc":null},{"h":"항암약물치료","items":["화학항암약물","표적항암","면역항암","카티항암"],"desc":null},{"h":"항암방사선치료","items":["항암방사선","세기조절방사선","중입자치료","양성자치료"],"desc":null},{"h":"심·뇌혈관 진단","items":["뇌경색","뇌동맥류","협심증","부정맥"],"desc":null},{"h":"심·뇌혈관 수술 및 치료","items":["혈전제거술","코일색전술","스텐트삽입술","고주파전극"],"desc":null},{"h":"다빈도 수술","items":["백내장","디스크","치질","담석증","무릎관절수술","충수염","뇌혈관","유방양성종양","자궁근종","갑상선결절","골절수술","열린상처"],"desc":null},{"h":"입원 및 간병","items":["입원일당","종합병원 1인실","상급병원 1인실","간병인 사용 일당"],"desc":null}]},{"title":"암 보장","tab":"암 보장","groups":[{"h":"암 최초 진단","items":["일반암","소액암","특정암","유사암"],"desc":null},{"h":"전이암 진단","items":["일반암","소액암","특정암","유사암"],"desc":null},{"h":"암 수술 · 최초","items":["다빈치로봇","복강·흉강경","개복·개흉수술","내시경 수술"],"desc":null},{"h":"암 수술 · 반복 및 치료 시","items":["다빈치로봇 반복","복강·흉강경 반복","개복·개흉 반복","내시경 반복","다빈치로봇 치료마다","복강·흉강경 치료마다","개복·개흉 치료마다","내시경 치료마다"],"desc":null},{"h":"항암약물 · 최초 치료","items":["표적항암","면역항암","카티항암","화학항암"],"desc":null},{"h":"항암약물 · 반복 및 치료마다","items":["표적항암 반복","면역항암 반복","카티항암 반복","화학항암 반복","표적항암 치료마다","면역항암 치료마다","카티항암 치료마다","화학항암 치료마다"],"desc":null},{"h":"방사선 · 최초 치료","items":["세기조절방사선","양성자치료","중입자치료","항암방사선"],"desc":null},{"h":"방사선 · 반복 및 치료마다","items":["세기조절 반복","양성자 반복","중입자 반복","항암방사선 반복","세기조절 치료마다","양성자 치료마다","중입자 치료마다","항암방사선 치료마다"],"desc":null}]},{"title":"뇌혈관","tab":"뇌혈관","groups":[{"h":"뇌혈관 질환 진단","items":["뇌경색","뇌동맥류","뇌동맥 협착","뇌출혈"],"desc":null},{"h":"뇌혈관 치료 · 종합병원","items":["혈전용해치료","혈전제거치료","신의료수술","개두 수술"],"desc":null},{"h":"뇌혈관 치료 · 상급병원","items":["혈전용해치료","혈전제거치료","신의료수술","개두 수술"],"desc":null},{"h":"입원 · 종합병원","items":["중환자실 입원","간병인 사용 일당","입원일당","1인실 입원일당"],"desc":null},{"h":"입원 · 상급병원","items":["중환자실 입원","간병인 사용 일당","입원일당","1인실 입원일당"],"desc":null},{"h":"치료 사례 · 직접 입력","items":["진단","혈전치료","수술","입원","간병인 사용","사례 합계"],"desc":null}]},{"title":"심혈관","tab":"심혈관","groups":[{"h":"심혈관 질환 진단","items":["협심증","급성심근경색","부정맥","기타부정맥"],"desc":null},{"h":"심혈관 치료 · 종합병원","items":["혈전용해치료","관상동맥치료","부정맥수술","심장수술"],"desc":null},{"h":"심혈관 치료 · 상급병원","items":["혈전용해치료","관상동맥치료","부정맥수술","심장수술"],"desc":null},{"h":"입원 · 종합병원","items":["중환자실 입원","간병인 사용 일당","입원일당","1인실 입원일당"],"desc":null},{"h":"입원 · 상급병원","items":["중환자실 입원","간병인 사용 일당","입원일당","1인실 입원일당"],"desc":null},{"h":"치료 사례 · 직접 입력","items":["진단","수술","입원","재수술","재입원","사례 합계"],"desc":null}]},{"title":"다빈도 질환 · 여성","tab":"다빈도 질환·여성","groups":[{"h":"갑상선결절 · 고주파 절제술","items":["질병수술","1~5종 수술","120대수술","고주파열치료","병원 수술 합계","상급병원 수술 합계"],"desc":"초음파로 위치를 확인하며 바늘을 넣고 고주파 열로 주로 양성 갑상선 결절의 크기를 줄입니다."},{"h":"유방양성종양 · 맘모톰","items":["질병수술","1~5종 수술","120대수술","진공흡인절제치료","병원 수술 합계","상급병원 수술 합계"],"desc":"영상으로 위치를 확인하면서 바늘과 진공 장치를 이용해 유방 병변 조직을 흡인·절제합니다."},{"h":"자궁근종 · 하이푸","items":["질병수술","1~5종 수술","120대수술","고강도초음파","병원 수술 합계","상급병원 수술 합계"],"desc":"몸 밖에서 초음파 에너지를 근종에 집중해 열로 치료하는 방법입니다."},{"h":"무릎관절염 · 줄기세포 수술","items":["질병수술","1~5종 수술","다발성3대","근골격계","병원 수술 합계","상급병원 수술 합계"],"desc":"관절 연골 손상 부위에 세포 제제를 적용하는 치료입니다. 적용 방법은 환자와 의료기관에 따라 다릅니다."},{"h":"하지정맥류 · 베나실","items":["질병수술","1~5종 수술","120대수술","병원 수술 합계","상급병원 수술 합계"],"desc":"의료용 접착제를 문제가 있는 정맥에 주입해 혈관을 폐쇄하는 시술입니다."},{"h":"디스크 · 신경성형술","items":["질병수술","1~5종 수술","120대수술","추간판장애수술","병원 수술 합계","상급병원 수술 합계"],"desc":"가느다란 카테터를 이용해 신경 주변 유착을 풀거나 약물을 주입하는 시술입니다."},{"h":"치핵·치질 · 치핵절제술","items":["질병수술","1~5종 수술","120대수술","병원 수술 합계","상급병원 수술 합계"],"desc":"치핵의 상태에 따라 늘어나거나 부풀어 오른 조직을 수술로 제거합니다."}]},{"title":"다빈도 질환 · 남성","tab":"다빈도 질환·남성","groups":[{"h":"전립선비대증 · 유로리프트","items":["질병수술","1~5종 수술","다발성3대","상급병원 질병수술","남성특정비뇨기계","병원 수술 합계","상급병원 수술 합계"],"desc":"커진 전립선 조직을 작은 결찰 장치로 벌려 요도가 눌리는 것을 완화하는 시술입니다."},{"h":"대장용종 · 내시경 용종제거","items":["질병수술","1~5종 수술","대장용종제거","양성신생물·폴립","병원 수술 합계","상급병원 수술 합계"],"desc":"대장내시경으로 용종을 확인한 뒤 올가미 등의 기구를 이용해 제거합니다."},{"h":"담석증 · 복강경 담낭제거술","items":["질병수술","1~5종 수술","120대수술","상급병원 질병수술","병원 수술 합계","상급병원 수술 합계"],"desc":"복부에 작은 구멍을 내어 카메라와 기구를 넣고 담낭을 제거합니다."},{"h":"백내장 · 인공수정체 삽입","items":["질병수술","1~5종 수술","다발성3대","상급병원 질병수술","병원 수술 합계","상급병원 수술 합계"],"desc":"혼탁해진 수정체를 제거하고 인공수정체를 삽입하여 시력 회복을 돕습니다."},{"h":"축농증 · 내시경 부비동 수술","items":["질병수술","1~5종 수술","120대수술","상급병원 질병수술","병원 수술 합계","상급병원 수술 합계"],"desc":"코 안으로 내시경을 넣어 막힌 부비동의 통로를 넓히고 병변을 제거합니다."},{"h":"골절 및 열린 상처","items":["골절 병원 합계","골절 상급병원 합계","상처 병원 합계","상처 상급병원 합계"],"desc":"골절 부위는 금속판이나 나사 등으로 고정할 수 있고, 열린 상처는 상태에 따라 봉합합니다."}]},{"title":"신의료치료 · 수술","tab":"신의료치료·수술","groups":[{"h":"갑상선 양성신생물","items":["로봇·특정 치료","질병수술","1~5종 수술","120대수술","암수술","주요치료비","기타 보장","수술보장금액 합계"],"desc":"수술이 필요한 경우 로봇 수술기구를 이용해 갑상선 병변을 절제할 수 있습니다."},{"h":"갑상선암","items":["로봇·특정 치료","질병수술","1~5종 수술","120대수술","암수술","주요치료비","기타 보장","수술보장금액 합계"],"desc":"갑상선암의 위치와 상태에 따라 로봇 수술기구를 이용해 암 병변을 절제할 수 있습니다."},{"h":"자궁근종","items":["로봇·특정 치료","질병수술","1~5종 수술","120대수술","암수술","주요치료비","기타 보장","수술보장금액 합계"],"desc":"로봇 수술기구를 이용해 자궁을 보존하면서 근종을 절제할 수 있습니다."},{"h":"자궁암","items":["로봇·특정 치료","질병수술","1~5종 수술","120대수술","암수술","주요치료비","기타 보장","수술보장금액 합계"],"desc":"암의 종류와 병기에 따라 로봇 수술기구를 이용한 자궁절제 등 수술을 시행할 수 있습니다."},{"h":"방광 양성신생물","items":["로봇·특정 치료","질병수술","1~5종 수술","120대수술","암수술","주요치료비","기타 보장","수술보장금액 합계"],"desc":"필요한 경우 로봇 수술기구로 병변이 있는 방광 일부를 절제할 수 있습니다."},{"h":"전립선암","items":["로봇·특정 치료","질병수술","1~5종 수술","120대수술","암수술","주요치료비","기타 보장","수술보장금액 합계"],"desc":"로봇 수술기구를 이용해 전립선을 제거하는 수술입니다."},{"h":"유방양성종양","items":["로봇·특정 치료","질병수술","1~5종 수술","120대수술","암수술","주요치료비","기타 보장","수술보장금액 합계"],"desc":"영상으로 위치를 확인하고 진공 장치를 이용해 유방 병변 조직을 흡인·절제합니다."},{"h":"유방암","items":["로봇·특정 치료","질병수술","1~5종 수술","120대수술","암수술","주요치료비","기타 보장","수술보장금액 합계"],"desc":"일부 환자에게 로봇 수술기구를 이용한 수술이 고려될 수 있으며 적용 여부는 의료진이 판단합니다."}]}];
+
+const PAGE_META = {
+  '한 장 요약': {key:'p1', tab:'한 장 요약', sub:'핵심 보장을 한눈에 확인하세요', note:'※ 금액은 만원 단위이며, 실제 지급 여부와 금액은 가입한 특약과 약관에 따릅니다.'},
+  '암 보장': {key:'p2', tab:'암 보장', sub:'암 진단부터 수술 · 약물 · 방사선 치료까지', note:'※ ‘반복’은 2회 이상, ‘치료마다’는 치료 횟수별 지급 여부를 확인하는 항목입니다.'},
+  '뇌혈관': {key:'p3', tab:'뇌혈관', sub:'뇌혈관 질환의 진단 · 치료 · 입원 보장', note:'※ 상급병원은 상급종합병원 기준이며, 병원 종류에 따라 보장 금액이 달라질 수 있습니다.'},
+  '심혈관': {key:'p4', tab:'심혈관', sub:'심혈관 질환의 진단 · 치료 · 입원 보장', note:'※ 상급병원은 상급종합병원 기준이며, 병원 종류에 따라 보장 금액이 달라질 수 있습니다.'},
+  '다빈도 질환 · 여성': {key:'p5', tab:'다빈도·여성', sub:'여성에게 잦은 질환과 수술 보장', note:'※ 병원 수술 합계는 실제 청구 금액이 아니라 가입한 특약들의 합계입니다. 세부 조건은 약관을 확인해 주세요.'},
+  '다빈도 질환 · 남성': {key:'p6', tab:'다빈도·남성', sub:'남성에게 잦은 질환과 수술 보장', note:'※ 병원 수술 합계는 실제 청구 금액이 아니라 가입한 특약들의 합계입니다. 세부 조건은 약관을 확인해 주세요.'},
+  '신의료치료 · 수술': {key:'p7', tab:'신의료치료·수술', sub:'로봇 · 고주파 등 신의료 치료 보장', note:'※ 신의료 치료는 적용 가능한 질환과 조건이 정해져 있을 수 있으므로 약관을 확인해 주세요.'}
+};
+const PAGE_TABS = [
+  {id:'all', label:'전체보기'},
+  {id:'cover', label:'표지'},
+  ...PAGES.map(p=>{const m=PAGE_META[p.title]; return {id:m.key, label:m.tab};})
+];
+const STORE = 'smart-proposal-v1';
+
+/* =========================================================
+   상태
+   ========================================================= */
+const today = new Date();
+const todayText = today.getFullYear()+'.'+String(today.getMonth()+1).padStart(2,'0')+'.'+String(today.getDate()).padStart(2,'0');
+const defaultState = () => ({
+  customer:'', note:'',
+  products:[{company:'',product:'',premium:''}],
+  values:{}, brand:false, fs:100, savedAt:null
+});
+let state = defaultState();
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE);
+    if(!raw) return;
+    const s = JSON.parse(raw);
+    if(!s || typeof s!=='object') return;
+    state = Object.assign(defaultState(), s);
+    if(!Array.isArray(state.products) || !state.products.length) state.products=[{company:'',product:'',premium:''}];
+    state.products = state.products.map(p=>({company:p.company||'',product:p.product||'',premium:String(p.premium==null?'':p.premium)}));
+    if(!state.values || typeof state.values!=='object') state.values={};
+    state.fs = Number(state.fs)||100;
+    state.brand = !!state.brand;
+  }catch(e){ console.warn('저장된 내용을 읽지 못했습니다.', e); }
+}
+let saveTimer=null;
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{
+    state.savedAt = Date.now();
+    try{ localStorage.setItem(STORE, JSON.stringify(state)); }
+    catch(e){ console.warn('저장 실패', e); }
+  }, 220);
+}
+
+/* =========================================================
+   유틸
+   ========================================================= */
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const digits = v => String(v==null?'':v).replace(/[^\d]/g,'').slice(0,10);
+const fmt = v => { const d=digits(v); return d ? Number(d).toLocaleString('ko-KR') : ''; };
+const manwon = v => { const d=digits(v); return d ? Number(d).toLocaleString('ko-KR')+'만원' : '—'; };
+const won = v => { const d=digits(v); return d ? Number(d).toLocaleString('ko-KR')+'원' : '0원'; };
+const emptyDash = v => (v==null||String(v).trim()==='') ? '—' : v;
+
+function toast(msg){
+  const t=$('#toast'); t.textContent=msg; t.hidden=false;
+  requestAnimationFrame(()=>t.classList.add('show'));
+  clearTimeout(t._h);
+  t._h=setTimeout(()=>{t.classList.remove('show'); setTimeout(()=>{t.hidden=true;},250);},2200);
+}
+
+/* =========================================================
+   DOM 구성
+   ========================================================= */
+const sheetsHost = $('#sheets');
+const tabsHost = $('#tabs');
+let activeTab = 'all';
+
+function buildTabs(){
+  tabsHost.innerHTML = PAGE_TABS.map((t,i)=>{
+    if(i===2) return `<span class="sep" aria-hidden="true"></span><button type="button" data-tab="${t.id}" class="${t.id===activeTab?'active':''}">${esc(t.label)}</button>`;
+    return `<button type="button" data-tab="${t.id}" class="${t.id===activeTab?'active':''}">${esc(t.label)}</button>`;
+  }).join('');
+  tabsHost.addEventListener('click', e=>{
+    const b=e.target.closest('button[data-tab]'); if(!b) return;
+    selectTab(b.dataset.tab);
+  });
+}
+
+function selectTab(id){
+  activeTab=id;
+  $$('#tabs button').forEach(b=>b.classList.toggle('active', b.dataset.tab===id));
+  $$('.sheet').forEach(s=>{ s.hidden = !(id==='all' || s.dataset.sheet===id); });
+  $$('.sheet-wrap').forEach(w=>{ const s=w.querySelector('.sheet'); w.style.display = (s && s.hidden) ? 'none' : ''; });
+  if(id!=='all'){
+    const el=$(`.sheet[data-sheet="${id}"]`);
+    if(el){
+      const bar=document.querySelector('.appbar');
+      const offset=(bar?bar.offsetHeight:0)+14;
+      const y=el.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+    }
+  }
+}
+
+function sheetHead(page, no, title, sub){
+  return `<header class="sheet-head">
+    <div class="head-top">
+      <div class="brandline"><span class="dot"></span><span data-brand-base="맞춤 보장 안내서">맞춤 보장 안내서</span></div>
+      <div class="page-tag">${String(no).padStart(2,'0')} / 08</div>
+    </div>
+    <div class="title-row"><h2>${esc(title)}</h2><p>${esc(sub)}</p></div>
+    <div class="meta-strip">
+      <div class="m"><span class="k">고객명</span><span class="v" data-out="name">—</span></div>
+      <div class="m"><span class="k">보험 구성</span><span class="v" data-out="insurers">—</span></div>
+      <div class="m"><span class="k">월 보험료 합계</span><span class="v" data-out="premium">—</span></div>
+      <div class="m"><span class="k">작성일</span><span class="v" data-out="date">${todayText}</span></div>
+    </div>
+  </header>`;
+}
+
+function sheetFoot(no, note){
+  return `<footer class="sheet-foot">
+    <span>${esc(note || '※ 본 자료는 입력한 금액을 바탕으로 작성한 설명용 예시입니다. 실제 지급 여부와 금액은 가입한 특약과 약관에 따릅니다.')}</span>
+    <span class="foot-brand" data-brand-base="맞춤 보장 안내서">맞춤 보장 안내서</span>
+    <span class="pnum">${String(no).padStart(2,'0')}</span>
+  </footer>`;
+}
+
+function amountTd(key, label, extra=''){
+  return `<td class="amt ${extra}"><input class="amount" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-key="${key}" value="${fmt(state.values[key])}" aria-label="${esc(label)} 보험금 만원"></td>`;
+}
+
+function buildGroup(pageIdx, gi, group, opts={}){
+  const keyPrefix = `${pageIdx}-${gi}`;
+  const rows = group.items.map((item,ii)=>{
+    const isSum = (item==='사례 합계');
+    if(isSum && !opts.allowSumInput){
+      return `<tr class="sum"><td>${esc(item)}</td><td class="amt"><span class="calc" data-calc="group" data-group="${keyPrefix}">—</span></td></tr>`;
+    }
+    return `<tr><td>${esc(item)}</td>${amountTd(`${keyPrefix}-${ii}`, item)}</tr>`;
+  }).join('');
+  return `<section class="group" data-group="${keyPrefix}">
+    <h3>${esc(group.h)}</h3>
+    ${group.desc?`<p class="g-desc">${esc(group.desc)}</p>`:''}
+    <table>
+      <colgroup><col class="c-item"><col class="c-amt"></colgroup>
+      <thead><tr><th>보장 항목</th><th class="r">보험금 (만원)</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </section>`;
+}
+
+function groupWeight(g){ return g.items.length + 2.2 + (g.desc?1.2:0); }
+
+function buildPage(page, pageIdx, no){
+  const meta = PAGE_META[page.title] || {};
+  const art = document.createElement('article');
+  art.className='sheet'; art.dataset.sheet=meta.key;
+  const isMatrix = page.title.includes('신의료');
+  let body='';
+  let density='md';
+
+  if(isMatrix){
+    body = buildMatrix(page, pageIdx);
+    density='md';
+  }else{
+    const groups = page.groups.slice();
+    let caseGroup = null;
+    const last = groups[groups.length-1];
+    if(last && /치료 사례/.test(last.h)) caseGroup = groups.pop();
+
+    const single = false;
+    let maxRows = 0;
+    {
+      // 순서를 유지하면서 두 단의 항목 수가 가장 비슷해지는 지점에서 나눔
+      const counts = groups.map(g=>g.items.length+ (g.desc?1.2:0));
+      const total = counts.reduce((a,b)=>a+b,0);
+      let bestK=1, bestDiff=Infinity, acc=0;
+      for(let k=1;k<groups.length;k++){
+        acc += counts[k-1];
+        const diff = Math.abs(total - acc*2);
+        if(diff <= bestDiff){ bestDiff=diff; bestK=k; }
+      }
+      const cols=[groups.slice(0,bestK), groups.slice(bestK)];
+      maxRows = Math.max(...cols.map(c=>c.reduce((n,g)=>n+g.items.length,0)));
+      const side = SIDE_NOTE[page.title];
+      const sideHtml = side ? `<section class="side-note"><h3>${esc(side.title)}</h3><ul>${side.items.map(([k,v])=>`<li><b>${esc(k)}</b>${esc(v)}</li>`).join('')}</ul></section>` : '';
+      body = `<div class="cols">
+        <div class="col">${cols[0].map(g=>buildGroup(pageIdx, page.groups.indexOf(g), g)).join('')}</div>
+        <div class="col">${cols[1].map(g=>buildGroup(pageIdx, page.groups.indexOf(g), g)).join('')}${sideHtml}</div>
+      </div>`;
+    }
+    if(caseGroup){
+      const gi = page.groups.indexOf(caseGroup);
+      body += buildGroup(pageIdx, gi, caseGroup);
+    }
+    if(page.title==='한 장 요약'){
+      body = `<div class="kpis">
+        <div class="kpi"><span>월 보험료 합계</span><b data-kpi="premium">0원</b></div>
+        <div class="kpi"><span>보험 구성</span><b data-kpi="count">1건</b></div>
+        <div class="kpi"><span>입력한 담보</span><b data-kpi="filled">0 / 0</b></div>
+        <div class="kpi accent"><span>대표 암 진단금</span><b data-kpi="cancer">—</b></div>
+      </div>` + body;
+    }
+    // 밀도: 한 단에 들어가는 항목 수에 맞춰 행 높이를 조절해 A4를 고르게 채움
+    const perCol = maxRows;
+    density = perCol<=14 ? 'xl' : perCol<=18 ? 'lg' : perCol<=20 ? 'md' : 'sm';
+  }
+  art.dataset.density = density;
+
+  art.innerHTML = sheetHead(page, no, page.title, meta.sub||'') +
+    `<div class="sheet-body">${body}</div>` + sheetFoot(no, meta.note);
+  return art;
+}
+
+function buildMatrix(page, pageIdx){
+  const cols = page.groups.map(g=>g.h);
+  const allItems = page.groups[0].items;
+  const sumItem = allItems.find(x=>/합계$/.test(x));
+  const rows = allItems.filter(x=>!/합계$/.test(x));
+  const head = `<tr><th>담보 /<br>질환</th>${cols.map(c=>`<th>${esc(c).replace(' ','<br>')}</th>`).join('')}</tr>`;
+  const body = rows.map((item,ri)=>
+    `<tr><th>${esc(item)}</th>${cols.map((_,ci)=>amountTd(`${pageIdx}-${ri}-${ci}`, cols[ci]+' '+item)).join('')}</tr>`
+  ).join('');
+  const foot = sumItem ? `<tr><th>${esc(sumItem)}</th>${cols.map((_,ci)=>`<td class="amt"><span class="calc" data-calc="col" data-col="${pageIdx}-${ci}">—</span></td>`).join('')}</tr>` : '';
+  const descs = page.groups.map(g=>{
+    const d = groupDesc(g.h);
+    return `<div class="desc-item"><b>${esc(g.h)}</b><span>${esc(d||'')}</span></div>`;
+  }).join('');
+  return `<table class="matrix">
+      <colgroup><col style="width:24mm">${cols.map(()=>'<col>').join('')}</colgroup>
+      <thead>${head}</thead>
+      <tbody>${body}</tbody>
+      ${foot?`<tfoot>${foot}</tfoot>`:''}
+    </table>
+    <div class="note"><b>치료 안내</b> · ${esc('아래 설명은 이해를 돕기 위한 일반적인 내용이며, 실제 치료 방법과 적용 가능 여부는 환자 상태와 의료진의 판단에 따릅니다.')}</div>
+    <div class="desc-list">${descs}</div>
+    <div class="points">
+      <div class="pt"><b>질환별 확인</b><span>같은 로봇 수술이라도 질환·병기·가입 특약에 따라 보장 금액이 달라집니다.</span></div>
+      <div class="pt"><b>적용 조건</b><span>로봇·고주파·하이푸 등은 적용 가능한 질환과 조건이 정해져 있을 수 있습니다.</span></div>
+      <div class="pt"><b>합계 자동 계산</b><span>수술보장금액 합계는 위 항목을 입력하면 자동으로 합산됩니다.</span></div>
+    </div>`;
+}
+
+/* 수술 설명 (질환별) */
+const SIDE_NOTE = {
+  '뇌혈관': {title:'확인 포인트', items:[
+    ['진단비','같은 뇌혈관 질환이라도 진단 시점과 약관에 따라 지급 횟수가 달라질 수 있습니다.'],
+    ['수술 · 치료','실제 받은 치료(혈전용해·혈전제거·개두 등)에 해당하는 항목만 지급됩니다.'],
+    ['입원 · 간병','상급병원은 상급종합병원 기준이며, 1인실·간병인은 가입 특약에 따라 달라집니다.']
+  ]},
+  '심혈관': {title:'확인 포인트', items:[
+    ['진단비','협심증·급성심근경색·부정맥은 각각 별도 특약인지 확인해 주세요.'],
+    ['수술 · 치료','스텐트·관상동맥 치료는 시술 종류와 횟수에 따라 보장이 달라질 수 있습니다.'],
+    ['입원 · 간병','상급병원은 상급종합병원 기준이며, 1인실·간병인은 가입 특약에 따라 달라집니다.']
+  ]}
+};
+const GROUP_DESC = {"전립선비대증 · 유로리프트":"커진 전립선 조직을 작은 결찰 장치로 벌려 요도가 눌리는 것을 완화하는 시술입니다.","대장용종 · 내시경 용종제거":"대장내시경으로 용종을 확인한 뒤 올가미 등의 기구를 이용해 제거합니다.","담석증 · 복강경 담낭제거술":"복부에 작은 구멍을 내어 카메라와 기구를 넣고 담낭을 제거합니다.","백내장 · 인공수정체 삽입":"혼탁해진 수정체를 제거하고 인공수정체를 삽입하여 시력 회복을 돕습니다.","축농증 · 내시경 부비동 수술":"코 안으로 내시경을 넣어 막힌 부비동의 통로를 넓히고 병변을 제거합니다.","골절 및 열린 상처":"골절 부위는 금속판이나 나사 등으로 고정할 수 있고, 열린 상처는 상태에 따라 봉합합니다.","갑상선결절 · 고주파 절제술":"초음파로 위치를 확인하며 바늘을 넣고 고주파 열로 주로 양성 갑상선 결절의 크기를 줄입니다.","유방양성종양 · 맘모톰":"영상으로 위치를 확인하면서 바늘과 진공 장치를 이용해 유방 병변 조직을 흡인·절제합니다.","자궁근종 · 하이푸":"몸 밖에서 초음파 에너지를 근종에 집중해 열로 치료하는 방법입니다.","무릎관절염 · 줄기세포 수술":"관절 연골 손상 부위에 세포 제제를 적용하는 치료입니다. 적용 방법은 환자와 의료기관에 따라 다릅니다.","하지정맥류 · 베나실":"의료용 접착제를 문제가 있는 정맥에 주입해 혈관을 폐쇄하는 시술입니다.","디스크 · 신경성형술":"가느다란 카테터를 이용해 신경 주변 유착을 풀거나 약물을 주입하는 시술입니다.","치핵·치질 · 치핵절제술":"치핵의 상태에 따라 늘어나거나 부풀어 오른 조직을 수술로 제거합니다.","갑상선 양성신생물":"수술이 필요한 경우 로봇 수술기구를 이용해 갑상선 병변을 절제할 수 있습니다.","갑상선암":"갑상선암의 위치와 상태에 따라 로봇 수술기구를 이용해 암 병변을 절제할 수 있습니다.","자궁근종":"로봇 수술기구를 이용해 자궁을 보존하면서 근종을 절제할 수 있습니다.","자궁암":"암의 종류와 병기에 따라 로봇 수술기구를 이용한 자궁절제 등 수술을 시행할 수 있습니다.","방광 양성신생물":"필요한 경우 로봇 수술기구로 병변이 있는 방광 일부를 절제할 수 있습니다.","전립선암":"로봇 수술기구를 이용해 전립선을 제거하는 수술입니다.","유방양성종양":"영상으로 위치를 확인하고 진공 장치를 이용해 유방 병변 조직을 흡인·절제합니다.","유방암":"일부 환자에게 로봇 수술기구를 이용한 수술이 고려될 수 있으며 적용 여부는 의료진이 판단합니다."};
+function groupDesc(h){ return GROUP_DESC[h] || ''; }
+
+/* ---------- 표지 ---------- */
+function buildCover(){
+  const art = document.createElement('article');
+  art.className='sheet cover'; art.dataset.sheet='cover';
+  art.innerHTML = `
+  <div class="cover-inner">
+    <div class="cover-top">
+      <div class="brandline"><span class="dot"></span><span data-brand-base="맞춤 보장 안내서">맞춤 보장 안내서</span></div>
+      <div class="date">${todayText}</div>
+    </div>
+
+    <div class="cover-hero">
+      <p class="cover-lead">PERSONAL INSURANCE GUIDE</p>
+      <h1><span data-out="coverName">고객</span>님의<br><em>스마트 제안서</em></h1>
+      <p class="cover-sub">소중한 일상을 위한 맞춤 보장 안내</p>
+    </div>
+
+    <div class="cover-info">
+      <div class="cover-info-head"><b>제안 정보</b><span data-out="coverCount">총 1건</span></div>
+      <div class="cust"><span>고객명</span><b data-out="coverCust">—</b></div>
+      <table class="cover-table">
+        <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+        <thead><tr><th>보험회사</th><th>상품명</th><th class="r">월 보험료</th></tr></thead>
+        <tbody id="coverProducts"></tbody>
+      </table>
+    </div>
+
+    <div class="cover-art">
+      <p class="cover-tagline">당신의 일상에 든든함을 더하는<br>맞춤 보장 이야기</p>
+      ${coverArt()}
+    </div>
+
+    <div class="cover-points">
+      <div class="cp"><b>암</b><span>진단 · 수술 · 항암 · 방사선</span></div>
+      <div class="cp"><b>뇌 · 심혈관</b><span>진단 · 치료 · 입원 · 간병</span></div>
+      <div class="cp"><b>다빈도 질환</b><span>여성 · 남성 주요 수술</span></div>
+      <div class="cp"><b>신의료 치료</b><span>로봇 · 고주파 · 하이푸</span></div>
+    </div>
+
+    <div class="cover-notice">
+      ※ 표시된 금액은 입력한 내용을 바탕으로 작성한 설명용 예시이며, 실제 보험금과 다를 수 있습니다.<br>
+      ※ 자세한 보장 내용과 지급 조건은 가입설계서와 해당 상품의 약관을 확인해 주세요.
+    </div>
+    <div class="cover-bottom">
+      <span>SMART COVERAGE GUIDE</span>
+      <span class="pnum">01</span>
+    </div>
+  </div>`;
+  return art;
+}
+
+function coverArt(){
+  return `<svg viewBox="0 0 480 300" role="img" aria-label="가족과 집을 감싸는 보장 그림">
+    <defs>
+      <linearGradient id="cg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff9f0"/><stop offset="1" stop-color="#fdf0dc"/></linearGradient>
+      <linearGradient id="cg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6c987"/><stop offset="1" stop-color="#e0942a"/></linearGradient>
+    </defs>
+    <circle cx="240" cy="150" r="128" fill="url(#cg1)"/>
+    <circle cx="240" cy="150" r="128" fill="none" stroke="#f1e0c6" stroke-width="1.5" stroke-dasharray="3 5"/>
+    <path d="M112 155 L240 58 368 155" fill="none" stroke="#1b3e63" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M140 143 V246 H340 V143" fill="#f2e3cc" stroke="#1b3e63" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M196 246 V191 Q240 146 284 191 V246" fill="#fffaf3" stroke="#1b3e63" stroke-width="7"/>
+    <circle cx="216" cy="150" r="15" fill="#d7a37c"/>
+    <circle cx="265" cy="150" r="15" fill="#d7a37c"/>
+    <path d="M192 194 Q192 168 216 168 Q237 168 238 194 M242 194 Q243 168 265 168 Q288 168 289 194" fill="#6c8aa6"/>
+    <path d="M237 105 C220 88 198 108 237 133 C276 108 254 88 237 105" fill="url(#cg2)"/>
+    <path d="M78 236 Q108 201 158 221 M322 221 Q372 201 402 236" fill="none" stroke="#a9c0b2" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="86" cy="92" r="5" fill="#f0c078" opacity=".9"/>
+    <circle cx="400" cy="104" r="7" fill="#f0c078" opacity=".75"/>
+    <circle cx="376" cy="62" r="4" fill="#e9b96e" opacity=".8"/>
+    <circle cx="104" cy="196" r="4" fill="#e9b96e" opacity=".8"/>
+  </svg>`;
+}
+
+/* =========================================================
+   값 동기화
+   ========================================================= */
+function productList(){
+  return state.products.map(p=>({
+    company:(p.company||'').trim(), product:(p.product||'').trim(), premium:digits(p.premium)
+  }));
+}
+function premiumTotal(){
+  return state.products.reduce((s,p)=>s+(Number(digits(p.premium))||0),0);
+}
+function insurerLabel(){
+  const names = productList().map(p=>p.company).filter(Boolean);
+  const uniq = [...new Set(names)];
+  if(!uniq.length) return '—';
+  if(uniq.length===1) return uniq[0];
+  return uniq[0]+' 외 '+(uniq.length-1)+'곳';
+}
+function productCount(){
+  return productList().filter(p=>p.company||p.product||p.premium).length;
+}
+function customerName(){ return (state.customer||'').trim(); }
+
+function syncAll(){
+  const name = customerName();
+  const cnt = productCount();
+  const total = premiumTotal();
+
+  $$('[data-out="name"]').forEach(el=>el.textContent = emptyDash(name));
+  $$('[data-out="coverName"]').forEach(el=>el.textContent = name || '고객');
+  $$('[data-out="coverCust"]').forEach(el=>el.textContent = emptyDash(name));
+  $$('[data-out="insurers"]').forEach(el=>el.textContent = insurerLabel());
+  $$('[data-out="premium"]').forEach(el=>el.textContent = total? won(total) : '—');
+  $$('[data-out="date"]').forEach(el=>el.textContent = todayText);
+  $$('[data-out="coverCount"]').forEach(el=>el.textContent = '총 '+cnt+'건');
+
+  // 표지 제안 표
+  const tbody = $('#coverProducts');
+  if(tbody){
+    const rows = productList();
+    const visible = rows.filter(p=>p.company||p.product||p.premium);
+    const list = visible.length ? visible : [{company:'',product:'',premium:''}];
+    let html = list.map(p=>`<tr>
+      <td class="ins ${p.company?'':'empty'}">${p.company?esc(p.company):'—'}</td>
+      <td class="${p.product?'':'empty'}">${p.product?esc(p.product):'—'}</td>
+      <td class="r ${p.premium?'':'empty'}">${p.premium? Number(p.premium).toLocaleString('ko-KR')+'원' : '—'}</td>
+    </tr>`).join('');
+    if(list.length>1 && total){
+      html += `<tr class="total"><td colspan="2">총 월 보험료 합계 (${list.length}건)</td><td class="r">${won(total)}</td></tr>`;
+    }
+    tbody.innerHTML = html;
+  }
+
+  // KPI
+  const summaryCells = $$('input.amount[data-key^="1-"]');
+  const filledCount = summaryCells.filter(i=>digits(i.value)).length;
+  const kFill = $('[data-kpi="filled"]');
+  if(kFill) kFill.textContent = filledCount+' / '+summaryCells.length;
+  const kPrem = $('[data-kpi="premium"]'); if(kPrem) kPrem.textContent = total? won(total):'0원';
+  const kCnt = $('[data-kpi="count"]'); if(kCnt) kCnt.textContent = cnt? cnt+'건' : '—';
+  const cancerVal = state.values['1-0-0'];
+  const kCancer = $('[data-kpi="cancer"]'); if(kCancer) kCancer.textContent = cancerVal? manwon(cancerVal):'—';
+
+  document.body.classList.toggle('has-name', !!name);
+}
+
+function recalc(){
+  // 그룹 합계
+  $$('.calc[data-calc="group"]').forEach(el=>{
+    const g = el.dataset.group;
+    const sum = $$(`input.amount[data-key^="${g}-"]`).reduce((s,i)=>s+(Number(digits(i.value))||0),0);
+    el.textContent = sum? sum.toLocaleString('ko-KR') : '—';
+  });
+  // 표 합계(열)
+  $$('.calc[data-calc="col"]').forEach(el=>{
+    const [pi] = el.dataset.col.split('-');
+    const ci = el.dataset.col.split('-')[1];
+    let sum=0;
+    $$(`input.amount[data-key^="${pi}-"]`).forEach(i=>{
+      const parts=i.dataset.key.split('-');
+      if(parts.length===3 && parts[2]===ci) sum += Number(digits(i.value))||0;
+    });
+    el.textContent = sum? sum.toLocaleString('ko-KR') : '—';
+  });
+  syncAll();
+  save();
+}
+
+/* =========================================================
+   입력 이벤트
+   ========================================================= */
+function bindSheetInputs(host){
+  host.addEventListener('input', e=>{
+    const el=e.target.closest('input.amount'); if(!el) return;
+    const d = digits(el.value);
+    state.values[el.dataset.key] = d;
+    const pos = el.selectionStart;
+    if(el.value !== fmt(d)){
+      // 입력 중에는 숫자만 유지 (콤마는 blur에서)
+      if(el.value !== d){ el.value = d; try{ el.setSelectionRange(pos,pos); }catch(_){} }
+    }
+    recalc();
+  });
+  host.addEventListener('focusin', e=>{
+    const el=e.target.closest('input.amount'); if(!el) return;
+    el.select();
+  });
+  host.addEventListener('focusout', e=>{
+    const el=e.target.closest('input.amount'); if(!el) return;
+    el.value = fmt(state.values[el.dataset.key]||'');
+  });
+}
+
+function formatAllAmounts(){
+  $$('input.amount').forEach(el=>{ el.value = fmt(state.values[el.dataset.key]||''); });
+  $$('input.p-premium').forEach(el=>{ el.value = fmt(state.products[Number(el.closest('.prod-row').dataset.idx)]?.premium||''); });
+}
+
+/* =========================================================
+   보험 조합
+   ========================================================= */
+function renderProducts(){
+  const host = $('#productRows');
+  host.innerHTML = state.products.map((p,idx)=>`
+    <div class="prod-row" data-idx="${idx}">
+      <input class="p-company" type="text" autocomplete="off" placeholder="보험회사" value="${esc(p.company)}" aria-label="${idx+1}번째 보험회사">
+      <input class="p-product" type="text" autocomplete="off" placeholder="상품명" value="${esc(p.product)}" aria-label="${idx+1}번째 상품명">
+      <div class="prem"><input class="p-premium" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 100,000" value="${fmt(p.premium)}" aria-label="${idx+1}번째 월 보험료"><span>원</span></div>
+      <button type="button" class="del" data-del="${idx}" aria-label="${idx+1}번째 상품 삭제" ${state.products.length<=1?'disabled':''}>✕</button>
+    </div>`).join('');
+  host.querySelectorAll('input').forEach(inp=>{
+    inp.addEventListener('input', e=>{
+      const row=e.target.closest('.prod-row'); const idx=Number(row.dataset.idx); const p=state.products[idx];
+      if(e.target.classList.contains('p-company')) p.company=e.target.value;
+      else if(e.target.classList.contains('p-product')) p.product=e.target.value;
+      else if(e.target.classList.contains('p-premium')){
+        const d=digits(e.target.value); p.premium=d;
+        if(e.target.value!==fmt(d) && e.target.value!==d){ const pos=e.target.selectionStart; e.target.value=d; try{e.target.setSelectionRange(pos,pos);}catch(_){} }
+      }
+      $('#premTotal').textContent = won(premiumTotal());
+      syncAll(); recalc();
+    });
+    inp.addEventListener('focusout', e=>{
+      if(e.target.classList.contains('p-premium')) e.target.value = fmt(state.products[Number(e.target.closest('.prod-row').dataset.idx)]?.premium||'');
+    });
+  });
+  host.querySelectorAll('button.del').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const idx=Number(b.dataset.del);
+      if(state.products.length<=1) return;
+      state.products.splice(idx,1); renderProducts(); syncAll(); recalc(); toast('보험상품을 삭제했습니다.');
+    });
+  });
+  $('#premTotal').textContent = won(premiumTotal());
+}
+
+function addProduct(){
+  state.products.push({company:'',product:'',premium:''});
+  renderProducts(); syncAll(); recalc();
+  const rows=$$('.prod-row'); const last=rows[rows.length-1];
+  if(last) last.querySelector('.p-company').focus();
+}
+
+/* =========================================================
+   브랜드 / 글씨 크기
+   ========================================================= */
+function applyBrand(){
+  const on = !!state.brand;
+  $$('#appBrand, [data-brand-base]').forEach(el=>{
+    if(el.id==='appBrand'){ el.innerHTML = on ? '<b class="bmark">보담</b> 맞춤 보장 안내서' : '맞춤 보장 안내서'; return; }
+    const base = el.dataset.brandBase || '맞춤 보장 안내서';
+    el.innerHTML = on ? `<b class="bmark">보담</b> ${esc(base)}` : esc(base);
+  });
+  document.title = on ? '보담 맞춤 보장 안내서 · 스마트 제안서' : '맞춤 보장 안내서 · 스마트 제안서';
+}
+
+function setFont(v){
+  state.fs = Math.max(85, Math.min(105, Math.round(v/5)*5));
+  document.documentElement.style.setProperty('--fs', state.fs/100);
+  $('#fsLabel').textContent = state.fs+'%';
+  $('#fsMinus').disabled = state.fs<=85;
+  $('#fsPlus').disabled = state.fs>=105;
+  save();
+  setTimeout(()=>{ autoDensity(); fitCheck(); }, 30);
+}
+
+/* =========================================================
+   화면 배율
+   ========================================================= */
+function fitScreen(){
+  const w = Math.min(window.innerWidth - 28, 1040);
+  const sheetPx = 210 * 96 / 25.4; // 793.7
+  const z = Math.max(0.28, Math.min(1, w / sheetPx));
+  document.documentElement.style.setProperty('--zoom', z.toFixed(4));
+}
+function fitCheck(){
+  // 인쇄/미리보기에서 내용이 A4를 넘지 않는지 확인 (콘솔 경고)
+  $$('.sheet').forEach(s=>{
+    const body = s.querySelector('.sheet-body');
+    if(!body) return;
+    if(body.scrollHeight > body.clientHeight + 1){
+      console.warn('내용이 A4 높이를 넘습니다:', s.dataset.sheet, body.scrollHeight, body.clientHeight);
+    }
+  });
+}
+
+/* =========================================================
+   파일 첨부 · 자동 입력
+   ========================================================= */
+const ALIAS = {
+  '일반암':['일반암','암진단비','암진단금','일반암진단'],
+  '소액암':['소액암'],
+  '특정암':['특정암'],
+  '유사암':['유사암','제자리암','경계성종양'],
+  '다빈치로봇':['다빈치','로봇수술'],
+  '내시경 수술':['내시경수술','내시경'],
+  '복강·흉강경':['복강경','흉강경'],
+  '개복·개흉수술':['개복','개흉'],
+  '화학항암약물':['화학항암','항암약물','화학요법'],
+  '표적항암':['표적항암'],
+  '면역항암':['면역항암'],
+  '카티항암':['카티','카티항암'],
+  '항암방사선':['항암방사선','방사선치료'],
+  '세기조절방사선':['세기조절'],
+  '중입자치료':['중입자'],
+  '양성자치료':['양성자'],
+  '뇌경색':['뇌경색','뇌졸중','허혈성뇌'],
+  '뇌동맥류':['뇌동맥류'],
+  '뇌동맥 협착':['뇌동맥협착','뇌혈관협착','협착'],
+  '뇌출혈':['뇌출혈','뇌내출혈','지주막하'],
+  '협심증':['협심증'],
+  '급성심근경색':['급성심근경색','심근경색'],
+  '부정맥':['부정맥'],
+  '기타부정맥':['기타부정맥'],
+  '혈전제거술':['혈전제거'],
+  '혈전제거치료':['혈전제거'],
+  '혈전용해치료':['혈전용해'],
+  '코일색전술':['코일색전'],
+  '스텐트삽입술':['스텐트'],
+  '고주파전극':['고주파전극'],
+  '관상동맥치료':['관상동맥','관상동맥중재','스텐트'],
+  '부정맥수술':['부정맥수술','고주파'],
+  '심장수술':['심장수술','관상동맥우회','판막수술'],
+  '신의료수술':['신의료'],
+  '개두 수술':['개두'],
+  '백내장':['백내장'],
+  '디스크':['디스크','추간판'],
+  '치질':['치질','치핵'],
+  '담석증':['담석'],
+  '무릎관절수술':['무릎관절','줄기세포'],
+  '충수염':['충수염','맹장'],
+  '뇌혈관':['뇌혈관'],
+  '유방양성종양':['유방양성종양','유방양성','맘모톰'],
+  '자궁근종':['자궁근종','하이푸'],
+  '갑상선결절':['갑상선결절','갑상선고주파'],
+  '골절수술':['골절'],
+  '열린상처':['열린상처','창상봉합','봉합'],
+  '입원일당':['입원일당','입원일수','입원급여'],
+  '종합병원 1인실':['종합병원1인실','1인실'],
+  '상급병원 1인실':['상급병원1인실','상급종합병원1인실'],
+  '중환자실 입원':['중환자실'],
+  '간병인 사용 일당':['간병인'],
+  '질병수술':['질병수술'],
+  '1~5종 수술':['1~5종','1-5종','1∼5종'],
+  '120대수술':['120대'],
+  '다발성3대':['다발성','3대수술'],
+  '상급병원 질병수술':['상급병원질병수술','상급병원수술'],
+  '남성특정비뇨기계':['비뇨기계','전립선'],
+  '대장용종제거':['대장용종','용종'],
+  '양성신생물·폴립':['양성신생물','폴립'],
+  '병원 수술 합계':['병원수술합계','병원수술'],
+  '상급병원 수술 합계':['상급병원수술합계','상급병원수술'],
+  '고주파열치료':['고주파열','고주파'],
+  '진공흡인절제치료':['진공흡인','맘모톰'],
+  '고강도초음파':['고강도초음파','하이푸'],
+  '근골격계':['근골격'],
+  '추간판장애수술':['추간판'],
+  '골절 병원 합계':['골절병원','골절'],
+  '골절 상급병원 합계':['골절상급병원','상급병원골절'],
+  '상처 병원 합계':['상처병원','상처'],
+  '상처 상급병원 합계':['상처상급병원'],
+  '진단':['진단'],
+  '혈전치료':['혈전'],
+  '수술':['수술'],
+  '입원':['입원'],
+  '간병인 사용':['간병인'],
+  '재수술':['재수술'],
+  '재입원':['재입원']
+};
+function aliasesFor(item){
+  const base = item.replace(/\s*(반복|치료마다)$/,'').trim();
+  const arr = ALIAS[item] || ALIAS[base] || [base];
+  return [...new Set([item, base, ...arr].map(s=>s.replace(/\s+/g,'')).filter(Boolean))];
+}
+
+const AMT_RE = /(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\s*(억|천만|백만|만)?\s*원?/g;
+function toManwon(numStr, dec, unit, tail, allowBare){
+  let v = parseFloat(numStr.replace(/,/g,'') + (dec?('.'+dec):''));
+  if(!isFinite(v)) return null;
+  const hasWon = /원/.test(tail||'');
+  if(unit==='억') return Math.round(v*10000);
+  if(unit==='천만') return Math.round(v*1000);
+  if(unit==='백만') return Math.round(v*100);
+  if(unit==='만') return Math.round(v);
+  if(hasWon) return Math.round(v/10000);
+  if(v>=100000) return Math.round(v/10000);
+  // 표의 단위가 만원인 문서에서는 단위 없는 숫자를 만원으로 해석
+  if(allowBare && v>0 && v<100000) return Math.round(v);
+  return null;
+}
+function amountsIn(norm, allowBare){
+  const out=[]; AMT_RE.lastIndex=0; let m;
+  while((m=AMT_RE.exec(norm))){
+    const val = toManwon(m[1], m[2], m[3], m[0], allowBare);
+    if(val==null || val<=0 || val>1000000) continue;
+    out.push({value:val, start:m.index, end:m.index+m[0].length});
+  }
+  return out;
+}
+
+const GROUP_ANCHORS = {
+  '전립선비대증 · 유로리프트':['전립선','유로리프트'],
+  '대장용종 · 내시경 용종제거':['대장용종','용종'],
+  '담석증 · 복강경 담낭제거술':['담석','담낭'],
+  '백내장 · 인공수정체 삽입':['백내장','수정체'],
+  '축농증 · 내시경 부비동 수술':['축농증','부비동'],
+  '골절 및 열린 상처':['골절','상처','봉합'],
+  '갑상선결절 · 고주파 절제술':['갑상선'],
+  '유방양성종양 · 맘모톰':['유방','맘모톰'],
+  '자궁근종 · 하이푸':['자궁근종','하이푸'],
+  '무릎관절염 · 줄기세포 수술':['무릎','줄기세포'],
+  '하지정맥류 · 베나실':['하지정맥','베나실'],
+  '디스크 · 신경성형술':['디스크','추간판','신경성형'],
+  '치핵·치질 · 치핵절제술':['치핵','치질']
+};
+
+function pageKind(page){ return PAGE_META[page.title]?.key || ''; }
+
+function buildCellList(){
+  const cells=[];
+  PAGES.forEach((page,pi)=>{
+    const piKey = pi+1; // 1-based page index (cover is 0)
+    if(page.title.includes('신의료')){
+      const items = page.groups[0].items;
+      page.groups.forEach((g,ci)=>{
+        const disease = g.h;
+        items.forEach((item,ri)=>{
+          if(/합계$/.test(item)) return;
+          cells.push({key:`${piKey}-${ri}-${ci}`, item, group:'', page:page.title, kind:'matrix', disease});
+        });
+      });
+      return;
+    }
+    const kind = page.title.includes('다빈도') ? 'freq' : (page.title==='한 장 요약' ? 'summary' : 'generic');
+    page.groups.forEach((g,gi)=>{
+      g.items.forEach((item,ii)=>{
+        if(/합계$/.test(item)) return;
+        if(/치료 사례/.test(g.h)) return;
+        cells.push({key:`${piKey}-${gi}-${ii}`, item, group:g.h, page:page.title, kind});
+      });
+    });
+  });
+  return cells;
+}
+const CELLS = buildCellList();
+
+function contextAllows(cell, norm, lines, li){
+  const g = cell.group || '';
+  const it = cell.item || '';
+  if(!cell.group) { /* matrix handled separately */ }
+  if(g.includes('전이') && !norm.includes('전이')) return false;
+  if(g.includes('최초') && norm.includes('전이')) return false;
+  if(/상급병원/.test(g) && !norm.includes('상급')) return false;
+  if(/종합병원/.test(g) && !/상급병원/.test(g) && norm.includes('상급')) return false;
+  if(it.includes('치료마다') && !/치료마다|매회|회당|1회당/.test(norm)) return false;
+  if(it.includes('반복') && !norm.includes('반복')) return false;
+  if(it.includes('종합병원 1인실') && norm.includes('상급')) return false;
+  if(/^상급병원 1인실|^상급병원1인실/.test(it) && !norm.includes('상급')) return false;
+  return true;
+}
+
+function anchorNear(group, lines, li){
+  const anchors = GROUP_ANCHORS[group];
+  if(!anchors) return true;
+  const from=Math.max(0,li-1), to=Math.min(lines.length-1,li+4);
+  for(let k=from;k<=to;k++){
+    const l=lines[k].replace(/\s+/g,'');
+    if(anchors.some(a=>l.includes(a))) return true;
+  }
+  return false;
+}
+
+function matrixBlockOk(cell, lines, li){
+  const disease = cell.disease.replace(/\s+/g,'');
+  const others = CELLS.filter(c=>c.kind==='matrix' && c.disease!==cell.disease).map(c=>c.disease.replace(/\s+/g,''));
+  // 같은 줄 또는 위 3줄 안에 질환명이 있어야 함
+  let found=-1;
+  for(let k=li;k>=Math.max(0,li-3);k--){ if(lines[k].replace(/\s+/g,'').includes(disease)){ found=k; break; } }
+  if(found<0) return false;
+  // 그 사이에 다른 질환명이 나오면 다른 블록
+  for(let k=found+1;k<=li;k++){
+    const l=lines[k].replace(/\s+/g,'');
+    if([...new Set(others)].some(o=>o && l.includes(o))) return false;
+  }
+  return true;
+}
+
+function autoFillText(text){
+  const lines = text.split(/\r?\n/).map(l=>l.replace(/\u00a0/g,' ').trim()).filter(l=>l.length>0);
+  const norms = lines.map(l=>l.replace(/\s+/g,''));
+  // 각 줄 위쪽의 가장 가까운 소제목(금액이 없는 줄)을 문맥으로 사용
+  const allowBare = /만원|단위/.test(text.replace(/\s+/g,''));
+  const headers=new Array(norms.length).fill(-1);
+  let lastH=-1;
+  norms.forEach((n,li)=>{
+    const isTableHead = /보장항목|보험금|담보\/?질환|단위/.test(n);
+    if(!amountsIn(n,true).length && n.length>=2 && n.length<=40 && !isTableHead) lastH=li;
+    headers[li]=lastH;
+  });
+  const ctxOf=(li)=>{ const h=headers[li]; return (h>=0 && li-h<=4 && h!==li)? norms[li]+'|'+norms[h] : norms[li]; };
+  const occ=[];
+  norms.forEach((norm,li)=>{
+    const amts = amountsIn(norm, allowBare);
+    if(!amts.length) return;
+    const ctx = ctxOf(li);
+    for(const cell of CELLS){
+      for(const alias of aliasesFor(cell.item)){
+        let from=0;
+        while(true){
+          const idx=norm.indexOf(alias, from);
+          if(idx<0) break;
+          from = idx + alias.length;
+          // 금액: 라벨 뒤 40자 이내 우선, 없으면 앞 30자
+          let cand = amts.find(a=>a.start>=idx+alias.length-1 && a.start<=idx+alias.length+44);
+          if(!cand) cand = [...amts].reverse().find(a=>a.end<=idx+1 && a.end>=idx-34);
+          if(!cand) continue;
+          if(!contextAllows(cell, ctx, lines, li)) continue;
+          if(cell.kind==='freq' && !anchorNear(cell.group, norms, li)) continue;
+          if(cell.kind==='matrix' && !matrixBlockOk(cell, norms, li)) continue;
+          let score = 100 + alias.length;
+          if(cand.start >= idx) score += 14;
+          if(cell.kind==='summary' || cell.kind==='generic'){
+            if(norm.includes('전이') && !/전이/.test(cell.group)) score -= 26;
+          }
+          if(cell.kind==='matrix') score += 30;
+          occ.push({key:cell.key, value:cand.value, score});
+        }
+      }
+    }
+  });
+  const best={};
+  occ.forEach(o=>{ if(!best[o.key] || best[o.key].score<o.score) best[o.key]=o; });
+  return best;
+}
+
+function applyFills(best, fileName){
+  let n=0;
+  Object.entries(best).forEach(([key,o])=>{
+    state.values[key] = String(o.value);
+    const input = document.querySelector(`input.amount[data-key="${key}"]`);
+    if(input) input.value = fmt(o.value);
+    n++;
+  });
+  recalc();
+  if(n>0){
+    showBanner(`자동 입력 ${n}건 완료 (빈칸·세부 조건은 직접 확인·수정해 주세요)`, 'ok', fileName?`첨부 파일: ${fileName}`:'');
+  }else{
+    showBanner('파일에서 담보 금액을 찾지 못했습니다.', 'warn', '금액과 담보명이 함께 있는지 확인하거나, 직접 입력해 주세요. (예: “일반암 3,000만원”)');
+  }
+  return n;
+}
+
+function showBanner(html, kind='ok', sub=''){
+  const b=$('#banner'); b.hidden=false;
+  b.className='banner '+(kind==='ok'?'':kind);
+  b.innerHTML = `<b>${esc(html)}</b>${sub?`<span class="sub">${esc(sub)}</span>`:''}`;
+}
+
+/* ---------- CSV ---------- */
+function parseCSV(text){
+  const rows=[]; let row=[], field='', q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){
+      if(c==='"'){ if(text[i+1]==='"'){field+='"';i++;} else q=false; }
+      else field+=c;
+    }else{
+      if(c==='"') q=true;
+      else if(c===','){ row.push(field); field=''; }
+      else if(c==='\n'){ row.push(field); rows.push(row); row=[]; field=''; }
+      else if(c==='\r'){ }
+      else field+=c;
+    }
+  }
+  if(field.length||row.length){ row.push(field); rows.push(row); }
+  return rows.filter(r=>r.some(x=>x.trim()!==''));
+}
+
+function importCSV(text){
+  const rows = parseCSV(text);
+  if(rows.length<2) return 0;
+  let headerIdx=-1, labelCol=0, amtCol=-1, amtUnit='만원';
+  for(let i=0;i<Math.min(rows.length,8);i++){
+    const r=rows[i].map(x=>x.trim());
+    const li = r.findIndex(x=>/담보|보장|항목|구분|특약/.test(x));
+    const ai = r.findIndex(x=>/금액|보험금|가입|지급/.test(x));
+    if(li>=0 && ai>=0 && ai!==li){ headerIdx=i; labelCol=li; amtCol=ai; amtUnit=/원/.test(r[ai])?(/만원/.test(r[ai])?'만원':'원'):'만원'; break; }
+  }
+  if(headerIdx<0 || amtCol<0) return 0;
+  const best={};
+  for(let i=headerIdx+1;i<rows.length;i++){
+    const r=rows[i];
+    const label=(r[labelCol]||'').trim();
+    let raw=(r[amtCol]||'').trim();
+    if(!label || !raw) continue;
+    let val=null;
+    const plus = raw.match(/(\d[\d,]*)\s*(억|천만|백만|만)?\s*원?/);
+    if(plus){
+      let v=parseFloat(plus[1].replace(/,/g,''));
+      if(plus[2]==='억') val=Math.round(v*10000);
+      else if(plus[2]==='천만') val=Math.round(v*1000);
+      else if(plus[2]==='백만') val=Math.round(v*100);
+      else if(plus[2]==='만') val=Math.round(v);
+      else if(amtUnit==='원' || v>=100000) val=Math.round(v/10000);
+      else val=Math.round(v);
+    }
+    if(!val) continue;
+    const normLabel=label.replace(/\s+/g,'');
+    CELLS.forEach(cell=>{
+      if(!aliasesFor(cell.item).some(a=>normLabel.includes(a) || a.includes(normLabel))) return;
+      if(cell.kind==='matrix') return;
+      if(cell.group && /전이/.test(cell.group) && !/전이/.test(label)) return;
+      if(!best[cell.key]) best[cell.key]={value:val, score:200+normLabel.length};
+    });
+  }
+  return best;
+}
+
+/* ---------- 기본 정보 추출 ---------- */
+function extractBasics(text){
+  const out={};
+  const lines=text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  for(const l of lines){
+    let m;
+    if(!out.name && (m=l.match(/(?:고객명|성명|계약자명?)\s*[:：]?\s*([가-힣]{2,4})/))) out.name=m[1];
+    if(!out.company && (m=l.match(/(?:보험회사|보험사)\s*[:：]?\s*([가-힣A-Za-z0-9&()]{2,12})(?:\s|$|,)/))) out.company=m[1].trim();
+    if(!out.product && (m=l.match(/(?:상품명|제안상품|가입상품)\s*[:：]?\s*(.{2,40})$/))) out.product=m[1].trim();
+    if(!out.premium && (m=l.match(/(?:월\s*보험료|보험료)\s*[:：]?\s*([\d,]{3,})\s*(원)?/))){
+      let v=Number(m[1].replace(/,/g,''));
+      if(v) out.premium=String(v);
+    }
+  }
+  return out;
+}
+
+function applyBasics(info){
+  let changed=0;
+  if(info.name && !state.customer){ state.customer=info.name; $('#custName').value=info.name; changed++; }
+  const p=state.products[0];
+  if(info.company && !p.company){ p.company=info.company; changed++; }
+  if(info.product && !p.product){ p.product=info.product; changed++; }
+  if(info.premium && !p.premium){ p.premium=info.premium; changed++; }
+  if(changed){ renderProducts(); syncAll(); recalc(); }
+  return changed;
+}
+
+/* ---------- PDF ---------- */
+let pdfLibPromise=null;
+function loadPdfLib(){
+  if(window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  if(pdfLibPromise) return pdfLibPromise;
+  const base='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/';
+  pdfLibPromise = new Promise((res,rej)=>{
+    const s=document.createElement('script');
+    s.src=base+'pdf.min.js';
+    s.onload=()=>{
+      try{ window.pdfjsLib.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.js'; res(window.pdfjsLib); }
+      catch(e){ rej(e); }
+    };
+    s.onerror=()=>rej(new Error('load-failed'));
+    document.head.appendChild(s);
+    setTimeout(()=>{ if(!window.pdfjsLib) rej(new Error('timeout')); }, 12000);
+  });
+  return pdfLibPromise;
+}
+
+async function pdfToText(file){
+  const lib=await loadPdfLib();
+  const buf=await file.arrayBuffer();
+  const doc=await lib.getDocument({data:new Uint8Array(buf)}).promise;
+  const lines=[];
+  for(let p=1;p<=doc.numPages;p++){
+    const page=await doc.getPage(p);
+    const tc=await page.getTextContent();
+    let lastY=null, cur=[];
+    tc.items.forEach(it=>{
+      const str=(it.str||'').trim();
+      if(!str) return;
+      const y=Math.round(it.transform[5]);
+      if(lastY===null || Math.abs(y-lastY)>3){
+        if(cur.length) lines.push(cur.join(' '));
+        cur=[str]; lastY=y;
+      }else cur.push(str);
+    });
+    if(cur.length) lines.push(cur.join(' '));
+  }
+  return lines.join('\n');
+}
+
+/* ---------- 파일 처리 ---------- */
+async function handleFile(file){
+  if(!file) return;
+  const name=file.name||'';
+  const low=name.toLowerCase();
+  showBanner(`「${name}」을(를) 읽는 중입니다…`, 'info');
+  try{
+    if(low.endsWith('.json')){
+      const text=await file.text();
+      importJSON(text, name);
+      return;
+    }
+    if(low.endsWith('.txt') || low.endsWith('.csv')){
+      const text=await file.text();
+      if(low.endsWith('.csv')){
+        const structured=importCSV(text);
+        if(structured && Object.keys(structured).length){
+          const n=applyFills(structured, name);
+          applyBasics(extractBasics(text));
+          if(n) return;
+        }
+      }
+      const best=autoFillText(text);
+      const basics=extractBasics(text);
+      const extra=applyBasics(basics);
+      const n=applyFills(best, name);
+      if(n && extra) showBanner(`자동 입력 ${n}건 완료 (빈칸·세부 조건은 직접 확인·수정해 주세요)`, 'ok', `첨부 파일: ${name} · 고객 정보 ${extra}건도 함께 채웠습니다.`);
+      return;
+    }
+    if(low.endsWith('.pdf')){
+      let text;
+      try{ text=await pdfToText(file); }
+      catch(err){
+        console.warn(err);
+        showBanner('PDF를 읽지 못했습니다.', 'warn', 'PDF는 인터넷 연결(PDF.js)이 필요합니다. 연결을 확인하거나 .txt·.csv·.json으로 첨부해 주세요.');
+        return;
+      }
+      if(!text || text.replace(/\s/g,'').length<10){
+        showBanner('PDF에서 글자를 찾지 못했습니다.', 'warn', '스캔 이미지 PDF는 자동 입력이 어렵습니다. 금액을 직접 입력해 주세요.');
+        return;
+      }
+      const best=autoFillText(text);
+      const extra=applyBasics(extractBasics(text));
+      const n=applyFills(best, name);
+      if(n && extra) showBanner(`자동 입력 ${n}건 완료 (빈칸·세부 조건은 직접 확인·수정해 주세요)`, 'ok', `첨부 파일: ${name} · 고객 정보 ${extra}건도 함께 채웠습니다.`);
+      return;
+    }
+    showBanner('지원하지 않는 파일 형식입니다.', 'warn', 'PDF · CSV · TXT · JSON 파일을 첨부해 주세요.');
+  }catch(e){
+    console.error(e);
+    showBanner('파일을 읽는 중 문제가 생겼습니다.', 'err', String(e && e.message || e));
+  }
+}
+
+function importJSON(text, fileName){
+  let data;
+  try{ data=JSON.parse(text); }catch(e){ showBanner('JSON 파일을 읽지 못했습니다.', 'err','형식이 올바른 JSON인지 확인해 주세요.'); return; }
+  if(!data || typeof data!=='object' || !data.values || typeof data.values!=='object'){
+    showBanner('이 JSON은 제안서 파일이 아닙니다.', 'warn','이 앱의 [제안서 JSON 내보내기]로 저장한 파일을 사용해 주세요.');
+    return;
+  }
+  const s=Object.assign(defaultState(), data);
+  state.customer=String(s.customer||'');
+  state.note=String(s.note||'');
+  state.products=(Array.isArray(s.products)&&s.products.length?s.products:[{company:'',product:'',premium:''}]).map(p=>({company:String(p.company||''),product:String(p.product||''),premium:digits(p.premium)}));
+  state.values=Object.fromEntries(Object.entries(s.values||{}).map(([k,v])=>[k,digits(v)]).filter(([,v])=>v));
+  state.brand=!!s.brand;
+  state.fs=Number(s.fs)||100;
+  $('#custName').value=state.customer;
+  $('#custNote').value=state.note;
+  $('#brandToggle').checked=state.brand;
+  applyBrand(); setFont(state.fs);
+  renderProducts(); rebuildSheets();
+  const n=Object.keys(state.values).length;
+  showBanner(`제안서 내용을 불러왔습니다 (입력값 ${n}건)`, 'ok', `파일: ${fileName||'JSON'} · 고객명·보험 조합도 함께 복원했습니다.`);
+}
+
+function exportJSON(){
+  formatAllAmounts();
+  const payload={
+    app:'smart-proposal', version:1, exportedAt:new Date().toISOString(),
+    customer:state.customer, note:state.note, products:state.products,
+    values:state.values, brand:state.brand, fs:state.fs
+  };
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  const nm=(state.customer||'고객').replace(/[\\/:*?"<>|]/g,'');
+  a.href=url; a.download=`보장안내서_${nm}_${today.getFullYear()}${String(today.getMonth()+1).padStart(2,'0')}${String(today.getDate()).padStart(2,'0')}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 1500);
+  toast('제안서 JSON을 저장했습니다.');
+  showBanner('제안서 JSON을 내보냈습니다.', 'ok', '이 파일을 다시 첨부하면 입력한 내용이 그대로 복원됩니다.');
+}
+
+/* =========================================================
+   빌드 · 초기화
+   ========================================================= */
+function wrapSheet(art){
+  const w=document.createElement('div'); w.className='sheet-wrap'; w.appendChild(art); return w;
+}
+function rebuildSheets(){
+  sheetsHost.innerHTML='';
+  sheetsHost.appendChild(wrapSheet(buildCover()));
+  PAGES.forEach((p,pi)=>sheetsHost.appendChild(wrapSheet(buildPage(p, pi+1, pi+2))));
+  selectTab(activeTab);
+  fitScreen();
+  syncAll(); recalc(); applyBrand();
+  autoDensity();
+}
+
+/* 각 페이지 내용 높이에 맞춰 행 여백(밀도)을 자동 선택 — A4를 고르게 채우고 넘침 방지 */
+const DENSITIES=['xs','sm','md','lg','lg2','xl'];
+function contentNeed(sheet){
+  const body=sheet.querySelector('.sheet-body');
+  if(!body) return 0;
+  const cs=getComputedStyle(body);
+  const gap=parseFloat(cs.rowGap)||0;
+  const kids=[...body.children];
+  return kids.reduce((a,k)=>a+k.offsetHeight,0)+gap*Math.max(0,kids.length-1);
+}
+function autoDensity(){
+  $$('.sheet').forEach(sheet=>{
+    if(sheet.dataset.sheet==='p7' || sheet.classList.contains('cover')) return;
+    const body=sheet.querySelector('.sheet-body'); if(!body) return;
+    const avail=body.clientHeight;
+    let chosen='xs';
+    for(const d of DENSITIES){
+      sheet.dataset.density=d;
+      if(contentNeed(sheet) <= avail-10){ chosen=d; } else { break; }
+    }
+    sheet.dataset.density=chosen;
+  });
+}
+
+function init(){
+  loadState();
+  buildTabs();
+  $('#custName').value=state.customer||'';
+  $('#custNote').value=state.note||'';
+  $('#brandToggle').checked=!!state.brand;
+  document.documentElement.style.setProperty('--fs', (state.fs||100)/100);
+  $('#fsLabel').textContent=(state.fs||100)+'%';
+  renderProducts();
+  rebuildSheets();
+  bindSheetInputs(sheetsHost);
+  setFont(state.fs);
+  fitScreen();
+  setTimeout(fitCheck, 300);
+
+  $('#custName').addEventListener('input', e=>{ state.customer=e.target.value; syncAll(); save(); });
+  $('#custNote').addEventListener('input', e=>{ state.note=e.target.value; save(); });
+  $('#brandToggle').addEventListener('change', e=>{ state.brand=e.target.checked; applyBrand(); save(); toast(e.target.checked?'브랜드 표시를 켰습니다.':'브랜드 표시를 숨겼습니다.'); });
+  $('#addProduct').addEventListener('click', addProduct);
+  $('#fsMinus').addEventListener('click', ()=>setFont((state.fs||100)-5));
+  $('#fsPlus').addEventListener('click', ()=>setFont((state.fs||100)+5));
+  $('#fsReset').addEventListener('click', ()=>setFont(100));
+  $('#btnExport').addEventListener('click', exportJSON);
+  $('#btnPrint').addEventListener('click', ()=>{ formatAllAmounts(); fitCheck(); setTimeout(()=>window.print(), 60); });
+  $('#btnNew').addEventListener('click', ()=>{
+    if(!confirm('지금 입력한 내용을 모두 지우고 새 고객으로 시작할까요?\n저장된 내용도 삭제됩니다.')) return;
+    const brand=state.brand, fs=state.fs;
+    state=defaultState(); state.brand=brand; state.fs=fs;
+    $('#custName').value=''; $('#custNote').value='';
+    renderProducts(); rebuildSheets(); bindAllAfterRebuild(); selectTab('all'); toast('새 고객 작성 화면으로 초기화했습니다.');
+  });
+
+  const dz=$('#dropzone'), fi=$('#fileInput');
+  const openPicker=()=>fi.click();
+  dz.addEventListener('click', openPicker);
+  dz.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openPicker(); }});
+  fi.addEventListener('change', e=>{ const f=e.target.files&&e.target.files[0]; handleFile(f); e.target.value=''; });
+  ['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev, e=>{ e.preventDefault(); dz.classList.add('over'); }));
+  ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev, e=>{ e.preventDefault(); dz.classList.remove('over'); }));
+  dz.addEventListener('drop', e=>{ const f=e.dataTransfer.files&&e.dataTransfer.files[0]; if(f) handleFile(f); });
+
+  window.addEventListener('resize', ()=>{ fitScreen(); });
+  window.addEventListener('beforeprint', formatAllAmounts);
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(()=>autoDensity()); }
+  window.addEventListener('load', ()=>setTimeout(autoDensity, 60));
+  window.addEventListener('afterprint', syncAll);
+  document.addEventListener('keydown', e=>{
+    if((e.ctrlKey||e.metaKey) && e.key==='p'){ formatAllAmounts(); }
+  });
+}
+
+let inputsBound=false;
+function bindAllAfterRebuild(){ /* rebuildSheets 이후 입력 위임은 host에 유지됨 */ }
+
+init();
+</script>
+</body>
+</html>
