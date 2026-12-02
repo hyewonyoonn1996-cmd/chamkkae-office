@@ -335,6 +335,7 @@ table.cover-table{width:100%;border-collapse:collapse;table-layout:fixed}
 .cover-art{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding:3mm 0 2mm;gap:3.5mm}
 .cover-tagline{margin:0;text-align:center;font-size:calc(13pt * var(--fs));line-height:1.45;color:var(--navy);font-weight:800;letter-spacing:-.015em}
 .cover-art svg{width:102mm;height:auto;max-height:84mm;display:block}
+.cover-art img.cover-art-img{width:auto;max-width:120mm;height:auto;max-height:98mm;display:block;object-fit:contain;border-radius:10px}
 .cover-points{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm;margin-bottom:3.6mm}
 .cover-points .cp{border:.8pt solid #d4dfec;border-radius:1.8mm;padding:2.5mm 2.8mm;background:#f8fbff}
 .cover-points b{display:block;font-size:calc(9.4pt * var(--fs));font-weight:800;color:var(--navy);margin-bottom:.8mm;letter-spacing:-.01em}
@@ -1633,6 +1634,9 @@ function buildCover(){
 }
 
 function coverArt(){
+  return `<img src="cover-family.png" alt="가족 일러스트" class="cover-art-img">`;
+}
+function _orig_coverArt(){
   return `<svg viewBox="0 0 480 300" role="img" aria-label="가족과 집을 감싸는 보장 그림">
     <defs>
       <linearGradient id="cg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff9f0"/><stop offset="1" stop-color="#fdf0dc"/></linearGradient>
