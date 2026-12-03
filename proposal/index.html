@@ -1093,12 +1093,19 @@ table.cover-table{width:100%;border-collapse:collapse;table-layout:fixed}
    줄 높이를 내용에 맞추고, 카드가 필요한 만큼 늘어나게 합니다(A4는 자동 배율로 맞춤). */
 /* 8번 시트 신의료치료: 카드 안 왼쪽(병명·그림)과 오른쪽(작은 수술비 표)의 위·아래 선을 맞춤
    — 작은 표는 남는 높이를 줄에 균등 배분해 합계 줄이 카드 바닥에 닿게 하고,
-     왼쪽은 그림(일러스트)이 남는 높이를 흡수해 카드 바닥까지 채웁니다. */
+     왼쪽 글(설명 + 예시 금액)도 카드 바닥선에 맞춥니다. */
 .sheet.restored[data-sheet="p7"] .o-page .o-medical-card{align-items:stretch!important;height:100%!important}
 .sheet.restored[data-sheet="p7"] .o-page .o-medical-info{height:auto!important;align-self:stretch!important}
-.sheet.restored[data-sheet="p7"] .o-page .o-medical-info .o-medical-organ{flex:1 1 45px!important;min-height:45px!important;height:auto!important}
+/* 그림 크기 통일: 설명 글이 가장 많은 카드도 100%·115% 모두 A4 안에 들어가는 높이(23mm)로 8개 카드 모두 고정 */
+.sheet.restored[data-sheet="p7"] .o-page .o-medical-info .o-medical-organ{flex:0 0 23mm!important;height:23mm!important;min-height:23mm!important;max-height:23mm!important}
 .sheet.restored[data-sheet="p7"] .o-page .o-medical-info .o-medical-organ svg{width:100%!important;height:100%!important;max-height:100%!important}
-.sheet.restored[data-sheet="p7"] .o-page .o-medical-cost{margin-top:auto!important}
+/* 설명 글(수술명·설명·예시 금액)은 카드 하단에 붙이고, 남는 세로 공간은 그림과 글 사이 간격으로 남김 */
+.sheet.restored[data-sheet="p7"] .o-page .o-medical-procedure{margin-top:auto!important}
+.sheet.restored[data-sheet="p7"] .o-page .o-medical-cost{margin-top:0!important}
+/* 115%에서도 A4 한 장에 들어가도록 이 시트의 위아래 여백만 조금 줄임 */
+.sheet.restored[data-sheet="p7"] .o-medical-group{margin:1px 0!important}
+.sheet.restored[data-sheet="p7"] .o-medical-group>h3{padding:2px 7px!important}
+.sheet.restored[data-sheet="p7"] .o-medical-reference-note{margin:1px 0!important}
 .sheet.restored[data-sheet="p7"] .o-page .o-medical-benefits{justify-content:flex-start!important;height:auto!important;align-self:stretch!important}
 .sheet.restored[data-sheet="p7"] .o-page .o-medical-benefit-rows{grid-auto-rows:minmax(4.4mm,1fr)!important;align-content:stretch!important;flex:1 1 auto!important;min-height:min-content!important}
 .sheet.restored[data-sheet="p7"] .o-page .o-medical-benefit-row{height:auto!important;min-height:4.4mm!important;align-items:stretch!important}
