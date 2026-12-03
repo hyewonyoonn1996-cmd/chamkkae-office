@@ -325,6 +325,12 @@
   .three{display:grid; grid-template-columns:repeat(3,1fr); gap:9px}
   .field-row{display:flex; gap:7px; align-items:stretch}
   .field-row input{flex:1 1 auto; min-width:0}
+  .field input.is-invalid, .field input.is-invalid:focus{border-color:#E3A19A; background:#FFF7F5; box-shadow:0 0 0 4px rgba(214,116,104,.09)}
+  .date-pick{position:relative; flex:0 0 44px; display:flex; align-items:center; justify-content:center;
+    border:1.5px solid var(--line); background:var(--cream-3); border-radius:12px;
+    font-size:15px; line-height:1; cursor:pointer; overflow:hidden; -webkit-tap-highlight-color:transparent}
+  .date-pick input[type="date"]{position:absolute; inset:0; width:100%; height:100%; padding:0; border:0; margin:0;
+    opacity:0; -webkit-appearance:none; appearance:none; cursor:pointer}
 
   /* ---------- detail header ---------- */
   .detail-top{
@@ -1059,6 +1065,83 @@
     return v.toLocaleString('ko-KR') + '원';
   }
   function numOnly(v) { return String(v == null ? '' : v).replace(/[^\d]/g, ''); }
+
+  /* ---- 날짜 입력 도우미: 숫자만 쳐도 YYYY-MM-DD로 하이픈이 붙습니다 ---- */
+  var ISO_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+  function isValidISODate(v) {
+    var m = String(v == null ? '' : v).trim().match(ISO_RE);
+    return !!(m && makeDate(+m[1], +m[2], +m[3]));
+  }
+  function dateDigitsToISO(v) {
+    var d = numOnly(v).slice(0, 8);
+    if (d.length <= 4) return d;
+    if (d.length <= 6) return d.slice(0, 4) + '-' + d.slice(4);
+    return d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6);
+  }
+  /* 예전 값(2025.12.30, 2025/12/30 등)도 입력란에 넣을 수 있게 ISO로 맞춥니다 */
+  function dateInputValue(v) {
+    if (v == null || v === '') return '';
+    var s = String(v).trim();
+    if (!s) return '';
+    if (ISO_RE.test(s)) return s;
+    var d = parseDate(s);
+    return d ? isoOf(d) : '';
+  }
+  function bindDateInput(el) {
+    if (!el || el._dateBound) return el;
+    el._dateBound = true;
+    el.value = dateInputValue(el.value);
+    var refresh = function () {
+      var bad = !!String(el.value).trim() && !isValidISODate(el.value);
+      el.classList.toggle('is-invalid', bad);
+      var row = el.parentNode;
+      var pick = row && row.querySelector ? row.querySelector('input[data-date-pick]') : null;
+      if (pick) pick.value = isValidISODate(el.value) ? el.value : '';
+      /* 날짜를 바로잡으면 날짜 오류 안내도 지웁니다 */
+      if (!bad) {
+        var zone = (el.closest && (el.closest('.modal-card') || el.closest('#view-detail'))) || document;
+        if (!badDateInputs(zone).length) {
+          ['dDateErr', 'k-err', 't-err'].forEach(function (id) {
+            var box = document.getElementById(id);
+            if (box && box.textContent && box.textContent.indexOf('날짜') >= 0) box.hidden = true;
+          });
+        }
+      }
+      return bad;
+    };
+    el.addEventListener('input', function () {
+      var pos = el.selectionStart;
+      var typed = pos == null ? el.value : el.value.slice(0, pos);
+      var digits = numOnly(typed).length;
+      var out = dateDigitsToISO(el.value);
+      el.value = out;
+      if (pos != null) {
+        var i = 0, seen = 0;
+        while (i < out.length && seen < digits) { if (out.charAt(i) !== '-') seen++; i++; }
+        try { el.setSelectionRange(i, i); } catch (e) { }
+      }
+      refresh();
+    });
+    el.addEventListener('blur', refresh);
+    refresh();
+    return el;
+  }
+  /* 컨테이너 안의 날짜 입력란과 달력 버튼을 한 번에 연결합니다 */
+  function initDateFields(container) {
+    var scope = container || document;
+    $$('input[data-date]', scope).forEach(bindDateInput);
+    $$('input[data-date-pick]', scope).forEach(function (pick) {
+      pick.addEventListener('change', function () {
+        var target = document.getElementById(pick.getAttribute('data-date-pick'));
+        if (!target) return;
+        target.value = pick.value || '';
+        target.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    });
+  }
+  function badDateInputs(scope) {
+    return $$('input[data-date]', scope).filter(function (el) { return el.value && !isValidISODate(el.value); });
+  }
   function digitsToMoney(v) { var d = numOnly(v); return d ? Number(d) : 0; }
   function fmtPhone(v) {
     var d = numOnly(v);
@@ -1375,7 +1458,8 @@
     }) : [];
     out.contracts = Array.isArray(out.contracts) ? out.contracts.map(function (k) {
       return {
-        id: k.id || uid(), insurer: k.insurer || '', product: k.product || '', policyNo: k.policyNo || '',
+        id: k.id || uid(), insurer: k.insurer || '', product: k.product || '', insured: k.insured || '',
+        policyNo: k.policyNo || '',
         premium: k.premium === 0 || k.premium ? String(k.premium) : '', payTerm: k.payTerm || '',
         maturity: k.maturity || '', startDate: k.startDate || '', renewDate: k.renewDate || '',
         status: k.status || '유지', memo: k.memo || ''
@@ -1796,7 +1880,7 @@
     var parts = [c.name, c.mobile, c.phone2, c.rrn, c.birth, c.addrHome, c.job, c.company, c.addrWork, c.email, c.memo, c.nextTouch];
     if (c.medical) parts.push(c.medical.notice, c.medical.history, c.medical.treatment, c.medical.meds);
     (c.family || []).forEach(function (f) { parts.push(f.relation, f.name, f.note); });
-    (c.contracts || []).forEach(function (k) { parts.push(k.insurer, k.product, k.policyNo, k.status, k.memo); });
+    (c.contracts || []).forEach(function (k) { parts.push(k.insurer, k.product, k.insured, k.policyNo, k.status, k.memo); });
     (c.touches || []).forEach(function (t) { parts.push(t.date, t.method, t.note); });
     return parts.filter(Boolean).join(' ').toLowerCase();
   }
@@ -2110,14 +2194,14 @@
   }
 
   function contractCardHTML(c, k) {
-    var info = [
+    var info = (k.insured ? [['피보험자', k.insured]] : []).concat([
       ['증권번호', k.policyNo || '-'],
       ['월 보험료', k.premium ? won(k.premium) : '-'],
       ['납입기간 / 만기', [k.payTerm, k.maturity ? fmtDate(k.maturity) : ''].filter(Boolean).join(' · ') || '-'],
       ['계약일', k.startDate ? fmtDate(k.startDate) : '-'],
       ['갱신일', k.renewDate ? fmtDate(k.renewDate) : '-'],
       ['상태', k.status || '-']
-    ];
+    ]);
     return '<div class="contract-card" data-cid="' + esc(k.id) + '">' +
       '<div class="contract-head">' +
         '<div class="contract-title">' + esc(k.insurer || '보험사 미입력') +
@@ -2199,6 +2283,7 @@
           '<button type="button" class="btn btn-ghost btn-sm" id="printCardBtn">🖨️ 고객 카드 인쇄</button>' +
           '<button type="button" class="btn btn-ghost btn-sm" id="delCustomerBtn">🗑️ 삭제</button>' +
         '</div>' +
+        '<p class="form-error no-print" id="dDateErr" style="color:var(--red-ink);font-size:11px;font-weight:700;margin:8px 0 0" hidden></p>' +
       '</div>' +
 
       '<div class="seg no-print" id="detailSeg">' +
@@ -2225,9 +2310,11 @@
           '<div class="field"><label for="f-email">이메일</label>' +
             '<input id="f-email" data-field="email" type="email" value="' + esc(c.email) + '" placeholder="name@example.com" autocomplete="off" /></div>' +
           '<div class="field"><label for="f-birth">생년월일</label>' +
-            '<input id="f-birth" data-field="birth" type="date" value="' + esc(c.birth) + '" /></div>' +
+            '<div class="field-row"><input id="f-birth" data-field="birth" data-date="1" type="text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="YYYY-MM-DD" value="' + esc(dateInputValue(c.birth)) + '" />' +
+            '<label class="date-pick" title="달력에서 고르기">📅<input type="date" data-date-pick="f-birth" aria-label="달력에서 고르기" tabindex="-1" /></label></div></div>' +
           '<div class="field"><label for="f-sang">상령일 <span class="opt">보험나이 기준</span></label>' +
-            '<input id="f-sang" data-field="sangryeong" type="date" value="' + esc(c.sangryeong) + '" />' +
+            '<div class="field-row"><input id="f-sang" data-field="sangryeong" data-date="1" type="text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="YYYY-MM-DD" value="' + esc(dateInputValue(c.sangryeong)) + '" />' +
+            '<label class="date-pick" title="달력에서 고르기">📅<input type="date" data-date-pick="f-sang" aria-label="달력에서 고르기" tabindex="-1" /></label></div>' +
             '<span class="hint">생일 6개월 전이 상령일이에요. 비워 두면 생년월일로 자동 계산해요.</span></div>' +
           '<div class="field fg-full"><label>주민등록번호</label>' +
             '<div class="rrn-display">' +
@@ -2286,7 +2373,8 @@
           '<div class="field"><label for="f-lastTouch">마지막 터치</label>' +
             '<input id="f-lastTouch" value="' + (d.lastTouch ? fmtDate(d.lastTouch) : '기록 없음') + '" disabled /></div>' +
           '<div class="field"><label for="f-nextTouch">다음 터치 예정일</label>' +
-            '<input id="f-nextTouch" data-field="nextTouch" type="date" value="' + esc(c.nextTouch) + '" /></div>' +
+            '<div class="field-row"><input id="f-nextTouch" data-field="nextTouch" data-date="1" type="text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="YYYY-MM-DD" value="' + esc(dateInputValue(c.nextTouch)) + '" />' +
+            '<label class="date-pick" title="달력에서 고르기">📅<input type="date" data-date-pick="f-nextTouch" aria-label="달력에서 고르기" tabindex="-1" /></label></div></div>' +
         '</div>' +
         '<div class="banner pink" style="margin-top:10px"><span class="b-ico">🕰️</span><div>' + esc(sinceTxt) +
           (c.nextTouch ? ' · ' + esc(nextTxt) : '') + '</div></div>' +
@@ -2316,6 +2404,7 @@
   function bindDetail(root, c, d) {
     var back = $('#backBtn');
     if (back) back.addEventListener('click', closeCustomer);
+    initDateFields(root);
 
     /* 텍스트/날짜 필드 자동 저장 — 다시 그릴 때마다 이전 리스너를 정리합니다 */
     if (detailAbort) { try { detailAbort.abort(); } catch (e) { } }
@@ -2332,6 +2421,10 @@
           var before = t.value.length;
           t.value = fmtPhone(t.value);
           if (pos != null) { t.setSelectionRange(Math.min(t.value.length, pos + (t.value.length - before)), Math.min(t.value.length, pos + (t.value.length - before))); }
+        }
+        /* 날짜는 8자리를 다 치기 전이거나 잘못된 날짜면 저장하지 않습니다 */
+        if ((field === 'birth' || field === 'sangryeong' || field === 'nextTouch') && t.value && !isValidISODate(t.value)) {
+          return;
         }
         if (field === 'birth') {
           c.birth = t.value;
@@ -2371,6 +2464,15 @@
     /* 저장 */
     var saveBtn = $('#saveBtn');
     if (saveBtn) saveBtn.addEventListener('click', async function () {
+      var bad = badDateInputs(root);
+      var ebox = $('#dDateErr');
+      if (bad.length) {
+        bad.forEach(function (el) { el.classList.add('is-invalid'); });
+        if (ebox) { ebox.textContent = '날짜는 2025-12-30처럼 YYYY-MM-DD 형식으로 맞춰 주세요.'; ebox.hidden = false; }
+        try { bad[0].focus(); } catch (e) { }
+        return;
+      }
+      if (ebox) ebox.hidden = true;
       saveBtn.disabled = true;
       var ok = await persist();
       saveBtn.disabled = false;
@@ -2548,7 +2650,7 @@
   function contractModal(c, existing) {
     var isNew = !existing;
     var k = existing ? JSON.parse(JSON.stringify(existing)) : {
-      id: uid(), insurer: '', product: '', policyNo: '', premium: '', payTerm: '',
+      id: uid(), insurer: '', product: '', insured: '', policyNo: '', premium: '', payTerm: '',
       maturity: '', startDate: '', renewDate: '', status: '유지', memo: ''
     };
     var statuses = ['유지', '실효', '만기', '해지'];
@@ -2559,12 +2661,19 @@
       '<div class="form-grid" style="margin-top:12px">' +
         '<div class="field"><label for="k-insurer">보험사</label><input id="k-insurer" value="' + esc(k.insurer) + '" placeholder="예: 현대해상" maxlength="40" /></div>' +
         '<div class="field"><label for="k-product">상품명</label><input id="k-product" value="' + esc(k.product) + '" placeholder="예: 무배당 굿앤굿" maxlength="60" /></div>' +
+        '<div class="field"><label for="k-insured">피보험자 <span class="opt">선택</span></label><input id="k-insured" value="' + esc(k.insured) + '" placeholder="계약자와 다를 때 입력" maxlength="40" autocomplete="off" /></div>' +
         '<div class="field"><label for="k-policy">증권번호</label><input id="k-policy" value="' + esc(k.policyNo) + '" placeholder="증권번호" maxlength="40" /></div>' +
         '<div class="field"><label for="k-premium">월 보험료 (원)</label><input id="k-premium" inputmode="numeric" value="' + esc(k.premium ? Number(numOnly(k.premium)).toLocaleString('ko-KR') : '') + '" placeholder="예: 85,000" /></div>' +
         '<div class="field"><label for="k-payterm">납입기간</label><input id="k-payterm" value="' + esc(k.payTerm) + '" placeholder="예: 20년 / 65세까지" maxlength="30" /></div>' +
-        '<div class="field"><label for="k-maturity">만기</label><input id="k-maturity" type="date" value="' + esc(k.maturity) + '" /></div>' +
-        '<div class="field"><label for="k-start">계약일</label><input id="k-start" type="date" value="' + esc(k.startDate) + '" /></div>' +
-        '<div class="field"><label for="k-renew">갱신일</label><input id="k-renew" type="date" value="' + esc(k.renewDate) + '" /></div>' +
+        '<div class="field"><label for="k-maturity">만기</label>' +
+          '<div class="field-row"><input id="k-maturity" data-date="1" type="text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="YYYY-MM-DD" value="' + esc(dateInputValue(k.maturity)) + '" />' +
+          '<label class="date-pick" title="달력에서 고르기">📅<input type="date" data-date-pick="k-maturity" aria-label="달력에서 고르기" tabindex="-1" /></label></div></div>' +
+        '<div class="field"><label for="k-start">계약일</label>' +
+          '<div class="field-row"><input id="k-start" data-date="1" type="text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="YYYY-MM-DD" value="' + esc(dateInputValue(k.startDate)) + '" />' +
+          '<label class="date-pick" title="달력에서 고르기">📅<input type="date" data-date-pick="k-start" aria-label="달력에서 고르기" tabindex="-1" /></label></div></div>' +
+        '<div class="field"><label for="k-renew">갱신일</label>' +
+          '<div class="field-row"><input id="k-renew" data-date="1" type="text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="YYYY-MM-DD" value="' + esc(dateInputValue(k.renewDate)) + '" />' +
+          '<label class="date-pick" title="달력에서 고르기">📅<input type="date" data-date-pick="k-renew" aria-label="달력에서 고르기" tabindex="-1" /></label></div></div>' +
         '<div class="field"><label for="k-status">계약상태</label><select id="k-status">' +
           statuses.map(function (s) { return '<option value="' + s + '"' + (k.status === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') +
         '</select></div>' +
@@ -2574,6 +2683,7 @@
       '<div class="modal-actions"><button type="button" class="btn btn-ghost" data-close="1">취소</button>' +
       '<button type="button" class="btn btn-primary" id="k-save">' + (isNew ? '추가' : '저장') + '</button></div>',
       { wide: true, onMount: function (root) {
+          initDateFields(root);
           var prem = root.querySelector('#k-premium');
           prem.addEventListener('input', function () {
             var d = numOnly(prem.value);
@@ -2584,8 +2694,20 @@
             var product = root.querySelector('#k-product').value.trim();
             var err = root.querySelector('#k-err');
             if (!insurer && !product) { err.textContent = '보험사나 상품명 중 하나는 적어 주세요.'; err.hidden = false; return; }
+            var dateChecks = [['#k-maturity', '만기'], ['#k-start', '계약일'], ['#k-renew', '갱신일']];
+            for (var di = 0; di < dateChecks.length; di++) {
+              var dEl = root.querySelector(dateChecks[di][0]);
+              if (dEl.value && !isValidISODate(dEl.value)) {
+                dEl.classList.add('is-invalid');
+                err.textContent = dateChecks[di][1] + ' 날짜를 2025-12-30처럼 입력해 주세요.';
+                err.hidden = false;
+                try { dEl.focus(); } catch (e) { }
+                return;
+              }
+            }
             k.insurer = insurer;
             k.product = product;
+            k.insured = root.querySelector('#k-insured').value.trim();
             k.policyNo = root.querySelector('#k-policy').value.trim();
             k.premium = numOnly(prem.value);
             k.payTerm = root.querySelector('#k-payterm').value.trim();
@@ -2620,22 +2742,33 @@
       '<button type="button" class="modal-close" data-close="1" aria-label="닫기">✕</button></div>' +
       '<p class="m-desc">오늘 어떤 방식으로 연락했고, 무슨 이야기를 나눴는지 남겨 주세요.</p>' +
       '<div class="form-grid" style="margin-top:12px">' +
-        '<div class="field"><label for="t-date">날짜</label><input id="t-date" type="date" value="' + esc(t.date) + '" /></div>' +
+        '<div class="field"><label for="t-date">날짜</label>' +
+          '<div class="field-row"><input id="t-date" data-date="1" type="text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="YYYY-MM-DD" value="' + esc(dateInputValue(t.date)) + '" />' +
+          '<label class="date-pick" title="달력에서 고르기">📅<input type="date" data-date-pick="t-date" aria-label="달력에서 고르기" tabindex="-1" /></label></div></div>' +
         '<div class="field"><label for="t-method">방식</label><select id="t-method">' +
           methods.map(function (m) { return '<option value="' + m + '"' + (t.method === m ? ' selected' : '') + '>' + m + '</option>'; }).join('') +
         '</select></div>' +
         '<div class="field fg-full"><label for="t-note">상담 내용</label><textarea id="t-note" placeholder="예: 자녀 보험 리모델링 문의, 다음 주에 설계안 보내기로 함">' + esc(t.note) + '</textarea></div>' +
-        '<div class="field fg-full"><label for="t-next">다음 터치 예정일 <span class="opt">선택</span></label><input id="t-next" type="date" value="' + esc(c.nextTouch) + '" />' +
+        '<div class="field fg-full"><label for="t-next">다음 터치 예정일 <span class="opt">선택</span></label>' +
+          '<div class="field-row"><input id="t-next" data-date="1" type="text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="YYYY-MM-DD" value="' + esc(dateInputValue(c.nextTouch)) + '" />' +
+          '<label class="date-pick" title="달력에서 고르기">📅<input type="date" data-date-pick="t-next" aria-label="달력에서 고르기" tabindex="-1" /></label></div>' +
         '<span class="hint">비워 두면 다음 터치 예정일은 그대로 둬요.</span></div>' +
       '</div>' +
       '<p class="form-error" id="t-err" style="color:var(--red-ink);font-size:11px;font-weight:700;margin-top:9px" hidden></p>' +
       '<div class="modal-actions"><button type="button" class="btn btn-ghost" data-close="1">취소</button>' +
       '<button type="button" class="btn btn-primary" id="t-save">' + (isNew ? '추가' : '저장') + '</button></div>',
       { wide: true, onMount: function (root) {
+          initDateFields(root);
           root.querySelector('#t-save').addEventListener('click', function () {
             var date = root.querySelector('#t-date').value;
             var err = root.querySelector('#t-err');
-            if (!date) { err.textContent = '날짜를 골라 주세요.'; err.hidden = false; return; }
+            if (!date) { err.textContent = '날짜를 2025-12-30처럼 입력해 주세요.'; err.hidden = false; return; }
+            if (!isValidISODate(date)) { root.querySelector('#t-date').classList.add('is-invalid'); err.textContent = '날짜를 2025-12-30처럼 입력해 주세요.'; err.hidden = false; return; }
+            var nxEl = root.querySelector('#t-next');
+            if (nxEl.value && !isValidISODate(nxEl.value)) {
+              nxEl.classList.add('is-invalid');
+              err.textContent = '다음 터치 예정일을 2025-12-30처럼 입력해 주세요.'; err.hidden = false; try { nxEl.focus(); } catch (e) { } return;
+            }
             t.date = date;
             t.method = root.querySelector('#t-method').value;
             t.note = root.querySelector('#t-note').value.trim();
@@ -2643,7 +2776,7 @@
             else {
               for (var i = 0; i < c.touches.length; i++) if (c.touches[i].id === t.id) c.touches[i] = t;
             }
-            var nx = root.querySelector('#t-next').value;
+            var nx = nxEl.value;
             if (nx) c.nextTouch = nx;
             sortTouches(c);
             c.updatedAt = nowISO();
@@ -3807,14 +3940,14 @@
   var TEMPLATE_HEADERS = [
     '고객명', '휴대폰', '기타연락처', '주민등록번호', '생년월일', '상령일', '집주소', '직업', '직장명', '직장주소', '이메일',
     '가족사항', '고지사항', '기왕력', '치료·수술·입원', '복용약',
-    '보험사', '상품명', '증권번호', '월보험료', '납입기간', '만기일', '계약일', '갱신일', '계약상태',
+    '보험사', '상품명', '피보험자', '증권번호', '월보험료', '납입기간', '만기일', '계약일', '갱신일', '계약상태',
     '마지막터치일', '터치방식', '다음터치일', '상담내용', '메모'
   ];
   var SAMPLE_ROW = [
     '(예시) 홍길동', '010-1234-5678', '02-123-4567', '900101-1234567', '1990-01-01', '1989-07-01',
     '서울시 강남구 테헤란로 1', '회사원', '참깨상사', '서울시 서초구 서초대로 1', 'hong@example.com',
     '배우자 김영희, 자녀 1명', '최근 5년 진단 없음', '고혈압(2019~)', '없음', '혈압약',
-    '현대해상', '무배당 굿앤굿', '123-4567890', '85000', '20년', '2045-01-01', '2025-01-01', '2035-01-01', '유지',
+    '현대해상', '무배당 굿앤굿', '김영희', '123-4567890', '85000', '20년', '2045-01-01', '2025-01-01', '2035-01-01', '유지',
     '', '전화', '', '보장 분석 상담', '자녀 보험 관심'
   ];
 
@@ -3888,6 +4021,7 @@
     ['medTreatment', ['치료수술입원', '치료', '수술', '입원', '치료이력', '수술이력']],
     ['medMeds', ['복용약', '복용중인약', '약복용', '투약']],
     ['insurer', ['보험사', '보험회사', '원수사']],
+    ['insured', ['피보험자', '피보험', 'insured']],
     ['product', ['상품명', '상품', '보험상품', '상품이름']],
     ['policyNo', ['증권번호', '증권', '계약번호']],
     ['premium', ['월보험료', '보험료', '월납입금', '월보험료원']],
@@ -3988,6 +4122,7 @@
       c.medical.meds = val('medMeds');
       c.memo = val('memo');
       var insurer = val('insurer'), product = val('product'), policyNo = val('policyNo');
+      var insuredName = val('insured');
       var premium = numOnly(val('premium'));
       var payTerm = val('payTerm'), status = val('status');
       var maturity = dateCell(val('maturity'));
@@ -3995,7 +4130,7 @@
       var renewDate = dateCell(val('renewDate'));
       if (insurer || product || policyNo) {
         c.contracts.push({
-          id: uid(), insurer: insurer, product: product, policyNo: policyNo,
+          id: uid(), insurer: insurer, product: product, insured: insuredName, policyNo: policyNo,
           premium: premium, payTerm: payTerm,
           maturity: maturity,
           startDate: startDate,
@@ -4426,7 +4561,7 @@
         $('#lockSub').textContent = '이 브라우저는 자동 저장이 막혀 있어요. 장부는 백업 파일로 보관해 주세요.';
       }
     }
-    $('#appVersion').textContent = 'v2.0';
+    $('#appVersion').textContent = 'v2.1';
     $('#todayChip').textContent = todayLabel();
     initSync();
   }

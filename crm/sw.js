@@ -3,7 +3,7 @@
    - 아이콘 같은 정적 파일은 캐시 우선 → 오프라인에서도 앱이 열립니다.
    - GitHub API(api.github.com)는 다른 출처이므로 건드리지 않습니다.
    - 캐시 이름이 crm- 으로 시작해 비서실·회계부 캐시와 섞이지 않습니다. */
-const CACHE = "chamkkae-crm-v1";
+const CACHE = "chamkkae-crm-v2";
 const CORE = [
   "./",
   "./index.html",
