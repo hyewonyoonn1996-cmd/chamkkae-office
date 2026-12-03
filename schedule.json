@@ -1,39 +1,23 @@
 {
-  "updatedAt": "2026-12-03 22:00",
-  "planDate": "2026-12-03",
-  "dateLabel": "12.03",
-  "weekdayLabel": "목요일",
-  "greeting": "안녕하세요 혜원 님! 오늘 타이어교체·프로필사진 일정까지 잘 마치고 하루 마무리하실 시간이에요. 내일은 다송언니 선물 구매(신세계상품권 교환) 일정입니다 🐾",
-  "todayCount": 2,
-  "todaySummary": "18:30 타이어교체 · 19:30 프로필사진",
-  "nextEventTitle": "다송언니 선물 구매",
-  "nextEventDate": "2026-12-04",
-  "nextEventRange": "12/4(금)",
-  "nextEventMeta": "종일 · 오전 9시 알림 · 신세계상품권 교환",
+  "updatedAt": "2026-12-04 06:00",
+  "planDate": "2026-12-04",
+  "dateLabel": "12.04",
+  "weekdayLabel": "금요일",
+  "greeting": "안녕하세요 혜원 님! 오늘은 다송언니 선물 구매(신세계상품권 교환)와 12월 DM 준비 마무리 일정이 있어요.",
+  "todayCount": 1,
+  "todaySummary": "다송언니 선물 구매 · 신세계상품권 교환 · 12월 DM 준비(마감)",
+  "nextEventTitle": "김장의날",
+  "nextEventDate": "2026-12-05",
+  "nextEventRange": "12/5(토)",
+  "nextEventMeta": "12/6(일)까지 · 종일 · 오전 9시 알림",
   "events": [
-    {
-      "date": "2026-12-03",
-      "dateLabel": "12/3",
-      "weekday": "목",
-      "title": "타이어교체",
-      "meta": "18:30 · 오전 9시 알림",
-      "accent": "lav"
-    },
-    {
-      "date": "2026-12-03",
-      "dateLabel": "12/3",
-      "weekday": "목",
-      "title": "프로필사진",
-      "meta": "19:30 · 오전 9시 알림",
-      "accent": "lav"
-    },
     {
       "date": "2026-12-03",
       "endDate": "2026-12-04",
       "dateLabel": "12/3",
       "weekday": "목",
       "title": "12월 DM 준비",
-      "meta": "12/4(금)까지 · 구간 일정",
+      "meta": "12/4(금) 마감 · 구간 일정",
       "accent": "mustard"
     },
     {
@@ -161,26 +145,18 @@
   ],
   "todos": [
     {
-      "date": "2026-12-03",
-      "dateLabel": "12/3",
-      "weekday": "목",
-      "title": "고양이밥",
+      "date": "2026-12-04",
+      "dateLabel": "12/4",
+      "weekday": "금",
+      "title": "신세계상품권 교환",
       "meta": "할일 · 미완료",
       "done": false
-    },
-    {
-      "date": "2026-12-03",
-      "dateLabel": "12/3",
-      "weekday": "목",
-      "title": "피임약",
-      "meta": "할일 · 완료",
-      "done": true
     },
     {
       "date": "2026-12-04",
       "dateLabel": "12/4",
       "weekday": "금",
-      "title": "신세계상품권 교환",
+      "title": "고양이밥",
       "meta": "할일 · 미완료",
       "done": false
     }
