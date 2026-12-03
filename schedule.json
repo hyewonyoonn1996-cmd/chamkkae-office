@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03 15:00",
+  "updatedAt": "2026-12-03 17:00",
   "planDate": "2026-12-03",
   "dateLabel": "12.03",
   "weekdayLabel": "목요일",
@@ -124,6 +124,14 @@
       "title": "KMI강남 검사",
       "meta": "6:00 · 오전 9시 알림",
       "accent": "sage"
+    },
+    {
+      "date": "2026-12-29",
+      "dateLabel": "12/29",
+      "weekday": "화",
+      "title": "송년회",
+      "meta": "종일 · 오전 9시 알림",
+      "accent": "lav"
     },
     {
       "date": "2027-01-01",
