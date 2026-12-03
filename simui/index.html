@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B2A4A">
+<meta name="robots" content="noindex, nofollow">
+<title>심의필 안내 카드 · 보담</title>
+<meta name="description" content="보험 광고 하단에 붙이는 심의필 필수 안내사항 카드 생성기">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --navy:#1B2A4A; --navy2:#24365C; --navy3:#33486F;
+  --beige:#F7F2EA; --beige2:#EADFCB; --cream:#FBF7F0;
+  --ink:#1F2A3D; --muted:#6E6555; --line:#DED3BE; --gold:#B99A5B;
+  --bg:#F1EBE0;
+  --ui:"Pretendard","Pretendard Variable","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--ui);
+  -webkit-text-size-adjust:100%;
+  background-image:radial-gradient(1200px 500px at 90% -10%, #FBF6EC 0%, rgba(251,246,236,0) 70%);
+  min-height:100vh;
+}
+button,input{font-family:inherit}
+button{cursor:pointer}
+
+/* ---------- 상단 바 ---------- */
+.appbar{
+  position:sticky; top:0; z-index:40;
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  padding:12px 18px;
+  background:linear-gradient(180deg,#1B2A4A,#15223C); color:#fff;
+  box-shadow:0 2px 16px rgba(12,22,38,.28);
+}
+.appbar .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(185,154,91,.25)}
+.appbar .t{font-weight:800;font-size:15.5px;letter-spacing:-.01em}
+.appbar .s{font-size:11.5px;color:#B9C7DC;letter-spacing:.02em}
+.appbar .sp{flex:1}
+
+/* ---------- 레이아웃 ---------- */
+.wrap{
+  display:grid; grid-template-columns:352px minmax(0,1fr); gap:20px;
+  max-width:1280px; margin:0 auto; padding:20px 18px 48px;
+  align-items:start;
+}
+.panel{
+  background:#fff; border:1px solid rgba(27,42,74,.09); border-radius:18px;
+  padding:18px 18px 16px; box-shadow:0 12px 30px -22px rgba(27,42,74,.5);
+}
+.sec{margin-bottom:18px}
+.sec:last-of-type{margin-bottom:10px}
+.lbl{
+  display:block; font-size:12px; font-weight:800; letter-spacing:.02em;
+  color:#4A5568; text-transform:none; margin-bottom:8px;
+}
+.lbl .opt{font-weight:600;color:#9A9080;font-size:11px;margin-left:4px}
+
+/* 사이즈 탭 */
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:#F3EEE4;padding:5px;border-radius:14px}
+.tab{
+  border:1px solid transparent;background:transparent;border-radius:10px;
+  padding:9px 4px 8px;display:flex;flex-direction:column;gap:2px;align-items:center;
+  color:#5A6577; transition:.15s;
+}
+.tab b{font-size:12.5px;font-weight:800;letter-spacing:-.01em}
+.tab span{font-size:10px;color:#8D8574;letter-spacing:.02em}
+.tab:hover{background:#EDE6D9}
+.tab.is-on{background:var(--navy);color:#fff;box-shadow:0 6px 14px -8px rgba(27,42,74,.9)}
+.tab.is-on span{color:#C9B48B}
+
+/* 입력 */
+input[type=text]{
+  width:100%; padding:11px 12px; border-radius:10px; border:1px solid var(--line);
+  background:#FCFAF5; color:var(--ink); font-size:14px; letter-spacing:-.01em;
+  transition:.15s;
+}
+input[type=text]:focus{outline:none;border-color:var(--navy3);background:#fff;box-shadow:0 0 0 3px rgba(51,72,111,.12)}
+input::placeholder{color:#B0A692}
+.hint{margin:7px 2px 0;font-size:11.5px;line-height:1.55;color:#8A8172}
+.hint b{color:#5C6678;font-weight:800}
+.row2{display:grid;grid-template-columns:1fr auto 1fr;gap:7px;align-items:center}
+.tilde{color:#A99C86;font-weight:700;font-size:13px}
+
+/* 버튼 */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  border-radius:11px; border:1px solid transparent; padding:13px 16px;
+  font-size:14px; font-weight:800; letter-spacing:-.01em; transition:.15s;
+}
+.btn.primary{background:linear-gradient(180deg,#22345A,#1B2A4A);color:#FBF6EC;box-shadow:0 10px 20px -12px rgba(27,42,74,.95)}
+.btn.primary:hover{background:linear-gradient(180deg,#2A3F6B,#1E2F52)}
+.btn.primary:active{transform:translateY(1px)}
+.btn.ghost{background:#F5F0E7;color:#5F6B7E;border-color:#E6DCC9}
+.btn.ghost:hover{background:#EFE8DB}
+.btn.sm{padding:9px 13px;font-size:12.5px;border-radius:10px}
+.actions{display:grid;gap:8px;margin-top:4px}
+.foot{margin:12px 0 0;font-size:11px;line-height:1.6;color:#9A9080;border-top:1px dashed #E7DECE;padding-top:11px}
+
+.tips{
+  background:#FBF7EF; border:1px solid rgba(27,42,74,.08); border-radius:16px;
+  padding:14px 16px 12px; margin-top:-6px;
+}
+.tips > b{display:block;font-size:12px;font-weight:800;color:#4A5568;margin-bottom:9px}
+.tips ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.tips li{display:flex;align-items:baseline;gap:7px;font-size:11.5px;color:#8A8172;line-height:1.5}
+.tips li b{flex:0 0 52px;color:var(--navy);font-weight:800;font-size:11.5px}
+.tips li span{min-width:0}
+
+/* ---------- 미리보기 ---------- */
+.stage{
+  background:#FDFBF6; border:1px solid rgba(27,42,74,.09); border-radius:18px;
+  box-shadow:0 12px 30px -22px rgba(27,42,74,.5); overflow:hidden;
+}
+.stagebar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:10px 14px;border-bottom:1px solid #EFE8DA;background:#FBF7EF;
+}
+.dims{display:flex;align-items:baseline;gap:8px;min-width:0}
+.dims b{font-size:13px;font-weight:800;color:var(--navy);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.dims span{font-size:11.5px;color:#8A8172;font-weight:600}
+.stagebar .sp{flex:1}
+.zoomhint{margin:0;padding:0 16px 14px;text-align:center;font-size:11px;font-weight:600;color:#9A9080}
+.canvas-wrap{
+  display:flex;justify-content:center;align-items:flex-start;
+  padding:20px 16px 10px;
+  background:
+    linear-gradient(180deg, #F7F2E8, #F1EADD 60%, #EDE4D4);
+}
+#card{
+  display:block;width:auto;height:auto;max-width:100%;max-height:72vh;
+  border-radius:6px; box-shadow:0 22px 44px -24px rgba(27,42,74,.55), 0 2px 6px rgba(27,42,74,.10);
+  background:#fff; cursor:zoom-in;
+}
+.tag{
+  display:inline-flex; align-items:center; gap:5px;
+  font-size:10.5px; font-weight:800; color:#8A6E3C; background:#F4EAD4;
+  border:1px solid #E7D6AE; border-radius:999px; padding:3px 9px; letter-spacing:.02em;
+}
+
+/* 토스트 */
+.toast{
+  position:fixed; left:50%; bottom:26px; transform:translate(-50%,20px);
+  background:#1B2A4A; color:#FBF6EC; font-size:13px; font-weight:700;
+  padding:11px 18px; border-radius:999px; box-shadow:0 14px 30px -12px rgba(12,22,38,.7);
+  opacity:0; pointer-events:none; transition:.25s; z-index:90; letter-spacing:-.01em;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* 확대 보기 */
+.lightbox{
+  position:fixed; inset:0; z-index:100; display:none;
+  background:rgba(14,23,38,.94); padding:16px; overflow:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.lightbox.on{display:block}
+.lightbox img{display:block;width:100%;max-width:1080px;margin:36px auto 24px;border-radius:4px}
+.lb-close{
+  position:fixed; top:10px; right:12px; width:40px;height:40px;border-radius:50%;
+  border:0; background:rgba(255,255,255,.14); color:#fff; font-size:20px; line-height:1;
+}
+.lb-hint{position:fixed;left:0;right:0;bottom:12px;text-align:center;color:#C9D3E2;font-size:11.5px;font-weight:600}
+
+@media (max-width:960px){
+  .wrap{grid-template-columns:1fr; gap:14px; padding:12px 12px 40px}
+  .stage{order:-1; position:sticky; top:46px; z-index:20; box-shadow:0 10px 24px -18px rgba(27,42,74,.8)}
+  .canvas-wrap{padding:12px 10px 14px}
+  #card{max-height:42vh; border-radius:4px}
+  .panel{padding:16px 15px 14px}
+  .appbar{padding:10px 14px}
+  .appbar .s{display:none}
+}
+@media (max-width:420px){
+  .tabs{grid-template-columns:1fr 1fr 1fr;gap:4px;padding:4px}
+  .tab{padding:8px 2px}
+  .tab b{font-size:11.5px}
+  .tab span{font-size:9.5px}
+  .lbl{font-size:11.5px}
+  .hint{font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <span class="dot"></span>
+  <span class="t">심의필 안내 카드</span>
+  <span class="s">보험 광고 하단 필수 고지 · 보담</span>
+  <span class="sp"></span>
+  <span class="tag" id="ratioTag">4 : 5</span>
+</header>
+
+<main class="wrap">
+  <!-- 편집 패널 -->
+  <section class="panel" aria-label="카드 편집">
+    <div class="sec">
+      <span class="lbl">사이즈</span>
+      <div class="tabs" role="tablist" aria-label="카드 사이즈">
+        <button class="tab is-on" data-size="thread" role="tab" aria-selected="true"><b>스레드형</b><span>1080×1350</span></button>
+        <button class="tab" data-size="insta" role="tab" aria-selected="false"><b>인스타형</b><span>1080×1080</span></button>
+        <button class="tab" data-size="blog" role="tab" aria-selected="false"><b>블로그형</b><span>1200×420</span></button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <label class="lbl" for="brand">브랜드명 <span class="opt">선택</span></label>
+      <input id="brand" type="text" value="보담" maxlength="14" placeholder="보담">
+    </div>
+
+    <div class="sec">
+      <label class="lbl" for="simui">심의필 번호</label>
+      <input id="simui" type="text" maxlength="46" placeholder="한국보험금융 심의필 제 2026-12-0000호">
+      <p class="hint">예) 한국보험금융 심의필 제 <b>2026-12-0000</b>호</p>
+    </div>
+
+    <div class="sec">
+      <span class="lbl">게시기간</span>
+      <div class="row2">
+        <input id="start" type="text" inputmode="numeric" maxlength="10" placeholder="2026.12.03" aria-label="게시 시작일">
+        <span class="tilde">~</span>
+        <input id="end" type="text" inputmode="numeric" maxlength="10" placeholder="2027.12.02" aria-label="게시 종료일">
+      </div>
+      <p class="hint">시작일을 넣으면 종료일이 <b>1년 − 1일</b>로 자동 계산됩니다. 종료일은 직접 고칠 수 있어요.</p>
+    </div>
+
+    <div class="actions">
+      <button id="save" class="btn primary">📥 PNG 이미지 저장</button>
+      <button id="reset" class="btn ghost">기본값으로 되돌리기</button>
+    </div>
+    <p class="foot">입력한 값은 이 브라우저에만 저장되고, 이미지는 서버로 보내지 않고 기기에서 바로 만들어집니다.</p>
+  </section>
+
+
+
+  <!-- 미리보기 -->
+  <section class="stage" aria-label="카드 미리보기">
+    <div class="stagebar">
+      <span class="dims"><b id="dimLabel">1080 × 1350</b><span id="sizeLabel">스레드형</span></span>
+      <span class="sp"></span>
+      <button id="save2" class="btn primary sm">📥 PNG 저장</button>
+    </div>
+    <div class="canvas-wrap" id="wrap">
+      <canvas id="card" width="1080" height="1350" role="img" aria-label="심의필 필수 안내사항 카드 미리보기"></canvas>
+    </div>
+    <p class="zoomhint">카드를 누르면 원본 크기로 볼 수 있어요</p>
+  </section>
+
+  <section class="tips" aria-label="사이즈 안내">
+    <b>어디에 붙일까요</b>
+    <ul>
+      <li><b>스레드형</b><span>스레드 피드에 꽉 차는 세로 카드 · 4:5</span></li>
+      <li><b>인스타형</b><span>인스타 게시물·카드뉴스 마지막 장 · 1:1</span></li>
+      <li><b>블로그형</b><span>블로그 글 맨 아래 얇게 붙이는 가로 배너</span></li>
+    </ul>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-close" id="lbClose" aria-label="닫기">✕</button>
+  <img id="lbImg" alt="심의필 안내 카드 원본 크기">
+  <div class="lb-hint">두 손가락으로 확대해 확인하세요 · 바깥을 눌러 닫기</div>
+</div>
+
+<script>
+/* =========================================================
+   심의필 필수 안내사항 카드 생성기
+   - 미리보기 캔버스와 저장 PNG 는 같은 캔버스를 씁니다(100% 동일).
+   - 외부 라이브러리 없이 Canvas 2D 로만 그립니다.
+   ========================================================= */
+(function(){
+  "use strict";
+
+  /* ---------- 고정 정보 ---------- */
+  var FIX = {
+    company: "한국보험금융(주)",
+    agent: "윤혜원",
+    dealerNo: "2004048143",
+    agentNo: "20251120001266"
+  };
+  var ITEMS = [
+    "상기 내용은 모집 종사자의 개인의견이며 계약체결에 따른 이익 또는 손실은 보험 계약자 및 피보험자에게 귀속됩니다.",
+    "보험회사 상품별, 성별, 연령, 직업 등에 따라 가입 가능한 담보와 가입금액, 보험료 등은 달라질 수 있습니다.",
+    "보험사 및 상품별로 상이할 수 있으므로 관련한 세부사항은 반드시 해당 약관을 참조하시기 바랍니다.",
+    "보험계약자가 기존 보험계약을 해지하고 새로운 보험계약을 체결하는 과정에서 질병이력, 연령증가 등으로 가입이 거절되거나 보험료가 인상될 수 있습니다.",
+    "가입 상품에 따라 새로운 면책기간 적용 및 보장제한 등 기타 불이익이 발생할 수 있습니다."
+  ];
+  var NOTE = "본 광고는 광고심의기준을 준수하였으며, 유효기간은 심의일로부터 1년입니다";
+
+  /* ---------- 색/폰트 ---------- */
+  var C = {
+    navy:"#1B2A4A", navy2:"#24365C", navy3:"#33486F",
+    beige:"#F7F2EA", beige2:"#EADFCB", cream:"#FBF7F0",
+    ink:"#23304A", ink2:"#37455C", muted:"#6E6555",
+    line:"#DED3BE", gold:"#B99A5B"
+  };
+  var SANS  = '"Pretendard","Pretendard Variable","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+  var SERIF = '"Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR","Batang",serif';
+
+  var PRESETS = {
+    thread:{ key:"thread", label:"스레드형", short:"스레드", w:1080, h:1350, ratio:"4 : 5",
+      m:{ pad:56, cardPad:60, headFont:28, brandFont:46, agentPad:22, nameFont:34, subFont:21,
+          numD:46, numFont:21, itemFont:29, itemLH:44, itemGap:30,
+          noteFont:25, noteLH:36, noteIcon:38, barH:174, sealD:96, sealFont:21, cfFont:34, cfSubFont:24 } },
+    insta:{ key:"insta", label:"인스타형", short:"인스타", w:1080, h:1080, ratio:"1 : 1",
+      m:{ pad:44, cardPad:48, headFont:26, brandFont:40, agentPad:18, nameFont:31, subFont:19,
+          numD:42, numFont:19, itemFont:26, itemLH:39, itemGap:24,
+          noteFont:22, noteLH:32, noteIcon:34, barH:156, sealD:86, sealFont:19, cfFont:31, cfSubFont:22 } }
+  };
+
+  /* ---------- 상태 ---------- */
+  var STORE_KEY = "bodam.simui.v1";
+  var state = { size:"thread", brand:"보담", simui:"한국보험금융 심의필 제 2026-12-0000호", start:"", end:"" };
+
+  /* ---------- 날짜 유틸 ---------- */
+  function pad2(n){ return (n<10?"0":"")+n; }
+  function fmtDate(d){ return d.getFullYear()+"."+pad2(d.getMonth()+1)+"."+pad2(d.getDate()); }
+  function todayStr(){ return fmtDate(new Date()); }
+  function parseDate(v){
+    if(!v) return null;
+    var m = v.replace(/\s/g,"").match(/^(\d{4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})$/);
+    if(!m){ return null; }
+    var y=+m[1], mo=+m[2], d=+m[3];
+    if(mo<1||mo>12||d<1||d>31) return null;
+    var dt = new Date(y, mo-1, d);
+    if(dt.getFullYear()!==y || dt.getMonth()!==mo-1 || dt.getDate()!==d) return null;
+    return dt;
+  }
+  /* 시작일 + 1년 - 1일 */
+  function endFromStart(d){
+    var y = d.getFullYear()+1, mo = d.getMonth(), day = d.getDate();
+    var e = new Date(y, mo, day);
+    if(e.getMonth() !== mo){ e = new Date(y, mo+1, 0); } // 2/29 보정
+    e.setDate(e.getDate()-1);
+    return e;
+  }
+  function maskDate(raw){
+    var sep = raw.indexOf("-") >= 0 ? "-" : ".";
+    var d = raw.replace(/\D/g,"").slice(0,8);
+    var out = d.slice(0,4);
+    if(d.length>4) out += sep + d.slice(4,6);
+    if(d.length>6) out += sep + d.slice(6,8);
+    return out;
+  }
+
+  /* ---------- 캔버스 그리기 도우미 ---------- */
+  function rr(ctx,x,y,w,h,r){
+    r = Math.max(0, Math.min(r, w/2, h/2));
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);
+    ctx.lineTo(x+w-r,y); ctx.arcTo(x+w,y,x+w,y+r,r);
+    ctx.lineTo(x+w,y+h-r); ctx.arcTo(x+w,y+h,x+w-r,y+h,r);
+    ctx.lineTo(x+r,y+h); ctx.arcTo(x,y+h,x,y+h-r,r);
+    ctx.lineTo(x,y+r); ctx.arcTo(x,y,x+r,y,r);
+    ctx.closePath();
+  }
+  var NO_START = ",.)]}>·」』】,~～";
+  var NO_END   = "([{<「『【";
+  function wrapText(ctx,text,maxW){
+    var out = [], line = "";
+    var chars = Array.from(text);
+    for(var i=0;i<chars.length;i++){
+      var ch = chars[i];
+      if(!line){ line = ch; continue; }
+      if(ctx.measureText(line+ch).width <= maxW){ line += ch; continue; }
+      var carry = ch;
+      var guard = 0;
+      while(line.length>1 && NO_START.indexOf(carry.charAt(0))>=0 && guard++<6){
+        carry = line.slice(-1)+carry; line = line.slice(0,-1);
+      }
+      guard = 0;
+      while(line.length>1 && NO_END.indexOf(line.slice(-1))>=0 && guard++<6){
+        carry = line.slice(-1)+carry; line = line.slice(0,-1);
+      }
+      /* 쉽표·가운데점 뒤에서 끊는 편이 읽기 좋습니다 */
+      var sp = line.lastIndexOf(" ");
+      if(sp>0 && (line.length-sp)<=10){
+        carry = line.slice(sp+1)+carry; line = line.slice(0,sp);
+      }
+      out.push(line); line = carry;
+    }
+    if(line) out.push(line);
+    return out;
+  }
+  function wrapNote(ctx,text,maxW){
+    if(ctx.measureText(text).width <= maxW) return [text];
+    var idx = text.indexOf(", ");
+    if(idx > 0){
+      var a = text.slice(0, idx+1), b = text.slice(idx+2);
+      return wrapText(ctx,a,maxW).concat(wrapText(ctx,b,maxW));
+    }
+    return wrapText(ctx,text,maxW);
+  }
+  function setFont(ctx,size,weight,family){ ctx.font = weight+" "+Math.round(size)+"px "+family; }
+  function fitFont(ctx,text,maxW,size,weight,family,minSize){
+    var s = size;
+    setFont(ctx,s,weight,family);
+    while(s>minSize && ctx.measureText(text).width>maxW){ s -= 1; setFont(ctx,s,weight,family); }
+    return s;
+  }
+
+  /* ---------- 카드(스레드·인스타) 레이아웃 ---------- */
+  function bodyLayout(ctx,m,x,width,top,s){
+    var nf  = Math.round(m.numD*s);
+    var nfs = Math.max(10, Math.round(m.numFont*s));
+    var ifs = Math.max(12, Math.round(m.itemFont*s));
+    var ilh = Math.max(14, Math.round(m.itemLH*s));
+    var igap= Math.max(8, Math.round(m.itemGap*s));
+    var tf  = Math.max(10, Math.round(m.noteFont*s));
+    var tlh = Math.max(13, Math.round(m.noteLH*s));
+    var gapN= Math.round(22*s);
+    var textX = x + nf + gapN;
+    var textW = width - nf - gapN;
+
+    var y = top, items = [], maxLineW = 0;
+    setFont(ctx,ifs,"400",SANS);
+    for(var i=0;i<ITEMS.length;i++){
+      var lines = wrapText(ctx,ITEMS[i],textW);
+      var lineH = Math.max(nfs, ilh);
+      var h = Math.max(nf, nf/2 + (lines.length-1)*lineH + Math.max(nf/2,lineH/2));
+      items.push({ lines:lines, top:y, h:h, fs:ifs, lh:lineH, numD:nf, numFs:nfs, cy:y+nf/2 });
+      y += h + igap;
+      for(var k=0;k<lines.length;k++) maxLineW = Math.max(maxLineW, ctx.measureText(lines[k]).width);
+    }
+    y -= igap;
+
+    var divY = y + Math.round(16*s);
+    var hei = Math.round(14*s);
+    var boxPad = Math.round(24*s);
+    var iconD = Math.round(m.noteIcon*s);
+    var noteTextX = x + boxPad + iconD + Math.round(16*s);
+    var noteW = width - boxPad*2 - iconD - Math.round(16*s);
+    setFont(ctx,tf,"500",SANS);
+    var noteLines = wrapNote(ctx,NOTE,noteW);
+    var noteFirst = divY + Math.max(12, Math.round(20*s)) + boxPad + tlh/2;
+    var noteH = boxPad*2 + Math.max(iconD, (noteLines.length-1)*tlh + tlh);
+    var noteTop = noteFirst - tlh/2 - boxPad;
+
+    return { items:items, textX:textX, textW:textW, divY:divY, noteTop:noteTop, noteH:noteH,
+             noteLines:noteLines, noteFs:tf, noteLH:tlh, notePad:boxPad, noteIcon:iconD,
+             noteTextX:noteTextX, noteFirst:noteFirst, bottom:noteTop+noteH, maxLineW:maxLineW, s:s };
+  }
+
+  function drawCard(ctx,p){
+    var m = p.m, W = p.w, H = p.h;
+    var cardX = m.pad, cardY = m.pad, cardW = W-2*m.pad, cardH = H-2*m.pad;
+    var cardR = Math.round(Math.min(44, W*0.04));
+    var x = cardX + m.cardPad, contentW = cardW - 2*m.cardPad;
+    var barTop = cardY + cardH - m.barH;
+    var headTop = Math.round(cardY + m.cardPad*0.86);
+
+    /* 배경 */
+    var bg = ctx.createLinearGradient(0,0,W*0.55,H);
+    bg.addColorStop(0,"#F9F4EB"); bg.addColorStop(.52,"#F3EADC"); bg.addColorStop(1,"#E8DCC7");
+    ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+
+    var rg = ctx.createRadialGradient(W*0.86,H*0.04,0, W*0.86,H*0.04, W*0.85);
+    rg.addColorStop(0,"rgba(255,255,255,.9)"); rg.addColorStop(1,"rgba(255,255,255,0)");
+    ctx.fillStyle = rg; ctx.fillRect(0,0,W,H);
+
+    ctx.save();
+    ctx.strokeStyle = "rgba(185,154,91,.30)"; ctx.lineWidth = 2;
+    for(var i=0;i<3;i++){ ctx.beginPath(); ctx.arc(W*0.02, H*0.12, 96+i*30, -Math.PI*0.42, Math.PI*0.30); ctx.stroke(); }
+    ctx.restore();
+
+    /* 카드 몸체 */
+    ctx.save();
+    ctx.shadowColor = "rgba(27,42,74,.20)"; ctx.shadowBlur = 48; ctx.shadowOffsetY = 20;
+    rr(ctx,cardX,cardY,cardW,cardH,cardR); ctx.fillStyle = C.cream; ctx.fill();
+    ctx.restore();
+
+    /* 머리글: 필수 안내사항 배지 + 브랜드 */
+    var pillFont = m.headFont - 3;
+    var pillText = "필수 안내사항";
+    setFont(ctx,pillFont,"700",SANS);
+    var pillW = Math.ceil(ctx.measureText(pillText).width) + 50;
+    var pillH = Math.round(pillFont) + 26;
+    rr(ctx,x,headTop,pillW,pillH,pillH/2); ctx.fillStyle = C.navy; ctx.fill();
+    ctx.fillStyle = C.beige; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(pillText, x+pillW/2, headTop+pillH/2+1);
+
+    var headH = Math.max(pillH, m.brandFont*1.15);
+    var brandMid = headTop + headH/2;
+    ctx.textAlign = "right";
+    var brand = (state.brand||"").trim() || "보담";
+    setFont(ctx,m.brandFont,"700",SERIF);
+    var brandW = ctx.measureText(brand).width;
+    if(brandW > contentW*0.55){ fitFont(ctx,brand,contentW*0.55,m.brandFont,"700",SERIF,16); brandW = ctx.measureText(brand).width; }
+    ctx.fillStyle = C.navy;
+    ctx.fillText(brand, x+contentW, brandMid+2);
+    ctx.beginPath(); ctx.arc(x+contentW-brandW-20, brandMid-2, Math.max(3, Math.round(m.brandFont*0.10)), 0, Math.PI*2);
+    ctx.fillStyle = C.gold; ctx.fill();
+
+    ctx.strokeStyle = "rgba(27,42,74,.13)"; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(x, headTop+headH+Math.round(16)); ctx.lineTo(x+contentW, headTop+headH+Math.round(16)); ctx.stroke();
+
+    /* 설계사 정보 */
+    var aTop = Math.round(headTop + headH + m.headFont*1.42);
+    var aH = Math.round(m.agentPad*2 + m.nameFont*1.18 + 8 + m.subFont*1.30);
+    rr(ctx,x,aTop,contentW,aH,Math.round(aH*0.20)); ctx.fillStyle = "#F2EADA"; ctx.fill();
+    ctx.save(); rr(ctx,x,aTop,contentW,aH,Math.round(aH*0.20)); ctx.clip();
+    ctx.fillStyle = C.gold; ctx.fillRect(x,aTop,5,aH); ctx.restore();
+
+    var av = Math.round(m.nameFont*1.6);
+    var avx = x + m.agentPad + av/2, avy = aTop + aH/2;
+    ctx.beginPath(); ctx.arc(avx,avy,av/2,0,Math.PI*2); ctx.fillStyle = C.navy; ctx.fill();
+    ctx.fillStyle = C.beige; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    setFont(ctx,av*0.44,"700",SERIF);
+    ctx.fillText(FIX.agent.charAt(0), avx, avy+1);
+
+    var tx = avx + av/2 + Math.round(m.agentPad*0.95);
+    var tw = x + contentW - m.agentPad - tx;
+    ctx.textAlign = "left";
+    var nameStr = FIX.company + " " + FIX.agent;
+    fitFont(ctx,nameStr,tw,m.nameFont,"700",SANS,14);
+    ctx.fillStyle = C.navy;
+    ctx.fillText(nameStr, tx, aTop + aH*0.375);
+    var subStr = "대리점 등록번호 " + FIX.dealerNo + " · 설계사 고유번호 " + FIX.agentNo;
+    fitFont(ctx,subStr,tw,m.subFont,"500",SANS,11);
+    ctx.fillStyle = C.muted;
+    ctx.fillText(subStr, tx, aTop + aH*0.705);
+
+    /* 본문: 5개 항목 + 안내 문구 (자동 맞춤) */
+    var bodyTop = aTop + aH + Math.round(m.itemGap*1.25);
+    var bodyLimit = barTop - Math.round(20);
+    var L = null, s = 1, chosen = null;
+    for(; s >= 0.55; s -= 0.01){
+      L = bodyLayout(ctx,m,x,contentW,bodyTop,Math.round(s*100)/100);
+      if(L.bottom <= bodyLimit){ chosen = L; break; }
+    }
+    if(!chosen) chosen = L;
+    L = chosen;
+    var slack = bodyLimit - L.bottom;
+    var shift = slack > 0 ? Math.min(slack*0.5, Math.round(40*L.s)) : 0;
+    if(shift > 0){ L = bodyLayout(ctx,m,x,contentW,bodyTop+shift,L.s); }
+
+    var i2;
+    for(i2=0;i2<L.items.length;i2++){
+      var it = L.items[i2];
+      ctx.beginPath(); ctx.arc(x+it.numD/2, it.cy, it.numD/2, 0, Math.PI*2);
+      ctx.fillStyle = C.navy; ctx.fill();
+      ctx.fillStyle = C.beige; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      setFont(ctx,it.numFs,"700",SANS);
+      ctx.fillText(String(i2+1), x+it.numD/2, it.cy+1);
+      ctx.textAlign = "left"; ctx.fillStyle = C.ink;
+      setFont(ctx,it.fs,"400",SANS);
+      for(var j=0;j<it.lines.length;j++){
+        ctx.fillText(it.lines[j], L.textX, it.cy + j*it.lh);
+      }
+    }
+
+    ctx.strokeStyle = "rgba(27,42,74,.14)"; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(x, L.divY); ctx.lineTo(x+contentW, L.divY); ctx.stroke();
+
+    rr(ctx,x,L.noteTop,contentW,L.noteH,Math.round(L.notePad*0.75));
+    ctx.fillStyle = "#F1E7D5"; ctx.fill();
+
+    var icx = x + L.notePad + L.noteIcon/2, icy = L.noteFirst;
+    ctx.beginPath(); ctx.arc(icx,icy,L.noteIcon/2,0,Math.PI*2); ctx.fillStyle = C.navy; ctx.fill();
+    ctx.strokeStyle = C.beige; ctx.lineWidth = Math.max(2.4, L.noteIcon*0.085);
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(icx-L.noteIcon*0.22, icy+L.noteIcon*0.02);
+    ctx.lineTo(icx-L.noteIcon*0.06, icy+L.noteIcon*0.18);
+    ctx.lineTo(icx+L.noteIcon*0.23, icy-L.noteIcon*0.17);
+    ctx.stroke();
+    ctx.textAlign = "left"; ctx.fillStyle = C.navy2;
+    setFont(ctx,L.noteFs,"500",SANS);
+    for(var n=0;n<L.noteLines.length;n++){
+      ctx.fillText(L.noteLines[n], L.noteTextX, L.noteFirst + n*L.noteLH);
+    }
+
+    /* 하단 심의필 바 */
+    ctx.save();
+    rr(ctx,cardX,cardY,cardW,cardH,cardR); ctx.clip();
+    var g2 = ctx.createLinearGradient(cardX,barTop,cardX+cardW,barTop);
+    g2.addColorStop(0,"#16233D"); g2.addColorStop(.55,"#1B2A4A"); g2.addColorStop(1,"#233659");
+    ctx.fillStyle = g2; ctx.fillRect(cardX,barTop,cardW,m.barH+3);
+    ctx.fillStyle = "rgba(234,223,203,.55)"; ctx.fillRect(cardX,barTop,cardW,2);
+    ctx.restore();
+
+    var sealR = m.sealD/2, scx = cardX + m.cardPad + sealR, scy = barTop + m.barH/2;
+    ctx.beginPath(); ctx.arc(scx,scy,sealR,0,Math.PI*2);
+    ctx.strokeStyle = "rgba(234,223,203,.85)"; ctx.lineWidth = 2.6; ctx.stroke();
+    ctx.beginPath(); ctx.arc(scx,scy,sealR-7,0,Math.PI*2);
+    ctx.strokeStyle = "rgba(234,223,203,.32)"; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.fillStyle = C.beige; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    setFont(ctx,m.sealFont,"700",SANS);
+    ctx.fillText("심의필", scx, scy+1);
+
+    var bx = scx + sealR + Math.round(m.cardPad*0.55);
+    var bw = cardX + cardW - m.cardPad - bx;
+    var simui = (state.simui||"").trim() || "한국보험금융 심의필 제 2026-12-0000호";
+    fitFont(ctx,simui,bw,m.cfFont,"700",SANS,13);
+    ctx.textAlign = "left"; ctx.fillStyle = "#F7F2EA";
+    ctx.fillText(simui, bx, barTop + m.barH*0.415);
+    var term = "(" + (state.start||"____.__.__") + " ~ " + (state.end||"____.__.__") + ")";
+    fitFont(ctx,term,bw,m.cfSubFont,"500",SANS,11);
+    ctx.fillStyle = "#D9C9AA";
+    ctx.fillText(term, bx, barTop + m.barH*0.705);
+
+    /* 테두리 */
+    rr(ctx,cardX+0.75,cardY+0.75,cardW-1.5,cardH-1.5,cardR);
+    ctx.strokeStyle = "rgba(27,42,74,.10)"; ctx.lineWidth = 1.5; ctx.stroke();
+
+    return { preset:p.key, size:p.w+"×"+p.h, scale:L.s, bottom:Math.round(L.bottom),
+             limit:Math.round(bodyLimit), overflow:L.bottom > bodyLimit+0.5,
+             maxLineW:Math.round(L.maxLineW), textW:Math.round(L.textW),
+             items:L.items.length, noteLines:L.noteLines.length };
+  }
+
+  /* ---------- 블로그형(가로 2단) ---------- */
+  function drawBlog(ctx,p){
+    var W = p.w, H = p.h;
+    var barH = 86, pad = 30;
+    var headTop = 26, headH = 50;
+    var bodyTop = 96, bodyBottom = Hbar();
+    function Hbar(){ return H - barH; }
+
+    /* 배경 */
+    var bg = ctx.createLinearGradient(0,0,W,H);
+    bg.addColorStop(0,"#FBF7F0"); bg.addColorStop(.55,"#F6EFE3"); bg.addColorStop(1,"#EFE4D1");
+    ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+    var rg = ctx.createLinearGradient(0,0,0,H);
+    rg.addColorStop(0,"rgba(255,255,255,.55)"); rg.addColorStop(1,"rgba(255,255,255,0)");
+    ctx.fillStyle = rg; ctx.fillRect(0,0,W,H);
+
+    /* 머리글 */
+    var pillText = "필수 안내사항";
+    setFont(ctx,17,"700",SANS);
+    var pillW = Math.ceil(ctx.measureText(pillText).width) + 30;
+    var pillH = 34;
+    rr(ctx,pad,headTop,pillW,pillH,pillH/2); ctx.fillStyle = C.navy; ctx.fill();
+    ctx.fillStyle = C.beige; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(pillText, pad+pillW/2, headTop+pillH/2+1);
+
+    var brand = (state.brand||"").trim() || "보담";
+    ctx.textAlign = "right";
+    setFont(ctx,32,"700",SERIF);
+    var brandW = ctx.measureText(brand).width;
+    if(brandW > 260){ fitFont(ctx,brand,260,32,"700",SERIF,14); brandW = ctx.measureText(brand).width; }
+    ctx.fillStyle = C.navy;
+    ctx.fillText(brand, W-pad, headTop+pillH/2+3);
+    ctx.beginPath(); ctx.arc(W-pad-brandW-16, headTop+pillH/2-1, 3.4, 0, Math.PI*2); ctx.fillStyle = C.gold; ctx.fill();
+
+    ctx.strokeStyle = "rgba(27,42,74,.14)"; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(pad, headTop+headH+2); ctx.lineTo(W-pad, headTop+headH+2); ctx.stroke();
+
+    /* 왼쪽: 설계사 정보 카드 */
+    var lx = pad, lw = 332;
+    var ly = bodyTop, lh = bodyBottom - bodyTop - 10;
+    rr(ctx,lx,ly,lw,lh,16); ctx.fillStyle = "#F3EBDC"; ctx.fill();
+    ctx.save(); rr(ctx,lx,ly,lw,lh,16); ctx.clip();
+    ctx.fillStyle = C.gold; ctx.fillRect(lx,ly,4,lh); ctx.restore();
+
+    var cCenter = Math.round(ly + lh*0.46);
+    var av = 54, avx = lx + 22 + av/2, avy = cCenter - 8;
+    ctx.beginPath(); ctx.arc(avx,avy,av/2,0,Math.PI*2); ctx.fillStyle = C.navy; ctx.fill();
+    ctx.fillStyle = C.beige; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    setFont(ctx,23,"700",SERIF); ctx.fillText(FIX.agent.charAt(0), avx, avy+1);
+
+    ctx.textAlign = "left";
+    var ttx = avx + av/2 + 15, ttw = lx + lw - 20 - ttx;
+    ctx.fillStyle = "#8D8471"; setFont(ctx,10.5,"700",SANS);
+    ctx.fillText("소속 · 설계사", ttx, cCenter - 46);
+    var co = FIX.company;
+    fitFont(ctx,co,ttw,14.5,"600",SANS,11);
+    ctx.fillStyle = "#7D7361"; ctx.fillText(co, ttx, cCenter - 23);
+    fitFont(ctx,FIX.agent,ttw,27,"700",SERIF,14);
+    ctx.fillStyle = C.navy; ctx.fillText(FIX.agent, ttx, cCenter + 8);
+
+    ctx.strokeStyle = "rgba(27,42,74,.12)"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(lx+22, cCenter + 32); ctx.lineTo(lx+lw-22, cCenter + 32); ctx.stroke();
+
+    setFont(ctx,12.2,"500",SANS); ctx.fillStyle = C.muted;
+    ctx.fillText("대리점 등록번호 " + FIX.dealerNo, lx+22, cCenter + 51);
+    ctx.fillText("설계사 고유번호 " + FIX.agentNo, lx+22, cCenter + 70);
+
+    /* 오른쪽: 5개 항목 2단 */
+    var rx = lx + lw + 34, rw = W - pad - rx;
+    var cols = 2, gap = 30, colW = Math.floor((rw - gap)/cols);
+    var numD = 23, numFs = 11.5, ifs = 15.4, ilh = 22, igap = 12;
+    var perCol = [ [0,1,2], [3,4] ];
+    var maxLineW = 0, maxColBottom = 0, countOverflow = false;
+
+    for(var c=0;c<cols;c++){
+      var cxp = rx + c*(colW+gap);
+      var textX = cxp + numD + 10;
+      var textW = colW - numD - 10;
+      var y = bodyTop + 2;
+      setFont(ctx,ifs,"400",SANS);
+      var idxs = perCol[c];
+      for(var q=0;q<idxs.length;q++){
+        var idx = idxs[q];
+        var lines = wrapText(ctx,ITEMS[idx],textW);
+        var cy = y + numD/2;
+        ctx.beginPath(); ctx.arc(cxp+numD/2, cy, numD/2, 0, Math.PI*2); ctx.fillStyle = C.navy; ctx.fill();
+        ctx.fillStyle = C.beige; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        setFont(ctx,numFs,"700",SANS); ctx.fillText(String(idx+1), cxp+numD/2, cy+1);
+        ctx.textAlign = "left"; ctx.fillStyle = C.ink; setFont(ctx,ifs,"400",SANS);
+        for(var j=0;j<lines.length;j++){
+          ctx.fillText(lines[j], textX, cy + j*ilh);
+          maxLineW = Math.max(maxLineW, ctx.measureText(lines[j]).width + numD + 10);
+        }
+        var h = numD/2 + (lines.length-1)*ilh + Math.max(numD/2, ilh/2);
+        y += h + igap;
+      }
+      maxColBottom = Math.max(maxColBottom, y - igap);
+    }
+
+
+    /* 하단 심의필 바 */
+    var barTop = Hbar();
+    ctx.fillStyle = C.navy; ctx.fillRect(0,barTop,W,barH);
+    ctx.fillStyle = "rgba(234,223,203,.55)"; ctx.fillRect(0,barTop,W,2);
+
+    var sealD = 58, scx = pad + sealD/2, scy = barTop + barH/2;
+    ctx.beginPath(); ctx.arc(scx,scy,sealD/2,0,Math.PI*2);
+    ctx.strokeStyle = "rgba(234,223,203,.85)"; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.beginPath(); ctx.arc(scx,scy,sealD/2-5,0,Math.PI*2);
+    ctx.strokeStyle = "rgba(234,223,203,.3)"; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = C.beige; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    setFont(ctx,13.5,"700",SANS); ctx.fillText("심의필", scx, scy+1);
+
+    var noteW = 470;
+    var bx = scx + sealD/2 + 18;
+    var bw = W - pad - noteW - 24 - bx;
+    var simui = (state.simui||"").trim() || "한국보험금융 심의필 제 2026-12-0000호";
+    fitFont(ctx,simui,bw,21,"700",SANS,11);
+    ctx.textAlign = "left"; ctx.fillStyle = "#F7F2EA";
+    ctx.fillText(simui, bx, barTop + 34);
+    var term = "(" + (state.start||"____.__.__") + " ~ " + (state.end||"____.__.__") + ")";
+    fitFont(ctx,term,bw,13.5,"500",SANS,10);
+    ctx.fillStyle = "#D9C9AA"; ctx.fillText(term, bx, barTop + 60);
+
+    /* 바로 오른쪽: 광고심의 준수 문구 */
+    var nx = W - pad - noteW, nIcon = 22;
+    var ntLines; setFont(ctx,13.4,"500",SANS);
+    ntLines = wrapNote(ctx,NOTE,noteW - nIcon - 10);
+    var nStart = barTop + barH/2 - ((ntLines.length-1)*18)/2;
+    var ncx = nx + nIcon/2, ncy = nStart;
+    ctx.beginPath(); ctx.arc(ncx,ncy,nIcon/2,0,Math.PI*2); ctx.fillStyle = "rgba(234,223,203,.14)"; ctx.fill();
+    ctx.strokeStyle = "rgba(234,223,203,.8)"; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.strokeStyle = C.beige; ctx.lineWidth = 2; ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(ncx-4.5,ncy+0.5); ctx.lineTo(ncx-1, ncy+4); ctx.lineTo(ncx+5, ncy-3.4); ctx.stroke();
+    ctx.textAlign = "left"; ctx.fillStyle = "#EDE3D0";
+    setFont(ctx,13.4,"500",SANS);
+    for(var m2=0;m2<ntLines.length;m2++){ ctx.fillText(ntLines[m2], nx+nIcon+10, nStart + m2*18); }
+
+    /* 테두리 */
+    ctx.strokeStyle = "rgba(27,42,74,.12)"; ctx.lineWidth = 1;
+    ctx.strokeRect(0.5,0.5,W-1,H-1);
+
+    return { preset:p.key, size:p.w+"×"+p.h, scale:1, bottom:Math.round(maxColBottom),
+             limit:Math.round(bodyBottom), overflow:(maxLineW > rw+1) || countOverflow,
+             maxLineW:Math.round(maxLineW), textW:rw, items:5, noteLines:ntLines.length };
+  }
+
+  /* ---------- 렌더 ---------- */
+  var canvas = document.getElementById("card");
+  var ctx = canvas.getContext("2d");
+  var diag = {};
+
+  function render(){
+    var p = state.size === "blog" ? { key:"blog", w:1200, h:420 } : PRESETS[state.size];
+    if(canvas.width !== p.w || canvas.height !== p.h){ canvas.width = p.w; canvas.height = p.h; }
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.clearRect(0,0,p.w,p.h);
+    diag = (p.key === "blog") ? drawBlog(ctx,p) : drawCard(ctx,p);
+    window.__simuiDiag = diag;
+    var label = p.key === "blog" ? "블로그형" : PRESETS[p.key].label;
+    document.getElementById("dimLabel").textContent = p.w + " × " + p.h;
+    document.getElementById("sizeLabel").textContent = label;
+    document.getElementById("ratioTag").textContent = p.key === "blog" ? "가로 배너" : PRESETS[p.key].ratio;
+    canvas.setAttribute("aria-label", "심의필 필수 안내사항 카드 미리보기 " + p.w + "×" + p.h);
+    canvas.style.maxWidth = "min(100%, " + (p.key === "thread" ? 480 : (p.key === "insta" ? 540 : 1000)) + "px)";
+    canvas.dataset.size = p.key;
+  }
+
+  /* ---------- 저장/불러오기 ---------- */
+  function save(){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+  function load(){
+    var d = { size:"thread", brand:"보담", simui:"한국보험금융 심의필 제 2026-12-0000호", start:todayStr(), end:"" };
+    var startDate = parseDate(d.start);
+    d.end = startDate ? fmtDate(endFromStart(startDate)) : "";
+    var raw = null;
+    try{ raw = localStorage.getItem(STORE_KEY); }catch(e){}
+    if(raw){
+      try{
+        var o = JSON.parse(raw);
+        ["size","brand","simui","start","end"].forEach(function(k){
+          if(typeof o[k] === "string" && o[k].length) d[k] = o[k];
+        });
+        if(!PRESETS[d.size] && d.size !== "blog") d.size = "thread";
+      }catch(e){}
+    }
+    return d;
+  }
+
+  /* ---------- UI 연결 ---------- */
+  var el = {
+    brand: document.getElementById("brand"),
+    simui: document.getElementById("simui"),
+    start: document.getElementById("start"),
+    end: document.getElementById("end"),
+    toast: document.getElementById("toast")
+  };
+
+  function syncUI(){
+    el.brand.value = state.brand;
+    el.simui.value = state.simui;
+    el.start.value = state.start;
+    el.end.value = state.end;
+    var tabs = document.querySelectorAll(".tab");
+    for(var i=0;i<tabs.length;i++){
+      var on = tabs[i].getAttribute("data-size") === state.size;
+      tabs[i].classList.toggle("is-on", on);
+      tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+    }
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    el.toast.textContent = msg;
+    el.toast.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.toast.classList.remove("on"); }, 2200);
+  }
+
+  document.querySelectorAll(".tab").forEach(function(tab){
+    tab.addEventListener("click", function(){
+      state.size = tab.getAttribute("data-size");
+      save(); syncUI(); render();
+    });
+  });
+
+  el.brand.addEventListener("input", function(){
+    state.brand = el.brand.value.slice(0,14);
+    save(); render();
+  });
+
+  el.simui.addEventListener("input", function(){
+    state.simui = el.simui.value;
+    save(); render();
+  });
+
+  el.start.addEventListener("input", function(){
+    var v = maskDate(el.start.value);
+    el.start.value = v;
+    state.start = v;
+    var d = parseDate(v);
+    if(d){
+      state.end = fmtDate(endFromStart(d));
+      el.end.value = state.end;
+    }
+    save(); render();
+  });
+  el.start.addEventListener("blur", function(){
+    if(el.start.value && !parseDate(el.start.value)) toast("시작일을 2026.12.03 형식으로 넣어 주세요");
+  });
+
+  el.end.addEventListener("input", function(){
+    var v = maskDate(el.end.value);
+    el.end.value = v;
+    state.end = v;
+    save(); render();
+  });
+  el.end.addEventListener("blur", function(){
+    if(el.end.value && !parseDate(el.end.value)) toast("종료일을 2027.12.02 형식으로 넣어 주세요");
+  });
+
+  function filename(){
+    var p = state.size === "blog" ? {short:"블로그"} : PRESETS[state.size];
+    var s = (state.start||"").replace(/[^\d]/g,"");
+    var name = "심의필카드_"+p.short+(s?("_"+s):"")+".png";
+    return name.replace(/[\\/:*?"<>|]/g,"");
+  }
+
+  function savePng(){
+    if(!canvas.toBlob){ window.open(canvas.toDataURL("image/png")); return; }
+    canvas.toBlob(function(blob){
+      if(!blob){ toast("저장에 실패했어요. 다시 눌러 주세요"); return; }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = filename();
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+      toast("PNG 저장 완료 · " + canvas.width + " × " + canvas.height);
+    }, "image/png");
+  }
+  document.getElementById("save").addEventListener("click", savePng);
+  document.getElementById("save2").addEventListener("click", savePng);
+
+  document.getElementById("reset").addEventListener("click", function(){
+    try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+    state = load();
+    syncUI(); render();
+    toast("기본값으로 되돌렸어요");
+  });
+
+  /* 확대 보기 */
+  var lb = document.getElementById("lightbox"), lbImg = document.getElementById("lbImg");
+  canvas.addEventListener("click", function(){
+    try{
+      lbImg.src = canvas.toDataURL("image/png");
+      lb.classList.add("on"); lb.setAttribute("aria-hidden","false");
+    }catch(e){}
+  });
+  function closeLb(){ lb.classList.remove("on"); lb.setAttribute("aria-hidden","true"); lbImg.removeAttribute("src"); }
+  document.getElementById("lbClose").addEventListener("click", closeLb);
+  lb.addEventListener("click", function(e){ if(e.target === lb) closeLb(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeLb(); });
+
+  /* ---------- 시작 ---------- */
+  state = load();
+  syncUI();
+  window.__simui = {
+    render: render,
+    state: state,
+    presets: { thread:[1080,1350], insta:[1080,1080], blog:[1200,420] },
+    exportDataURL: function(){ return canvas.toDataURL("image/png"); },
+    diag: function(){ return diag; }
+  };
+
+  function boot(){
+    var jobs = [];
+    if(document.fonts && document.fonts.load){
+      ["400 30px Pretendard","500 30px Pretendard","700 30px Pretendard","700 40px \"Noto Serif KR\""].forEach(function(f){
+        try{ jobs.push(document.fonts.load(f)); }catch(e){}
+      });
+      jobs.push(document.fonts.ready);
+    }
+    Promise.all(jobs.map(function(p){ return p && p.catch ? p.catch(function(){}) : p; }))
+      .then(function(){ render(); setTimeout(render, 60); })
+      .catch(function(){ render(); });
+  }
+  render();
+  boot();
+  window.addEventListener("resize", function(){ /* 미리보기는 CSS 로만 줄어듭니다 */ });
+})();
+</script>
+</body>
+</html>
