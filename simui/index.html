@@ -302,11 +302,11 @@ input::placeholder{color:#B0A692}
 
   var PRESETS = {
     thread:{ key:"thread", label:"스레드형", short:"스레드", w:1080, h:1350, ratio:"4 : 5",
-      m:{ pad:56, cardPad:60, headFont:28, brandFont:46, agentPad:22, nameFont:34, subFont:21,
+      m:{ pad:56, cardPad:60, headFont:28, brandFont:46, agentPad:24, nameFont:38, subFont:22,
           numD:46, numFont:21, itemFont:29, itemLH:44, itemGap:30,
           noteFont:25, noteLH:36, noteIcon:38, barH:174, sealD:96, sealFont:21, cfFont:34, cfSubFont:24 } },
     insta:{ key:"insta", label:"인스타형", short:"인스타", w:1080, h:1080, ratio:"1 : 1",
-      m:{ pad:44, cardPad:48, headFont:26, brandFont:40, agentPad:18, nameFont:31, subFont:19,
+      m:{ pad:44, cardPad:48, headFont:26, brandFont:40, agentPad:20, nameFont:35, subFont:20,
           numD:42, numFont:19, itemFont:26, itemLH:39, itemGap:24,
           noteFont:22, noteLH:32, noteIcon:34, barH:156, sealD:86, sealFont:19, cfFont:31, cfSubFont:22 } }
   };
@@ -499,29 +499,24 @@ input::placeholder{color:#B0A692}
 
     /* 설계사 정보 */
     var aTop = Math.round(headTop + headH + m.headFont*1.42);
-    var aH = Math.round(m.agentPad*2 + m.nameFont*1.18 + 8 + m.subFont*1.30);
+    var aH = Math.round(m.agentPad*2 + m.nameFont*1.24 + 10 + m.subFont*1.34);
     rr(ctx,x,aTop,contentW,aH,Math.round(aH*0.20)); ctx.fillStyle = "#F2EADA"; ctx.fill();
     ctx.save(); rr(ctx,x,aTop,contentW,aH,Math.round(aH*0.20)); ctx.clip();
     ctx.fillStyle = C.gold; ctx.fillRect(x,aTop,5,aH); ctx.restore();
 
-    var av = Math.round(m.nameFont*1.6);
-    var avx = x + m.agentPad + av/2, avy = aTop + aH/2;
-    ctx.beginPath(); ctx.arc(avx,avy,av/2,0,Math.PI*2); ctx.fillStyle = C.navy; ctx.fill();
-    ctx.fillStyle = C.beige; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    setFont(ctx,av*0.44,"700",SERIF);
-    ctx.fillText(FIX.agent.charAt(0), avx, avy+1);
-
-    var tx = avx + av/2 + Math.round(m.agentPad*0.95);
+    /* 동그라미 마크 없이 텍스트만 왼쪽 정렬 */
+    var tx = x + m.agentPad + Math.round(10);
     var tw = x + contentW - m.agentPad - tx;
-    ctx.textAlign = "left";
+    var acy = aTop + aH/2;
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
     var nameStr = FIX.company + " " + FIX.agent;
     fitFont(ctx,nameStr,tw,m.nameFont,"700",SANS,14);
     ctx.fillStyle = C.navy;
-    ctx.fillText(nameStr, tx, aTop + aH*0.375);
+    ctx.fillText(nameStr, tx, acy - Math.round(aH*0.142));
     var subStr = "대리점 등록번호 " + FIX.dealerNo + " · 설계사 고유번호 " + FIX.agentNo;
     fitFont(ctx,subStr,tw,m.subFont,"500",SANS,11);
     ctx.fillStyle = C.muted;
-    ctx.fillText(subStr, tx, aTop + aH*0.705);
+    ctx.fillText(subStr, tx, acy + Math.round(aH*0.228));
 
     /* 본문: 5개 항목 + 안내 문구 (자동 맞춤) */
     var bodyTop = aTop + aH + Math.round(m.itemGap*1.25);
@@ -649,66 +644,91 @@ input::placeholder{color:#B0A692}
     ctx.strokeStyle = "rgba(27,42,74,.14)"; ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.moveTo(pad, headTop+headH+2); ctx.lineTo(W-pad, headTop+headH+2); ctx.stroke();
 
-    /* 왼쪽: 설계사 정보 카드 */
+    /* ---------- 오른쪽 5개 항목: 자리를 먼저 계산 ---------- */
     var lx = pad, lw = 332;
-    var ly = bodyTop, lh = bodyBottom - bodyTop - 10;
-    rr(ctx,lx,ly,lw,lh,16); ctx.fillStyle = "#F3EBDC"; ctx.fill();
-    ctx.save(); rr(ctx,lx,ly,lw,lh,16); ctx.clip();
-    ctx.fillStyle = C.gold; ctx.fillRect(lx,ly,4,lh); ctx.restore();
-
-    var cCenter = Math.round(ly + lh*0.46);
-    var av = 54, avx = lx + 22 + av/2, avy = cCenter - 8;
-    ctx.beginPath(); ctx.arc(avx,avy,av/2,0,Math.PI*2); ctx.fillStyle = C.navy; ctx.fill();
-    ctx.fillStyle = C.beige; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    setFont(ctx,23,"700",SERIF); ctx.fillText(FIX.agent.charAt(0), avx, avy+1);
-
-    ctx.textAlign = "left";
-    var ttx = avx + av/2 + 15, ttw = lx + lw - 20 - ttx;
-    ctx.fillStyle = "#8D8471"; setFont(ctx,10.5,"700",SANS);
-    ctx.fillText("소속 · 설계사", ttx, cCenter - 46);
-    var co = FIX.company;
-    fitFont(ctx,co,ttw,14.5,"600",SANS,11);
-    ctx.fillStyle = "#7D7361"; ctx.fillText(co, ttx, cCenter - 23);
-    fitFont(ctx,FIX.agent,ttw,27,"700",SERIF,14);
-    ctx.fillStyle = C.navy; ctx.fillText(FIX.agent, ttx, cCenter + 8);
-
-    ctx.strokeStyle = "rgba(27,42,74,.12)"; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(lx+22, cCenter + 32); ctx.lineTo(lx+lw-22, cCenter + 32); ctx.stroke();
-
-    setFont(ctx,12.2,"500",SANS); ctx.fillStyle = C.muted;
-    ctx.fillText("대리점 등록번호 " + FIX.dealerNo, lx+22, cCenter + 51);
-    ctx.fillText("설계사 고유번호 " + FIX.agentNo, lx+22, cCenter + 70);
-
-    /* 오른쪽: 5개 항목 2단 */
     var rx = lx + lw + 34, rw = W - pad - rx;
     var cols = 2, gap = 30, colW = Math.floor((rw - gap)/cols);
     var numD = 23, numFs = 11.5, ifs = 15.4, ilh = 22, igap = 12;
     var perCol = [ [0,1,2], [3,4] ];
-    var maxLineW = 0, maxColBottom = 0, countOverflow = false;
+    var maxLineW = 0;
+    var blockTop = bodyTop + 2;
+    var blockBottom = blockTop;
+    var rightCols = [];
 
     for(var c=0;c<cols;c++){
       var cxp = rx + c*(colW+gap);
-      var textX = cxp + numD + 10;
-      var textW = colW - numD - 10;
-      var y = bodyTop + 2;
+      var tX = cxp + numD + 10;
+      var tW = colW - numD - 10;
       setFont(ctx,ifs,"400",SANS);
+      var yy = blockTop, rows = [];
       var idxs = perCol[c];
       for(var q=0;q<idxs.length;q++){
         var idx = idxs[q];
-        var lines = wrapText(ctx,ITEMS[idx],textW);
-        var cy = y + numD/2;
-        ctx.beginPath(); ctx.arc(cxp+numD/2, cy, numD/2, 0, Math.PI*2); ctx.fillStyle = C.navy; ctx.fill();
-        ctx.fillStyle = C.beige; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        setFont(ctx,numFs,"700",SANS); ctx.fillText(String(idx+1), cxp+numD/2, cy+1);
-        ctx.textAlign = "left"; ctx.fillStyle = C.ink; setFont(ctx,ifs,"400",SANS);
-        for(var j=0;j<lines.length;j++){
-          ctx.fillText(lines[j], textX, cy + j*ilh);
-          maxLineW = Math.max(maxLineW, ctx.measureText(lines[j]).width + numD + 10);
+        var lines = wrapText(ctx,ITEMS[idx],tW);
+        setFont(ctx,ifs,"400",SANS);
+        for(var j0=0;j0<lines.length;j0++){
+          maxLineW = Math.max(maxLineW, ctx.measureText(lines[j0]).width + numD + 10);
         }
         var h = numD/2 + (lines.length-1)*ilh + Math.max(numD/2, ilh/2);
-        y += h + igap;
+        rows.push({ idx:idx, lines:lines, cy:yy + numD/2 });
+        yy += h + igap;
       }
-      maxColBottom = Math.max(maxColBottom, y - igap);
+      rightCols.push({ x:cxp, textX:tX, rows:rows });
+      if(yy - igap > blockBottom) blockBottom = yy - igap;
+    }
+
+    /* ---------- 왼쪽: 설계사 정보 카드 (오른쪽 블록과 윗선·아랫선 일치) ---------- */
+    var ly = blockTop, lh = blockBottom - blockTop;
+    rr(ctx,lx,ly,lw,lh,16); ctx.fillStyle = "#F3EBDC"; ctx.fill();
+    ctx.save(); rr(ctx,lx,ly,lw,lh,16); ctx.clip();
+    ctx.fillStyle = C.gold; ctx.fillRect(lx,ly,4,lh); ctx.restore();
+
+    var lpadX = lx + 30, lpadR = lx + lw - 24, ltw = lpadR - lpadX;
+    var nameFs = Math.round(Math.max(30, Math.min(46, lh*0.222)));
+    var compFs = Math.round(nameFs*0.46);
+    var labFs  = Math.max(12, Math.round(nameFs*0.31));
+    var numFs2 = Math.round(nameFs*0.39);
+
+    /* 세로 리듬: 라벨 → 회사 → 이름 → 구분선 → 번호 2줄 */
+    var pos = {
+      label: ly + lh*0.120,
+      comp:  ly + lh*0.245,
+      name:  ly + lh*0.440,
+      div:   ly + lh*0.648,
+      num1:  ly + lh*0.755,
+      num2:  ly + lh*0.870
+    };
+
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    setFont(ctx,labFs,"700",SANS); ctx.fillStyle = "#8D8471";
+    ctx.fillText("소속 · 설계사", lpadX, pos.label);
+
+    fitFont(ctx,FIX.company,ltw,compFs,"600",SANS,11);
+    ctx.fillStyle = "#7D7361"; ctx.fillText(FIX.company, lpadX, pos.comp);
+
+    fitFont(ctx,FIX.agent,ltw,nameFs,"700",SERIF,16);
+    ctx.fillStyle = C.navy; ctx.fillText(FIX.agent, lpadX, pos.name);
+
+    ctx.strokeStyle = "rgba(27,42,74,.14)"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(lpadX, pos.div); ctx.lineTo(lpadR, pos.div); ctx.stroke();
+
+    setFont(ctx,numFs2,"500",SANS); ctx.fillStyle = C.muted;
+    ctx.fillText("대리점 등록번호 " + FIX.dealerNo, lpadX, pos.num1);
+    ctx.fillText("설계사 고유번호 " + FIX.agentNo, lpadX, pos.num2);
+
+    /* ---------- 오른쪽 5개 항목 그리기 ---------- */
+    for(var c3=0;c3<rightCols.length;c3++){
+      var rc = rightCols[c3];
+      for(var q3=0;q3<rc.rows.length;q3++){
+        var row = rc.rows[q3];
+        ctx.beginPath(); ctx.arc(rc.x+numD/2, row.cy, numD/2, 0, Math.PI*2); ctx.fillStyle = C.navy; ctx.fill();
+        ctx.fillStyle = C.beige; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        setFont(ctx,numFs,"700",SANS); ctx.fillText(String(row.idx+1), rc.x+numD/2, row.cy+1);
+        ctx.textAlign = "left"; ctx.fillStyle = C.ink; setFont(ctx,ifs,"400",SANS);
+        for(var j3=0;j3<row.lines.length;j3++){
+          ctx.fillText(row.lines[j3], rc.textX, row.cy + j3*ilh);
+        }
+      }
     }
 
 
@@ -755,9 +775,10 @@ input::placeholder{color:#B0A692}
     ctx.strokeStyle = "rgba(27,42,74,.12)"; ctx.lineWidth = 1;
     ctx.strokeRect(0.5,0.5,W-1,H-1);
 
-    return { preset:p.key, size:p.w+"×"+p.h, scale:1, bottom:Math.round(maxColBottom),
-             limit:Math.round(bodyBottom), overflow:(maxLineW > rw+1) || countOverflow,
-             maxLineW:Math.round(maxLineW), textW:rw, items:5, noteLines:ntLines.length };
+    return { preset:p.key, size:p.w+"×"+p.h, scale:1, bottom:Math.round(blockBottom),
+             limit:Math.round(bodyBottom), overflow:(maxLineW > rw+1) || blockBottom > bodyBottom+0.5,
+             maxLineW:Math.round(maxLineW), textW:rw, items:5, noteLines:ntLines.length,
+             leftBox:{ top:Math.round(ly), bottom:Math.round(ly+lh) }, block:{ top:Math.round(blockTop), bottom:Math.round(blockBottom) } };
   }
 
   /* ---------- 렌더 ---------- */
