@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-04 15:00",
+  "updatedAt": "2026-12-04 17:00",
   "planDate": "2026-12-04",
   "dateLabel": "12.04",
   "weekdayLabel": "금요일",
-  "greeting": "안녕하세요 혜원 님! 오늘은 다송언니 선물 구매(신세계상품권 교환)와 12월 DM 준비 마무리 일정이 있어요.",
+  "greeting": "안녕하세요 혜원 님! 오늘은 12월 DM 준비 마감일이고, 다송언니 선물 구매 일정이 있어요. 신세계상품권 교환은 12/6(일)까지예요.",
   "todayCount": 1,
-  "todaySummary": "다송언니 선물 구매 · 신세계상품권 교환 · 12월 DM 준비(마감)",
+  "todaySummary": "다송언니 선물 구매 · 12월 DM 준비(마감)",
   "nextEventTitle": "김장의날",
   "nextEventDate": "2026-12-05",
   "nextEventRange": "12/5(토)",
@@ -25,7 +25,7 @@
       "dateLabel": "12/4",
       "weekday": "금",
       "title": "다송언니 선물 구매",
-      "meta": "종일 · 오전 9시 알림 · 할일: 신세계상품권 교환",
+      "meta": "종일 · 오전 9시 알림",
       "accent": "pink"
     },
     {
@@ -148,15 +148,15 @@
       "date": "2026-12-04",
       "dateLabel": "12/4",
       "weekday": "금",
-      "title": "신세계상품권 교환",
+      "title": "고양이밥",
       "meta": "할일 · 미완료",
       "done": false
     },
     {
-      "date": "2026-12-04",
-      "dateLabel": "12/4",
-      "weekday": "금",
-      "title": "고양이밥",
+      "date": "2026-12-06",
+      "dateLabel": "12/6",
+      "weekday": "일",
+      "title": "신세계상품권 교환",
       "meta": "할일 · 미완료",
       "done": false
     }
