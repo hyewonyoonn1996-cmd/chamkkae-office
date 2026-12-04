@@ -1,0 +1,1211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#142447">
+<title>태아보험 가입증서 · 보담</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap">
+<style>
+:root{
+  --navy:#142447; --navy2:#1d3358; --navy3:#2c4874;
+  --cream:#FAF5EC; --beige:#F3EADB; --beige2:#EBDFC9; --beige3:#FBF7EF;
+  --gold:#C59B4E; --gold2:#A87D34; --goldl:#E6CD9A;
+  --ink:#1c2a44; --muted:#6d7688; --line:#E3D8C4;
+  --zoom:1;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:#e8e4db;color:var(--ink);
+  font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+button{font-family:inherit}
+img{display:block}
+
+/* ================= app chrome (screen only) ================= */
+.appbar{
+  position:sticky;top:0;z-index:60;display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  padding:10px 16px;background:linear-gradient(180deg,#142447,#0f1c38);color:#fff;
+  box-shadow:0 2px 14px rgba(10,22,44,.28);
+}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;letter-spacing:.02em}
+.brand svg{width:16px;height:16px}
+.brand small{font-weight:600;font-size:11.5px;color:#a9bcd8;letter-spacing:.06em}
+.tools{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap}
+.btn{
+  border:0;border-radius:8px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;
+  background:#fff;color:var(--navy);transition:.15s;
+}
+.btn:hover{background:#f2ece0}
+.btn.gold{background:var(--gold);color:#231708}
+.btn.gold:hover{background:#d5a95c}
+.btn.dark{background:#26385c;color:#fff;border:1px solid rgba(255,255,255,.2)}
+.btn.dark:hover{background:#334a76}
+.btn.mini{padding:5px 10px;font-size:11.5px;border-radius:7px}
+.picker{background:#f6f2e9;border-bottom:1px solid #e0d7c6;padding:0 16px}
+.picker>summary{
+  cursor:pointer;list-style:none;padding:9px 0;font-size:12px;font-weight:800;color:#5b5344;letter-spacing:.02em;
+  display:flex;align-items:center;gap:7px
+}
+.picker>summary::-webkit-details-marker{display:none}
+.picker>summary::before{
+  content:"";width:0;height:0;border-left:4.5px solid #8a7f6a;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:.15s
+}
+.picker[open]>summary::before{transform:rotate(90deg)}
+.picker>summary .sum-hint{font-weight:600;color:#9c9484;font-size:11px}
+.picker .chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 0 10px}
+.picker .lab{font-size:11.5px;font-weight:800;color:#7d7668;align-self:center;margin-right:2px;letter-spacing:.04em}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#5b6474;
+  background:#fff;border:1px solid #ddd3c1;border-radius:999px;padding:4px 9px;cursor:pointer;user-select:none;
+}
+.chip input{accent-color:var(--gold);width:13px;height:13px;margin:0}
+.chip.on{border-color:var(--navy);color:var(--navy);background:#fffdf7}
+.hint{max-width:820px;margin:12px auto 0;padding:0 16px;font-size:12px;line-height:1.6;color:#79736a;text-align:center}
+.hint b{color:#4b4636}
+
+/* ================= sheets ================= */
+.sheets{display:flex;flex-direction:column;align-items:center;gap:9mm;padding:7mm 0 16mm}
+.sheet-wrap{position:relative;width:calc(210mm * var(--zoom));height:calc(297mm * var(--zoom));flex:0 0 auto}
+.sheet-wrap[hidden]{display:none!important}
+.ptools{
+  display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:11.5px;color:#8a8377;
+}
+.ptools .no{font-weight:800;color:#5f5a4e;letter-spacing:.08em}
+.ptools .sp{flex:1}
+.sheet{
+  position:absolute;top:0;left:0;
+  width:210mm;height:297mm;background:var(--cream);overflow:hidden;
+  transform:scale(var(--zoom));transform-origin:top left;
+  box-shadow:0 10px 28px rgba(20,36,71,.16);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.sheet[hidden]{display:none!important}
+
+.page{position:relative;width:100%;height:100%;padding:12mm 13mm;display:flex;flex-direction:column;z-index:2}
+.frame{position:absolute;inset:6mm;border:0.9pt solid var(--gold);pointer-events:none;z-index:1}
+.frame::after{content:"";position:absolute;inset:1.5mm;border:0.45pt solid rgba(197,155,78,.5)}
+.corner{position:absolute;width:52mm;height:52mm;z-index:0;pointer-events:none}
+.corner.tl{top:0;left:0}
+.corner.br{right:0;bottom:0}
+.corner.tl::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 0 0,var(--navy) 0 17.5mm,var(--gold) 17.7mm 18.6mm,transparent 18.8mm)}
+.corner.br::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 100% 100%,var(--navy) 0 17.5mm,var(--gold) 17.7mm 18.6mm,transparent 18.8mm)}
+.spark{position:absolute;color:var(--gold);z-index:2;line-height:1;pointer-events:none}
+
+/* type */
+.serif{font-family:'Noto Serif KR','Nanum Myeongjo',serif}
+.brandmark{display:flex;align-items:center;justify-content:center;gap:2.4mm;color:var(--navy)}
+.brandmark .dm{width:4.6mm;height:4.6mm}
+.brandmark .nm{font-family:'Noto Serif KR',serif;font-weight:600;font-size:11pt;letter-spacing:.62em;text-indent:.62em}
+.ptitle{font-family:'Noto Serif KR',serif;font-weight:700;font-size:24pt;color:var(--navy);letter-spacing:-.01em;line-height:1.18}
+.psub{font-size:9pt;color:var(--muted);letter-spacing:.01em}
+.rule{display:flex;align-items:center;justify-content:center;gap:2.2mm;color:var(--gold)}
+.rule::before,.rule::after{content:"";height:.7pt;flex:1;background:linear-gradient(90deg,transparent,var(--gold))}
+.rule::after{background:linear-gradient(270deg,transparent,var(--gold))}
+.rule i{width:1.6mm;height:1.6mm;background:var(--gold);transform:rotate(45deg);display:block}
+
+/* headers of inner pages */
+.phead{display:flex;flex-direction:column;align-items:center;gap:2.2mm;padding-bottom:5mm}
+.pbody{flex:1;display:flex;flex-direction:column;min-height:0}
+
+/* names */
+.nameline{display:inline-flex;align-items:flex-end;gap:2mm;justify-content:center}
+input.nm{
+  border:0;border-bottom:.9pt solid var(--navy3);background:transparent;color:var(--navy);
+  font-family:'Noto Serif KR',serif;font-weight:600;text-align:center;padding:0 2mm .8mm;
+  outline:none;
+}
+input.nm::placeholder{color:#c3b79c;font-weight:500}
+input.nm:focus{border-bottom-color:var(--gold)}
+
+/* ============ page 1 cover ============ */
+.cover{display:flex;flex-direction:column;align-items:center;height:100%;text-align:center;padding-top:6mm}
+.cover .brandmark{margin-top:2mm}
+.cover h1{font-family:'Noto Serif KR',serif;font-size:31pt;font-weight:700;color:var(--navy);margin:8mm 0 2mm;letter-spacing:.02em}
+.cover .rule{width:78mm;margin:1mm 0 4.6mm}
+.cover .namewrap{margin:2mm 0 0}
+.cover .nameline{font-family:'Noto Serif KR',serif;font-size:15pt;color:var(--navy)}
+.cover .nameline input.nm{font-size:15pt;width:62mm}
+.cover .nameline .suf{font-family:'Noto Serif KR',serif;font-weight:600;font-size:15pt;letter-spacing:.06em}
+.cover .art{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:2mm 0}
+.cover .art img{max-height:108mm;max-width:146mm;width:auto;object-fit:contain;
+  -webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 40%,rgba(0,0,0,.75) 72%,transparent 100%);
+  mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 40%,rgba(0,0,0,.75) 72%,transparent 100%)}
+.cover .sign{font-family:'Noto Serif KR',serif;font-size:12.5pt;color:var(--navy);font-weight:600;letter-spacing:.04em}
+.cover .sign em{font-style:normal;color:var(--muted);font-size:9.5pt;font-weight:500;letter-spacing:.12em;margin-right:3mm}
+.cover .msg{margin-top:5mm;font-size:10pt;line-height:1.85;color:#3d4861;letter-spacing:.01em}
+.cover .logos{display:flex;align-items:center;justify-content:center;gap:10mm;margin-top:8mm;opacity:.95}
+.cover .logos img{height:7.2mm;width:auto}
+
+/* ============ shared cards ============ */
+.card{background:#fff;border:1px solid #e8dfcd;border-radius:2.4mm;box-shadow:0 1px 0 rgba(20,36,71,.03)}
+.card-h{display:flex;align-items:center;gap:2mm;padding:2.6mm 4mm;border-bottom:1px solid #efe7d7;background:linear-gradient(180deg,#fffdf8,#fbf6ec);border-radius:2.4mm 2.4mm 0 0}
+.card-h .dot{width:2.6mm;height:2.6mm;border-radius:50%;background:var(--gold);flex:0 0 auto}
+.card-h h3{margin:0;font-size:10pt;font-weight:800;color:var(--navy);letter-spacing:-.01em}
+.card-h .tag{margin-left:auto;font-size:7.4pt;color:#9a8f7b;letter-spacing:.04em}
+
+/* ============ page 2 ============ */
+.p2grid{display:flex;flex-direction:column;gap:4mm;flex:1}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:1.6mm 4mm 2.4mm}
+.field{display:flex;align-items:center;gap:2.4mm;padding:4.8mm 1mm;border-bottom:.5pt dashed #e2d8c4}
+.field:nth-last-child(-n+2){border-bottom:0}
+.field .no{
+  width:4.6mm;height:4.6mm;border-radius:50%;background:var(--navy);color:#fff;font-size:7pt;font-weight:800;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto
+}
+.field label{font-size:9pt;font-weight:700;color:#38445c;flex:0 0 auto;min-width:15mm}
+.field input{
+  flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:9.5pt;font-weight:600;color:var(--navy);
+  border-bottom:.6pt solid #d9cdb6;padding:.6mm 1mm 1mm;
+}
+.field input::placeholder{color:#c9bda6;font-weight:500}
+.field input:focus{border-bottom-color:var(--gold)}
+.opts{padding:2mm 4mm 2.6mm;display:flex;flex-direction:column;gap:1.4mm}
+.optrow{display:flex;flex-wrap:wrap;align-items:center;gap:1.6mm 3.6mm;padding:4.1mm 0;border-bottom:.5pt dashed #efe6d6}
+.optrow:last-child{border-bottom:0}
+.optkey{font-size:9pt;font-weight:800;color:var(--navy);min-width:19mm;letter-spacing:.02em}
+.optkey span{color:var(--gold2)}
+.chk{display:inline-flex;align-items:center;gap:1.4mm;font-size:8.8pt;color:#39445c;cursor:pointer;user-select:none}
+.chk input{
+  appearance:none;-webkit-appearance:none;width:3.2mm;height:3.2mm;border:.7pt solid #b9a986;border-radius:.6mm;
+  background:#fff;margin:0;position:relative;cursor:pointer;flex:0 0 auto;
+}
+.chk input:checked{background:var(--navy);border-color:var(--navy)}
+.chk input:checked::after{
+  content:"";position:absolute;left:1.05mm;top:.3mm;width:.9mm;height:1.7mm;border:solid #fff;border-width:0 .55mm .55mm 0;
+  transform:rotate(42deg)
+}
+.chk input:focus-visible{outline:.6pt solid var(--gold);outline-offset:.6mm}
+.chk .ink{display:inline-flex;align-items:center;gap:1mm}
+.chk input.etc{
+  appearance:auto;-webkit-appearance:auto;width:auto;height:auto;
+}
+input.small{
+  border:0;border-bottom:.6pt solid #cdbfa4;background:transparent;width:22mm;font-size:8.8pt;color:var(--navy);
+  padding:0 1mm .4mm;outline:none;font-weight:600
+}
+.notes{flex:1;display:flex;flex-direction:column;min-height:0}
+.notes textarea{
+  flex:1;width:100%;min-height:26mm;border:1px solid #e8dfcd;border-radius:0 0 2.4mm 2.4mm;background:#fffefb;
+  resize:none;padding:3mm 4mm;font-family:inherit;font-size:9pt;line-height:1.9;color:#33405a;outline:none;
+  background-image:repeating-linear-gradient(180deg,transparent 0 8.4mm,#f8f2e6 8.4mm 8.6mm);
+  background-position:0 3.4mm;
+}
+.notes textarea:focus{border-color:var(--goldl)}
+
+/* ============ page 3 ============ */
+.p3banner{
+  background:linear-gradient(180deg,#fbf4e7,#f4e9d6);border:1px solid #ecdfc6;border-radius:2.4mm;
+  padding:4mm 6mm;text-align:center;color:#4a3c26;font-size:9.2pt;line-height:1.85;margin-bottom:5mm;
+}
+.p3banner b{color:var(--navy);font-weight:800}
+.p3grid{display:grid;grid-template-columns:1fr 1fr;gap:4mm;flex:1}
+.xcard{background:#fff;border:1px solid #e8dfcd;border-radius:2.4mm;overflow:hidden;display:flex;flex-direction:column}
+.xcard .im{height:58mm;display:flex;align-items:center;justify-content:center;background:#fff;overflow:hidden}
+.xcard .im img{max-height:56mm;max-width:80mm;width:auto;object-fit:contain;
+  -webkit-mask-image:radial-gradient(ellipse 74% 72% at 50% 50%,#000 58%,transparent 100%);
+  mask-image:radial-gradient(ellipse 74% 72% at 50% 50%,#000 58%,transparent 100%)}
+.xcard .tx{flex:1;display:flex;align-items:center;justify-content:center;padding:3.4mm 4mm;border-top:.5pt solid #f1e9d9;text-align:center}
+.xcard .tx p{margin:0;font-size:8.9pt;line-height:1.72;color:#39445c;word-break:keep-all}
+.contact{
+  margin-top:5mm;background:var(--navy);color:#fff;border-radius:2.4mm;padding:4mm 5mm;
+  display:flex;align-items:center;justify-content:center;gap:6mm;flex-wrap:wrap;
+}
+.contact .it{display:flex;align-items:center;gap:1.8mm;font-size:8.8pt}
+.contact .it b{color:var(--goldl);font-weight:700;letter-spacing:.06em;font-size:7.6pt}
+.contact input{
+  background:transparent;border:0;border-bottom:.5pt dashed rgba(255,255,255,.35);color:#fff;font-family:inherit;
+  font-size:9.2pt;font-weight:700;letter-spacing:.02em;padding:0 1mm .6mm;outline:none;width:34mm;text-align:center
+}
+.contact input:focus{border-bottom-color:var(--gold)}
+
+/* ============ page 4 ============ */
+.common{
+  display:flex;align-items:center;gap:3mm;background:#fbf5e9;border:1px solid #eddfc7;border-radius:2.4mm;
+  padding:3mm 5mm;margin-bottom:4.5mm;
+}
+.common .k{font-size:8.6pt;font-weight:800;color:var(--navy);letter-spacing:.04em;flex:0 0 auto}
+.common .vs{display:flex;gap:2mm;flex-wrap:wrap}
+.common .v{
+  background:#fff;border:1px solid #e6d9bf;border-radius:999px;padding:1.3mm 3.4mm;font-size:8.6pt;font-weight:700;color:#3b465e
+}
+.common .n{margin-left:auto;font-size:7.4pt;color:#a0927a}
+table.doc{width:100%;border-collapse:collapse;table-layout:fixed;height:100%}
+table.doc th{
+  background:var(--navy);color:#fff;font-size:8pt;font-weight:700;padding:2.4mm 2mm;letter-spacing:.03em;
+}
+table.doc th:first-child{border-radius:2mm 0 0 0}
+table.doc th:last-child{border-radius:0 2mm 0 0}
+table.doc td{border-bottom:.5pt solid #eadfcc;padding:2.35mm 2.4mm;font-size:8.6pt;color:#39445c;vertical-align:middle}
+table.doc tr:nth-child(even) td{background:#fdf9f1}
+table.doc td.ic{width:15mm;text-align:center;padding:.9mm 0}
+table.doc td.ic img{height:10.2mm;width:12.6mm;object-fit:contain;margin:0 auto}
+table.doc td.k{width:32mm;font-weight:800;color:var(--navy);font-size:8.8pt}
+.tablewrap{border:1px solid #e6dcc9;border-radius:2mm;overflow:hidden}
+.flexfill{flex:1;display:flex;flex-direction:column;min-height:0}
+.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:3.4mm;margin-top:5mm}
+.box{border:1px solid #e7ddca;border-radius:2.4mm;background:#fffaf0;padding:3.4mm 3.4mm 3mm;text-align:center}
+.box .im{display:flex;align-items:center;justify-content:center;height:19mm;margin-bottom:2mm}
+.box .im img{max-height:19mm;max-width:44mm;width:auto;
+  -webkit-mask-image:radial-gradient(ellipse 78% 78% at 50% 50%,#000 60%,transparent 100%);
+  mask-image:radial-gradient(ellipse 78% 78% at 50% 50%,#000 60%,transparent 100%)}
+.box b{display:block;font-size:8.4pt;color:var(--navy);font-weight:800;margin-bottom:1mm;line-height:1.35}
+.box p{margin:0;font-size:7.6pt;line-height:1.5;color:#5b5f6c}
+.box .fine{display:block;margin-top:1mm;font-size:6.6pt;color:#a2977f}
+
+/* ============ page 5 ============ */
+.p5wrap{display:flex;flex-direction:column;gap:6mm;flex:1}
+.panel{background:#fff;border:1px solid #e8dfcd;border-radius:2.6mm;overflow:hidden;display:flex;flex:1;min-height:0}
+.panel .side{
+  flex:0 0 88mm;display:flex;align-items:center;justify-content:center;padding:3mm;
+  background:#fff;border-right:.5pt solid #efe6d5;
+}
+.panel .side img{max-height:98mm;max-width:84mm;width:auto;
+  -webkit-mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,#000 62%,transparent 100%);
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,#000 62%,transparent 100%)}
+.panel .main{flex:1;padding:5mm 6mm;display:flex;flex-direction:column;justify-content:center}
+.panel h2{margin:0 0 1.4mm;font-size:14pt;color:var(--navy);font-family:'Noto Serif KR',serif;font-weight:700}
+.panel .sub{margin:0 0 3.4mm;font-size:8.4pt;color:#8b8069;letter-spacing:.02em}
+.panel .sub b{color:var(--gold2);font-weight:800}
+ul.docs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2.2mm}
+ul.docs li{
+  display:flex;gap:2.4mm;align-items:flex-start;font-size:9.4pt;color:#39445c;line-height:1.5;
+  padding:2.2mm 3mm;background:#fdfaf3;border:1px solid #f0e7d6;border-radius:1.8mm;
+}
+ul.docs li .b{
+  width:4.4mm;height:4.4mm;border-radius:50%;background:var(--beige);border:.6pt solid #d8c9a8;color:var(--gold2);
+  font-size:7pt;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-top:.3mm
+}
+.p5foot{
+  margin-top:5mm;background:var(--navy);color:#fff;border-radius:2.2mm;padding:4mm 6mm;text-align:center;
+  font-size:9pt;line-height:1.6;letter-spacing:.01em;
+}
+.p5foot b{color:var(--goldl)}
+
+/* ============ page 6 ============ */
+.p6grid{display:grid;grid-template-columns:1fr 1fr;gap:5mm;flex:1}
+.p6col{display:flex;flex-direction:column;min-height:0}
+.p6col h3{margin:0 0 2.4mm;font-size:10pt;color:var(--navy);font-weight:800;display:flex;align-items:center;gap:2mm}
+.p6col h3::before{content:"";width:2.6mm;height:2.6mm;background:var(--gold);transform:rotate(45deg)}
+.p6col h3 span{font-size:7.4pt;font-weight:700;color:#a0947d;letter-spacing:.04em;margin-left:auto}
+.ins{border:1px solid #e6dcc9;border-radius:2mm;overflow:hidden;background:#fff;flex:1;display:flex;flex-direction:column}
+.ins .row{display:flex;align-items:center;justify-content:space-between;gap:2mm;padding:1.4mm 3.4mm;border-bottom:.5pt solid #f0e8d9;flex:1}
+.ins .row:nth-child(odd){background:#fdf9f1}
+.ins .row:last-child{border-bottom:0}
+.ins .nm{font-size:8.4pt;color:#37425a;font-weight:600}
+.ins .no{font-size:8.4pt;color:var(--navy);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.p6note{margin-top:4mm;font-size:7.4pt;color:#9b907b;text-align:center;line-height:1.6}
+
+/* ============ page 7 ============ */
+.p7grid{display:grid;grid-template-columns:1fr 1fr;gap:3.4mm;flex:1}
+.vcard{border:1px solid #e6dcc9;border-radius:2.4mm;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.vcard .hd{background:linear-gradient(180deg,#f7eedd,#f0e3cc);padding:1.8mm 3mm;border-bottom:.5pt solid #e8dabd}
+.vcard .hd b{font-size:9pt;color:var(--navy);font-weight:800;letter-spacing:.02em}
+.vcard .bd{flex:1;display:flex;align-items:center;gap:2.4mm;padding:2mm 2.4mm;min-height:0}
+.vcard .bd img{width:38mm;height:38mm;object-fit:contain;flex:0 0 auto;
+  -webkit-mask-image:radial-gradient(ellipse 78% 78% at 50% 50%,#000 60%,transparent 100%);
+  mask-image:radial-gradient(ellipse 78% 78% at 50% 50%,#000 60%,transparent 100%)}
+.vcard .bd ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.7mm}
+.vcard .bd li{font-size:7.9pt;line-height:1.5;color:#3a465e;position:relative;padding-left:2.2mm}
+.vcard .bd li::before{content:"";position:absolute;left:0;top:1.5mm;width:1mm;height:1mm;border-radius:50%;background:var(--gold)}
+.vcard .bd li i{font-style:normal;color:#8d8271;font-size:6.8pt}
+.p7note{margin-top:3.6mm;font-size:7.6pt;color:#8d8370;text-align:center}
+
+/* ============ page 8 ============ */
+.p8banner{
+  background:linear-gradient(180deg,#fbf4e7,#f5ead6);border:1px solid #ebdec5;border-radius:2.2mm;
+  padding:3mm 5mm;text-align:center;margin-bottom:4mm
+}
+.p8banner b{display:block;font-size:10pt;color:var(--navy);font-weight:800;letter-spacing:.02em}
+.p8banner span{font-size:8pt;color:#7b7160}
+table.grow{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;border:1px solid #e4d9c3;border-radius:2mm;overflow:hidden}
+table.grow th{background:var(--navy);color:#fff;font-size:7.6pt;font-weight:700;padding:1.8mm 1mm;letter-spacing:.06em}
+table.grow th:first-child{width:24mm}
+table.grow td{border-top:.5pt solid #ece2cf;border-left:.5pt solid #f2eade;padding:1.4mm 1mm;vertical-align:middle;text-align:center;height:31.2mm}
+table.grow td:first-child{border-left:0;background:linear-gradient(180deg,#f8efdd,#f3e7d2);font-size:8.4pt;font-weight:800;color:var(--navy);letter-spacing:-.01em}
+table.grow tr:nth-child(even) td{background-color:#fffdf8}
+table.grow tr:nth-child(even) td:first-child{background:linear-gradient(180deg,#f6ecd7,#f0e2c9)}
+table.grow img{height:17.6mm;width:auto;margin:0 auto 1.2mm}
+table.grow .cap{font-size:6.6pt;line-height:1.35;color:#3f4a60;word-break:keep-all}
+.p8note{margin-top:3.4mm;font-size:7.4pt;color:#8d8370;text-align:center}
+
+/* ============ page 9 ============ */
+table.dis{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;border:1px solid #e4d9c3;border-radius:2mm;overflow:hidden}
+table.dis th{background:var(--navy);color:#fff;font-size:7.4pt;font-weight:700;padding:1.6mm 0;text-align:center}
+table.dis th:first-child{width:42mm;text-align:left;padding-left:3mm}
+table.dis td{border-top:.5pt solid #ede3d1;padding:1.9mm 0;text-align:center;height:14.55mm}
+table.dis td.lbl{padding:1mm 2mm 1mm 2.6mm}
+table.dis td.lbl .lblin{display:flex;align-items:center;gap:1.8mm}
+table.dis td.lbl img{height:9.4mm;width:9.8mm;object-fit:contain;flex:0 0 auto}
+table.dis td.lbl span{font-size:7.4pt;font-weight:700;color:#37425a;line-height:1.25;word-break:keep-all}
+table.dis tr:nth-child(even) td{background:#fdf9f1}
+.dot{width:2.8mm;height:2.8mm;border-radius:50%;display:inline-block}
+.legend{display:flex;align-items:center;justify-content:center;gap:3mm;margin:2.6mm 0 3.6mm;font-size:7.4pt;color:#8b8069}
+.legend .d{width:2.4mm;height:2.4mm;border-radius:50%;background:#d98a92;display:inline-block;margin-right:1.2mm}
+table.sym{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;border:1px solid #e4d9c3;border-radius:2mm;overflow:hidden}
+table.sym th{background:linear-gradient(180deg,#f7eedd,#f0e3cc);color:var(--navy);font-size:7.6pt;font-weight:800;padding:1.6mm 0;border-bottom:.5pt solid #e6d8ba}
+table.sym td{border-top:.5pt solid #efe6d5;padding:2.5mm 3mm;font-size:7.8pt}
+table.sym td.n{width:44mm;font-weight:700;color:#37425a;text-align:center}
+table.sym td.s{color:#4c566b}
+
+/* ============ page 10 ============ */
+.back{display:flex;flex-direction:column;align-items:center;text-align:center;height:100%;padding-top:9mm}
+.back .brandline{display:flex;align-items:center;gap:4mm;color:var(--navy);margin-top:2mm}
+.back .brandline .ln{width:22mm;height:.7pt;background:linear-gradient(90deg,transparent,var(--gold))}
+.back .brandline .ln.r{background:linear-gradient(270deg,transparent,var(--gold))}
+.back .brandline span{font-family:'Noto Serif KR',serif;font-size:12pt;font-weight:600;letter-spacing:.6em;text-indent:.6em}
+.back .namewrap{margin:10mm 0 0;font-family:'Noto Serif KR',serif;color:var(--navy)}
+.back .namewrap input.nm{font-size:17pt;width:74mm}
+.back .namewrap .suf{font-size:15pt;font-weight:600;letter-spacing:.08em}
+.back .art{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:3mm 0}
+.back .art img{max-height:122mm;max-width:140mm;width:auto;
+  -webkit-mask-image:radial-gradient(ellipse 74% 72% at 50% 52%,#000 42%,rgba(0,0,0,.72) 74%,transparent 100%);
+  mask-image:radial-gradient(ellipse 74% 72% at 50% 52%,#000 42%,rgba(0,0,0,.72) 74%,transparent 100%)}
+.back .msg{margin-top:2mm;font-size:11pt;line-height:2.1;color:#3b4761;letter-spacing:.01em}
+.back .msg b{color:var(--navy);font-weight:700}
+.back .ft{margin-top:8mm;display:flex;align-items:center;gap:3mm;color:var(--gold);font-size:8pt}
+.back .ft .ln{width:26mm;height:.6pt;background:var(--gold)}
+
+.toast{
+  position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(10px);
+  background:#142447;color:#fff;padding:10px 18px;border-radius:999px;font-size:12.5px;font-weight:600;
+  box-shadow:0 10px 26px rgba(10,22,44,.3);opacity:0;pointer-events:none;transition:.22s;z-index:99
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ================= print ================= */
+@page{size:A4 portrait;margin:0}
+@media print{
+  html,body{background:#fff!important;margin:0!important;padding:0!important}
+  .appbar,.picker,.hint,.ptools,.toast{display:none!important}
+  .sheets{display:block!important;padding:0!important;margin:0!important;gap:0!important}
+  .sheet-wrap{width:210mm!important;height:297mm!important;display:block!important;margin:0!important}
+  .sheet-wrap[hidden]{display:none!important}
+  .sheet{
+    position:relative!important;transform:none!important;box-shadow:none!important;
+    margin:0!important;break-inside:avoid;page-break-inside:avoid;
+    break-after:page;page-break-after:always;
+  }
+  .sheet-wrap:last-of-type .sheet{break-after:auto;page-break-after:auto}
+  input.nm::placeholder,.field input::placeholder{color:transparent!important}
+  textarea{background-image:none!important}
+}
+
+@media (max-width:560px){
+  .appbar{padding:9px 11px;gap:6px}
+  .brand small{display:none}
+  .tools{width:100%;margin-left:0;gap:6px}
+  .btn{padding:8px 8px;font-size:11.5px;flex:1 1 0;text-align:center;min-width:0}
+  .picker{padding:0 12px}
+  .hint{font-size:11px;padding:0 12px}
+  .ptools .no{font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<header class="appbar no-print">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2 21 9l-9 12.8L3 9z" fill="none" stroke="#C59B4E" stroke-width="1.5"/><path d="M3 9h18M12 2.2 8.4 9 12 21.8 15.6 9z" fill="none" stroke="#C59B4E" stroke-width="1"/></svg>
+    보담 <small>태아보험 가입증서</small>
+  </div>
+  <div class="tools">
+    <button class="btn gold" id="printAll">전체 인쇄 (10장)</button>
+    <button class="btn dark" id="printSel">선택 인쇄</button>
+    <button class="btn" id="zoomBtn" title="화면 확대/축소">확대</button>
+    <button class="btn" id="reset">초기화 (새 고객)</button>
+  </div>
+</header>
+
+<details class="picker no-print" id="pickerBox">
+  <summary>인쇄할 페이지 선택 <span class="sum-hint">기본: 전체 10장</span></summary>
+  <div class="chips">
+  <span class="lab">인쇄할 페이지</span>
+  <label class="chip on"><input type="checkbox" data-pick="1" checked>1p 표지</label>
+  <label class="chip on"><input type="checkbox" data-pick="2" checked>2p 가입내용</label>
+  <label class="chip on"><input type="checkbox" data-pick="3" checked>3p 전문가</label>
+  <label class="chip on"><input type="checkbox" data-pick="4" checked>4p 청구서류</label>
+  <label class="chip on"><input type="checkbox" data-pick="5" checked>5p 필요서류</label>
+  <label class="chip on"><input type="checkbox" data-pick="6" checked>6p 고객센터</label>
+  <label class="chip on"><input type="checkbox" data-pick="7" checked>7p 예방접종</label>
+  <label class="chip on"><input type="checkbox" data-pick="8" checked>8p 성장발달</label>
+  <label class="chip on"><input type="checkbox" data-pick="9" checked>9p 감염병</label>
+  <label class="chip on"><input type="checkbox" data-pick="10" checked>10p 뒷표지</label>
+  </div>
+</details>
+
+<div class="hint no-print">
+  <b>고객명·가입내용을 입력하면 이 기기에 자동 저장</b>됩니다. 빈칸으로 두고 인쇄해 손으로 적어도 됩니다.<br>
+  각 장 위의 <b>[이 페이지만 인쇄]</b>로 한 장씩, 상단 <b>[전체 인쇄]</b>로 10장을 A4 한 장씩 인쇄합니다.
+</div>
+
+<main class="sheets" id="sheets">
+
+  <!-- ============ 1p ============ -->
+  <div class="sheet-wrap">
+    <div class="ptools no-print"><span class="no">01</span><span>표지</span><span class="sp"></span>
+      <button class="btn mini" data-print="1">이 페이지만 인쇄</button></div>
+    <section class="sheet" data-sheet="p1" aria-label="표지">
+      <div class="frame"></div>
+      <div class="corner tl"></div><div class="corner br"></div>
+      <span class="spark" style="left:14mm;top:12mm;font-size:5mm">✦</span>
+      <span class="spark" style="right:14mm;bottom:12mm;font-size:5mm">✦</span>
+      <div class="page cover">
+        <div class="brandmark">
+          <svg class="dm" viewBox="0 0 24 24"><path d="M12 1.8 21.4 9 12 22.2 2.6 9z" fill="none" stroke="#C59B4E" stroke-width="1.35"/><path d="M2.6 9h18.8M12 1.8 8.2 9 12 22.2 15.8 9z" fill="none" stroke="#C59B4E" stroke-width=".9"/></svg>
+          <span class="nm">보 담</span>
+        </div>
+        <h1>태아보험 가입증서</h1>
+        <div class="rule"><i></i></div>
+        <div class="namewrap">
+          <div class="nameline">
+            <input class="nm" data-name type="text" placeholder=" " aria-label="고객명" style="width:62mm">
+            <span class="suf">고객님</span>
+          </div>
+        </div>
+        <div class="art"><img src="assets/cover_art.jpg" alt="유모차와 곰돌이" loading="eager"></div>
+        <div class="sign"><em>보험 설계사</em>윤 혜 원</div>
+        <div class="msg">신뢰로 인연을 맺어주셔서 감사드립니다.<br>책임과 진심으로 함께하는 파트너가 되겠습니다.</div>
+        <div class="logos">
+          <img src="assets/logo_korea.png" alt="한국보험금융">
+          <img src="assets/logo_jk.png" alt="J.K 종합보험">
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 2p ============ -->
+  <div class="sheet-wrap">
+    <div class="ptools no-print"><span class="no">02</span><span>가입 내용 한눈에 보기</span><span class="sp"></span>
+      <button class="btn mini" data-print="2">이 페이지만 인쇄</button></div>
+    <section class="sheet" data-sheet="p2" aria-label="가입 내용">
+      <div class="frame"></div>
+      <div class="corner tl"></div><div class="corner br"></div>
+      <span class="spark" style="right:14mm;top:13mm;font-size:4.4mm">✦</span>
+      <div class="page">
+        <div class="phead">
+          <div class="brandmark">
+            <svg class="dm" viewBox="0 0 24 24"><path d="M12 1.8 21.4 9 12 22.2 2.6 9z" fill="none" stroke="#C59B4E" stroke-width="1.35"/><path d="M2.6 9h18.8M12 1.8 8.2 9 12 22.2 15.8 9z" fill="none" stroke="#C59B4E" stroke-width=".9"/></svg>
+            <span class="nm">보 담</span>
+          </div>
+          <div class="ptitle" style="font-size:22pt">가입 내용 한눈에 보기</div>
+          <div class="nameline" style="font-family:'Noto Serif KR',serif;font-size:11pt;color:var(--navy);margin-top:1mm">
+            <input class="nm" data-name type="text" placeholder=" " aria-label="고객명" style="width:46mm;font-size:11pt">
+            <span style="font-weight:600;letter-spacing:.04em">고객님</span>
+          </div>
+        </div>
+
+        <div class="pbody p2grid">
+          <div class="card">
+            <div class="card-h"><span class="dot"></span><h3>가입 정보</h3><span class="tag">직접 입력</span></div>
+            <div class="fields">
+              <div class="field"><span class="no">1</span><label for="f1">보험사</label><input id="f1" data-save type="text" placeholder="예) 현대해상"></div>
+              <div class="field"><span class="no">2</span><label for="f2">상품명</label><input id="f2" data-save type="text" placeholder="상품명"></div>
+              <div class="field"><span class="no">3</span><label for="f3">보험료</label><input id="f3" data-save type="text" placeholder="월 00,000원"></div>
+              <div class="field"><span class="no">4</span><label for="f4">가입일</label><input id="f4" data-save type="text" placeholder="2026. 00. 00"></div>
+              <div class="field"><span class="no">5</span><label for="f5">결제일</label><input id="f5" data-save type="text" placeholder="매월 00일"></div>
+              <div class="field"><span class="no">6</span><label for="f6">증권번호</label><input id="f6" data-save type="text" placeholder="000-000000"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-h"><span class="dot"></span><h3>보장 조건</h3><span class="tag">해당 항목 체크</span></div>
+            <div class="opts">
+              <div class="optrow">
+                <span class="optkey"><span>[</span> 보장형식 <span>]</span></span>
+                <label class="chk"><input type="checkbox" data-save id="c_b1"><span>비갱신형</span></label>
+                <label class="chk"><input type="checkbox" data-save id="c_b2"><span>갱신형</span></label>
+                <label class="chk"><input type="checkbox" data-save id="c_b3"><span>혼합형</span></label>
+              </div>
+              <div class="optrow">
+                <span class="optkey"><span>[</span> 납입기간 <span>]</span></span>
+                <label class="chk"><input type="checkbox" data-save id="c_n1"><span>10년</span></label>
+                <label class="chk"><input type="checkbox" data-save id="c_n2"><span>20년</span></label>
+                <label class="chk"><input type="checkbox" data-save id="c_n3"><span>30년</span></label>
+                <label class="chk"><input type="checkbox" data-save id="c_n4"><span>기타</span><input class="small" id="c_n4t" data-save type="text" placeholder=""></label>
+              </div>
+              <div class="optrow">
+                <span class="optkey"><span>[</span> 보장기간 <span>]</span></span>
+                <label class="chk"><input type="checkbox" data-save id="c_g1"><span>80세</span></label>
+                <label class="chk"><input type="checkbox" data-save id="c_g2"><span>90세</span></label>
+                <label class="chk"><input type="checkbox" data-save id="c_g3"><span>100세</span></label>
+                <label class="chk"><input type="checkbox" data-save id="c_g4"><span>기타</span><input class="small" id="c_g4t" data-save type="text" placeholder=""></label>
+              </div>
+              <div class="optrow">
+                <span class="optkey"><span>[</span> 환급형식 <span>]</span></span>
+                <label class="chk"><input type="checkbox" data-save id="c_r1"><span>무해지형</span></label>
+                <label class="chk"><input type="checkbox" data-save id="c_r2"><span>순수보장형</span></label>
+                <label class="chk"><input type="checkbox" data-save id="c_r3"><span>만기환급형</span></label>
+              </div>
+              <div class="optrow">
+                <span class="optkey"><span>[</span> 부담보 <span>]</span></span>
+                <label class="chk"><input type="checkbox" data-save id="c_d1"><span>없음</span></label>
+                <label class="chk"><input type="checkbox" data-save id="c_d2"><span>있음</span><input class="small" id="c_d2t" data-save type="text" placeholder=""></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="notes card">
+            <div class="card-h"><span class="dot"></span><h3>NOTES</h3><span class="tag">자유 메모</span></div>
+            <textarea id="notes" data-save placeholder="상담 내용, 특약, 참고사항을 적어 두세요."></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 3p ============ -->
+  <div class="sheet-wrap">
+    <div class="ptools no-print"><span class="no">03</span><span>윤혜원 보험 전문가</span><span class="sp"></span>
+      <button class="btn mini" data-print="3">이 페이지만 인쇄</button></div>
+    <section class="sheet" data-sheet="p3" aria-label="보험 전문가">
+      <div class="frame"></div>
+      <div class="corner tl"></div><div class="corner br"></div>
+      <span class="spark" style="right:14mm;top:13mm;font-size:4.4mm">✦</span>
+      <div class="page">
+        <div class="phead">
+          <div class="brandmark">
+            <svg class="dm" viewBox="0 0 24 24"><path d="M12 1.8 21.4 9 12 22.2 2.6 9z" fill="none" stroke="#C59B4E" stroke-width="1.35"/><path d="M2.6 9h18.8M12 1.8 8.2 9 12 22.2 15.8 9z" fill="none" stroke="#C59B4E" stroke-width=".9"/></svg>
+            <span class="nm">보 담</span>
+          </div>
+          <div class="ptitle" style="font-size:23pt">윤혜원 <span style="font-size:16pt;font-weight:500;color:#4a5872">보험 전문가</span></div>
+          <div class="rule" style="width:60mm"><i></i></div>
+        </div>
+
+        <div class="p3banner">
+          고객님이 필요한 순간 보장받을 수 있도록 늘 고민하며<br>
+          <b>초심을 지키는 마음으로 언제나 함께하겠습니다</b>
+        </div>
+
+        <div class="p3grid">
+          <div class="xcard">
+            <div class="im"><img src="assets/expert1.png" alt="가족과 함께" loading="lazy"></div>
+            <div class="tx"><p>가족의 상황과 예산에 맞춰<br>아이에게 필요한 보장을 중심으로<br>현실적인 보장을 안내합니다.</p></div>
+          </div>
+          <div class="xcard">
+            <div class="im"><img src="assets/expert2.png" alt="아이의 성장" loading="lazy"></div>
+            <div class="tx"><p>아이가 자라며 달라지는<br>건강과 생활환경을 고려해<br>필요한 보장을 함께 점검합니다.</p></div>
+          </div>
+          <div class="xcard">
+            <div class="im"><img src="assets/expert3.png" alt="입원 보장" loading="lazy"></div>
+            <div class="tx"><p>갑작스러운 순간에도<br>치료에만 집중할 수 있도록<br>든든한 보장을 설계합니다.</p></div>
+          </div>
+          <div class="xcard">
+            <div class="im"><img src="assets/expert4.png" alt="보험금 청구" loading="lazy"></div>
+            <div class="tx"><p>입원이나 수술이 필요할 때<br>가입한 보장과 서류를 안내하고<br>보험금 청구를 도와드리겠습니다.</p></div>
+          </div>
+        </div>
+
+        <div class="contact">
+          <div class="it"><b>휴대폰</b><input id="tel1" data-save type="text" value="010-8197-1082" aria-label="휴대폰"></div>
+          <div class="it"><b>사무실</b><input id="tel2" data-save type="text" value="041-572-7422" aria-label="사무실"></div>
+          <div class="it"><b>팩스</b><input id="tel3" data-save type="text" value="041-585-3005" aria-label="팩스"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 4p ============ -->
+  <div class="sheet-wrap">
+    <div class="ptools no-print"><span class="no">04</span><span>보험금 청구 서류 총정리</span><span class="sp"></span>
+      <button class="btn mini" data-print="4">이 페이지만 인쇄</button></div>
+    <section class="sheet" data-sheet="p4" aria-label="보험금 청구 서류">
+      <div class="frame"></div>
+      <div class="corner tl"></div><div class="corner br"></div>
+      <span class="spark" style="right:14mm;top:13mm;font-size:4.4mm">✦</span>
+      <div class="page">
+        <div class="phead" style="padding-bottom:4mm">
+          <div class="brandmark">
+            <svg class="dm" viewBox="0 0 24 24"><path d="M12 1.8 21.4 9 12 22.2 2.6 9z" fill="none" stroke="#C59B4E" stroke-width="1.35"/><path d="M2.6 9h18.8M12 1.8 8.2 9 12 22.2 15.8 9z" fill="none" stroke="#C59B4E" stroke-width=".9"/></svg>
+            <span class="nm">보 담</span>
+          </div>
+          <div class="ptitle" style="font-size:23pt">보험금 청구 서류 총정리</div>
+        </div>
+
+        <div class="common">
+          <span class="k">기본 공통 서류</span>
+          <span class="vs">
+            <span class="v">보험금 청구서</span>
+            <span class="v">신분증</span>
+            <span class="v">통장사본</span>
+          </span>
+          <span class="n">필요 시</span>
+        </div>
+
+        <div class="tablewrap flexfill">
+          <table class="doc" style="height:100%">
+            <colgroup><col style="width:17mm"><col style="width:32mm"><col></colgroup>
+            <thead><tr><th></th><th>청구 유형</th><th>필요 서류 <span style="font-weight:600;opacity:.7">(예시)</span></th></tr></thead>
+            <tbody>
+              <tr><td class="ic"><img src="assets/claim01.png" alt="" loading="lazy"></td><td class="k">입원 치료</td><td>진단서, 입퇴원확인서, 진료비영수증</td></tr>
+              <tr><td class="ic"><img src="assets/claim02.png" alt="" loading="lazy"></td><td class="k">수술비</td><td>수술확인서(수술명 명시), 진단서</td></tr>
+              <tr><td class="ic"><img src="assets/claim03.png" alt="" loading="lazy"></td><td class="k">암·뇌·심장 진단비</td><td>진단서, 조직검사·영상검사 결과지 등</td></tr>
+              <tr><td class="ic"><img src="assets/claim04.png" alt="" loading="lazy"></td><td class="k">통원 치료</td><td>진료비영수증, 세부내역서, 처방전 등</td></tr>
+              <tr><td class="ic"><img src="assets/claim05.png" alt="" loading="lazy"></td><td class="k">비급여 치료</td><td>진료비세부내역서, 소견서 등</td></tr>
+              <tr><td class="ic"><img src="assets/claim06.png" alt="" loading="lazy"></td><td class="k">응급실</td><td>응급실 내원기록, 영수증</td></tr>
+              <tr><td class="ic"><img src="assets/claim07.png" alt="" loading="lazy"></td><td class="k">운전자보험</td><td>사고확인서, 진단서, 관련 비용 증빙 등</td></tr>
+              <tr><td class="ic"><img src="assets/claim08.png" alt="" loading="lazy"></td><td class="k">후유장해</td><td>후유장해진단서, 검사결과 등</td></tr>
+              <tr><td class="ic"><img src="assets/claim09.png" alt="" loading="lazy"></td><td class="k">간병인</td><td>간병인 사용 확인서, 영수증</td></tr>
+              <tr><td class="ic"><img src="assets/claim10.png" alt="" loading="lazy"></td><td class="k">태아·어린이</td><td>가족관계증명서, 출생증명서, 입퇴원확인서 등</td></tr>
+              <tr><td class="ic"><img src="assets/claim11.png" alt="" loading="lazy"></td><td class="k">사망보험금</td><td>사망진단서, 가족관계증명서 등</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="boxes">
+          <div class="box">
+            <div class="im"><img src="assets/claimbox1.png" alt="" loading="lazy"></div>
+            <div>
+              <b>가장 중요한 3대 서류</b>
+              <p>진단서 · 진료비 세부내역서 · 수술확인서</p>
+              <span class="fine">※ 중요서류 예시(모든 청구에 필수 아님)</span>
+            </div>
+          </div>
+          <div class="box">
+            <div class="im"><img src="assets/claimbox2.png" alt="" loading="lazy"></div>
+            <div>
+              <b>지급 지연 대표 원인</b>
+              <p>질병코드 누락 · 수술명 미제 · 세부내역서 미제출</p>
+              <span class="fine">※ 지급 지연 사례 예시</span>
+            </div>
+          </div>
+          <div class="box">
+            <div class="im"><img src="assets/claimbox3.png" alt="" loading="lazy"></div>
+            <div>
+              <b>입원 시 추천 서류 세트</b>
+              <p>진단서 · 입퇴원확인서 · 수술확인서 · 영수증 · 세부내역서</p>
+              <span class="fine">※ 입원 시 서류 준비 추천 세트(예시)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 5p ============ -->
+  <div class="sheet-wrap">
+    <div class="ptools no-print"><span class="no">05</span><span>보험금 청구 시 필요서류</span><span class="sp"></span>
+      <button class="btn mini" data-print="5">이 페이지만 인쇄</button></div>
+    <section class="sheet" data-sheet="p5" aria-label="청구 필요서류">
+      <div class="frame"></div>
+      <div class="corner tl"></div><div class="corner br"></div>
+      <span class="spark" style="right:14mm;top:13mm;font-size:4.4mm">✦</span>
+      <div class="page">
+        <div class="phead">
+          <div class="brandmark">
+            <svg class="dm" viewBox="0 0 24 24"><path d="M12 1.8 21.4 9 12 22.2 2.6 9z" fill="none" stroke="#C59B4E" stroke-width="1.35"/><path d="M2.6 9h18.8M12 1.8 8.2 9 12 22.2 15.8 9z" fill="none" stroke="#C59B4E" stroke-width=".9"/></svg>
+            <span class="nm">보 담</span>
+          </div>
+          <div class="ptitle" style="font-size:23pt">보험금 청구 시 필요서류</div>
+        </div>
+
+        <div class="p5wrap">
+          <div class="panel">
+            <div class="side"><img src="assets/baby_swaddle.png" alt="" loading="lazy"></div>
+            <div class="main">
+              <h2>신생아 입원비</h2>
+              <p class="sub">다음 중 <b>택 1</b></p>
+              <ul class="docs">
+                <li><span class="b">①</span><span>입퇴원확인서 <i style="font-style:normal;color:#8d8370">(진단명 포함)</i></span></li>
+                <li><span class="b">②</span><span>진료확인서 <i style="font-style:normal;color:#8d8370">(진단명·입원기간 포함)</i></span></li>
+                <li><span class="b">③</span><span>진단서 <i style="font-style:normal;color:#8d8370">(입원기간 포함)</i></span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="side"><img src="assets/baby_crawl.png" alt="" loading="lazy"></div>
+            <div class="main">
+              <h2>저체중아 입원일당</h2>
+              <p class="sub">아래 서류를 함께 준비하시면 좋습니다</p>
+              <ul class="docs">
+                <li><span class="b">①</span><span>출생증명서</span></li>
+                <li><span class="b">②</span><span>입퇴원확인서 또는 진료확인서</span></li>
+                <li><span class="b">③</span><span>인큐베이터 사용 시 <i style="font-style:normal;color:#8d8370">해당 기간 명시</i></span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="p5foot">
+          보험금 청구가 필요하실 때 <b>언제든지 저에게 먼저 연락</b>주시면 빠르게 도와드리겠습니다.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 6p ============ -->
+  <div class="sheet-wrap">
+    <div class="ptools no-print"><span class="no">06</span><span>보험사별 고객센터</span><span class="sp"></span>
+      <button class="btn mini" data-print="6">이 페이지만 인쇄</button></div>
+    <section class="sheet" data-sheet="p6" aria-label="보험사별 고객센터">
+      <div class="frame"></div>
+      <div class="corner tl"></div><div class="corner br"></div>
+      <span class="spark" style="right:14mm;top:13mm;font-size:4.4mm">✦</span>
+      <div class="page">
+        <div class="phead">
+          <div class="brandmark">
+            <svg class="dm" viewBox="0 0 24 24"><path d="M12 1.8 21.4 9 12 22.2 2.6 9z" fill="none" stroke="#C59B4E" stroke-width="1.35"/><path d="M2.6 9h18.8M12 1.8 8.2 9 12 22.2 15.8 9z" fill="none" stroke="#C59B4E" stroke-width=".9"/></svg>
+            <span class="nm">보 담</span>
+          </div>
+          <div class="ptitle" style="font-size:23pt">보험사별 고객센터</div>
+        </div>
+
+        <div class="p6grid">
+          <div class="p6col">
+            <h3>손해보험사 <span>13개사</span></h3>
+            <div class="ins">
+              <div class="row"><span class="nm">삼성화재</span><span class="no">1588-5114</span></div>
+              <div class="row"><span class="nm">메리츠화재</span><span class="no">1566-7711</span></div>
+              <div class="row"><span class="nm">현대해상</span><span class="no">1588-5656</span></div>
+              <div class="row"><span class="nm">흥국화재</span><span class="no">1688-1688</span></div>
+              <div class="row"><span class="nm">DB손해보험</span><span class="no">1588-0100</span></div>
+              <div class="row"><span class="nm">한화손해보험</span><span class="no">1566-8000</span></div>
+              <div class="row"><span class="nm">KB손해보험</span><span class="no">1544-0114</span></div>
+              <div class="row"><span class="nm">롯데손해보험</span><span class="no">1588-3344</span></div>
+              <div class="row"><span class="nm">NH농협손해보험</span><span class="no">1644-9000</span></div>
+              <div class="row"><span class="nm">하나손해보험</span><span class="no">1566-3000</span></div>
+              <div class="row"><span class="nm">라이나손해보험</span><span class="no">1566-5800</span></div>
+              <div class="row"><span class="nm">AIG손해보험</span><span class="no">1544-2792</span></div>
+              <div class="row"><span class="nm">MG손해보험</span><span class="no">1588-5959</span></div>
+            </div>
+          </div>
+
+          <div class="p6col">
+            <h3>생명보험사 <span>21개사</span></h3>
+            <div class="ins">
+              <div class="row"><span class="nm">신한라이프</span><span class="no">1588-5580</span></div>
+              <div class="row"><span class="nm">DB생명</span><span class="no">1588-3131</span></div>
+              <div class="row"><span class="nm">흥국생명</span><span class="no">1588-2288</span></div>
+              <div class="row"><span class="nm">동양생명</span><span class="no">1577-1004</span></div>
+              <div class="row"><span class="nm">삼성생명</span><span class="no">1588-3114</span></div>
+              <div class="row"><span class="nm">교보생명</span><span class="no">1588-1001</span></div>
+              <div class="row"><span class="nm">KB라이프생명</span><span class="no">1588-3374</span></div>
+              <div class="row"><span class="nm">한화생명</span><span class="no">1588-6363</span></div>
+              <div class="row"><span class="nm">미래에셋생명</span><span class="no">1588-0220</span></div>
+              <div class="row"><span class="nm">ABL생명</span><span class="no">1588-6500</span></div>
+              <div class="row"><span class="nm">라이나생명</span><span class="no">1588-0058</span></div>
+              <div class="row"><span class="nm">KDB생명</span><span class="no">1588-4040</span></div>
+              <div class="row"><span class="nm">NH농협생명</span><span class="no">1544-4000</span></div>
+              <div class="row"><span class="nm">AIA생명</span><span class="no">1588-9898</span></div>
+              <div class="row"><span class="nm">IM라이프</span><span class="no">1588-4770</span></div>
+              <div class="row"><span class="nm">메트라이프</span><span class="no">1588-9600</span></div>
+              <div class="row"><span class="nm">푸본현대생명</span><span class="no">1577-3311</span></div>
+              <div class="row"><span class="nm">처브라이프생명</span><span class="no">1599-4600</span></div>
+              <div class="row"><span class="nm">카디프생명</span><span class="no">1688-1118</span></div>
+              <div class="row"><span class="nm">하나생명</span><span class="no">1577-1112</span></div>
+              <div class="row"><span class="nm">IBK연금보험</span><span class="no">1577-4117</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="p6note">대표번호 기준이며, 상담원 연결 시간은 보험사별로 다를 수 있습니다.</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 7p ============ -->
+  <div class="sheet-wrap">
+    <div class="ptools no-print"><span class="no">07</span><span>영유아 예방접종 일정표</span><span class="sp"></span>
+      <button class="btn mini" data-print="7">이 페이지만 인쇄</button></div>
+    <section class="sheet" data-sheet="p7" aria-label="예방접종 일정표">
+      <div class="frame"></div>
+      <div class="corner tl"></div><div class="corner br"></div>
+      <span class="spark" style="right:14mm;top:13mm;font-size:4.4mm">✦</span>
+      <div class="page">
+        <div class="phead" style="padding-bottom:4mm">
+          <div class="brandmark">
+            <svg class="dm" viewBox="0 0 24 24"><path d="M12 1.8 21.4 9 12 22.2 2.6 9z" fill="none" stroke="#C59B4E" stroke-width="1.35"/><path d="M2.6 9h18.8M12 1.8 8.2 9 12 22.2 15.8 9z" fill="none" stroke="#C59B4E" stroke-width=".9"/></svg>
+            <span class="nm">보 담</span>
+          </div>
+          <div class="ptitle" style="font-size:24pt">영유아 예방접종 일정표</div>
+        </div>
+
+        <div class="p7grid">
+          <div class="vcard">
+            <div class="hd"><b>출생 후</b></div>
+            <div class="bd"><img src="assets/vac1.png" alt="" loading="lazy">
+              <ul><li>B형간염 1차</li></ul></div>
+          </div>
+          <div class="vcard">
+            <div class="hd"><b>생후 4주~1개월</b></div>
+            <div class="bd"><img src="assets/vac2.png" alt="" loading="lazy">
+              <ul><li>BCG(4주 이내)</li><li>B형간염 2차(1개월)</li></ul></div>
+          </div>
+          <div class="vcard">
+            <div class="hd"><b>생후 2개월</b></div>
+            <div class="bd"><img src="assets/vac3.png" alt="" loading="lazy">
+              <ul><li>DTaP 1차 · IPV 1차</li><li>Hib 1차 · 폐렴구균 1차</li><li>로타바이러스 1차</li></ul></div>
+          </div>
+          <div class="vcard">
+            <div class="hd"><b>생후 4개월</b></div>
+            <div class="bd"><img src="assets/vac4.png" alt="" loading="lazy">
+              <ul><li>DTaP 2차 · IPV 2차</li><li>Hib 2차 · 폐렴구균 2차</li><li>로타바이러스 2차</li></ul></div>
+          </div>
+          <div class="vcard">
+            <div class="hd"><b>생후 6개월</b></div>
+            <div class="bd"><img src="assets/vac5.png" alt="" loading="lazy">
+              <ul><li>DTaP 3차 · Hib 3차 · 폐렴구균 3차</li><li>B형간염 3차</li><li>로타바이러스 3차(백신별)</li><li>인플루엔자 시작</li><li>IPV 3차<i>(6~18개월)</i></li></ul></div>
+          </div>
+          <div class="vcard">
+            <div class="hd"><b>생후 12~15개월</b></div>
+            <div class="bd"><img src="assets/vac6.png" alt="" loading="lazy">
+              <ul><li>MMR 1차 · 수두 1회</li><li>Hib 추가접종</li><li>폐렴구균 추가접종</li></ul></div>
+          </div>
+          <div class="vcard">
+            <div class="hd"><b>생후 12~23개월</b></div>
+            <div class="bd"><img src="assets/vac7.png" alt="" loading="lazy">
+              <ul><li>일본뇌염 접종 시작</li><li>A형간염 1차</li><li><i>(2차는 6개월 이상 간격)</i></li></ul></div>
+          </div>
+          <div class="vcard">
+            <div class="hd"><b>생후 15~18개월</b></div>
+            <div class="bd"><img src="assets/vac8.png" alt="" loading="lazy">
+              <ul><li>DTaP 4차</li></ul></div>
+          </div>
+        </div>
+        <div class="p7note">※ 접종 일정은 백신 종류와 아이의 접종 이력에 따라 의료기관에서 확인해 주세요.</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 8p ============ -->
+  <div class="sheet-wrap">
+    <div class="ptools no-print"><span class="no">08</span><span>아이의 성장 과정</span><span class="sp"></span>
+      <button class="btn mini" data-print="8">이 페이지만 인쇄</button></div>
+    <section class="sheet" data-sheet="p8" aria-label="성장 과정">
+      <div class="frame"></div>
+      <div class="corner tl"></div><div class="corner br"></div>
+      <span class="spark" style="right:14mm;top:13mm;font-size:4.4mm">✦</span>
+      <div class="page">
+        <div class="phead" style="padding-bottom:3.4mm">
+          <div class="brandmark">
+            <svg class="dm" viewBox="0 0 24 24"><path d="M12 1.8 21.4 9 12 22.2 2.6 9z" fill="none" stroke="#C59B4E" stroke-width="1.35"/><path d="M2.6 9h18.8M12 1.8 8.2 9 12 22.2 15.8 9z" fill="none" stroke="#C59B4E" stroke-width=".9"/></svg>
+            <span class="nm">보 담</span>
+          </div>
+          <div class="ptitle" style="font-size:24pt">아이의 성장 과정 알아보기</div>
+        </div>
+
+        <div class="p8banner">
+          <b>성장하면서 하나씩 달라지는 아이의 모습</b>
+          <span>시기별 주요 발달 특징을 한눈에 확인해 보세요.</span>
+        </div>
+
+        <table class="grow">
+          <thead>
+            <tr><th>시기</th><th>발달 특징</th><th>발달 특징</th><th>발달 특징</th><th>발달 특징</th><th>발달 특징</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>0~1개월</td>
+              <td><img src="assets/g1r1.png" alt="" loading="lazy"><div class="cap">엄마 목소리에<br>반응해요</div></td>
+              <td><img src="assets/g1r2.png" alt="" loading="lazy"><div class="cap">사람의 얼굴을<br>바라봐요</div></td>
+              <td><img src="assets/g1r3.png" alt="" loading="lazy"><div class="cap">손을 쥐었다<br>폈다 해요</div></td>
+              <td><img src="assets/g1r4.png" alt="" loading="lazy"><div class="cap">고개를 좌우로<br>돌려요</div></td>
+              <td><img src="assets/g1r5.png" alt="" loading="lazy"><div class="cap">울음으로<br>의사를 표현해요</div></td>
+            </tr>
+            <tr>
+              <td>2개월</td>
+              <td><img src="assets/g2r1.png" alt="" loading="lazy"><div class="cap">옹알이를<br>시작해요</div></td>
+              <td><img src="assets/g2r2.png" alt="" loading="lazy"><div class="cap">얼굴을 따라 보기<br>시작해요</div></td>
+              <td><img src="assets/g2r3.png" alt="" loading="lazy"><div class="cap">팔과 다리<br>움직임이 늘어요</div></td>
+              <td><img src="assets/g2r4.png" alt="" loading="lazy"><div class="cap">목을 조금<br>가눌 수 있어요</div></td>
+              <td><img src="assets/g2r5.png" alt="" loading="lazy"><div class="cap">사회적 미소를<br>짓기 시작해요</div></td>
+            </tr>
+            <tr>
+              <td>3~4개월</td>
+              <td><img src="assets/g3r1.png" alt="" loading="lazy"><div class="cap">옹알이를 해요</div></td>
+              <td><img src="assets/g3r2.png" alt="" loading="lazy"><div class="cap">장난감을 눈으로<br>따라봐요</div></td>
+              <td><img src="assets/g3r3.png" alt="" loading="lazy"><div class="cap">손을 빨기<br>시작해요</div></td>
+              <td><img src="assets/g3r4.png" alt="" loading="lazy"><div class="cap">목을 가눌 수<br>있어요</div></td>
+              <td><img src="assets/g3r5.png" alt="" loading="lazy"><div class="cap">주변 사물에<br>관심을 보여요</div></td>
+            </tr>
+            <tr>
+              <td>5~6개월</td>
+              <td><img src="assets/g4r1.png" alt="" loading="lazy"><div class="cap">소리를<br>주고받아요</div></td>
+              <td><img src="assets/g4r2.png" alt="" loading="lazy"><div class="cap">장난감을 잡고<br>입으로 탐색해요</div></td>
+              <td><img src="assets/g4r3.png" alt="" loading="lazy"><div class="cap">이유식을<br>시작해요</div></td>
+              <td><img src="assets/g4r4.png" alt="" loading="lazy"><div class="cap">뒤집기를<br>할 수 있어요</div></td>
+              <td><img src="assets/g4r5.png" alt="" loading="lazy"><div class="cap">거울 속 자신을<br>알아가요</div></td>
+            </tr>
+            <tr>
+              <td>7~8개월</td>
+              <td><img src="assets/g5r1.png" alt="" loading="lazy"><div class="cap">엄마·빠빠<br>같은 소리를 내요</div></td>
+              <td><img src="assets/g5r2.png" alt="" loading="lazy"><div class="cap">낯가림을<br>시작해요</div></td>
+              <td><img src="assets/g5r3.png" alt="" loading="lazy"><div class="cap">손과 발로<br>물건을 잡아요</div></td>
+              <td><img src="assets/g5r4.png" alt="" loading="lazy"><div class="cap">배밀이·기기를<br>시도해요</div></td>
+              <td><img src="assets/g5r5.png" alt="" loading="lazy"><div class="cap">분리불안을<br>보이기 시작해요</div></td>
+            </tr>
+            <tr>
+              <td>9~10개월</td>
+              <td><img src="assets/g6r1.png" alt="" loading="lazy"><div class="cap">이름을 부르면<br>반응해요</div></td>
+              <td><img src="assets/g6r2.png" alt="" loading="lazy"><div class="cap">손 흔들기를<br>따라 해요</div></td>
+              <td><img src="assets/g6r3.png" alt="" loading="lazy"><div class="cap">엄지·검지로<br>물건을 집어요</div></td>
+              <td><img src="assets/g6r4.png" alt="" loading="lazy"><div class="cap">가구를 붙잡고<br>일어서요</div></td>
+              <td><img src="assets/g6r5.png" alt="" loading="lazy"><div class="cap">원인과 결과를<br>알아가요</div></td>
+            </tr>
+            <tr>
+              <td>11~12개월</td>
+              <td><img src="assets/g7r1.png" alt="" loading="lazy"><div class="cap">의미 있는 첫 단어를<br>말하기 시작해요</div></td>
+              <td><img src="assets/g7r2.png" alt="" loading="lazy"><div class="cap">간단한 지시를<br>이해해요</div></td>
+              <td><img src="assets/g7r3.png" alt="" loading="lazy"><div class="cap">안녕·짝짝꿍<br>같은 손짓을 해요</div></td>
+              <td><img src="assets/g7r4.png" alt="" loading="lazy"><div class="cap">첫걸음을<br>때기 시작해요</div></td>
+              <td><img src="assets/g7r5.png" alt="" loading="lazy"><div class="cap">모방 놀이를<br>시작해요</div></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="p8note">※ 발달 시기와 순서는 아이마다 다를 수 있어요. 걱정되는 점은 소아청소년과에 상담해 주세요.</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 9p ============ -->
+  <div class="sheet-wrap">
+    <div class="ptools no-print"><span class="no">09</span><span>소아 감염병 캘린더</span><span class="sp"></span>
+      <button class="btn mini" data-print="9">이 페이지만 인쇄</button></div>
+    <section class="sheet" data-sheet="p9" aria-label="감염병 캘린더">
+      <div class="frame"></div>
+      <div class="corner tl"></div><div class="corner br"></div>
+      <span class="spark" style="right:14mm;top:13mm;font-size:4.4mm">✦</span>
+      <div class="page">
+        <div class="phead" style="padding-bottom:3.4mm">
+          <div class="brandmark">
+            <svg class="dm" viewBox="0 0 24 24"><path d="M12 1.8 21.4 9 12 22.2 2.6 9z" fill="none" stroke="#C59B4E" stroke-width="1.35"/><path d="M2.6 9h18.8M12 1.8 8.2 9 12 22.2 15.8 9z" fill="none" stroke="#C59B4E" stroke-width=".9"/></svg>
+            <span class="nm">보 담</span>
+          </div>
+          <div class="ptitle" style="font-size:24pt">소아 감염병 캘린더</div>
+        </div>
+
+        <div class="p8banner" style="margin-bottom:3.4mm">
+          <b>계절별로 유행하는 다양한 감염병</b>
+          <span>발생 시기와 주요 증상을 미리 확인해 보세요.</span>
+        </div>
+
+        <table class="dis">
+          <thead>
+            <tr>
+              <th>감염병</th><th>1월</th><th>2월</th><th>3월</th><th>4월</th><th>5월</th><th>6월</th>
+              <th>7월</th><th>8월</th><th>9월</th><th>10월</th><th>11월</th><th>12월</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="lbl"><div class="lblin"><img src="assets/dis1.png" alt="" loading="lazy"><span>수두·<br>유행성 이하선염</span></div></td>
+              <td></td><td></td><td></td><td><i class="dot" style="background:#DC8E97"></i></td><td><i class="dot" style="background:#DC8E97"></i></td><td><i class="dot" style="background:#DC8E97"></i></td><td></td><td></td><td></td><td></td><td><i class="dot" style="background:#DC8E97"></i></td><td><i class="dot" style="background:#DC8E97"></i></td>
+            </tr>
+            <tr>
+              <td class="lbl"><div class="lblin"><img src="assets/dis2.png" alt="" loading="lazy"><span>노로바이러스</span></div></td>
+              <td><i class="dot" style="background:#E8B44C"></i></td><td><i class="dot" style="background:#E8B44C"></i></td><td><i class="dot" style="background:#E8B44C"></i></td><td><i class="dot" style="background:#E8B44C"></i></td><td><i class="dot" style="background:#E8B44C"></i></td><td><i class="dot" style="background:#E8B44C"></i></td><td><i class="dot" style="background:#E8B44C"></i></td><td><i class="dot" style="background:#E8B44C"></i></td><td><i class="dot" style="background:#E8B44C"></i></td><td></td><td><i class="dot" style="background:#E8B44C"></i></td><td><i class="dot" style="background:#E8B44C"></i></td>
+            </tr>
+            <tr>
+              <td class="lbl"><div class="lblin"><img src="assets/dis3.png" alt="" loading="lazy"><span>로타바이러스</span></div></td>
+              <td></td><td><i class="dot" style="background:#7FB77E"></i></td><td><i class="dot" style="background:#7FB77E"></i></td><td><i class="dot" style="background:#7FB77E"></i></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td class="lbl"><div class="lblin"><img src="assets/dis4.png" alt="" loading="lazy"><span>유행성<br>각결막염</span></div></td>
+              <td></td><td></td><td></td><td></td><td></td><td><i class="dot" style="background:#6FA8DC"></i></td><td><i class="dot" style="background:#6FA8DC"></i></td><td><i class="dot" style="background:#6FA8DC"></i></td><td><i class="dot" style="background:#6FA8DC"></i></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td class="lbl"><div class="lblin"><img src="assets/dis5.png" alt="" loading="lazy"><span>수족구병</span></div></td>
+              <td></td><td></td><td></td><td></td><td><i class="dot" style="background:#A98BD1"></i></td><td><i class="dot" style="background:#A98BD1"></i></td><td><i class="dot" style="background:#A98BD1"></i></td><td><i class="dot" style="background:#A98BD1"></i></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td class="lbl"><div class="lblin"><img src="assets/dis6.png" alt="" loading="lazy"><span>쯔쯔가무시병</span></div></td>
+              <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><i class="dot" style="background:#A98BD1"></i></td><td><i class="dot" style="background:#A98BD1"></i></td><td><i class="dot" style="background:#A98BD1"></i></td><td></td>
+            </tr>
+            <tr>
+              <td class="lbl"><div class="lblin"><img src="assets/dis7.png" alt="" loading="lazy"><span>인플루엔자<br>(독감)</span></div></td>
+              <td><i class="dot" style="background:#6FA8DC"></i></td><td><i class="dot" style="background:#6FA8DC"></i></td><td><i class="dot" style="background:#6FA8DC"></i></td><td><i class="dot" style="background:#6FA8DC"></i></td><td></td><td></td><td></td><td></td><td></td><td></td><td><i class="dot" style="background:#6FA8DC"></i></td><td><i class="dot" style="background:#6FA8DC"></i></td>
+            </tr>
+            <tr>
+              <td class="lbl"><div class="lblin"><img src="assets/dis8.png" alt="" loading="lazy"><span>호흡기세포융합<br>바이러스(RSV)</span></div></td>
+              <td><i class="dot" style="background:#6FA8DC"></i></td><td><i class="dot" style="background:#6FA8DC"></i></td><td><i class="dot" style="background:#6FA8DC"></i></td><td></td><td></td><td></td><td></td><td></td><td></td><td><i class="dot" style="background:#6FA8DC"></i></td><td><i class="dot" style="background:#6FA8DC"></i></td><td><i class="dot" style="background:#6FA8DC"></i></td>
+            </tr>
+            <tr>
+              <td class="lbl"><div class="lblin"><img src="assets/dis9.png" alt="" loading="lazy"><span>살모넬라균<br>감염증</span></div></td>
+              <td></td><td></td><td></td><td></td><td><i class="dot" style="background:#7FB77E"></i></td><td><i class="dot" style="background:#7FB77E"></i></td><td><i class="dot" style="background:#7FB77E"></i></td><td><i class="dot" style="background:#7FB77E"></i></td><td></td><td></td><td></td><td></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="legend"><span><i class="d"></i>유행 시기</span><span>※ 유행 시기와 증상은 매년 및 개인에 따라 달라질 수 있어요.</span></div>
+
+        <div class="tablewrap">
+          <table class="sym">
+            <thead><tr><th style="width:44mm">감염병</th><th>주요 증상</th></tr></thead>
+            <tbody>
+              <tr><td class="n">수두</td><td class="s">피부 발진, 물집 후 가려움</td></tr>
+              <tr><td class="n">유행성 이하선염</td><td class="s">귀밑 침샘 부종·통증, 발열</td></tr>
+              <tr><td class="n">노로·로타바이러스</td><td class="s">구토, 설사, 복통</td></tr>
+              <tr><td class="n">인플루엔자(독감)</td><td class="s">고열, 기침, 두통, 근육통</td></tr>
+              <tr><td class="n">RSV 감염증</td><td class="s">기침, 콧물, 호흡곤란(특히 영유아)</td></tr>
+              <tr><td class="n">수족구병</td><td class="s">입안 물집·궤양, 손·발 발진, 발열</td></tr>
+              <tr><td class="n">유행성 각결막염</td><td class="s">충혈, 눈곱, 눈물, 이물감</td></tr>
+              <tr><td class="n">살모넬라균 감염증</td><td class="s">설사, 복통, 구토, 발열</td></tr>
+              <tr><td class="n">쯔쯔가무시병</td><td class="s">초기 감기증상, 검은 딱지, 발열</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 10p ============ -->
+  <div class="sheet-wrap">
+    <div class="ptools no-print"><span class="no">10</span><span>뒷표지</span><span class="sp"></span>
+      <button class="btn mini" data-print="10">이 페이지만 인쇄</button></div>
+    <section class="sheet" data-sheet="p10" aria-label="뒷표지">
+      <div class="frame"></div>
+      <div class="corner tl"></div><div class="corner br"></div>
+      <span class="spark" style="left:14mm;top:12mm;font-size:5mm">✦</span>
+      <span class="spark" style="right:14mm;bottom:12mm;font-size:5mm">✦</span>
+      <div class="page back">
+        <div class="brandline" style="margin-top:3mm">
+          <span class="ln"></span><span>보 담</span><span class="ln r"></span>
+        </div>
+        <div class="namewrap">
+          <input class="nm" data-name type="text" placeholder=" " aria-label="고객명" style="width:74mm">
+          <span class="suf">고객님</span>
+        </div>
+        <div class="art"><img src="assets/back_art.jpg" alt="아기를 감싼 두 손" loading="lazy"></div>
+        <div class="msg">소중한 인연을 맺게 되어 감사합니다<br><b>아기와 함께할 모든 순간이<br>기쁨과 행복으로 가득하길 바랍니다</b></div>
+        <div class="ft"><span class="ln"></span><span>✦</span><span class="ln"></span></div>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var KEY='bodaum-taea-v1';
+  var body=document.body, sheets=document.querySelectorAll('.sheet-wrap');
+  var nameInputs=document.querySelectorAll('[data-name]');
+  var saveInputs=document.querySelectorAll('[data-save]');
+
+  /* ---------- zoom to fit ---------- */
+  var zoomed=false;
+  function fit(){
+    if(zoomed){ document.documentElement.style.setProperty('--zoom','1'); return; }
+    var w=Math.min(window.innerWidth, document.documentElement.clientWidth);
+    var pad=w>560?48:22;
+    var z=Math.min(1,(w-pad)/794.0);
+    document.documentElement.style.setProperty('--zoom', z.toFixed(4));
+  }
+  window.addEventListener('resize', fit); fit();
+  var zb=document.getElementById('zoomBtn');
+  zb.addEventListener('click',function(){
+    zoomed=!zoomed;
+    zb.textContent=zoomed?'맞춤':'확대';
+    zb.classList.toggle('dark',zoomed);
+    fit();
+    if(!zoomed){ window.scrollTo({top:0}); }
+  });
+
+  /* ---------- persistence ---------- */
+  function collect(){
+    var o={name:nameInputs.length?nameInputs[0].value:'',f:{}};
+    saveInputs.forEach(function(el){
+      if(el.type==='checkbox') o.f[el.id]=el.checked;
+      else o.f[el.id]=el.value;
+    });
+    return o;
+  }
+  function apply(o){
+    if(!o) return;
+    if(typeof o.name==='string'){ nameInputs.forEach(function(el){ el.value=o.name; }); }
+    var f=o.f||{};
+    saveInputs.forEach(function(el){
+      if(!(el.id in f)) return;
+      if(el.type==='checkbox') el.checked=!!f[el.id];
+      else el.value=f[el.id];
+    });
+  }
+  var t;
+  function save(){
+    clearTimeout(t);
+    t=setTimeout(function(){
+      try{ localStorage.setItem(KEY, JSON.stringify(collect())); }catch(e){}
+    },220);
+  }
+  var stored=null;
+  try{ stored=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){}
+  apply(stored);
+
+  saveInputs.forEach(function(el){ el.addEventListener('input',save); el.addEventListener('change',save); });
+
+  /* ---------- client name sync ---------- */
+  nameInputs.forEach(function(el){
+    el.addEventListener('input', function(){
+      var v=el.value;
+      nameInputs.forEach(function(o){ if(o!==el && o.value!==v){ o.value=v; } });
+      save();
+    });
+  });
+
+  /* ---------- print ---------- */
+  var restoring=false;
+  function printPages(list){
+    if(!list.length){ toast('인쇄할 페이지를 하나 이상 선택해 주세요'); return; }
+    var prev=[];
+    sheets.forEach(function(s,i){ prev.push(s.hidden); s.hidden=(list.indexOf(i+1)<0); });
+    var done=function(){
+      if(restoring) return;
+      restoring=true;
+      sheets.forEach(function(s,i){ s.hidden=prev[i]; });
+      window.removeEventListener('afterprint',done);
+      setTimeout(function(){ restoring=false; },200);
+    };
+    window.addEventListener('afterprint',done);
+    setTimeout(function(){ window.print(); setTimeout(done,1200); },60);
+  }
+  function picked(){
+    return Array.prototype.slice.call(document.querySelectorAll('[data-pick]'))
+      .filter(function(c){return c.checked;}).map(function(c){return parseInt(c.dataset.pick,10);});
+  }
+  document.getElementById('printAll').addEventListener('click',function(){
+    printPages([1,2,3,4,5,6,7,8,9,10]);
+  });
+  document.getElementById('printSel').addEventListener('click',function(){
+    printPages(picked());
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-print]'),function(b){
+    b.addEventListener('click',function(){ printPages([parseInt(b.dataset.print,10)]); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pick]'),function(c){
+    c.addEventListener('change',function(){ c.closest('.chip').classList.toggle('on', c.checked); });
+  });
+
+  /* ---------- reset ---------- */
+  document.getElementById('reset').addEventListener('click',function(){
+    if(!confirm('입력한 고객명·가입내용·메모를 모두 지우고 새 고객으로 시작할까요?\n(이 기기에 저장된 내용이 삭제됩니다)')) return;
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    nameInputs.forEach(function(el){ el.value=''; });
+    saveInputs.forEach(function(el){
+      if(el.type==='checkbox') el.checked=false;
+      else if(['tel1','tel2','tel3'].indexOf(el.id)>=0){ /* 연락처는 유지 */ }
+      else el.value='';
+    });
+    toast('새 고객 · 입력칸을 비웠습니다');
+  });
+
+  var tt;
+  function toast(msg){
+    var el=document.getElementById('toast');
+    el.textContent=msg; el.classList.add('on');
+    clearTimeout(tt); tt=setTimeout(function(){ el.classList.remove('on'); },2200);
+  }
+
+  /* prevent Enter from submitting anything */
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Enter' && e.target.tagName==='INPUT') e.preventDefault();
+  });
+})();
+</script>
+</body>
+</html>
