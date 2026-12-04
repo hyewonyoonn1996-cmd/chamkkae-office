@@ -1,0 +1,36 @@
+{
+  "name": "참깨 목표노트",
+  "short_name": "목표노트",
+  "description": "올해의 목표와 이달의 목표를 달력과 함께 관리하는 목표 노트",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/chamkkae-office/goals/",
+  "start_url": "/chamkkae-office/goals/",
+  "scope": "/chamkkae-office/goals/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait",
+  "background_color": "#FAF7F2",
+  "theme_color": "#FAF7F2",
+  "categories": ["productivity", "lifestyle"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
