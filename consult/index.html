@@ -912,8 +912,8 @@ dialog::backdrop{background:rgba(21,37,61,.55);backdrop-filter:blur(2px)}
       ? '상담 요청하기 <span class="arw" aria-hidden="true">→</span>'
       : '다음 <span class="arw" aria-hidden="true">→</span>';
     jumpNote.textContent = step === TOTAL
-      ? "5단계 중 5단계 · 마지막 단계입니다"
-      : "5단계 중 " + step + "단계 · 남은 질문 " + (TOTAL - step) + "개";
+      ? "5 / 5 단계 · 마지막 단계입니다"
+      : step + " / " + TOTAL + " 단계 · 남은 질문 " + (TOTAL - step) + "개";
   }
 
   function go(n) {
