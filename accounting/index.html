@@ -833,6 +833,38 @@
   .bill-empty .emo{font-size:20px; opacity:.85}
   .bill-empty-btn{margin-top:4px; font-size:12px; padding:9px 16px}
 
+  /* ---------- 할부 ---------- */
+  .inst-hint{font-size:10px; font-weight:700; color:#C0B5A6}
+  .inst-custom{display:flex; align-items:center; gap:6px; margin-top:7px}
+  .inst-custom[hidden]{display:none}
+  .inst-custom input{
+    width:96px; box-sizing:border-box; border:1.5px solid var(--line); background:var(--cream-3);
+    border-radius:10px; padding:9px 11px; font-family:inherit; font-size:13px; font-weight:800; color:var(--ink);
+    font-variant-numeric:tabular-nums;
+  }
+  .inst-custom input:focus{outline:none; border-color:#EFC3CE; background:#fff; box-shadow:0 0 0 3px rgba(228,137,159,.12)}
+  .inst-custom span{font-size:11.5px; font-weight:800; color:var(--muted)}
+  .inst-preview{
+    margin-top:8px; padding:8px 10px; border-radius:11px;
+    background:var(--mustard-soft); border:1px solid #F7E7BE; color:var(--mustard-ink);
+    font-size:11px; font-weight:700; line-height:1.55; font-variant-numeric:tabular-nums;
+  }
+  .entry-inst{
+    display:flex; align-items:center; gap:4px; flex-wrap:wrap;
+    margin-top:3px; font-size:10px; font-weight:800; color:#8A6712;
+    font-variant-numeric:tabular-nums; line-height:1.45;
+  }
+  .entry-inst .ei-chip{
+    display:inline-block; padding:0 5px; border-radius:6px;
+    background:#FBF3E4; border:1px solid #F3E7D2; font-size:9px; font-weight:900; color:#8A6712;
+  }
+  .entry-inst .ei-total{font-weight:700; color:#B2A08A}
+  .bill-inst{
+    display:inline-block; margin-left:5px; padding:0 5px; border-radius:6px;
+    background:#FBF3E4; border:1px solid #F3E7D2; color:#8A6712;
+    font-size:9px; font-weight:900; white-space:nowrap;
+  }
+
   .card-item{padding:9px 10px}
   .base-pill{flex:0 0 auto; font-size:9px; font-weight:800; color:var(--muted); background:var(--cream-2); border-radius:999px; padding:2px 7px; white-space:nowrap}
   .preset-row{display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin-top:11px}
@@ -1101,6 +1133,28 @@
               </select>
             </div>
           </div>
+          <div class="field inst-field" id="instField" hidden>
+            <div class="field-label-row">
+              <label class="label" for="entryInstallments">할부</label>
+              <span class="inst-hint">신용카드 결제만 할부로 나눌 수 있어요</span>
+            </div>
+            <select id="entryInstallments" aria-label="할부 개월 수">
+              <option value="1">일시불</option>
+              <option value="2">2개월</option>
+              <option value="3">3개월</option>
+              <option value="4">4개월</option>
+              <option value="5">5개월</option>
+              <option value="6">6개월</option>
+              <option value="10">10개월</option>
+              <option value="12">12개월</option>
+              <option value="custom">직접입력 (2~36개월)</option>
+            </select>
+            <div class="inst-custom" id="instCustomWrap" hidden>
+              <input id="entryInstCustom" type="number" min="2" max="36" step="1" inputmode="numeric" placeholder="예: 24" aria-label="할부 개월 수 직접 입력" />
+              <span>개월</span>
+            </div>
+            <p class="inst-preview" id="instPreview" hidden></p>
+          </div>
           <div class="field">
             <div class="field-label-row">
               <span class="label">카테고리</span>
@@ -1133,6 +1187,7 @@
           </div>
         </div>
         <div id="entryList"></div>
+        <p class="fineprint inst-note" id="instNote" hidden></p>
       </div>
     </section>
 
@@ -1343,7 +1398,7 @@
       </div>
 
       <div class="card">
-        <div class="section-head"><h2>ℹ️ 참깨 회계부</h2><span class="head-sub" id="appVersion">v2.6</span></div>
+        <div class="section-head"><h2>ℹ️ 참깨 회계부</h2><span class="head-sub" id="appVersion">v2.7</span></div>
         <div class="setting-list">
           <div class="setting-row"><span>저장 위치</span><b id="infoWhere">이 브라우저 localStorage</b></div>
           <div class="setting-row"><span>외부 전송</span><b id="infoCloud">없음</b></div>
@@ -1646,10 +1701,56 @@
     var total = 0;
     (state.entries || []).forEach(function (e) {
       if (e.type === "income" || e.paymentMethod !== card.id) return;
+      if (entryInstallments(e) > 1) {
+        installmentBills(e).forEach(function (b) { if (b.bill === cycle.bill) total += b.amount; });
+        return;
+      }
       var c = cardCycleForDate(card, e.date);
       if (c && c.bill === cycle.bill) total += Number(e.amount) || 0;
     });
     return total;
+  }
+  // 결제일을 k개월 뒤 같은 날짜로 옮겨요 (그 달에 없는 날이면 말일).
+  function shiftBillDate(bill, k) {
+    var y = Number(bill.slice(0, 4)), m1 = Number(bill.slice(5, 7)) - 1 + k, d = Number(bill.slice(8, 10));
+    var dt = new Date(y, m1, 1);
+    var yy = dt.getFullYear(), mm = dt.getMonth() + 1;
+    return yy + "-" + p2(mm) + "-" + p2(clampDayOf(yy, mm, d));
+  }
+  // 할부 회차별 청구 예정 — 1회차는 긁은 날이 속한 이용기간의 결제일, 이후는 매달 같은 결제일.
+  function installmentBills(e) {
+    var n = entryInstallments(e);
+    if (n <= 1) return [];
+    var card = cardById(e.paymentMethod);
+    if (!card || card.kind !== "credit") return [];
+    var cyc = cardCycleForDate(card, e.date);
+    if (!cyc) return [];
+    var parts = instSplit(e.amount, n);
+    var out = [];
+    for (var i = 0; i < n; i++) {
+      out.push({ bill: shiftBillDate(cyc.bill, i), amount: parts[i], index: i + 1, of: n });
+    }
+    return out;
+  }
+  function cardCycleInstSum(card, cycle) {
+    if (!card || !cycle) return 0;
+    var total = 0;
+    (state.entries || []).forEach(function (e) {
+      if (e.type === "income" || e.paymentMethod !== card.id) return;
+      installmentBills(e).forEach(function (b) { if (b.bill === cycle.bill) total += b.amount; });
+    });
+    return total;
+  }
+  function cardCycleByBill(card, bill) {
+    var y = Number(bill.slice(0, 4)), m1 = Number(bill.slice(5, 7));
+    for (var k = -3; k <= 1; k++) {
+      var mm = m1 + k, yy = y;
+      while (mm > 12) { mm -= 12; yy += 1; }
+      while (mm < 1) { mm += 12; yy -= 1; }
+      var c = cardCycleForEndMonth(card, yy, mm);
+      if (c.bill === bill) return c;
+    }
+    return null;
   }
   function creditCards() {
     return (state.cards || []).filter(function (c) { return c.kind === "credit"; });
@@ -1671,6 +1772,59 @@
     }
     var name = c ? c.name : "카드(삭제됨)";
     return { html: '<span class="pay-badge">💳 ' + esc(name) + "</span>", label: name, isCard: !!(c) };
+  }
+
+  /* ================= 카드 할부 ================= */
+  var INST_MIN = 2, INST_MAX = 36;
+  function entryInstallments(e) {
+    var n = Math.round(Number(e && e.installments) || 1);
+    if (!(n >= 1)) n = 1;
+    return Math.min(INST_MAX, n);
+  }
+  function methodIsCredit(v) { return String(v == null ? "" : v).indexOf("card:") === 0; }
+  // 나누어도 자투리 원 단위는 1회차에 더해 총합이 원금과 정확히 맞아요. (100,000 ÷ 3 → 33,334 / 33,333 / 33,333)
+  function instSplit(amount, n) {
+    var total = Math.max(0, Math.round(Number(amount) || 0));
+    n = Math.min(INST_MAX, Math.max(1, Math.round(Number(n) || 1)));
+    var base = Math.floor(total / n);
+    var rem = total - base * n;
+    var out = [];
+    for (var i = 0; i < n; i++) out.push(base + (i === 0 ? rem : 0));
+    return out;
+  }
+  // 회차를 긁은 날이 속한 달(월급날 주기)부터 한 달씩 밀어 배치해요.
+  function installmentAlloc(e) {
+    var n = entryInstallments(e);
+    var parts = instSplit(e.amount, n);
+    var startKey = dateToCycleMonth(e.date);
+    var day = Number(String(e.date || "").slice(8, 10)) || 1;
+    var out = [];
+    for (var i = 0; i < n; i++) {
+      var key = shiftMonth(startKey, i);
+      out.push({ key: key, date: dateForDayInMonth(key, day), amount: parts[i], index: i + 1, of: n, entry: e });
+    }
+    return out;
+  }
+  function installmentMonthAmount(e, mKey) {
+    var n = entryInstallments(e);
+    if (n <= 1) return dateToCycleMonth(e.date) === mKey ? (Number(e.amount) || 0) : 0;
+    var hit = 0;
+    installmentAlloc(e).forEach(function (a) { if (a.key === mKey) hit += a.amount; });
+    return hit;
+  }
+  var instAllocCache = { stamp: "", list: [] };
+  function allInstallmentAllocs() {
+    var stamp = state.entries.length + "|" + (state.meta.updatedAt || 0) + "|" + cycleStartDay();
+    if (instAllocCache.stamp === stamp) return instAllocCache.list;
+    var out = [];
+    state.entries.forEach(function (e) {
+      if (e.type === "income") return;
+      if (entryInstallments(e) <= 1) return;
+      installmentAlloc(e).forEach(function (a) { out.push(a); });
+    });
+    instAllocCache.stamp = stamp;
+    instAllocCache.list = out;
+    return out;
   }
 
   /* ================= SHA-256 (외부 의존 없이 동작) ================= */
@@ -1816,6 +1970,8 @@
             category: e.category || "기타",
             method: method,
             paymentMethod: pm,
+            // 할부 개월 수 — 없던 예전 기록은 일시불(1)로 읽고, 수입은 일시불로 고정해요.
+            installments: (e.type === "income") ? 1 : Math.min(INST_MAX, Math.max(1, Math.round(Number(e.installments) || 1))),
             memo: e.memo || "",
             createdAt: Number(e.createdAt) || Date.now()
           };
@@ -2004,11 +2160,14 @@
 
   function monthStats(m) {
     var list = entriesOfMonth(m);
-    var expense = sum(list.filter(function (e) { return e.type !== "income"; }), function (e) { return e.amount; });
     var income = sum(list.filter(function (e) { return e.type === "income"; }), function (e) { return e.amount; });
+    // 할부는 긁은 달부터 한 달에 한 회차씩만 그 달 지출로 잡아요.
+    var allocs = allInstallmentAllocs().filter(function (a) { return a.key === m; });
+    var plain = sum(list.filter(function (e) { return e.type !== "income" && entryInstallments(e) <= 1; }), function (e) { return e.amount; });
+    var expense = plain + sum(allocs, function (a) { return a.amount; });
     var bm = monthBudget(m);
     return {
-      list: list, expense: expense, income: income,
+      list: list, allocs: allocs, expense: expense, income: income,
       budget: bm.total, catSum: bm.sum, catMap: catBudgetMap(m), autoBudget: bm.auto,
       remaining: bm.total - expense
     };
@@ -2093,14 +2252,21 @@
     var cats = state.expenseCats.slice();
     var known = {};
     cats.forEach(function (c) { known[c.id] = 1; });
+    var allocs = st.allocs || [];
     st.list.forEach(function (e) {
       if (e.type === "income") return;
       var id = e.category || "기타";
       if (!known[id]) { known[id] = 1; cats.push(fallbackCat(id)); }
     });
+    // 할부는 긁은 달 이후에도 카테고리별 합계에 남아야 해요.
+    allocs.forEach(function (a) {
+      var id = (a.entry && a.entry.category) || "기타";
+      if (!known[id]) { known[id] = 1; cats.push(fallbackCat(id)); }
+    });
     var bmap = st.catMap || catBudgetMap(cursor);
     var totals = cats.map(function (c) {
-      var total = sum(st.list.filter(function (e) { return e.type !== "income" && e.category === c.id; }), function (e) { return e.amount; });
+      var total = sum(st.list.filter(function (e) { return e.type !== "income" && e.category === c.id && entryInstallments(e) <= 1; }), function (e) { return e.amount; }) +
+        sum(allocs.filter(function (a) { return ((a.entry && a.entry.category) || "기타") === c.id; }), function (a) { return a.amount; });
       return { cat: c, total: total, budget: Number(bmap[c.id]) || 0 };
     });
     // 예산이 잡힌 카테고리는 지출이 0원이어도 목록에 보여 줍니다.
@@ -2278,6 +2444,53 @@
     for (var i = 0; i < pool.length; i++) { if (pool[i].id === formCategory) ok = true; }
     if (!ok) formCategory = pool.length ? pool[0].id : "";
     renderCatChips();
+    syncInstallmentUI();
+  }
+
+  /* ================= 할부 입력 UI ================= */
+  function currentInstallments() {
+    var sel = el("entryInstallments");
+    if (!sel) return 1;
+    if (sel.value === "custom") {
+      var n = Math.round(Number(el("entryInstCustom").value) || 0);
+      return (n >= INST_MIN && n <= INST_MAX) ? n : 0;
+    }
+    var v = Math.round(Number(sel.value) || 1);
+    return (v >= 1 && v <= INST_MAX) ? v : 1;
+  }
+  function syncInstallmentUI() {
+    var field = el("instField");
+    if (!field) return;
+    var show = formType === "expense" && methodIsCredit(el("entryMethod").value);
+    field.hidden = !show;
+    if (!show) return;
+    var pv = el("instPreview");
+    var customWrap = el("instCustomWrap");
+    var isCustom = el("entryInstallments").value === "custom";
+    customWrap.hidden = !isCustom;
+    var n = currentInstallments();
+    var amt = digitsOf(el("entryAmount").value);
+    if (!isCustom && n <= 1) {
+      pv.innerHTML = amt > 0 ? "한 번에 결제하는 일시불로 기록해요." : "할부로 사면 개월 수를 골라 주세요.";
+      pv.hidden = false;
+      return;
+    }
+    if (n === 0) {
+      pv.textContent = "할부 개월 수를 " + INST_MIN + "~" + INST_MAX + " 사이로 입력해 주세요.";
+      pv.hidden = false;
+      return;
+    }
+    if (!amt) {
+      pv.textContent = n + "개월 할부 · 금액을 넣으면 월 납입액을 보여 드려요.";
+      pv.hidden = false;
+      return;
+    }
+    var parts = instSplit(amt, n);
+    var base = Math.floor(amt / n);
+    var html = "월 약 <b>" + won(base) + "</b>씩 " + n + "개월 · 총 " + won(amt);
+    if (parts[0] !== base) html += "<br>1회차 " + won(parts[0]) + " · 2회차부터 " + won(base);
+    pv.innerHTML = html;
+    pv.hidden = false;
   }
 
   function defaultEntryDate() {
@@ -2306,12 +2519,22 @@
     el("entryAmount").value = nf.format(Number(it.amount) || 0);
     el("entryDate").value = it.date;
     renderMethodSelect(methodSelectValue(it.paymentMethod));
+    var instSel = el("entryInstallments");
+    var instN = entryInstallments(it);
+    if (instSel) {
+      var preset = String(instN);
+      var has = false;
+      for (var k = 0; k < instSel.options.length; k++) { if (instSel.options[k].value === preset) has = true; }
+      instSel.value = has ? preset : "custom";
+      el("entryInstCustom").value = has ? "" : String(instN);
+    }
     el("entryMemo").value = it.memo || "";
     el("formTitle").textContent = "✏️ 내역 수정";
     el("entrySubmit").textContent = "수정 저장";
     el("cancelEditBtn").hidden = false;
     showEntryError("");
     renderCatChips();
+    syncInstallmentUI();
     switchView("entries");
     el("formCard").scrollIntoView({ behavior: "smooth", block: "start" });
     setTimeout(function () { el("entryAmount").focus(); }, 120);
@@ -2324,9 +2547,12 @@
     el("cancelEditBtn").hidden = true;
     el("entryAmount").value = "";
     el("entryMemo").value = "";
+    if (el("entryInstallments")) el("entryInstallments").value = "1";
+    if (el("entryInstCustom")) el("entryInstCustom").value = "";
     showEntryError("");
     renderMethodSelect("cash");
     setDefaultDate(true);
+    syncInstallmentUI();
   }
 
   /* ================= 내역 목록 ================= */
@@ -2385,6 +2611,7 @@
       var any = entriesOfMonth(cursor).length;
       box.innerHTML = '<div class="empty"><span class="emo">🧾</span><p>' +
         (any ? "조건에 맞는 내역이 없어요." : "이 달에는 아직 내역이 없어요. 위에서 첫 기록을 남겨 보세요.") + "</p></div>";
+      renderInstNote([]);
       return;
     }
     var groups = {}, order = [];
@@ -2405,6 +2632,20 @@
       return '<div class="day-group"><div class="day-head"><span>' + head + "</span><span>" + totals.join(" · ") + "</span></div>" +
         items.map(entryRow).join("") + "</div>";
     }).join("");
+    if (filterType === "income") renderInstNote([]);
+    else renderInstNote(list.filter(function (e) { return e.type !== "income" && entryInstallments(e) > 1; }));
+  }
+
+  // 할부는 목록에는 원금이, 통계에는 이 달 회차만 들어가요 — 그 차이를 아래에 적어 둡니다.
+  function renderInstNote(instEntries) {
+    var note = el("instNote");
+    if (!note) return;
+    var rows = (instEntries || []).filter(function (e) { return e.type !== "income" && entryInstallments(e) > 1; });
+    if (!rows.length) { note.hidden = true; note.innerHTML = ""; return; }
+    var inMonth = 0;
+    rows.forEach(function (e) { inMonth += installmentMonthAmount(e, cursor); });
+    note.innerHTML = "💳 할부 " + rows.length + "건은 이 달 지출에 회차만큼(" + won(inMonth) + ") 들어가고, 남은 금액은 다음 달부터 나눠 잡혀요. 목록 금액은 긁은 원금이에요.";
+    note.hidden = false;
   }
 
   function entryRow(e) {
@@ -2412,11 +2653,24 @@
     var sign = e.type === "income" ? "+" : "-";
     var label = e.memo && String(e.memo).trim() ? e.memo : e.category;
     var pay = paymentInfo(e);
+    var n = entryInstallments(e);
+    var inst = "";
+    if (n > 1) {
+      var parts = instSplit(e.amount, n);
+      var base = Math.floor(e.amount / n);
+      inst = '<div class="entry-inst">' +
+        '<span class="ei-chip">할부</span>' +
+        "<span>" + n + "개월 · 월 " + won(base) + "</span>" +
+        (parts[0] !== base ? '<span class="ei-total">1회차 ' + won(parts[0]) + "</span>" : "") +
+        '<span class="ei-total">총 ' + won(e.amount) + "</span>" +
+      "</div>";
+    }
     return '<div class="entry" data-id="' + e.id + '">' +
       '<div class="entry-ico" style="--bg:' + c.bg + ";--fg:" + c.fg + '">' + c.emoji + "</div>" +
       '<div class="entry-main">' +
         '<div class="entry-memo">' + esc(label) + "</div>" +
         '<div class="entry-meta"><span class="em-cat">' + esc(e.category) + "</span>" + pay.html + "</div>" +
+        inst +
       "</div>" +
       '<div class="entry-right">' +
         '<span class="entry-amt ' + (e.type === "income" ? "income" : "expense") + '">' + sign + won(e.amount) + "</span>" +
@@ -2531,6 +2785,7 @@
     sel.innerHTML = html;
     sel.value = cur || "cash";
     if (!sel.value) sel.value = "cash";
+    syncInstallmentUI();
   }
 
   function fillCardDaySelects() {
@@ -2680,9 +2935,25 @@
       return;
     }
     var today = todayStr();
-    var rows = cards.map(function (c) {
-      var cyc = nextCardCycle(c, today);
-      return { card: c, cycle: cyc, amount: cardCycleSum(c, cyc) };
+    var rows = [];
+    cards.forEach(function (c) {
+      var seen = {};
+      var next = nextCardCycle(c, today);
+      if (next && next.bill >= today) {
+        seen[next.bill] = 1;
+        rows.push({ card: c, cycle: next, amount: cardCycleSum(c, next), inst: cardCycleInstSum(c, next) });
+      }
+      // 앞으로의 할부 회차도 결제일별로 모아 보여 줘요.
+      (state.entries || []).forEach(function (e) {
+        if (e.type === "income" || e.paymentMethod !== c.id) return;
+        installmentBills(e).forEach(function (b) {
+          if (b.bill < today || seen[b.bill]) return;
+          var cyc = cardCycleByBill(c, b.bill);
+          if (!cyc) return;
+          seen[b.bill] = 1;
+          rows.push({ card: c, cycle: cyc, amount: cardCycleSum(c, cyc), inst: cardCycleInstSum(c, cyc) });
+        });
+      });
     });
     var map = {}, order = [];
     rows.forEach(function (r) {
@@ -2704,6 +2975,7 @@
     var hasLegacy = (state.entries || []).some(function (e) {
       return e.type !== "income" && !e.paymentMethod && String(e.method || "") === "카드";
     });
+    var hasInst = rows.some(function (r) { return r.inst > 0; });
 
     body.innerHTML = shown.map(function (g) {
       var d = dateAt(g.date);
@@ -2720,6 +2992,7 @@
           return '<div class="bill-row">' +
             '<span class="bill-ico" aria-hidden="true">💳</span>' +
             '<span class="bill-name">' + esc(r.card.name) +
+              (r.inst > 0 ? '<span class="bill-inst">할부 포함</span>' : "") +
               '<span class="bill-period">· ' + fmtMD(r.cycle.start) + "~" + fmtMD(r.cycle.end) + "</span></span>" +
             '<b class="bill-amt">' + won(r.amount) + "</b>" +
           "</div>";
@@ -2732,6 +3005,7 @@
     if (note) {
       note.hidden = false;
       note.textContent = "사용일 기준으로 카드별 이용기간 안에 쓴 금액을 모은 예정액이에요. 이용기간이 아직 끝나지 않은 결제는 카드사 마감 뒤 금액이 달라질 수 있어요." +
+        (hasInst ? " 할부는 긁은 달의 결제일부터 매달 한 회차씩 담겼어요." : "") +
         (hasLegacy ? " 결제수단을 ‘카드’로만 적은 예전 내역은 어느 카드인지 알 수 없어 빠져 있어요 — 내역을 수정해 카드를 고르면 함께 계산돼요." : "");
     }
   }
@@ -3148,6 +3422,11 @@
       payMethod = "";
       payLabel = "카드";
     }
+    var installments = 1;
+    if (formType === "expense" && methodIsCredit(mv)) {
+      installments = currentInstallments();
+      if (!installments) { showEntryError("할부 개월 수를 2~36 사이로 입력해 주세요."); el("entryInstCustom").focus(); return; }
+    }
     var payload = {
       type: formType,
       amount: amount,
@@ -3155,6 +3434,7 @@
       category: formCategory,
       method: payLabel,
       paymentMethod: payMethod,
+      installments: installments,
       memo: el("entryMemo").value.trim().slice(0, 60)
     };
     if (editingId) {
@@ -3178,6 +3458,9 @@
       showEntryError("");
       el("entryAmount").value = "";
       el("entryMemo").value = "";
+      el("entryInstallments").value = "1";
+      el("entryInstCustom").value = "";
+      syncInstallmentUI();
       save();
       cursor = date.slice(0, 7);
       renderHeader();
@@ -3190,6 +3473,12 @@
     }
   });
   el("cancelEditBtn").addEventListener("click", function () { endEdit(); });
+
+  // 결제수단 · 할부
+  el("entryMethod").addEventListener("change", function () { syncInstallmentUI(); });
+  el("entryInstallments").addEventListener("change", function () { syncInstallmentUI(); });
+  el("entryInstCustom").addEventListener("input", function () { syncInstallmentUI(); });
+  el("entryAmount").addEventListener("input", function () { syncInstallmentUI(); });
 
   // 필터
   $$("#typeFilter .seg-btn").forEach(function (b) {
@@ -4297,11 +4586,39 @@
     return out;
   }
 
+  // 기간 안의 내역 — 할부는 그 달 회차 금액·날짜로 펼쳐서 계산해요.
+  function dashEntriesInRange(p) {
+    var out = [];
+    state.entries.forEach(function (e) {
+      if (e.type === "income") {
+        if (e.date >= p.start && e.date <= p.end) out.push(e);
+        return;
+      }
+      if (entryInstallments(e) <= 1) {
+        if (e.date >= p.start && e.date <= p.end) out.push(e);
+        return;
+      }
+      installmentAlloc(e).forEach(function (a) {
+        if (a.date < p.start || a.date > p.end) return;
+        var copy = {};
+        Object.keys(e).forEach(function (k) { copy[k] = e[k]; });
+        copy.id = e.id + "#" + a.index;
+        copy.parentId = e.id;
+        copy.amount = a.amount;
+        copy.date = a.date;
+        copy.instIndex = a.index;
+        copy.instOf = a.of;
+        out.push(copy);
+      });
+    });
+    return out;
+  }
+
   // 기간 안의 수입·지출과 고정지출을 한 번에 계산해요.
   // 고정지출은 등록한 항목(대출·할부 포함)을 납부일 기준으로 기간에 반영하고,
   // 같은 이름으로 적어 둔 내역이 그 달에 있으면 그 금액을 대신 씁니다(두 번 세지 않게).
   function dashTotals(p) {
-    var list = state.entries.filter(function (e) { return e.date >= p.start && e.date <= p.end; });
+    var list = dashEntriesInRange(p);
     var income = sum(list.filter(function (e) { return e.type === "income"; }), function (e) { return e.amount; });
     var entryExpense = sum(list.filter(function (e) { return e.type !== "income"; }), function (e) { return e.amount; });
 
