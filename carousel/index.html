@@ -801,13 +801,14 @@ const SCALES = [1, 0.97, 0.94, 0.91, 0.88, 0.85, 0.82, 0.78];
 
 function renderSlide(ctx, idx){
   let res = null, scale = 1;
+  const slack = 14; // 유의사항 영역까지 여유 22px 중 14px까지는 넘침 없이 허용
   for(const s of SCALES){
     res = renderSlideTo(scratchCanvas.getContext('2d'), idx, s);
     scale = s;
-    if(res.bottom <= res.limit) break;
+    if(res.bottom <= res.limit + slack) break;
   }
   const out = renderSlideTo(ctx, idx, scale);
-  return { ok: out.bottom <= out.limit, scale };
+  return { ok: out.bottom <= out.limit + slack, scale };
 }
 /* =========================================================
    레이아웃 9종
@@ -1525,7 +1526,6 @@ function setPhoto(url){
   img.onload = () => { profileImg = img; drawPreview(); renderThumb(cur); };
   img.onerror = () => { profileImg = null; };
   img.src = url;
-  state.slides.forEach((s, i) => { if(s.photo === url) s.photoLoaded = true; });
 }
 
 /* ---------- 미리보기 ---------- */
