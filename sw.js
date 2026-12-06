@@ -3,7 +3,7 @@
    - index.html과 schedule.json은 네트워크 우선이라, 아침에 schedule.json만 갱신해 푸시해도
      다음 접속에 바로 최신 일정이 보입니다. (오프라인일 때만 캐시로 대체) */
 const CACHE = "chamkkae-office-v1";
-const CORE = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
+const CORE = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./assets/hero-room.jpg", "./assets/ck-mask.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
