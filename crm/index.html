@@ -857,6 +857,8 @@
           <div class="setting-row"><span>고객 수</span><b id="secCustomers">0명</b></div>
         </div>
         <label class="switch-row"><input type="checkbox" id="autoLockToggle" /> 탭을 벗어나면 바로 잠그기</label>
+        <label class="switch-row"><input type="checkbox" id="agendaShareToggle" /> 참깨 비서실에 생일·터치 요약 보여주기</label>
+        <p class="fineprint" style="margin-top:6px">이름·생일·터치 날짜만 이 기기 브라우저의 비서실(/) 화면에 보여요. GitHub나 서버로는 보내지 않아요.</p>
         <div class="backup-actions" style="margin-top:12px">
           <button type="button" class="btn btn-ghost" id="changePinBtn">🔑 비밀번호 바꾸기</button>
           <button type="button" class="btn btn-ghost" id="lockNowBtn2">🔒 지금 잠그기</button>
@@ -941,7 +943,7 @@
       </div>
 
       <div class="card">
-        <div class="section-head"><h2>ℹ️ 참깨 고객관리 비서</h2><span class="head-sub" id="appVersion">v1.0</span></div>
+        <div class="section-head"><h2>ℹ️ 참깨 고객관리 비서</h2><span class="head-sub" id="appVersion">v2.2</span></div>
         <div class="setting-list">
           <div class="setting-row"><span>파일</span><b>chamkkae-crm.html (단일 파일)</b></div>
           <div class="setting-row"><span>동작 방식</span><b>인터넷 없이 오프라인</b></div>
@@ -1320,6 +1322,23 @@
      2. 암호화 봉투 (PBKDF2+AES-GCM ↔ 순수 JS 스트림 암호)
      --------------------------------------------------------------------- */
   var VAULT_KEY = 'chamkkae-crm-vault-v1';
+
+  /* 비서실(/)이 읽는 요약 — 이름·생일·다음 터치 날짜만, 이 기기 안에서만.
+     비서실은 이 요약으로 오늘·이번 주 생일과 터치 고객을 보여 줍니다. */
+  var AGENDA_KEY = 'chamkkae-crm-agenda-v1';
+  function agendaOn() { return !(S.settings && S.settings.officeAgenda === false); }
+  function writeAgenda() {
+    if (!storeOK) return;
+    try {
+      if (!agendaOn()) { localStorage.removeItem(AGENDA_KEY); return; }
+      var items = (S.customers || []).map(function (c) {
+        if (!c) return null;
+        if (!c.name && !c.birth && !c.nextTouch) return null;
+        return { id: c.id, name: c.name || '', birth: c.birth || '', nextTouch: c.nextTouch || '' };
+      }).filter(Boolean);
+      localStorage.setItem(AGENDA_KEY, JSON.stringify({ v: 1, at: nowISO(), count: items.length, items: items }));
+    } catch (e) { }
+  }
   var PBKDF2_WEB = 210000;
   var PBKDF2_JS = 60000;
   var hasWebCrypto = !!(window.isSecureContext && window.crypto && window.crypto.subtle && window.crypto.subtle.importKey);
@@ -1624,6 +1643,7 @@
       var ok = writeRaw(JSON.stringify(env));
       S.savedAt = at;
       session.env = env;
+      writeAgenda();
       updateMetaLabels();
       if (!ok && !storeWarned) { storeWarned = true; toast('이 브라우저에서는 자동 저장이 막혀 있어요. 백업 파일로 보관해 주세요.', true); }
       if (!opts.noPush) scheduleSyncPush();
@@ -1761,7 +1781,24 @@
     renderList();
     renderSettings();
     updateMetaLabels();
+    writeAgenda();
+    openHashCustomer();
   }
+
+  /* 비서실에서 '고객관리 비서 열기'로 넘어올 때: crm/#c=고객ID */
+  function openHashCustomer() {
+    var m = /^#c=([^&]+)/.exec(location.hash || '');
+    if (!m) return false;
+    var id;
+    try { id = decodeURIComponent(m[1]); } catch (e) { return false; }
+    if (!findCustomer(id)) return false;
+    openCustomer(id);
+    return true;
+  }
+
+  window.addEventListener('hashchange', function () {
+    if (session.unlocked) openHashCustomer();
+  });
 
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden' && session.unlocked && S.settings && S.settings.autoLock) {
@@ -1799,6 +1836,8 @@
         ? ('마지막 백업: ' + fmtDateTime(S.settings.lastBackup) + ' · 그 이후 기록은 새로 백업해 주세요.')
         : '아직 백업한 적이 없어요. 폰과 PC를 함께 쓰신다면 한 번 받아 두세요.';
     }
+    var ag = $('#agendaShareToggle');
+    if (ag) ag.checked = S.settings.officeAgenda !== false;
     renderSyncUI();
   }
   function fmtDateTime(iso) {
@@ -4502,6 +4541,13 @@
       toast(S.settings.autoLock ? '탭을 벗어나면 잠기도록 했어요.' : '자동 잠금을 껐어요.');
     });
 
+    $('#agendaShareToggle').addEventListener('change', function (e) {
+      S.settings.officeAgenda = !!e.target.checked;
+      writeAgenda();
+      persist();
+      toast(S.settings.officeAgenda ? '비서실에 생일·터치 요약을 보여 줄게요.' : '비서실 요약을 껐어요.');
+    });
+
     $('#uploadFile').addEventListener('change', function (e) {
       var f = e.target.files && e.target.files[0];
       if (f) handleUploadFile(f);
@@ -4561,7 +4607,7 @@
         $('#lockSub').textContent = '이 브라우저는 자동 저장이 막혀 있어요. 장부는 백업 파일로 보관해 주세요.';
       }
     }
-    $('#appVersion').textContent = 'v2.1';
+    $('#appVersion').textContent = 'v2.2';
     $('#todayChip').textContent = todayLabel();
     initSync();
   }
