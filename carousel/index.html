@@ -1450,7 +1450,7 @@ LAYOUTS.ending = function(ctx, th, s, idx, S, limit){
   const ph = 172 * S;
   p.box(X0, y, CW, ph, { fill: th.soft, r: 12 });
   const pcx = X0 + 108, pcy = y + ph/2, pr = 62 * S;
-  if(s.photo && profileImg && profileImg.complete && profileImg.naturalWidth){
+  if(s.photo && profileImg && profileImg.complete && profileImg.naturalWidth && profileImg.src === s.photo){
     ctx.save();
     ctx.beginPath(); ctx.arc(pcx, pcy, pr, 0, Math.PI*2); ctx.clip();
     const ar = profileImg.naturalWidth / profileImg.naturalHeight || 1;
@@ -1593,6 +1593,8 @@ function selectSlide(i){
   document.querySelectorAll('.slide-item').forEach(el => el.classList.toggle('active', +el.dataset.idx === cur));
   const act = document.querySelector('.slide-item.active');
   if(act && act.scrollIntoView) act.scrollIntoView({ block:'nearest', inline:'nearest' });
+  const sl = state.slides[cur];
+  if(sl.photo && (!profileImg || profileImg.src !== sl.photo)) setPhoto(sl.photo);
   renderEditor();
   drawPreview(true);
 }
