@@ -251,13 +251,13 @@ textarea::placeholder{color:#B0A692;font-weight:500}
   font-size:9pt;line-height:1.4;
 }
 .dSum .k{font-size:8pt;font-weight:800;color:#8A6E3C;letter-spacing:.06em}
-.dSum .v{font-weight:700;color:#1F2A3D}
+.dSum .v{font-weight:700;color:#1F2A3D;min-width:0;overflow-wrap:anywhere}
 .dSum .sep{width:.3mm;height:3.4mm;background:#DED3BE}
 .dFlow{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:4.5mm}
 .dFlow>*{flex:0 0 auto}
 .dTextBox{border:.3mm solid #D8CDB8;border-radius:1.6mm;padding:4.4mm 5mm 4.8mm;background:#FFFDF9}
 .dTextLbl{font-size:8pt;font-weight:800;color:#8A6E3C;letter-spacing:.08em;margin-bottom:2.6mm}
-.dP{font-size:11pt;line-height:1.74;color:#1F2A3D;white-space:pre-wrap;word-break:keep-all;letter-spacing:-.004em}
+.dP{font-size:11pt;line-height:1.74;color:#1F2A3D;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.004em}
 .dP + .dP{margin-top:2.8mm}
 .dFig{margin:0;display:flex;flex-direction:column;align-items:center}
 .dImgBox{
@@ -265,7 +265,7 @@ textarea::placeholder{color:#B0A692;font-weight:500}
   border:.3mm solid #E4DAC7;border-radius:1.6mm;padding:2mm;background:#fff;
 }
 .dImgBox img{display:block;max-width:100%;max-height:100%;object-fit:contain}
-.dCap{margin-top:2.2mm;font-size:9pt;line-height:1.45;color:#4A5568;text-align:center;word-break:keep-all}
+.dCap{margin-top:2.2mm;font-size:9pt;line-height:1.45;color:#4A5568;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
 .dCap b{color:#8A6E3C;font-weight:800;margin-right:1.6mm}
 .dRow{display:flex;gap:5mm;align-items:flex-start}
 .dRow .dFig{flex:1 1 0;min-width:0}
@@ -1297,14 +1297,18 @@ function buildDraftHead(isFirst){
   h.appendChild(t);
 
   var bar = document.createElement('div'); bar.className = 'dSum';
+  function short(v, n){
+    v = (v || '').trim();
+    return v.length > n ? v.slice(0, n - 1) + '…' : v;
+  }
   function pair(k, v){
     var kb = document.createElement('span'); kb.className = 'k'; kb.textContent = k;
     var vb = document.createElement('span'); vb.className = 'v'; vb.textContent = v || '—';
     bar.appendChild(kb); bar.appendChild(vb);
   }
-  pair('광고명칭', (S.name || '').trim());
+  pair('광고명칭', short(S.name, 42));
   var sep = document.createElement('span'); sep.className = 'sep'; bar.appendChild(sep);
-  pair('매체종류', (S.media || '').trim());
+  pair('매체종류', short(S.media, 22));
   if ((S.kind || '').trim()){
     var sep2 = document.createElement('span'); sep2.className = 'sep'; bar.appendChild(sep2);
     pair('심의', S.kind + ' 심의');
