@@ -1,0 +1,1492 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B2A4A">
+<meta name="robots" content="noindex, nofollow">
+<title>광고심의 신청서 생성기 · 한국보험금융</title>
+<meta name="description" content="한국보험금융 광고심의 신청서(사전·사후)를 입력하고 바로 인쇄·PDF로 저장하는 생성기">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --navy:#1B2A4A; --navy2:#24365C; --navy3:#33486F;
+  --beige:#F7F2EA; --beige2:#EADFCB; --cream:#FBF7F0;
+  --ink:#1F2A3D; --muted:#6E6555; --line:#DED3BE; --gold:#B99A5B;
+  --bg:#F1EBE0;
+  --ui:"Pretendard","Pretendard Variable","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --serif:"Batang","바탕","Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Songti SC",serif;
+  --mark:#1B2A4A;
+  --k:1;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--ui);
+  -webkit-text-size-adjust:100%;
+  background-image:radial-gradient(1200px 520px at 92% -12%, #FCF7ED 0%, rgba(252,247,237,0) 70%);
+  min-height:100vh;
+}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #7C8DB3; outline-offset:2px}
+
+/* ================= 상단 바 ================= */
+.appbar{
+  position:sticky; top:0; z-index:40;
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  padding:11px 18px;
+  background:linear-gradient(180deg,#1B2A4A,#15223C); color:#fff;
+  box-shadow:0 2px 16px rgba(12,22,38,.28);
+}
+.appbar .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(185,154,91,.25);flex:0 0 auto}
+.appbar .t{font-weight:800;font-size:15.5px;letter-spacing:-.01em;line-height:1.25}
+.appbar .s{display:block;font-size:11px;color:#B9C7DC;letter-spacing:.01em;font-weight:600;margin-top:1px}
+.appbar .sp{flex:1}
+.abtn{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.08); color:#fff;
+  padding:9px 13px; border-radius:10px; font-size:12.5px; font-weight:800; letter-spacing:-.01em;
+  transition:.15s;
+}
+.abtn:hover{background:rgba(255,255,255,.16)}
+.abtn.solid{background:linear-gradient(180deg,#F4ECDC,#E9DCC3); color:#2A2010; border-color:transparent}
+.abtn.solid:hover{background:#F7F0E2}
+
+/* ================= 레이아웃 ================= */
+.wrap{
+  display:grid; grid-template-columns:372px minmax(0,1fr); gap:20px;
+  max-width:1420px; margin:0 auto; padding:20px 18px 56px;
+  align-items:start;
+}
+.panel{
+  background:#fff; border:1px solid rgba(27,42,74,.09); border-radius:18px;
+  padding:16px 16px 14px; box-shadow:0 12px 30px -22px rgba(27,42,74,.5);
+}
+.panel-top{
+  display:flex; align-items:center; gap:8px;
+  font-size:11.5px; font-weight:700; color:#8A8172;
+  border-bottom:1px dashed #EBE2D2; padding-bottom:10px; margin-bottom:14px;
+}
+.panel-top .saved{margin-left:auto; color:#5C8F6B; font-weight:800; opacity:0; transition:.25s}
+.panel-top .saved.on{opacity:1}
+
+.sec{margin-bottom:16px}
+.sec:last-of-type{margin-bottom:8px}
+.lbl{
+  display:flex; align-items:center; gap:6px;
+  font-size:12px; font-weight:800; letter-spacing:.01em; color:#4A5568; margin-bottom:8px;
+}
+.lbl .no{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:17px;height:17px;border-radius:50%;background:#EFE7D8;color:#8A6E3C;
+  font-size:10.5px;font-weight:800;
+}
+.lbl .opt{font-weight:600;color:#A79C88;font-size:11px;margin-left:2px}
+
+/* 세그먼트·칩 */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#F3EEE4;padding:5px;border-radius:13px}
+.seg.three{grid-template-columns:1fr 1fr 1fr}
+.seg button{
+  border:1px solid transparent;background:transparent;border-radius:9px;
+  padding:10px 4px;font-size:12.5px;font-weight:800;color:#5A6577;letter-spacing:-.01em;
+  transition:.15s;
+}
+.seg button:hover{background:#EDE6D9}
+.seg button.on{background:var(--navy);color:#fff;box-shadow:0 6px 14px -8px rgba(27,42,74,.9)}
+.seg button:disabled{opacity:.42;cursor:not-allowed}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  border:1px solid var(--line); background:#FCFAF5; color:#5C6678;
+  padding:7px 10px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:-.01em;
+  transition:.13s; white-space:nowrap;
+}
+.chip:hover{background:#F5EFE3;border-color:#CDBFA6}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip.gold.on{background:#8A6E3C;border-color:#8A6E3C}
+.chips.sub{margin-top:6px}
+
+input[type=text],input[type=number]{
+  width:100%; padding:11px 12px; border-radius:10px; border:1px solid var(--line);
+  background:#FCFAF5; color:var(--ink); font-size:14px; letter-spacing:-.01em;
+  transition:.15s;
+}
+input[type=text]:focus,input[type=number]:focus{
+  outline:none;border-color:var(--navy3);background:#fff;box-shadow:0 0 0 3px rgba(51,72,111,.12)
+}
+input::placeholder{color:#B0A692;font-weight:500}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.row3{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.mini-lbl{display:block;font-size:10.5px;font-weight:800;color:#9A9080;margin:0 0 5px 2px;letter-spacing:.02em}
+.hint{margin:7px 2px 0;font-size:11.5px;line-height:1.55;color:#8A8172;letter-spacing:-.01em}
+.hint b{color:#5C6678;font-weight:800}
+.hint .warn{color:#9B4B3F}
+
+/* 날짜 */
+.date-row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto;gap:5px;align-items:center}
+.date-row input{text-align:center;padding:10px 4px;font-weight:800;font-variant-numeric:tabular-nums}
+.date-row span{font-size:12px;color:#9A9080;font-weight:700}
+.today-btn{
+  margin-top:7px;width:100%;border:1px dashed #D8C9AF;background:#FBF6EC;color:#7C6743;
+  border-radius:9px;padding:8px;font-size:11.5px;font-weight:800;
+}
+.today-btn:hover{background:#F6EFE0}
+
+/* 서명 */
+.sigmodes{display:grid;gap:6px}
+.sigmode{
+  display:flex;align-items:center;gap:9px;text-align:left;
+  border:1px solid var(--line);background:#FCFAF5;border-radius:11px;padding:10px 11px;
+  transition:.14s;
+}
+.sigmode:hover{background:#F7F1E5}
+.sigmode .rd{
+  width:15px;height:15px;border-radius:50%;border:1.6px solid #C3B79F;flex:0 0 auto;position:relative;
+}
+.sigmode.on{border-color:var(--navy);background:#FFF9EE;box-shadow:0 0 0 2px rgba(27,42,74,.07)}
+.sigmode.on .rd{border-color:var(--navy)}
+.sigmode.on .rd::after{content:"";position:absolute;inset:2.6px;border-radius:50%;background:var(--navy)}
+.sigmode .tx b{display:block;font-size:12.5px;font-weight:800;color:#2C3A55;letter-spacing:-.01em}
+.sigmode .tx span{display:block;font-size:11px;color:#8A8172;margin-top:2px;line-height:1.45}
+.sigpad-wrap{display:none;margin-top:9px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.sigpad-wrap.on{display:block}
+#pad{display:block;width:100%;height:auto;aspect-ratio:560/210;touch-action:none;background:#fff;cursor:crosshair}
+.sigpad-bar{display:flex;gap:6px;padding:8px;border-top:1px dashed #EDE5D6;background:#FCFAF5}
+.sigpad-bar button{
+  flex:1;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px;font-size:11.5px;font-weight:800;color:#5C6678;
+}
+.sigpad-bar button:hover{background:#F5EFE3}
+.upload-wrap{display:none;margin-top:9px}
+.upload-wrap.on{display:block}
+.dropzone{
+  display:flex;align-items:center;gap:10px;justify-content:center;
+  border:1.5px dashed #D8C9AF;border-radius:12px;background:#FCF8F0;
+  padding:14px 10px;font-size:12px;font-weight:800;color:#8A6E3C;width:100%;
+}
+.dropzone:hover{background:#F7F0E1}
+.sig-preview[hidden]{display:none}
+.sig-preview{
+  display:flex;align-items:center;gap:10px;margin-top:9px;padding:8px;
+  border:1px solid #E7DCC8;border-radius:10px;background:#fff;
+}
+.sig-preview img{max-height:44px;max-width:150px;object-fit:contain;background:
+  repeating-conic-gradient(#F4F0E8 0% 25%, #fff 0% 50%) 50% / 10px 10px;border-radius:4px}
+.sig-preview .n{font-size:11px;color:#8A8172;font-weight:700}
+.sig-preview button{margin-left:auto;border:0;background:#F1EADB;color:#7C6A4E;border-radius:8px;padding:6px 9px;font-size:11px;font-weight:800}
+
+/* 출력 */
+.filename{
+  display:flex;align-items:center;gap:8px;background:#FBF7EF;border:1px solid #EBE1CF;
+  border-radius:10px;padding:9px 10px;margin-bottom:9px;
+}
+.filename code{
+  flex:1;min-width:0;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  font-size:11px;color:#5C6678;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.02em;
+}
+.filename button{border:0;background:#EADFCB;color:#5A4526;border-radius:7px;padding:6px 8px;font-size:10.5px;font-weight:800;flex:0 0 auto}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  border-radius:11px;border:1px solid transparent;padding:13px 16px;
+  font-size:14px;font-weight:800;letter-spacing:-.01em;transition:.15s;width:100%;
+}
+.btn.primary{background:linear-gradient(180deg,#22345A,#1B2A4A);color:#FBF6EC;box-shadow:0 10px 20px -12px rgba(27,42,74,.95)}
+.btn.primary:hover{background:linear-gradient(180deg,#2A3F6B,#1E2F52)}
+.btn.ghost{background:#F5F0E7;color:#5F6B7E;border-color:#E6DCC9}
+.btn.ghost:hover{background:#EFE8DB}
+.btn.sm{padding:9px 12px;font-size:12px;border-radius:10px}
+.opts{display:grid;gap:6px;margin:0 0 10px}
+.opt-row{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;color:#6E6555;cursor:pointer;letter-spacing:-.01em}
+.opt-row input{width:15px;height:15px;accent-color:#1B2A4A;margin:0;flex:0 0 auto}
+.actions{display:grid;gap:7px;margin-top:4px}
+.actions .row2{gap:7px}
+.foot{margin:12px 0 0;font-size:10.5px;line-height:1.6;color:#A39884;border-top:1px dashed #E7DECE;padding-top:10px}
+.foot b{color:#7C6743}
+.linkbtn{border:0;background:none;color:#8A6E3C;font-size:10.5px;font-weight:800;text-decoration:underline;padding:0}
+
+/* ================= 미리보기 ================= */
+.stage{
+  background:#FDFBF6;border:1px solid rgba(27,42,74,.09);border-radius:18px;
+  box-shadow:0 12px 30px -22px rgba(27,42,74,.5);overflow:hidden;
+}
+.stagebar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:9px 14px;border-bottom:1px solid #EFE8DA;background:#FBF7EF;
+}
+.stagebar .t{font-size:12.5px;font-weight:800;color:var(--navy);letter-spacing:-.01em}
+.stagebar .d{font-size:11px;color:#8A8172;font-weight:700}
+.stagebar .sp{flex:1}
+.stagebar .abtn{background:#fff;border-color:#E6DCC9;color:#4A5568}
+.stagebar .abtn:hover{background:#F5EFE3}
+.stagebar .abtn.solid{background:linear-gradient(180deg,#22345A,#1B2A4A);color:#FBF6EC;border-color:transparent}
+
+.paperBox{
+  padding:22px 18px 26px;
+  background:
+    radial-gradient(900px 380px at 50% 0%, #F8F3E9 0%, rgba(248,243,233,0) 70%),
+    linear-gradient(180deg,#F3EDE2,#EDE5D7);
+  overflow:auto;
+}
+.paperInner{display:flex;justify-content:center}
+body.zoom-full .paperInner{justify-content:flex-start}
+.paperSizer{
+  width:calc(210mm * var(--k)); height:calc(297mm * var(--k));
+  flex:0 0 auto; position:relative;
+}
+.sheet{
+  position:absolute; left:0; top:0;
+  width:210mm; height:297mm; background:#fff; color:#111;
+  transform:scale(var(--k)); transform-origin:0 0;
+  box-shadow:0 24px 48px -26px rgba(27,42,74,.55), 0 2px 5px rgba(27,42,74,.12);
+  font-family:var(--serif); font-size:11pt; line-height:1;
+  overflow:hidden;
+}
+
+/* ---------- A4 신청서 (원본 양식) ---------- */
+.sheet .a{position:absolute}
+.byul{left:24mm;top:17.6mm;font-size:10.5pt;letter-spacing:.02em}
+.to{left:24mm;top:30.4mm;font-size:13pt}
+.titlebox{
+  left:67.1mm;top:53.2mm;width:77mm;height:12.2mm;
+  border:.35mm solid #111; display:flex;align-items:center;justify-content:center;
+  font-size:16.4pt; letter-spacing:-.01em; padding-bottom:.3mm;
+}
+.bodytxt{
+  left:24mm;top:78.2mm;width:162.6mm;
+
+  font-size:12pt; line-height:7.1mm; text-align:left; word-break:keep-all; letter-spacing:.004em;
+}
+.daum{left:0;right:0;top:101mm;text-align:center;font-size:12pt;letter-spacing:.04em}
+
+.mk{position:relative;display:inline-block;padding:0 .7mm;transition:.15s}
+.mk::after{
+  content:"";position:absolute;left:-.35mm;right:-.35mm;top:50%;height:1.42em;
+  border:.42mm solid var(--mark);border-radius:50%;
+  opacity:0;transform:translateY(-50%) rotate(-2deg) scale(.86);transition:opacity .18s, transform .18s;
+}
+.mk.on::after{opacity:1;transform:translateY(-50%) rotate(-2deg) scale(1)}
+
+table.tbl{
+  position:absolute; left:29.2mm; top:116.3mm; width:152.9mm;
+  border-collapse:collapse; table-layout:fixed; font-size:11.5pt;
+}
+table.tbl td{
+  border:.35mm solid #111; height:9.18mm; padding:0 .9mm;
+  text-align:center; vertical-align:middle; letter-spacing:-.01em;
+  overflow:hidden; white-space:nowrap;
+}
+table.tbl td.v{text-align:left;padding-left:2.4mm;letter-spacing:.01em}
+table.tbl td.v.wrap{white-space:normal;line-height:1.22}
+table.tbl td .chk{font-family:var(--serif)}
+
+.attach{left:24mm;top:198.8mm;font-size:11pt;line-height:6.8mm;letter-spacing:.01em}
+.attach .l2{margin-left:13mm}
+.dateline{right:41mm;top:225.2mm;font-size:11pt;text-align:right;white-space:nowrap;letter-spacing:.02em}
+.signline{left:111.9mm;top:243.6mm;font-size:11pt;letter-spacing:.16em}
+.signd{right:29.3mm;top:243.6mm;font-size:11pt}
+.sigbox{
+  position:absolute;left:124mm;top:230.6mm;width:46mm;height:13.4mm;
+  display:flex;align-items:flex-end;justify-content:flex-end;pointer-events:none;
+}
+.sigbox img{max-width:100%;max-height:100%;object-fit:contain}
+.pageno{left:0;right:0;top:279.2mm;text-align:center;font-size:9pt;color:#222}
+
+/* 모바일 탭 */
+.tabbar{display:none;grid-column:1/-1}
+
+/* 토스트 */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+  background:#1B2A4A;color:#FBF6EC;font-size:13px;font-weight:700;
+  padding:11px 18px;border-radius:999px;box-shadow:0 14px 30px -12px rgba(12,22,38,.7);
+  opacity:0;pointer-events:none;transition:.25s;z-index:90;letter-spacing:-.01em;max-width:88vw;text-align:center;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* 도움말 모달 */
+.modal{
+  position:fixed;inset:0;z-index:100;display:none;background:rgba(14,23,38,.55);
+  padding:16px;overflow:auto;-webkit-overflow-scrolling:touch;backdrop-filter:blur(2px);
+}
+.modal.on{display:block}
+.sheet-modal{
+  max-width:660px;margin:44px auto 60px;background:#FFFDF8;border-radius:18px;
+  box-shadow:0 30px 60px -20px rgba(10,18,32,.6);overflow:hidden;
+}
+.mhead{
+  display:flex;align-items:center;gap:10px;padding:16px 18px;
+  background:linear-gradient(180deg,#1B2A4A,#15223C);color:#fff;
+}
+.mhead b{font-size:14.5px;font-weight:800;letter-spacing:-.01em}
+.mhead span{font-size:11px;color:#B9C7DC;display:block;margin-top:2px;font-weight:600}
+.mhead button{margin-left:auto;border:0;background:rgba(255,255,255,.14);color:#fff;width:32px;height:32px;border-radius:50%;font-size:16px;line-height:1}
+.mbody{padding:16px 18px 22px;max-height:76vh;overflow:auto}
+.grp{margin-bottom:16px}
+.grp:last-child{margin-bottom:0}
+.grp h4{
+  margin:0 0 8px;font-size:12px;font-weight:800;color:#8A6E3C;letter-spacing:.02em;
+  display:flex;align-items:center;gap:6px;
+}
+.grp h4::before{content:"";width:3px;height:12px;border-radius:2px;background:var(--gold)}
+.grp ul{margin:0;padding-left:16px}
+.grp li{font-size:12.5px;line-height:1.68;color:#4A5568;margin-bottom:3px;letter-spacing:-.01em}
+.grp li b{color:#1F2A3D;font-weight:800}
+.grp .box{
+  background:#F7F2E6;border:1px solid #EADFCB;border-radius:10px;padding:10px 12px;
+  font-size:12px;color:#5C6678;line-height:1.6;letter-spacing:-.01em;
+}
+.grp .box code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:#8A4B2A;font-weight:700}
+.bad{background:#FDF3F0;border-color:#F0D9D2}
+.bad li{color:#7A4A42}
+.bad li b{color:#8E3B2E}
+
+@media (max-width:1080px){
+  .wrap{grid-template-columns:336px minmax(0,1fr)}
+}
+@media (max-width:960px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 12px 40px}
+  .appbar{padding:9px 12px;gap:8px}
+  .appbar .t{font-size:14px}
+  .appbar .s{display:none}
+  .appbar .abtn{padding:8px 10px;font-size:11.5px}
+  .tabbar{
+    display:grid;grid-template-columns:1fr 1fr;gap:5px;
+    background:#F3EEE4;padding:5px;border-radius:12px;margin:0 0 12px;
+  }
+  .tabbar button{
+    border:1px solid transparent;background:transparent;border-radius:9px;
+    padding:10px;font-size:12.5px;font-weight:800;color:#5A6577;
+  }
+  .tabbar button.on{background:var(--navy);color:#fff}
+  body.view-edit .stage{display:none}
+  body.view-preview .panel{display:none}
+  .stagebar{padding:8px 12px}
+  .stagebar .d{display:none}
+  .paperBox{padding:14px 10px 18px}
+  .panel{padding:14px 13px 12px}
+  .sheet-modal{margin:20px auto 40px}
+  .mbody{max-height:70vh}
+}
+@media (max-width:420px){
+  .appbar .t{font-size:13.5px}
+  .abtn span.lbl{display:none}
+  .btn{font-size:13px;padding:12px 12px}
+  .seg button{font-size:12px;padding:9px 2px}
+  .chip{font-size:11.5px;padding:6px 9px}
+}
+
+/* ================= 인쇄 ================= */
+@media print{
+  @page{size:A4 portrait; margin:0;}
+  html,body{
+    margin:0!important;padding:0!important;background:#fff!important;
+    width:210mm;height:297mm;overflow:hidden!important;
+  }
+  .appbar,.panel,.stagebar,.tabbar,.toast,.modal,.foot{display:none!important}
+  .stage,body.view-edit .stage,body.view-preview .stage{display:block!important;order:0!important;position:static!important}
+  .wrap{display:block!important;margin:0!important;padding:0!important;max-width:none!important;gap:0!important}
+  .stage{border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;overflow:visible!important}
+  .paperBox{padding:0!important;background:#fff!important;overflow:visible!important;display:block}
+  .paperInner{display:block}
+  .paperSizer{width:210mm!important;height:297mm!important;overflow:hidden}
+  .sheet{
+    transform:none!important;position:static!important;
+    width:210mm!important;height:297mm!important;
+    box-shadow:none!important;overflow:hidden;
+  }
+  .mk::after{transition:none!important}
+}
+</style>
+</head>
+<body class="view-edit">
+
+<header class="appbar">
+  <span class="dot" aria-hidden="true"></span>
+  <div>
+    <div class="t">광고심의 신청서 생성기</div>
+    <span class="s">한국보험금융 · 사전/사후 심의 제출용 · 보담</span>
+  </div>
+  <span class="sp"></span>
+  <button class="abtn" id="btnMailTop" type="button">✉️ <span class="lbl">접수 </span>메일 복사</button>
+  <button class="abtn solid" id="btnPrintTop" type="button">🖨 <span class="lbl">인쇄 · </span>PDF 저장</button>
+</header>
+
+<main class="wrap">
+    <div class="tabbar" role="tablist">
+      <button type="button" id="tabEdit" class="on" role="tab" aria-selected="true">✍️ 입력</button>
+      <button type="button" id="tabPrev" role="tab" aria-selected="false">📄 신청서 미리보기</button>
+    </div>
+
+  <!-- ==================== 입력 패널 ==================== -->
+  <section class="panel" aria-label="신청서 입력">
+
+    <div class="panel-top">
+      <span>✍️ 입력하면 신청서가 바로 바뀝니다</span>
+      <span class="saved" id="savedTag">저장됨 ✓</span>
+    </div>
+
+    <!-- 1. 심의 구분 -->
+    <div class="sec">
+      <div class="lbl"><span class="no">1</span>심의 구분</div>
+      <div class="seg" role="group" aria-label="사전·사후 심의">
+        <button type="button" data-kind="사전" class="on">사전 심의</button>
+        <button type="button" data-kind="사후">사후 심의</button>
+      </div>
+      <div class="chips" style="margin-top:7px" role="group" aria-label="광고 구분">
+        <button type="button" class="chip" data-adtype="업무">업무광고</button>
+        <button type="button" class="chip" data-adtype="상품">상품광고</button>
+      </div>
+      <div class="chips sub" id="insChips" role="group" aria-label="보험 종류">
+        <button type="button" class="chip gold" data-ins="생명">생명보험</button>
+        <button type="button" class="chip gold" data-ins="손해">손해보험</button>
+      </div>
+      <p class="hint" id="kindHint">상품광고를 고르면 생명·손해보험 중 하나를 표시합니다.</p>
+    </div>
+
+    <!-- 2. 광고 내용 -->
+    <div class="sec">
+      <div class="lbl"><span class="no">2</span>광고 내용</div>
+
+      <label class="mini-lbl" for="fName">광고명칭 <span style="color:#B4A994;font-weight:600">· 심의 요청 광고물과 똑같이</span></label>
+      <input id="fName" type="text" maxlength="70" placeholder="예: 노후 병원비, 실손 하나면 충분할까요?">
+      <div style="height:9px"></div>
+
+      <label class="mini-lbl">매체종류 <span style="color:#B4A994;font-weight:600">· 한 건에 하나만</span></label>
+      <div class="chips" id="mediaChips" role="group" aria-label="매체 빠른 선택">
+        <button type="button" class="chip" data-media="인스타그램">인스타그램</button>
+        <button type="button" class="chip" data-media="스레드">스레드</button>
+        <button type="button" class="chip" data-media="블로그">블로그</button>
+        <button type="button" class="chip" data-media="유튜브">유튜브</button>
+        <button type="button" class="chip" data-media="당근 비즈프로필">당근 비즈프로필</button>
+        <button type="button" class="chip" data-media="카카오톡">카카오톡</button>
+        <button type="button" class="chip" data-media="인쇄물/배너">인쇄물/배너</button>
+      </div>
+      <div style="margin-top:6px"><input id="fMedia" type="text" maxlength="60" placeholder="직접 입력 (예: 인스타그램 릴스)"></div>
+      <p class="hint">매체는 <b>중복 기재 불가</b> — 여러 매체는 매체별로 따로 신청해야 합니다. <span class="warn">(심의신청서·시안 모두 매체별 1부)</span></p>
+      <div style="height:9px"></div>
+
+      <label class="mini-lbl">광고지역 <span style="color:#B4A994;font-weight:600">· 온라인은 URL까지</span></label>
+      <div class="seg" role="group" aria-label="광고 지역 구분" id="regionSeg">
+        <button type="button" data-region="online" class="on">온라인</button>
+        <button type="button" data-region="offline">오프라인</button>
+      </div>
+      <div style="margin-top:6px"><input id="fPlace" type="text" maxlength="120" placeholder="https://www.instagram.com/..."></div>
+      <div style="height:9px"></div>
+
+      <label class="mini-lbl" for="fPeriod">광고기간</label>
+      <input id="fPeriod" type="text" maxlength="40" value="심의완료 후 1년">
+    </div>
+
+    <!-- 3. 신청자 정보 -->
+    <div class="sec">
+      <div class="lbl"><span class="no">3</span>신청자 정보</div>
+      <div class="row2">
+        <div>
+          <label class="mini-lbl" for="fBranch">지사장명</label>
+          <input id="fBranch" type="text" maxlength="20" placeholder="성명">
+        </div>
+        <div>
+          <label class="mini-lbl" for="fBranchTel">지사장 연락처</label>
+          <input id="fBranchTel" type="tel" inputmode="tel" maxlength="20" placeholder="연락처">
+        </div>
+      </div>
+      <div style="height:7px"></div>
+      <div class="row2">
+        <div>
+          <label class="mini-lbl" for="fApp">신청자명</label>
+          <input id="fApp" type="text" maxlength="20" placeholder="성명">
+        </div>
+        <div>
+          <label class="mini-lbl" for="fAppTel">신청자 연락처</label>
+          <input id="fAppTel" type="tel" inputmode="tel" maxlength="20" placeholder="연락처">
+        </div>
+      </div>
+      <div style="height:9px"></div>
+      <label class="mini-lbl">작성일</label>
+      <div class="date-row">
+        <input id="fY" type="text" inputmode="numeric" maxlength="4" aria-label="연도">
+        <span>년</span>
+        <input id="fM" type="text" inputmode="numeric" maxlength="2" aria-label="월">
+        <span>월</span>
+        <input id="fD" type="text" inputmode="numeric" maxlength="2" aria-label="일">
+        <span>일</span>
+      </div>
+      <button class="today-btn" id="btnToday" type="button">오늘 날짜로 맞추기</button>
+    </div>
+
+    <!-- 4. 서명 -->
+    <div class="sec">
+      <div class="lbl"><span class="no">4</span>서명 <span class="opt">· 서명만 하면 끝</span></div>
+      <div class="sigmodes" id="sigModes">
+        <button type="button" class="sigmode on" data-mode="manual">
+          <span class="rd" aria-hidden="true"></span>
+          <span class="tx"><b>출력 후 자필 서명</b><span>서명란을 비워두고 종이에 직접 사인 → 스캔·PDF로 제출</span></span>
+        </button>
+        <button type="button" class="sigmode" data-mode="pad">
+          <span class="rd" aria-hidden="true"></span>
+          <span class="tx"><b>지금 화면에서 서명</b><span>손가락·마우스로 사인하면 PDF에 바로 들어갑니다</span></span>
+        </button>
+        <button type="button" class="sigmode" data-mode="image">
+          <span class="rd" aria-hidden="true"></span>
+          <span class="tx"><b>서명 이미지 올리기</b><span>서명 사진·PNG 파일 (배경은 자동으로 지워요)</span></span>
+        </button>
+      </div>
+
+      <div class="sigpad-wrap" id="padWrap">
+        <canvas id="pad" width="1120" height="420" aria-label="서명 패드"></canvas>
+        <div class="sigpad-bar">
+          <button type="button" id="padClear">지우기</button>
+          <button type="button" id="padSave">서명 저장</button>
+        </div>
+      </div>
+
+      <div class="upload-wrap" id="upWrap">
+        <input type="file" id="sigFile" accept="image/png,image/jpeg,image/webp" hidden>
+        <button type="button" class="dropzone" id="dropBtn">🖼 서명 이미지 선택 (PNG · JPG)</button>
+      </div>
+
+      <div class="sig-preview" id="sigPrev" hidden>
+        <img id="sigPrevImg" alt="저장된 서명">
+        <span class="n">서명 저장됨</span>
+        <button type="button" id="signRemove">삭제</button>
+      </div>
+    </div>
+
+    <!-- 5. 출력 -->
+    <div class="sec">
+      <div class="lbl"><span class="no">5</span>출력 · 제출</div>
+      <div class="opts">
+        <label class="opt-row"><input type="checkbox" id="optStats" checked><span>붙임 2. 인용 통계자료 전문 1부 포함</span></label>
+        <label class="opt-row"><input type="checkbox" id="optPage" checked><span>페이지 번호(- 7 -) 표시</span></label>
+      </div>
+      <div class="filename">
+        <code id="fnText">20261207_광고심의신청서_광고명.PDF</code>
+        <button type="button" id="fnCopy">복사</button>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="btnPrint" type="button">🖨 인쇄 / PDF 저장</button>
+        <div class="row2">
+          <button class="btn ghost sm" id="btnPng" type="button">PNG 이미지</button>
+          <button class="btn ghost sm" id="btnMail" type="button">받는 메일 복사</button>
+        </div>
+      </div>
+      <p class="foot">
+        받는 곳 <b>준법경영부 김성완 차장</b> · sw70kim@nate.com<br>
+        <button class="linkbtn" id="btnTips" type="button">작성 팁 · 금지사항 보기 →</button>
+        &nbsp;·&nbsp;
+        <button class="linkbtn" id="btnReset" type="button">입력 초기화</button>
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== 미리보기 ==================== -->
+  <section class="stage" aria-label="신청서 미리보기">
+    <div class="stagebar">
+      <span class="t">실시간 미리보기</span>
+      <span class="d">A4 1장 · 210 × 297mm</span>
+      <span class="sp"></span>
+      <button class="abtn" id="btnZoom" type="button">확대</button>
+      <button class="abtn" id="btnPng2" type="button">PNG 저장</button>
+      <button class="abtn solid" id="btnPrint2" type="button">인쇄 · PDF</button>
+    </div>
+    <div class="paperBox">
+      <div class="paperInner">
+        <div class="paperSizer" id="paperSizer">
+          <!-- ======== A4 신청서 ======== -->
+          <div class="sheet" id="sheet">
+            <div class="a byul">&lt;별 지&gt;</div>
+            <div class="a to">회사 준법감시인 귀하</div>
+
+            <div class="a titlebox"><span class="tt">광고심의 신청서(<span class="mk on" data-v="사전">사전</span>, <span class="mk" data-v="사후">사후</span>)</span></div>
+
+            <div class="a bodytxt">
+              <div class="bl">「광고 및 선전에 관한 규정」 제4조 및 제5조의 규정에 의거 다음과 같이 광고물</div>
+              <div class="bl">의 (<span class="mk on" data-v="사전">사전</span>, <span class="mk" data-v="사후">사후</span>)심의를 신청합니다.</div>
+            </div>
+
+            <div class="a daum">-  다  음  -</div>
+
+            <table class="tbl" aria-label="광고심의 신청 내용">
+              <colgroup>
+                <col style="width:17.4mm"><col style="width:22.2mm"><col style="width:27.7mm">
+                <col style="width:31.8mm"><col style="width:27.3mm"><col style="width:26.5mm">
+              </colgroup>
+              <tbody>
+                <tr>
+                  <td rowspan="2" colspan="2">광고구분</td>
+                  <td colspan="4" id="cAdType">상품광고 ( &nbsp; ),&nbsp;&nbsp;&nbsp;&nbsp;업무광고 ( &nbsp; )</td>
+                </tr>
+                <tr>
+                  <td>상품광고</td>
+                  <td colspan="3" id="cIns">생명보험 ( &nbsp; ),&nbsp;&nbsp;손해보험 ( &nbsp; )</td>
+                </tr>
+                <tr>
+                  <td colspan="2">광고명칭</td>
+                  <td colspan="4" class="v" id="cName"></td>
+                </tr>
+                <tr>
+                  <td colspan="2">매체종류</td>
+                  <td colspan="4" class="v" id="cMedia"></td>
+                </tr>
+                <tr>
+                  <td colspan="2">광고지역</td>
+                  <td colspan="4" class="v" id="cRegion"></td>
+                </tr>
+                <tr>
+                  <td colspan="2">광고기간</td>
+                  <td colspan="4" class="v" id="cPeriod"></td>
+                </tr>
+                <tr>
+                  <td rowspan="2">신청자</td>
+                  <td>지사장명</td>
+                  <td>성&nbsp; 명</td>
+                  <td class="v" id="cBranch"></td>
+                  <td>연락처</td>
+                  <td class="v" id="cBranchTel"></td>
+                </tr>
+                <tr>
+                  <td>신청자명</td>
+                  <td>성&nbsp; 명</td>
+                  <td class="v" id="cApp"></td>
+                  <td>연락처</td>
+                  <td class="v" id="cAppTel"></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="a attach" id="attachBox">
+              <div>붙임&nbsp; 1. 광고·선전의 시안(온라인제출 가능) 1부</div>
+              <div class="l2" id="attach2">2. 인용 통계자료 전문 1부.&nbsp; 끝.</div>
+            </div>
+
+            <div class="a dateline"><b id="cYear">2026</b> 년&nbsp;&nbsp;&nbsp; <b id="cMonth">12</b> 월&nbsp;&nbsp;&nbsp; <b id="cDay">07</b> 일</div>
+
+            <div class="a sigbox" id="sigBox"></div>
+            <div class="a signline">신 청 자</div>
+            <div class="a signd">(서명)</div>
+            <div class="a pageno" id="pageNo">- 7 -</div>
+          </div>
+          <!-- ======== /A4 신청서 ======== -->
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 도움말 -->
+<div class="modal" id="tipsModal" role="dialog" aria-modal="true" aria-labelledby="tipsTitle">
+  <div class="sheet-modal">
+    <div class="mhead">
+      <div>
+        <b id="tipsTitle">광고심의 신청 · 준수사항</b>
+        <span>한국보험금융 「광고심의 신청 및 준수사항 등」 요약</span>
+      </div>
+      <button type="button" id="tipsClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="mbody">
+      <div class="grp">
+        <h4>1. 어디로 내나요</h4>
+        <div class="box">
+          준법경영부 <b>김성완 차장</b> · <code>sw70kim@nate.com</code><br>
+          파일명 <code>신청일자_문서명_광고명.PDF</code><br>
+          예) <code>20240604_광고심의신청서_간병인보험.PDF</code><br>
+          동영상은 MP4 <code>20240604_간병인보험.MP4</code>
+        </div>
+      </div>
+      <div class="grp">
+        <h4>2. 꼭 챙길 서류</h4>
+        <ul>
+          <li>광고심의신청서 (이 화면에서 출력)</li>
+          <li>광고물 또는 광고시안 <b>1부</b> (온라인 제출 가능)</li>
+          <li>인용한 통계자료는 <b>원출처 자료 전문</b> — 언론기사 인용은 증빙으로 인정되지 않습니다</li>
+        </ul>
+      </div>
+      <div class="grp">
+        <h4>3. 칸마다 적는 요령</h4>
+        <ul>
+          <li><b>광고명칭</b> — 심의 요청 광고물 내용과 부합하게 구체적으로</li>
+          <li><b>매체종류</b> — 블로그 / 유튜브 / 배너광고 / SNS / 옥외게시물 등 구체적으로, <b>매체 중복 기재 불가</b> (매체별 따로 신청)</li>
+          <li><b>광고지역</b> — 온라인 / 오프라인 구분, 온라인은 해당 <b>URL</b> 기재</li>
+          <li><b>광고기간</b> — 심의완료 후 1년</li>
+          <li><b>날짜 · 신청자 · 서명</b> 후 PDF(스캔본)로 제출</li>
+        </ul>
+      </div>
+      <div class="grp">
+        <h4>4. 금소법 필수 기재 (광고물 하단)</h4>
+        <ul>
+          <li>모집종사자 명칭 + <b>등록번호</b> (예: 보험설계사 홍길동 / 생·손보협회 등록번호)</li>
+          <li>광고 유효기간 — 본 광고는 심의기준 준수, 유효기간은 심의일로부터 1년 / 심의필 제0000호 (유효기간 0000.00.00~0000.00.00)</li>
+          <li>승환계약 주의 — 질병이력·연령 등으로 가입 거절·보험료 인상, 보장제한·면책기간 등 불이익 발생 가능</li>
+          <li>보험료 변동 가능성 — 상품별·성별·연령·직업에 따라 담보와 가입금액·보험료가 달라질 수 있음</li>
+          <li>약관 참조 — 보험사·상품별로 상이하므로 세부사항은 해당 약관 참조</li>
+          <li>통계 인용 시 <b>출처·통계기준·발표연도</b> 표기 (원출처 자료 전문 첨부)</li>
+        </ul>
+      </div>
+      <div class="grp">
+        <h4>5. 유의사항</h4>
+        <ul>
+          <li>시안 본문 중 해당되는 유의사항은 <b>색상·박스·굵기</b> 등으로 차별화해 하단에 고정 배치</li>
+          <li>모집종사자 개인의견이면 "계약체결에 따른 이익·손실은 보험계약자에게 귀속" 문구 삽입</li>
+          <li>제3자가 광고비를 받고 작성한 경우 그 사실을 명시</li>
+        </ul>
+      </div>
+      <div class="grp">
+        <h4>6. 주요 금지사항 10가지</h4>
+        <div class="box bad">
+          <ul style="padding-left:14px;margin:0">
+            <li>제목·썸네일에 <b>보험료·보장금액·해지환급금</b> 노출</li>
+            <li>보험회사명, 보험사가 유추 가능한 이니셜, 보험상품명, 개인정보 노출</li>
+            <li>보험회사·보험산업·모집종사자·영업채널에 대한 <b>비방·부정적 표현</b></li>
+            <li>다이렉트보험(직판)을 비교해 주는 것처럼 오인하게 하는 표현</li>
+            <li>객관적 근거 없이 리모델링으로 보험료를 절감할 수 있는 것처럼 오인시키는 행위</li>
+            <li>객관적 근거 없는 <b>단정적·과장 표현</b> (예: 30세 이하 누구나 가입, 100세까지 오르지 않는 암보험)</li>
+            <li>지나친 감탄사·자극적 표현 (예: 눈탱이, 뒷통수 맞는다)</li>
+            <li>실손보험 — 전액 보상으로 오인 표기 금지 (예: 병원비 쓴만큼 돌려주는 보험)</li>
+            <li>유병자보험 — "누구나 가입 가능" 표현 (인수기준에 따라 거절될 수 있음)</li>
+            <li>객관적 근거 없이 갱신형이 비갱신형보다 불리한 것으로 오인하게 하는 행위</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============ 상태 ============ */
+var KEY = 'adReview.v1';
+var SERIF = '"Batang","바탕","Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Songti SC",serif';
+var MAIL = 'sw70kim@nate.com';
+
+function pad2(n){ n = String(n); return n.length < 2 ? '0'+n : n; }
+var TODAY = new Date();
+var DEF = {
+  kind:'사전', adType:'업무', ins:'',
+  name:'', media:'', region:'online', place:'', period:'심의완료 후 1년',
+  branch:'', branchTel:'', applicant:'윤혜원', applicantTel:'010-8197-1082',
+  y:String(TODAY.getFullYear()), m:pad2(TODAY.getMonth()+1), d:pad2(TODAY.getDate()),
+  includeStats:true, showPage:true, mark:'navy',
+  sigMode:'manual', sigPad:'', sigImg:''
+};
+var S = load();
+
+function load(){
+  var out = {};
+  for (var k in DEF) out[k] = DEF[k];
+  try{
+    var raw = localStorage.getItem(KEY);
+    if (raw){
+      var o = JSON.parse(raw);
+      for (var k2 in out) if (Object.prototype.hasOwnProperty.call(o, k2)) out[k2] = o[k2];
+    }
+  }catch(e){}
+  return out;
+}
+var saveTimer = null, savedTag = document.getElementById('savedTag');
+function persist(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function(){
+    try{
+      localStorage.setItem(KEY, JSON.stringify(S));
+      savedTag.classList.add('on');
+      setTimeout(function(){ savedTag.classList.remove('on'); }, 1400);
+    }catch(e){}
+  }, 220);
+}
+
+var $ = function(s){ return document.querySelector(s); };
+var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+/* ============ 렌더 ============ */
+function chk(sel){ return sel ? ' ○ ' : '    '; }
+
+function render(){
+  /* 사전 / 사후 마크 */
+  $$('#sheet .mk').forEach(function(m){
+    m.classList.toggle('on', m.getAttribute('data-v') === S.kind);
+  });
+  document.documentElement.style.setProperty('--mark', S.mark === 'red' ? '#B23A31' : '#1B2A4A');
+
+  /* 광고구분 */
+  var isSang = S.adType === '상품';
+  var NB = '\u00a0';
+  var m1 = isSang ? '○' : NB, m2 = isSang ? NB : '○';
+  $('#cAdType').innerHTML = '상품광고' + NB + '(' + NB + m1 + NB + '),' + NB.repeat(6) + '업무광고' + NB + '(' + NB + m2 + NB + ')';
+  var i1 = (isSang && S.ins === '생명') ? '○' : NB, i2 = (isSang && S.ins === '손해') ? '○' : NB;
+  $('#cIns').innerHTML = '생명보험' + NB + '(' + NB + i1 + NB + '),' + NB.repeat(4) + '손해보험' + NB + '(' + NB + i2 + NB + ')';
+
+  /* 값 칸 */
+  setCell('#cName', S.name);
+  setCell('#cMedia', S.media);
+  setCell('#cRegion', regionText());
+  setCell('#cPeriod', S.period);
+  setCell('#cBranch', S.branch);
+  setCell('#cBranchTel', S.branchTel);
+  setCell('#cApp', S.applicant);
+  setCell('#cAppTel', S.applicantTel);
+
+  /* 날짜 */
+  $('#cYear').textContent  = S.y || '    ';
+  $('#cMonth').textContent = S.m || '  ';
+  $('#cDay').textContent   = S.d || '  ';
+
+  /* 붙임 */
+  $('#attach2').style.display = S.includeStats ? '' : 'none';
+  $('#attachBox').firstElementChild.innerHTML = S.includeStats
+    ? '붙임&nbsp; 1. 광고·선전의 시안(온라인제출 가능) 1부'
+    : '붙임&nbsp; 1. 광고·선전의 시안(온라인제출 가능) 1부.&nbsp; 끝.';
+
+  /* 페이지 번호 */
+  $('#pageNo').style.display = S.showPage ? '' : 'none';
+
+  /* 서명 */
+  renderSign();
+
+  /* 파일명 */
+  $('#fnText').textContent = fileName();
+  var os = document.getElementById('optStats'), op = document.getElementById('optPage');
+  if (os && os.checked !== !!S.includeStats) os.checked = !!S.includeStats;
+  if (op && op.checked !== !!S.showPage) op.checked = !!S.showPage;
+
+  /* UI 상태 */
+  $$('[data-kind]').forEach(function(b){ b.classList.toggle('on', b.dataset.kind === S.kind); });
+  $$('[data-adtype]').forEach(function(b){ b.classList.toggle('on', b.dataset.adtype === S.adType); });
+  $$('[data-ins]').forEach(function(b){ b.classList.toggle('on', isSang && b.dataset.ins === S.ins); });
+  $$('#mediaChips .chip').forEach(function(b){ b.classList.toggle('on', b.dataset.media === S.media); });
+  $$('#regionSeg button').forEach(function(b){ b.classList.toggle('on', b.dataset.region === S.region); });
+  $$('#sigModes .sigmode').forEach(function(b){ b.classList.toggle('on', b.dataset.mode === S.sigMode); });
+  $('#padWrap').classList.toggle('on', S.sigMode === 'pad');
+  $('#upWrap').classList.toggle('on', S.sigMode === 'image');
+  $('#insChips').style.opacity = isSang ? '1' : '.45';
+  $('#kindHint').innerHTML = isSang
+    ? '상품광고 — <b>생명보험 / 손해보험</b> 중 하나를 골라 주세요.'
+    : '업무광고는 보험종류 표시 없이 그대로 제출됩니다.';
+
+  refitTable();
+}
+
+function setCell(sel, txt){
+  var el = $(sel);
+  el.textContent = txt || '';
+  el.classList.remove('wrap');
+}
+function refitTable(){
+  var tds = $$('table.tbl td');
+  tds.forEach(function(td){ td.style.fontSize = ''; td.classList.remove('wrap'); });
+  var sh = document.getElementById('sheet');
+  if (!sh || !sh.clientWidth) return;          // 숨겨진 상태에서는 건너뜀
+  tds.forEach(function(td){ fitCell(td); });
+}
+function fitCell(el){
+  if (!el || !el.clientWidth) return;
+  var size = 11;
+  el.style.fontSize = '';
+  while (size > 8.5 && el.scrollWidth > el.clientWidth + 1){
+    size -= 0.5; el.style.fontSize = size + 'pt';
+  }
+  if (el.scrollWidth > el.clientWidth + 1) el.classList.add('wrap');
+}
+
+function regionText(){
+  var p = (S.place || '').trim();
+  if (S.region === 'online') return p ? '온라인 (' + p + ')' : '온라인';
+  return p ? '오프라인 (' + p + ')' : '오프라인';
+}
+
+/* ============ 입력 바인딩 ============ */
+function bindText(id, key){
+  var el = $(id);
+  el.value = S[key] || '';
+  el.addEventListener('input', function(){
+    S[key] = el.value;
+    persist(); render();
+  });
+}
+bindText('#fName','name');
+bindText('#fMedia','media');
+bindText('#fPlace','place');
+bindText('#fPeriod','period');
+bindText('#fBranch','branch');
+bindText('#fBranchTel','branchTel');
+bindText('#fApp','applicant');
+bindText('#fAppTel','applicantTel');
+bindText('#fY','y');
+bindText('#fM','m');
+bindText('#fD','d');
+$('#fPlace').placeholder = 'https://www.instagram.com/...';
+
+$$('[data-kind]').forEach(function(b){
+  b.addEventListener('click', function(){ S.kind = b.dataset.kind; persist(); render(); });
+});
+$$('[data-adtype]').forEach(function(b){
+  b.addEventListener('click', function(){
+    S.adType = b.dataset.adtype;
+    if (S.adType !== '상품') S.ins = '';
+    persist(); render();
+  });
+});
+$$('[data-ins]').forEach(function(b){
+  b.addEventListener('click', function(){
+    if (S.adType !== '상품') return;
+    S.ins = (S.ins === b.dataset.ins) ? '' : b.dataset.ins;
+    persist(); render();
+  });
+});
+$$('#mediaChips .chip').forEach(function(b){
+  b.addEventListener('click', function(){
+    S.media = (S.media === b.dataset.media) ? '' : b.dataset.media;
+    $('#fMedia').value = S.media;
+    persist(); render();
+  });
+});
+$$('#regionSeg button').forEach(function(b){
+  b.addEventListener('click', function(){
+    S.region = b.dataset.region;
+    $('#fPlace').placeholder = S.region === 'online' ? 'https://www.instagram.com/...' : '예: 천안·아산';
+    persist(); render();
+  });
+});
+$('#fMedia').addEventListener('input', function(){
+  $$('#mediaChips .chip').forEach(function(b){ b.classList.toggle('on', b.dataset.media === S.media); });
+});
+$('#optStats').addEventListener('change', function(){ S.includeStats = this.checked; persist(); render(); });
+$('#optPage').addEventListener('change', function(){ S.showPage = this.checked; persist(); render(); });
+
+$('#btnToday').addEventListener('click', function(){
+  var t = new Date();
+  S.y = String(t.getFullYear()); S.m = pad2(t.getMonth()+1); S.d = pad2(t.getDate());
+  $('#fY').value = S.y; $('#fM').value = S.m; $('#fD').value = S.d;
+  persist(); render(); toast('오늘 날짜로 맞췄어요');
+});
+
+/* ============ 서명 ============ */
+var pad = document.getElementById('pad');
+var pctx = pad.getContext('2d');
+var drawing = false, lastPt = null, hasInk = false;
+
+function padSetup(){
+  pctx.clearRect(0,0,pad.width,pad.height);
+  pctx.lineWidth = 7; pctx.lineCap = 'round'; pctx.lineJoin = 'round'; pctx.strokeStyle = '#141821';
+}
+padSetup();
+
+function ptOf(e){
+  var r = pad.getBoundingClientRect();
+  var x = (e.clientX - r.left) * (pad.width / r.width);
+  var y = (e.clientY - r.top) * (pad.height / r.height);
+  return {x:x, y:y};
+}
+pad.addEventListener('pointerdown', function(e){
+  e.preventDefault();
+  pad.setPointerCapture(e.pointerId);
+  drawing = true; hasInk = true;
+  lastPt = ptOf(e);
+  pctx.beginPath(); pctx.arc(lastPt.x, lastPt.y, 3.4, 0, Math.PI*2); pctx.fillStyle='#141821'; pctx.fill();
+});
+pad.addEventListener('pointermove', function(e){
+  if (!drawing) return;
+  e.preventDefault();
+  var p = ptOf(e);
+  var mid = {x:(lastPt.x+p.x)/2, y:(lastPt.y+p.y)/2};
+  pctx.beginPath(); pctx.moveTo(lastPt.x, lastPt.y); pctx.quadraticCurveTo(lastPt.x, lastPt.y, mid.x, mid.y); pctx.stroke();
+  lastPt = p;
+});
+function endStroke(e){
+  if (!drawing) return;
+  drawing = false;
+  if (e && e.pointerId != null && pad.hasPointerCapture && pad.hasPointerCapture(e.pointerId)){
+    try{ pad.releasePointerCapture(e.pointerId); }catch(err){}
+  }
+  // 자동 반영
+  S.sigPad = trimCanvasToDataURL(pad);
+  persist(); renderSign();
+}
+pad.addEventListener('pointerup', endStroke);
+pad.addEventListener('pointercancel', endStroke);
+pad.addEventListener('pointerleave', endStroke);
+
+function trimCanvasToDataURL(cv){
+  var w = cv.width, h = cv.height;
+  var img = cv.getContext('2d').getImageData(0,0,w,h);
+  var d = img.data, minX = w, minY = h, maxX = -1, maxY = -1;
+  for (var y=0; y<h; y++){
+    for (var x=0; x<w; x++){
+      var i = (y*w + x) * 4;
+      if (d[i+3] > 12){ if (x<minX) minX=x; if (x>maxX) maxX=x; if (y<minY) minY=y; if (y>maxY) maxY=y; }
+    }
+  }
+  if (maxX < 0) return '';
+  var padv = 10;
+  minX = Math.max(0, minX-padv); minY = Math.max(0, minY-padv);
+  maxX = Math.min(w-1, maxX+padv); maxY = Math.min(h-1, maxY+padv);
+  var out = document.createElement('canvas');
+  out.width = maxX-minX+1; out.height = maxY-minY+1;
+  out.getContext('2d').drawImage(cv, minX, minY, out.width, out.height, 0, 0, out.width, out.height);
+  return out.toDataURL('image/png');
+}
+
+$('#padClear').addEventListener('click', function(){
+  padSetup(); hasInk = false; S.sigPad = ''; persist(); renderSign(); toast('서명을 지웠어요');
+});
+$('#padSave').addEventListener('click', function(){
+  if (!S.sigPad){ toast('먼저 서명을 해 주세요'); return; }
+  persist(); toast('서명을 저장했어요 · 다음에도 그대로 써요');
+});
+
+$$('#sigModes .sigmode').forEach(function(b){
+  b.addEventListener('click', function(){
+    S.sigMode = b.dataset.mode;
+    persist(); render();
+    if (S.sigMode === 'pad'){
+      // 저장된 서명을 패드에 되살리기
+      restorePad();
+    }
+  });
+});
+function restorePad(){
+  padSetup();
+  if (!S.sigPad) return;
+  var im = new Image();
+  im.onload = function(){
+    var k = Math.min(pad.width / im.width, pad.height / im.height);
+    var w = im.width*k, h = im.height*k;
+    pctx.drawImage(im, (pad.width-w)/2, (pad.height-h)/2, w, h);
+  };
+  im.src = S.sigPad;
+}
+
+/* 업로드 */
+$('#dropBtn').addEventListener('click', function(){ $('#sigFile').click(); });
+$('#sigFile').addEventListener('change', function(e){
+  var f = e.target.files && e.target.files[0];
+  if (!f) return;
+  var fr = new FileReader();
+  fr.onload = function(){
+    var im = new Image();
+    im.onload = function(){
+      var maxW = 1100;
+      var k = Math.min(1, maxW / im.width);
+      var cv = document.createElement('canvas');
+      cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
+      var c = cv.getContext('2d');
+      c.drawImage(im, 0, 0, cv.width, cv.height);
+      // 밝은 배경 → 투명
+      var id = c.getImageData(0,0,cv.width,cv.height), d = id.data;
+      for (var i=0; i<d.length; i+=4){
+        var r=d[i], g=d[i+1], b=d[i+2], a=d[i+3];
+        var lum = 0.299*r + 0.587*g + 0.114*b;
+        var mx = Math.max(r,g,b), mn = Math.min(r,g,b);
+        if (a > 0 && lum > 210 && (mx-mn) < 26) d[i+3] = 0;
+        else if (lum < 90) { d[i]=20; d[i+1]=24; d[i+2]=33; }
+      }
+      c.putImageData(id, 0, 0);
+      S.sigImg = trimCanvasToDataURL(cv);
+      S.sigMode = 'image';
+      persist(); render();
+      toast('서명 이미지를 넣었어요');
+    };
+    im.src = fr.result;
+  };
+  fr.readAsDataURL(f);
+  e.target.value = '';
+});
+$('#signRemove').addEventListener('click', function(){
+  S.sigPad = ''; S.sigImg = '';
+  padSetup();
+  persist(); render(); toast('저장된 서명을 지웠어요');
+});
+
+function currentSign(){
+  if (S.sigMode === 'pad') return S.sigPad || '';
+  if (S.sigMode === 'image') return S.sigImg || '';
+  return '';
+}
+function renderSign(){
+  var url = currentSign();
+  var box = $('#sigBox');
+  if (url){
+    if (box.dataset.url !== url){
+      box.innerHTML = '<img alt="서명" src="' + url + '">';
+      box.dataset.url = url;
+    }
+  } else {
+    box.innerHTML = ''; box.dataset.url = '';
+  }
+  var prev = $('#sigPrev');
+  var shown = S.sigPad || S.sigImg;
+  if (shown){
+    prev.hidden = false;
+    $('#sigPrevImg').src = shown;
+    $('#sigPrev').querySelector('.n').textContent = S.sigMode === 'pad' ? '서명 패드 저장됨' : '서명 이미지 저장됨';
+  } else {
+    prev.hidden = true;
+  }
+}
+
+/* ============ 파일명 · 복사 ============ */
+function fileName(){
+  var clean = (S.name || '광고명')
+    .replace(/[\\/:*?"<>|,·\r\n\t]/g, '')
+    .replace(/\s+/g, '')
+    .slice(0, 40) || '광고명';
+  var y = (S.y||'').trim() || '0000';
+  var m = pad2((S.m||'').trim() || '00');
+  var d = pad2((S.d||'').trim() || '00');
+  return y + m + d + '_광고심의신청서_' + clean + '.PDF';
+}
+function copy(text, msg){
+  var done = function(){ toast(msg || ('복사했어요 · ' + text)); };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(fallback);
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ toast('복사가 안 됐어요 — 길게 눌러 복사해 주세요'); }
+    document.body.removeChild(ta);
+  }
+}
+$('#fnCopy').addEventListener('click', function(){ copy(fileName(), '파일명을 복사했어요'); });
+$('#btnMail').addEventListener('click', function(){ copy(MAIL, '접수 메일 주소를 복사했어요'); });
+$('#btnMailTop').addEventListener('click', function(){ copy(MAIL, '접수 메일 주소를 복사했어요'); });
+
+/* ============ 인쇄 ============ */
+function doPrint(){
+  if (!(S.name || '').trim()) toast('광고명을 넣으면 파일명이 자동으로 완성돼요');
+  var name = fileName().replace(/\.PDF$/i, '');
+  var old = document.title;
+  document.title = name;
+  var restore = function(){ document.title = old; window.removeEventListener('afterprint', restore); };
+  window.addEventListener('afterprint', restore);
+  setTimeout(function(){
+    window.print();
+    setTimeout(restore, 3000);
+  }, 60);
+}
+['#btnPrint','#btnPrintTop','#btnPrint2'].forEach(function(sel){
+  $(sel).addEventListener('click', doPrint);
+});
+
+/* ============ PNG 저장 ============ */
+function toast(msg){
+  var t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function(){ t.classList.remove('on'); }, 2200);
+}
+
+function exportPNG(){
+  var btnList = ['#btnPng','#btnPng2'].map(function(s){ return $(s); });
+  btnList.forEach(function(b){ b.disabled = true; });
+  toast('이미지를 만드는 중…');
+  drawSheetPNG(9).then(function(url){
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = fileName().replace(/\.PDF$/i, '') + '.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    toast('PNG로 저장했어요');
+  }).catch(function(err){
+    console.error(err);
+    toast('이미지 저장에 실패했어요 — 인쇄로 PDF를 저장해 주세요');
+  }).then(function(){
+    btnList.forEach(function(b){ b.disabled = false; });
+  });
+}
+$('#btnPng').addEventListener('click', exportPNG);
+$('#btnPng2').addEventListener('click', exportPNG);
+
+/* ---------- A4 캔버스 렌더러 (외부 라이브러리 없이) ---------- */
+function drawSheetPNG(S_){ /* 호환용 별칭 */ return renderToCanvas(S_); }
+
+function renderToCanvas(SC){
+  return new Promise(function(resolve, reject){
+    var sc = SC || 9;                       // px per mm
+    var W = Math.round(210*sc), H = Math.round(297*sc);
+    var cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    var c = cv.getContext('2d');
+    c.fillStyle = '#fff'; c.fillRect(0,0,W,H);
+    var INK = '#141821';
+    c.fillStyle = INK; c.strokeStyle = INK;
+
+    function M(v){ return v*sc; }                       // mm → px
+    function F(pt){ return pt*0.352778*sc; }            // pt → px
+    function font(size, weight){ return (weight||400) + ' ' + F(size) + 'px ' + SERIF; }
+
+    /* 텍스트: (xMm, 글자 위쪽 yMm) */
+    function txt(str, xMm, yMm, size, opt){
+      opt = opt || {};
+      c.font = font(size, opt.weight);
+      c.fillStyle = opt.color || INK;
+      c.textAlign = opt.align || 'left';
+      c.textBaseline = 'top';
+      var x = opt.align === 'center' ? M(xMm)
+            : opt.align === 'right'  ? M(xMm)
+            : M(xMm);
+      c.fillText(str, x, M(yMm));
+    }
+    function stroke(x1,y1,x2,y2){
+      c.beginPath(); c.strokeStyle = INK; c.lineWidth = Math.max(1, M(0.32));
+      c.moveTo(M(x1),M(y1)); c.lineTo(M(x2),M(y2)); c.stroke();
+    }
+    function box(x,y,w,h){
+      c.beginPath(); c.strokeStyle = INK; c.lineWidth = Math.max(1, M(0.35));
+      c.rect(M(x),M(y),M(w),M(h)); c.stroke();
+    }
+    /* 손그림 느낌의 동그라미 */
+    function circle(xMm, yMm, wMm, hMm, color){
+      c.save();
+      c.beginPath();
+      c.strokeStyle = color; c.lineWidth = M(0.42);
+      c.ellipse(M(xMm + wMm/2), M(yMm + hMm/2), M(wMm/2 + 0.55), M(hMm/2 + 1.9), -0.02, 0, Math.PI*2);
+      c.stroke(); c.restore();
+    }
+
+    var markColor = (S.mark === 'red') ? '#B23A31' : '#1B2A4A';
+
+    /* ---- 별지 / 수신 ---- */
+    txt('<별 지>', 24, 18.2, 10.5);
+    txt('회사 준법감시인 귀하', 24, 31.4, 13);
+
+    /* ---- 제목 ---- */
+    var TB = {x:67.1, y:53.2, w:77, h:12.2};
+    box(TB.x, TB.y, TB.w, TB.h);
+    var tSize = 16.4;
+    var tHead = '광고심의 신청서(', tMid = ', ', tTail = ')';
+    c.font = font(tSize);
+    var wHead = c.measureText(tHead).width, wMid = c.measureText(tMid).width;
+    var wBefore = c.measureText('사전').width, wAfter = c.measureText('사후').width;
+    var total = wHead + wBefore + wMid + wAfter + c.measureText(tTail).width;
+    var txPx = M(105.5) - total/2;
+    var tTopMm = TB.y + (TB.h - F(tSize)/sc*1.02)/2;
+    txt(tHead, txPx/sc, tTopMm, tSize);
+    var xBeforePx = txPx + wHead;
+    txt('사전', xBeforePx/sc, tTopMm, tSize);
+    var xAfterPx = xBeforePx + wBefore + wMid;
+    txt('사후', xAfterPx/sc, tTopMm, tSize);
+    txt(tTail, (xAfterPx + wAfter)/sc, tTopMm, tSize);
+    if (S.kind === '사전') circle(xBeforePx/sc, tTopMm, wBefore/sc, F(tSize)/sc, markColor);
+    else                   circle(xAfterPx/sc, tTopMm, wAfter/sc, F(tSize)/sc, markColor);
+
+    /* ---- 본문 (두 줄, 첫 줄 양쪽 정렬) ---- */
+    var bSize = 12, bW = 162.6, bTop = 78.2, lh = 7.1;
+    var line1 = '「광고 및 선전에 관한 규정」 제4조 및 제5조의 규정에 의거 다음과 같이 광고물';
+    var line2 = '의 (사전, 사후)심의를 신청합니다.';
+    var yTop1 = bTop + (7.1 - bSize*0.3528)/2;
+    txt(line1, 24, yTop1, bSize);
+    var yTop2 = bTop + lh + (7.1 - bSize*0.3528)/2;
+    txt(line2, 24, yTop2, bSize);
+
+    /* 본문 마크 */
+    c.font = font(bSize);
+    var mk = line2.indexOf(S.kind);
+    if (mk >= 0){
+      var pw = c.measureText(line2.slice(0, mk)).width;
+      var ww = c.measureText(S.kind).width;
+      circle(24 + pw/sc, yTop2, ww/sc, F(bSize)/sc, markColor);
+    }
+
+    /* ---- - 다 음 - ---- */
+    txt('-  다  음  -', 105.5, 101.0, 12, {align:'center'});
+
+    /* ---- 표 ---- */
+    var cols = [17.4, 22.2, 27.7, 31.8, 27.3, 26.5];
+    var TL = 29.2, TT = 116.3, TH = 9.18;
+    var cx = [TL]; for (var k=0;k<cols.length;k++) cx.push(cx[k] + cols[k]);
+    var TR = cx[6];
+    var cy = [TT]; for (var r=0;r<8;r++) cy.push(cy[r] + TH);
+
+    /* 가로선 */
+    stroke(TL, cy[0], TR, cy[0]);
+    stroke(cx[2], cy[1], TR, cy[1]);              // 광고구분 1·2행 사이(라벨 병합)
+    for (var r2=2;r2<=6;r2++) stroke(TL, cy[r2], TR, cy[r2]);
+    stroke(cx[1], cy[7], TR, cy[7]);              // 신청자 1·2행 사이(라벨 병합)
+    stroke(TL, cy[8], TR, cy[8]);
+
+    /* 세로선 */
+    stroke(TL, cy[0], TL, cy[8]);
+    stroke(cx[2], cy[0], cx[2], cy[8]);
+    stroke(cx[1], cy[6], cx[1], cy[8]);           // 신청자 라벨 오른쪽
+    stroke(cx[3], cy[1], cx[3], cy[2]);           // 상품광고 | 생명/손해
+    stroke(cx[3], cy[6], cx[3], cy[8]);
+    stroke(cx[4], cy[6], cx[4], cy[8]);
+    stroke(cx[5], cy[6], cx[5], cy[8]);
+    stroke(TR, cy[0], TR, cy[8]);
+
+    var NB = '\u00a0';
+    /* 셀 텍스트 — col: 1부터 */
+    function cellText(row, col, span, str, opt){
+      opt = opt || {};
+      var x0 = cx[col-1], w = cx[col-1+span] - x0;
+      var size = opt.size || 11.5;
+      c.font = font(size);
+      var avail = M(w - 2.4);
+      while (size > 8.5 && c.measureText(str).width > avail){ size -= 0.5; c.font = font(size); }
+      var yTop = cy[row-1] + (TH - size*0.3528)/2 - 0.35;
+      if (opt.align === 'left'){
+        var xl = x0 + 2.4;
+        if (c.measureText(str).width > avail){
+          // 두 줄
+          var parts = splitTwo(str, w-2.4, size);
+          txt(parts[0], xl, yTop - size*0.3528*0.55, size);
+          txt(parts[1], xl, yTop + size*0.3528*0.60, size);
+        } else {
+          txt(str, xl, yTop, size);
+        }
+      } else {
+        txt(str, x0 + w/2, yTop, size, {align:'center'});
+      }
+      c.textAlign = 'left';
+    }
+    function splitTwo(str, wMm, size){
+      c.font = font(size);
+      var max = M(wMm), cut = str.length;
+      for (var i=1;i<=str.length;i++){
+        if (c.measureText(str.slice(0,i)).width > max){ cut = Math.max(1, str.lastIndexOf(' ', i)); break; }
+      }
+      return [str.slice(0,cut), str.slice(cut).replace(/^\s+/,'')];
+    }
+
+    var isSang = (S.adType === '상품');
+    var m1 = isSang ? '○' : NB, m2 = isSang ? NB : '○';
+    cellText.call(null, 1, 3, 4, '상품광고' + NB + '(' + NB + m1 + NB + '),' + NB.repeat(6) + '업무광고' + NB + '(' + NB + m2 + NB + ')');
+    cellText(1, 1, 2, '광고구분');
+    var i1 = (isSang && S.ins === '생명') ? '○' : NB;
+    var i2 = (isSang && S.ins === '손해') ? '○' : NB;
+    cellText(2, 4, 3, '생명보험' + NB + '(' + NB + i1 + NB + '),' + NB.repeat(4) + '손해보험' + NB + '(' + NB + i2 + NB + ')');
+    cellText(2, 3, 1, '상품광고');
+
+    cellText(3, 1, 2, '광고명칭');  cellText(3, 3, 4, S.name || '', {align:'left'});
+    cellText(4, 1, 2, '매체종류');  cellText(4, 3, 4, S.media || '', {align:'left'});
+    cellText(5, 1, 2, '광고지역');  cellText(5, 3, 4, regionText(), {align:'left'});
+    cellText(6, 1, 2, '광고기간');  cellText(6, 3, 4, S.period || '', {align:'left'});
+
+    cellText(7, 1, 1, '신청자');
+    cellText(7, 2, 1, '지사장명');
+    cellText(7, 3, 1, '성 명');
+    cellText(7, 4, 1, S.branch || '', {align:'left'});
+    cellText(7, 5, 1, '연락처');
+    cellText(7, 6, 1, S.branchTel || '', {align:'left'});
+
+    cellText(8, 2, 1, '신청자명');
+    cellText(8, 3, 1, '성 명');
+    cellText(8, 4, 1, S.applicant || '', {align:'left'});
+    cellText(8, 5, 1, '연락처');
+    cellText(8, 6, 1, S.applicantTel || '', {align:'left'});
+
+    /* ---- 붙임 ---- */
+    var aLine = S.includeStats
+      ? '붙임  1. 광고·선전의 시안(온라인제출 가능) 1부'
+      : '붙임  1. 광고·선전의 시안(온라인제출 가능) 1부.  끝.';
+    txt(aLine, 24, 199.4, 11);
+    if (S.includeStats) txt('2. 인용 통계자료 전문 1부.  끝.', 37.3, 206.2, 11);
+
+    /* ---- 날짜 ---- */
+    txt((S.y||'') + ' 년   ' + pad2(S.m||'') + ' 월   ' + pad2(S.d||'') + ' 일', 169, 225.9, 11, {align:'right'});
+
+    /* ---- 서명 ---- */
+    var signUrl = currentSign();
+    function finish(){
+      txt('신 청 자', 111.9, 244.4, 11);
+      txt('(서명)', 180.7, 244.4, 11, {align:'right'});
+      if (S.showPage) txt('- 7 -', 105.5, 279.8, 9, {align:'center', color:'#222'});
+      try { resolve(cv.toDataURL('image/png')); } catch(e){ reject(e); }
+    }
+    if (!signUrl){ finish(); return; }
+    var im = new Image();
+    im.onload = function(){
+      var bw = M(46), bh = M(13.4);
+      var kk = Math.min(bw/im.width, bh/im.height);
+      c.drawImage(im, M(124) + bw - im.width*kk, M(230.6) + bh - im.height*kk, im.width*kk, im.height*kk);
+      finish();
+    };
+    im.onerror = function(){ finish(); };
+    im.src = signUrl;
+  });
+}
+
+/* ============ 도움말 · 초기화 ============ */
+$('#btnTips').addEventListener('click', function(){ $('#tipsModal').classList.add('on'); });
+$('#tipsClose').addEventListener('click', function(){ $('#tipsModal').classList.remove('on'); });
+$('#tipsModal').addEventListener('click', function(e){ if (e.target === $('#tipsModal')) $('#tipsModal').classList.remove('on'); });
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') $('#tipsModal').classList.remove('on');
+});
+$('#btnReset').addEventListener('click', function(){
+  if (!confirm('저장된 입력 내용과 서명을 모두 지울까요?')) return;
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  location.reload();
+});
+
+/* ============ 미리보기 스케일 · 탭 ============ */
+var sizer = document.getElementById('paperSizer');
+var sheet = document.getElementById('sheet');
+function fitSheet(){
+  var box = document.querySelector('.paperBox');
+  var inner = document.querySelector('.paperInner');
+  var avail = inner.clientWidth || box.clientWidth;
+  if (!avail) avail = Math.max(280, Math.min(window.innerWidth - 44, 1100));
+  var base = 793.7;                              // 210mm @96dpi
+  var k = Math.min(1, avail / base);
+  var isMobile = window.matchMedia('(max-width:960px)').matches;
+  var maxH = window.innerHeight * (isMobile ? 0.62 : 1.18);
+  var pageH = 297 * 96 / 25.4;
+  if (maxH && pageH * k > maxH) k = maxH / pageH;
+  if (zoomFull) k = 1;
+  k = Math.max(0.16, k);
+  document.documentElement.style.setProperty('--k', k.toFixed(4));
+  refitTable();
+}
+window.addEventListener('resize', fitSheet);
+window.addEventListener('orientationchange', function(){ setTimeout(fitSheet, 220); });
+
+$('#tabEdit').addEventListener('click', function(){
+  document.body.classList.remove('view-preview');
+  document.body.classList.add('view-edit');
+  $('#tabEdit').classList.add('on'); $('#tabPrev').classList.remove('on');
+  $('#tabEdit').setAttribute('aria-selected','true'); $('#tabPrev').setAttribute('aria-selected','false');
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+$('#tabPrev').addEventListener('click', function(){
+  document.body.classList.remove('view-edit');
+  document.body.classList.add('view-preview');
+  $('#tabPrev').classList.add('on'); $('#tabEdit').classList.remove('on');
+  $('#tabPrev').setAttribute('aria-selected','true'); $('#tabEdit').setAttribute('aria-selected','false');
+  window.scrollTo({top:0, behavior:'smooth'});
+  requestAnimationFrame(function(){ fitSheet(); setTimeout(fitSheet, 120); });
+});
+
+/* 확대 보기 */
+var zoomFull = false;
+var btnZoom = document.getElementById('btnZoom');
+btnZoom.addEventListener('click', function(){
+  zoomFull = !zoomFull;
+  document.body.classList.toggle('zoom-full', zoomFull);
+  btnZoom.textContent = zoomFull ? '맞춤' : '확대';
+  fitSheet();
+  document.querySelector('.paperBox').scrollLeft = 0;
+});
+
+/* ============ 시작 ============ */
+document.fonts && document.fonts.ready && document.fonts.ready.then(function(){ render(); setTimeout(fitSheet, 40); });
+render();
+fitSheet();
+setTimeout(fitSheet, 120);
+setTimeout(fitSheet, 600);
+if (S.sigMode === 'pad') setTimeout(restorePad, 200);
+})();
+</script>
+</body>
+</html>
