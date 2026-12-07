@@ -345,7 +345,8 @@ table.tbl td{
   overflow:hidden; white-space:nowrap;
 }
 table.tbl td.v{text-align:left;padding-left:2.4mm;letter-spacing:.01em}
-table.tbl td.v.wrap{white-space:normal;line-height:1.22}
+table.tbl td.v.cw2{white-space:normal;line-height:1.12;word-break:break-all}
+table.tbl td.cw2{overflow:visible}   /* 두 줄이 된 칸은 마지막 줄이 테두리에 잘리지 않게 */
 table.tbl td .chk{font-family:var(--serif)}
 
 .attach{left:24mm;top:198.8mm;font-size:11pt;line-height:6.8mm;letter-spacing:.01em}
@@ -444,31 +445,116 @@ table.tbl td .chk{font-family:var(--serif)}
   .chip{font-size:11.5px;padding:6px 9px}
 }
 
-/* ================= 인쇄 ================= */
+/* ================= 인쇄 (프린터 출력 · PDF 저장 공용) ================= */
+/* 화면에는 보이지 않고, 인쇄할 때만 쓰는 전용 트리 */
+#printRoot{display:none}
+#printRoot.measuring{
+  display:block!important;position:fixed!important;left:-30000px!important;top:0!important;
+  width:210mm!important;height:auto!important;overflow:visible!important;z-index:-1;
+}
+#printRoot .pg{position:relative;width:210mm;height:297mm;overflow:hidden;background:#fff}
+#printRoot .sheet{
+  position:absolute!important;left:0!important;top:0!important;
+  width:210mm!important;height:297mm!important;
+  transform:none!important;box-shadow:none!important;
+}
+
 @media print{
   @page{size:A4 portrait; margin:0;}
   html,body{
     margin:0!important;padding:0!important;background:#fff!important;
-    width:210mm;height:auto!important;min-height:0!important;overflow:visible!important;
+    width:210mm!important;max-width:none!important;
+    height:auto!important;min-height:0!important;max-height:none!important;
+    overflow:visible!important;transform:none!important;zoom:1!important;filter:none!important;
+    -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;
   }
-  .appbar,.panel,.stagebar,.tabbar,.toast,.modal,.foot{display:none!important}
-  .stage,body.view-edit .stage,body.view-preview .stage{display:block!important;order:0!important;position:static!important}
-  .wrap{display:block!important;margin:0!important;padding:0!important;max-width:none!important;gap:0!important}
-  .stage{border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;overflow:visible!important}
-  .paperBox{padding:0!important;background:#fff!important;overflow:visible!important;display:block}
-  .paperInner{display:block;gap:0!important}
-  .paperSizer{
-    width:210mm!important;height:297mm!important;overflow:hidden;
+
+  /* ---------- 1) 기본 경로: 전용 인쇄 트리 ---------- */
+  body.print-ready > *{display:none!important}
+  body.print-ready #printRoot{
+    display:block!important;position:static!important;
+    width:210mm!important;height:auto!important;
+    margin:0!important;padding:0!important;border:0!important;
+    transform:none!important;zoom:1!important;overflow:visible!important;clip-path:none!important;
+    --mark:#000;
+  }
+  body.print-ready #printRoot .pg{
+    position:relative!important;display:block!important;
+    width:210mm!important;height:297mm!important;min-height:0!important;max-height:297mm!important;
+    margin:0!important;padding:0!important;border:0!important;
+    overflow:hidden!important;background:#fff!important;
+    transform:none!important;zoom:1!important;clip-path:none!important;
+    break-inside:avoid!important;page-break-inside:avoid!important;
+    break-after:page!important;page-break-after:always!important;
+  }
+  body.print-ready #printRoot .pg:last-child{break-after:auto!important;page-break-after:auto!important}
+  body.print-ready #printRoot .sheet{
+    position:absolute!important;left:0!important;top:0!important;
+    width:210mm!important;height:297mm!important;min-height:0!important;max-height:297mm!important;
+    margin:0!important;padding:0!important;
+    transform:none!important;zoom:1!important;clip-path:none!important;
+    box-shadow:none!important;border:0!important;border-radius:0!important;
+    overflow:hidden!important;
+  }
+  /* 인쇄는 흰 바탕 + 검정 글씨·검정 테두리로 또렷하게 */
+  body.print-ready #printRoot,
+  body.print-ready #printRoot *{
+    color:#000!important;border-color:#000!important;
+    box-shadow:none!important;text-shadow:none!important;
+    background-color:transparent!important;
+    -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;
+  }
+  body.print-ready #printRoot .pg,body.print-ready #printRoot .sheet{background:#fff!important}
+  /* 레이아웃을 가두던 overflow·고정 높이 해제 (페이지 자체만 잘라냄) */
+  body.print-ready #printRoot .draftPad,
+  body.print-ready #printRoot .dFlow,
+  body.print-ready #printRoot .dRow,
+  body.print-ready #printRoot .dFig,
+  body.print-ready #printRoot .dImgBox,
+  body.print-ready #printRoot .dTextBox{overflow:visible!important;min-height:0!important;max-height:none!important}
+  body.print-ready #printRoot img{
+    display:block!important;max-width:100%!important;height:auto!important;
+    opacity:1!important;filter:none!important;
+    -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;
+    break-inside:avoid!important;page-break-inside:avoid!important;
+  }
+  body.print-ready #printRoot .mk::after{transition:none!important}
+  body.print-ready #printRoot .dCap,
+  body.print-ready #printRoot .dP{word-break:keep-all;overflow-wrap:anywhere}
+
+  /* ---------- 2) 예비 경로: 인쇄 트리를 못 만든 경우 ---------- */
+  body:not(.print-ready) .appbar,
+  body:not(.print-ready) .panel,
+  body:not(.print-ready) .stagebar,
+  body:not(.print-ready) .tabbar,
+  body:not(.print-ready) .toast,
+  body:not(.print-ready) .modal,
+  body:not(.print-ready) .foot,
+  body:not(.print-ready) #printRoot,
+  body:not(.print-ready) #draftMeasure{display:none!important}
+  body:not(.print-ready) .stage{         /* 모바일에서 입력 탭이어도 강제로 보이게 */
+    display:block!important;order:0!important;position:static!important;
+    border:0!important;border-radius:0!important;box-shadow:none!important;
+    background:#fff!important;overflow:visible!important;
+  }
+  body:not(.print-ready) .wrap{
+    display:block!important;margin:0!important;padding:0!important;max-width:none!important;gap:0!important;
+  }
+  body:not(.print-ready) .paperBox{
+    padding:0!important;background:#fff!important;overflow:visible!important;display:block;
+  }
+  body:not(.print-ready) .paperInner{display:block;gap:0!important}
+  body:not(.print-ready) .paperSizer{
+    width:210mm!important;height:297mm!important;overflow:hidden!important;
     break-after:page;page-break-after:always;
   }
-  .paperSizer:last-child{break-after:auto;page-break-after:auto}
-  .sheet{
-    transform:none!important;position:static!important;
+  body:not(.print-ready) .paperSizer:last-child{break-after:auto;page-break-after:auto}
+  body:not(.print-ready) .sheet{
+    transform:none!important;position:relative!important;left:auto!important;top:auto!important;
     width:210mm!important;height:297mm!important;
-    box-shadow:none!important;overflow:hidden;
+    box-shadow:none!important;overflow:hidden!important;
   }
-  .mk::after{transition:none!important}
-  #draftMeasure{display:none!important}
+  body:not(.print-ready) .mk::after{transition:none!important}
 }
 </style>
 </head>
@@ -658,7 +744,7 @@ table.tbl td .chk{font-family:var(--serif)}
       <div class="lbl"><span class="no">6</span>출력 · 제출</div>
       <div class="opts">
         <label class="opt-row"><input type="checkbox" id="optStats" checked><span>붙임 2. 인용 통계자료 전문 1부 포함</span></label>
-        <label class="opt-row"><input type="checkbox" id="optPage" checked><span>페이지 번호(- 7 -) 표시</span></label>
+        <label class="opt-row"><input type="checkbox" id="optPage" checked><span>페이지 번호(- 1 -부터) 표시</span></label>
       </div>
       <div class="filename">
         <code id="fnText">20261207_광고심의신청서_광고명.PDF</code>
@@ -765,7 +851,7 @@ table.tbl td .chk{font-family:var(--serif)}
             <div class="a sigbox" id="sigBox"></div>
             <div class="a signline">신 청 자</div>
             <div class="a signd">(서명)</div>
-            <div class="a pageno" id="pageNo">- 7 -</div>
+            <div class="a pageno" id="pageNo">- 1 -</div>
           </div>
           <!-- ======== /A4 신청서 ======== -->
         </div>
@@ -1014,23 +1100,70 @@ function render(){
 function setCell(sel, txt){
   var el = $(sel);
   el.textContent = txt || '';
-  el.classList.remove('wrap');
+  el.classList.remove('cw2');   /* 주의: 'wrap'은 레이아웃 클래스(.wrap=grid)와 겹침 */
 }
 function refitTable(){
-  var tds = $$('table.tbl td');
-  tds.forEach(function(td){ td.style.fontSize = ''; td.classList.remove('wrap'); });
   var sh = document.getElementById('sheet');
-  if (!sh || !sh.clientWidth) return;          // 숨겨진 상태에서는 건너뜀
+  if (!sh) return;
+  /* 인쇄용 복제본(#printRoot)은 건드리지 않도록 미리보기 시트 안에서만 */
+  var tds = Array.prototype.slice.call(sh.querySelectorAll('table.tbl td'));
+  tds.forEach(function(td){ td.style.fontSize = ''; td.classList.remove('cw2'); });
+  if (!sh.clientWidth) return;                 // 숨겨진 상태에서는 건너뜀
   tds.forEach(function(td){ fitCell(td); });
 }
-function fitCell(el){
-  if (!el || !el.clientWidth) return;
-  var size = 11;
-  el.style.fontSize = '';
-  while (size > 8.5 && el.scrollWidth > el.clientWidth + 1){
-    size -= 0.5; el.style.fontSize = size + 'pt';
+/* 표 칸에 글이 넘칠 때: 칸 크기를 재는 대신(숨긴 화면에서는 부정확)
+   캔버스 글자 폭으로 계산한다. 1줄 → 안 들어가면 2~3줄 → 높이까지 확인 */
+var measCtx = null;
+function measText(str, sizePt){
+  if (!measCtx){
+    var cv = document.createElement('canvas');
+    measCtx = cv.getContext('2d');
   }
-  if (el.scrollWidth > el.clientWidth + 1) el.classList.add('wrap');
+  measCtx.font = sizePt + 'pt ' + SERIF;
+  return measCtx.measureText(str).width;
+}
+function fitCell(el){
+  if (!el) return;
+  var availW = el.clientWidth;
+  var availH = el.clientHeight;
+  if (!availW || !availH) return;
+  var txt = (el.textContent || '').replace(/\u00a0/g, ' ');
+  el.classList.remove('cw2');
+  if (!txt.trim()){ el.style.fontSize = ''; return; }
+
+  var PAD = 1.04;                         /* 글자폭 여유(자간·폰트 차이) */
+  var padL = 3.4, padR = 3.4;             /* 기본 좌우 padding 0.9mm */
+  try{
+    var cs = window.getComputedStyle(el);
+    padL = parseFloat(cs.paddingLeft) || padL;
+    padR = parseFloat(cs.paddingRight) || padR;
+  }catch(e){}
+  var inner = availW - padL - padR;
+  if (inner < 20) inner = availW;
+
+  /* 1) 한 줄에 들어가게 줄여보기 (11.5 → 8.5pt) */
+  var s;
+  for (s = 11.5; s >= 8.5; s -= 0.5){
+    if (measText(txt, s) * PAD <= inner){
+      el.style.fontSize = (s === 11.5 ? '' : s + 'pt');
+      return;
+    }
+  }
+
+  /* 2) 두 줄 이상 — 칸 높이에 들어가는 크기 찾기 */
+  el.classList.add('cw2');
+  var limit = availH - 2;
+  for (s = 10.5; s >= 7; s -= 0.5){
+    var w = measText(txt, s) * PAD;
+    var lines = Math.ceil(w / inner);
+    if (lines > 4) continue;
+    var lh = s * 1.12 * (96 / 72);        /* .cw2 line-height:1.12 */
+    if (lines * lh * 1.30 <= limit){      /* 한글 글자 상자(줄높이보다 큼) 여유 */
+      el.style.fontSize = s + 'pt';
+      return;
+    }
+  }
+  el.style.fontSize = '7pt';
 }
 
 function regionText(){
@@ -1456,7 +1589,7 @@ function renderDraft(){
 
   /* 페이지 번호(- 8 - 부터) */
   pages.forEach(function(pg, i){
-    if (S.showPage){ pg.pn.textContent = '- ' + (8 + i) + ' -'; pg.pn.style.display = ''; }
+    if (S.showPage){ pg.pn.textContent = '- ' + (2 + i) + ' -'; pg.pn.style.display = ''; }
     else pg.pn.style.display = 'none';
   });
 
@@ -1648,19 +1781,96 @@ $('#fnCopy').addEventListener('click', function(){ copy(fileName(), '파일명�
 $('#btnMail').addEventListener('click', function(){ copy(MAIL, '접수 메일 주소를 복사했어요'); });
 $('#btnMailTop').addEventListener('click', function(){ copy(MAIL, '접수 메일 주소를 복사했어요'); });
 
-/* ============ 인쇄 ============ */
+/* ============ 인쇄 (프린터 출력 · PDF 저장 공용) ============ */
+/*
+  화면 레이아웃(탭·스크롤·transform·sticky 등)에 영향을 받지 않도록,
+  인쇄 직전에 각 페이지를 “평평한 인쇄 전용 트리(#printRoot)”로 복제해서
+  그 트리만 출력합니다. 프린터 출력과 PDF 저장이 같은 결과를 씁니다.
+*/
+function buildPrintRoot(){
+  var root = document.getElementById('printRoot');
+  if (!root){
+    root = document.createElement('div');
+    root.id = 'printRoot';
+    root.setAttribute('aria-hidden','true');
+    document.body.appendChild(root);
+  }
+  root.innerHTML = '';
+
+  var sizers = $$('.paperInner .paperSizer');
+  var made = 0;
+  sizers.forEach(function(sz){
+    var sheet = sz.querySelector('.sheet');
+    if (!sheet || !sheet.querySelector('.tbl, .draftPad')) return;
+    var pg = document.createElement('div');
+    pg.className = 'pg';
+    var cl = sheet.cloneNode(true);
+    cl.removeAttribute('id');
+    Array.prototype.forEach.call(cl.querySelectorAll('[id]'), function(n){ n.removeAttribute('id'); });
+    pg.appendChild(cl);
+    root.appendChild(pg);
+    made++;
+  });
+
+  if (!made){
+    document.body.classList.remove('print-ready');
+    return false;
+  }
+
+  /* 신청서 표 칸: 화면이 숨겨져 있어 자동 조정이 안 됐을 수 있으니 여기서 다시 맞춤 */
+  var firstPcs = root.querySelector('.pg .sheet');
+  if (firstPcs){
+    var tds = Array.prototype.slice.call(firstPcs.querySelectorAll('table.tbl td'));
+    tds.forEach(function(td){ td.style.fontSize = ''; td.classList.remove('cw2'); });
+  }
+  root.classList.add('measuring');
+  Array.prototype.forEach.call(root.querySelectorAll('.pg .sheet table.tbl, .pg .sheet table.tbl td'), function(el){ void el.offsetWidth; });
+  Array.prototype.forEach.call(root.querySelectorAll('.pg .sheet table.tbl td'), function(td){ fitCell(td); });
+  root.classList.remove('measuring');
+
+  document.body.classList.add('print-ready');
+  return true;
+}
+
 function doPrint(){
   if (!(S.name || '').trim()) toast('광고명을 넣으면 파일명이 자동으로 완성돼요');
+
+  buildPrintRoot();
+
   var name = fileName().replace(/\.PDF$/i, '');
   var old = document.title;
+  var restore = function(){
+    document.title = old;
+    window.removeEventListener('afterprint', restore);
+  };
   document.title = name;
-  var restore = function(){ document.title = old; window.removeEventListener('afterprint', restore); };
   window.addEventListener('afterprint', restore);
-  setTimeout(function(){
-    window.print();
-    setTimeout(restore, 3000);
-  }, 60);
+
+  var openDialog = function(){
+    setTimeout(function(){
+      window.print();
+      setTimeout(restore, 3000);
+    }, 80);
+  };
+
+  /* 인쇄본 안의 이미지가 다 그려진 뒤 인쇄 (혹시 미처 안 그려지면 최대 1.5초만 기다림) */
+  var imgs = $$('#printRoot img');
+  var pending = imgs.filter(function(im){ return !(im.complete && im.naturalWidth); }).length;
+  if (!pending){ openDialog(); return; }
+  var fired = false, timer = null;
+  var fire = function(){ if (fired) return; fired = true; if (timer) clearTimeout(timer); openDialog(); };
+  timer = setTimeout(fire, 1500);
+  imgs.forEach(function(im){
+    if (im.complete && im.naturalWidth) return;
+    var one = function(){ if (--pending <= 0) fire(); };
+    im.addEventListener('load', one, {once:true});
+    im.addEventListener('error', one, {once:true});
+  });
 }
+/* 브라우저 메뉴의 인쇄(Ctrl+P)로 들어와도 같은 인쇄본이 나오도록 */
+window.addEventListener('beforeprint', function(){ buildPrintRoot(); });
+/* 인쇄가 끝나도 #printRoot는 화면에서 숨겨진 채로 남겨 둔다
+   (미리보기 생성 전에 afterprint가 오는 브라우저에서 빈 종이가 나오는 것을 막기 위해) */
 ['#btnPrint','#btnPrintTop','#btnPrint2'].forEach(function(sel){
   $(sel).addEventListener('click', doPrint);
 });
@@ -1890,7 +2100,7 @@ function renderToCanvas(SC){
     function finish(){
       txt('신 청 자', 111.9, 244.4, 11);
       txt('(서명)', 180.7, 244.4, 11, {align:'right'});
-      if (S.showPage) txt('- 7 -', 105.5, 279.8, 9, {align:'center', color:'#222'});
+      if (S.showPage) txt('- 1 -', 105.5, 279.8, 9, {align:'center', color:'#000'});
       try { resolve(cv.toDataURL('image/png')); } catch(e){ reject(e); }
     }
     if (!signUrl){ finish(); return; }
