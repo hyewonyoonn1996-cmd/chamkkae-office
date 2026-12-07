@@ -53,6 +53,8 @@ a{color:var(--ui2)}
 .btn.ghost{background:transparent}
 .btn.sm{padding:6px 9px;font-size:12.5px;border-radius:8px}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
+.zipstat{font-size:12px;font-weight:700;color:var(--ui2);white-space:nowrap;padding:2px 8px;border-radius:999px;background:var(--ui-soft)}
+.zipstat[hidden]{display:none}
 
 /* ---------- layout ---------- */
 main{
@@ -230,7 +232,8 @@ textarea{resize:vertical;min-height:64px}
     <button class="btn sm" id="btnImport" title="JSON 파일 불러오기">불러오기</button>
     <input type="file" id="fileJson" accept="application/json,.json" hidden>
     <button class="btn sm" id="btnPng" title="현재 슬라이드를 1080×1350 PNG로 저장">현재 PNG</button>
-    <button class="btn sm accent" id="btnAll" title="모든 슬라이드를 순서대로 PNG 저장">전체 PNG</button>
+    <button class="btn sm accent" id="btnAll" title="모든 슬라이드를 1080×1350 PNG로 만들어 ZIP 파일 1개로 저장">📦 전체 ZIP 저장 (9장)</button>
+    <span class="zipstat" id="zipStat" role="status" aria-live="polite" hidden></span>
   </div>
 </header>
 
@@ -335,7 +338,7 @@ textarea{resize:vertical;min-height:64px}
     <div id="editorBody"></div>
   </section>
 </main>
-<footer class="footnote">만든 화면 그대로 1080×1350 PNG로 저장됩니다. 편집 내용은 이 브라우저에 자동 저장돼요.</footer>
+<footer class="footnote">만든 화면 그대로 1080×1350 PNG로 저장됩니다. 전체는 <b>📦 하나의 ZIP 파일</b>로 한 번에 받을 수 있어요. 편집 내용은 이 브라우저에 자동 저장돼요.</footer>
 <div id="toast"></div>
 <script>
 /* =========================================================
@@ -1679,6 +1682,7 @@ function drawPreview(force){
     document.getElementById('metaPos').textContent = `${pad2(cur+1)} / ${pad2(state.slides.length)}`;
     document.getElementById('metaType').textContent = typeName(state.slides[cur].type);
     document.getElementById('count').textContent = `${state.slides.length}장`;
+    syncZipLabel();
     renderThumb(cur);
     if(typeof abAudit === 'function') abAudit();
   });
@@ -1722,6 +1726,7 @@ function rebuildList(){
     wrap.appendChild(btn);
   });
   document.getElementById('count').textContent = `${state.slides.length}장`;
+  syncZipLabel();
   state.slides.forEach((_, i) => renderThumb(i));
 }
 
@@ -2048,17 +2053,134 @@ async function exportPNG(i){
   return res;
 }
 
+/* ---------- ZIP 만들기 (외부 라이브러리 없이, 무압축 store 방식) ---------- */
+const ZIP_CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for(let n = 0; n < 256; n++){
+    let c = n;
+    for(let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+
+function zipCrc32(u8){
+  let c = 0xFFFFFFFF;
+  for(let i = 0; i < u8.length; i++) c = ZIP_CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+function makeZip(entries){
+  // entries: [{ name, data:Uint8Array }] — 압축 없이(store) 담아 어떤 압축해제 앱에서도 그대로 열립니다.
+  const enc = new TextEncoder();
+  const now = new Date();
+  const dosTime = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((now.getSeconds() / 2) | 0);
+  const dosDate = (((now.getFullYear() - 1980) & 127) << 9) | (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
+  const u16 = v => [v & 0xFF, (v >>> 8) & 0xFF];
+  const u32 = v => [v & 0xFF, (v >>> 8) & 0xFF, (v >>> 16) & 0xFF, (v >>> 24) & 0xFF];
+  const parts = [];
+  const central = [];
+  let offset = 0;
+  entries.forEach(en => {
+    const name = enc.encode(en.name);
+    const data = en.data;
+    const crc = zipCrc32(data);
+    const local = new Uint8Array([].concat(
+      u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(dosTime), u16(dosDate),
+      u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0)
+    ));
+    const localOffset = offset;
+    parts.push(local, name, data);
+    offset += local.length + name.length + data.length;
+    central.push(new Uint8Array([].concat(
+      u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0), u16(dosTime), u16(dosDate),
+      u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0), u16(0),
+      u16(0), u16(0), u32(0), u32(localOffset)
+    )), name);
+  });
+  const cdStart = offset;
+  central.forEach(p => { parts.push(p); offset += p.length; });
+  const cdSize = offset - cdStart;
+  parts.push(new Uint8Array([].concat(
+    u32(0x06054b50), u16(0), u16(0), u16(entries.length), u16(entries.length),
+    u32(cdSize), u32(cdStart), u16(0)
+  )));
+  return new Blob(parts, { type:'application/zip' });
+}
+
+function slidePngBlob(i){
+  return new Promise((resolve, reject) => {
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    renderSlide(c.getContext('2d'), i);
+    c.toBlob(b => b ? resolve(b) : reject(new Error('PNG 변환 실패')), 'image/png');
+  });
+}
+
+function zipFileSafe(s){
+  return safeName(s).replace(/[.]/g, '·').replace(/\s+/g, '_');
+}
+
+function setZipStat(msg){
+  const el = document.getElementById('zipStat');
+  if(!el) return;
+  if(!msg){ el.hidden = true; el.textContent = ''; return; }
+  el.hidden = false;
+  el.textContent = msg;
+}
+
+let zipBusy = false;
 async function exportAll(){
   const btn = document.getElementById('btnAll');
-  btn.disabled = true;
+  if(zipBusy) return;
   const n = state.slides.length;
-  for(let i=0; i<n; i++){
-    await exportPNG(i);
-    toast(`저장 중 ${i+1} / ${n} — 브라우저가 여러 파일 다운로드를 물으면 '허용'을 눌러 주세요.`);
-    await new Promise(r => setTimeout(r, 600));
+  if(!n) return;
+  zipBusy = true;
+  btn.disabled = true;
+  const baseLabel = zipLabel();
+  try{
+    const entries = [];
+    for(let i = 0; i < n; i++){
+      const step = `${i+1}/${n} 준비 중...`;
+      setZipStat(`📦 ${step}`);
+      btn.textContent = `📦 ${step}`;
+      toast(`📦 ${step}`);
+      await new Promise(r => setTimeout(r, 40));
+      const blob = await slidePngBlob(i);
+      entries.push({
+        name: `bodam_${pad2(i+1)}_${zipFileSafe(typeShort(state.slides[i].type))}.png`,
+        data: new Uint8Array(await blob.arrayBuffer())
+      });
+    }
+    setZipStat(`📦 ${n}장 ZIP으로 묶는 중...`);
+    btn.textContent = `📦 묶는 중...`;
+    await new Promise(r => setTimeout(r, 30));
+    const zip = makeZip(entries);
+    const d = new Date();
+    const zipName = `보담_카드뉴스_${d.getFullYear()}${pad2(d.getMonth()+1)}${pad2(d.getDate())}.zip`;
+    downloadBlob(zip, zipName);
+    setZipStat('');
+    toast(`📦 ${n}장을 ZIP 파일 1개(${zipName})로 저장했어요.`);
+  }catch(err){
+    setZipStat('');
+    toast('ZIP 저장에 실패했어요. 잠시 뒤 다시 시도해 주세요.');
+    if(typeof console !== 'undefined') console.error(err);
+  }finally{
+    zipBusy = false;
+    btn.disabled = false;
+    btn.textContent = baseLabel || zipLabel();
   }
-  btn.disabled = false;
-  toast(`${n}장을 PNG로 저장했어요. 다운로드 폴더를 확인해 주세요.`);
+}
+
+function zipLabel(){
+  const n = (state && Array.isArray(state.slides)) ? state.slides.length : 0;
+  return `📦 전체 ZIP 저장 (${n}장)`;
+}
+
+function syncZipLabel(){
+  const btn = document.getElementById('btnAll');
+  if(!btn || zipBusy) return;
+  btn.textContent = zipLabel();
 }
 
 /* ===== AB_MODULE_START ===== */
