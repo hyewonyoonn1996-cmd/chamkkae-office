@@ -2614,11 +2614,21 @@ function abCompose(rawTitle, rawText, presetId){
   }
 
   /* 06 행동·주의 문장 먼저 확보 (표 설명글이 가져가지 않도록) */
-  const actionSrc = an.stream.filter(e => e.kind !== 'heading' && AB_ACTION.test(abPlain(e.text)) && !abIsQ(e.text) && !AB_LEADIN.test(abPlain(e.text)));
-  const actionItems = take(actionSrc.map(e => e.text), 4).map(abPair);
-  const cautionSrc = an.stream.filter(e => e.kind !== 'heading' && AB_CAUTION.test(abPlain(e.text)) && !abIsQ(e.text) && !AB_LEADIN.test(abPlain(e.text)));
+  /* 주의 문장을 먼저 확보하고, 남는 행동 문장을 준비 순서로 */
+  const isAdvice = t => /(해야\s*(합니다|해요|해요)|하세요|해야\s*죠|필요가\s*있습니다)\s*[.!]?$/.test(abPlain(t));
+  const cautionSrc = an.stream.filter(e => {
+    if(e.kind === 'heading' || abIsQ(e.text) || AB_LEADIN.test(abPlain(e.text))) return false;
+    if(!AB_CAUTION.test(abPlain(e.text))) return false;
+    return isAdvice(e.text) || !AB_ACTION.test(abPlain(e.text));
+  });
   const cautionItems = take(cautionSrc.map(e => e.text), 4)
     .sort((a, b) => abPlain(a).length - abPlain(b).length).map(abPair);
+  const actionSrc = an.stream.filter(e => {
+    if(e.kind === 'heading' || abIsQ(e.text) || AB_LEADIN.test(abPlain(e.text))) return false;
+    if(!AB_ACTION.test(abPlain(e.text))) return false;
+    return !(AB_CAUTION.test(abPlain(e.text)) && isAdvice(e.text));
+  });
+  const actionItems = take(actionSrc.map(e => e.text), 4).map(abPair);
 
   /* 03 표 — 핵심 요약 (라벨 + 숫자) */
   const rows1 = abRows(an, 6, used, 'kv');
@@ -2944,6 +2954,8 @@ function abInit(){
   abAudit();
 }
 /* ===== AB_UI_END ===== */
+
+
 
 
 
