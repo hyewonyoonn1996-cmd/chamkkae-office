@@ -325,6 +325,15 @@ input::placeholder{color:#A79D8C}
 .foot-links button:hover,.foot-links a:hover{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
 .foot-bottom{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted-2);line-height:1.7}
 
+/* legal notice (금융소비자보호법 필수안내사항) */
+.legal-notice{margin-top:24px;padding:20px 22px;background:var(--white);border:1px solid var(--line);border-radius:14px}
+.legal-notice h3{display:flex;align-items:center;gap:9px;color:var(--navy);font-size:.88rem;font-weight:700;letter-spacing:-0.005em;line-height:1.5;word-break:keep-all}
+.legal-notice h3::before{content:"";flex:0 0 auto;width:3px;height:15px;border-radius:2px;background:var(--gold)}
+.legal-notice .legal-id{margin-top:7px;color:var(--navy-3);font-size:.8rem;font-weight:600;line-height:1.6}
+.legal-notice p{margin-top:10px;color:var(--muted);font-size:.8rem;line-height:1.85;word-break:keep-all}
+.legal-notice .legal-mark{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);color:var(--muted);font-size:.76rem;line-height:1.6;letter-spacing:.01em}
+.legal-notice .nowrap{white-space:nowrap}
+
 /* dialog */
 dialog{
   border:0;padding:0;border-radius:18px;max-width:min(560px,calc(100vw - 32px));width:100%;
@@ -372,6 +381,7 @@ dialog::backdrop{background:rgba(21,37,61,.55);backdrop-filter:blur(2px)}
   .nav-row .btn{width:auto;flex:1 1 0;padding:0 16px}
   .hero-actions .btn{width:auto;flex:1 1 auto}
   .btn-copy{width:100%}
+  .legal-notice{padding:18px 16px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -753,6 +763,12 @@ dialog::backdrop{background:rgba(21,37,61,.55);backdrop-filter:blur(2px)}
     <div class="foot-bottom">
       © <span id="yy">2026</span> 보담 · 보상전문가 윤혜원. 이 페이지의 상담 내용은 보험 가입 권유가 아니며, 보장 여부와 보험금 지급은 가입 약관과 보험사 심사 기준에 따라 달라질 수 있습니다.
     </div>
+    <section class="legal-notice" aria-labelledby="legalNoticeTitle">
+      <h3 id="legalNoticeTitle">금융소비자보호법 필수안내사항</h3>
+      <p class="legal-id">보험설계사 윤혜원 (설계사 고유번호: 20251120001266)</p>
+      <p>보험계약자가 기존 보험계약을 해지하고 새로운 보험계약을 체결하는 과정에서 질병이력, 연령증가 등으로 가입이 거절되거나 보험료가 인상될 수 있습니다. 가입상품에 따라 새로운 면책기간 적용 및 보장 제한 등 기타 불이익이 발생할 수 있습니다. 본 광고는 광고심의기준을 준수하였으며, 유효기간은 심의일로부터 1년입니다.</p>
+      <p class="legal-mark">준법감시확인필 제00000000호 <span class="nowrap">(2026-12-01 ~ 2027-11-30)</span></p>
+    </section>
   </div>
 </footer>
 
