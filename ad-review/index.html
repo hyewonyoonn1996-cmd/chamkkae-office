@@ -209,6 +209,70 @@ input::placeholder{color:#B0A692;font-weight:500}
 .foot b{color:#7C6743}
 .linkbtn{border:0;background:none;color:#8A6E3C;font-size:10.5px;font-weight:800;text-decoration:underline;padding:0}
 
+/* ================= 뒷장 시안 (붙임 1) 입력 ================= */
+textarea{
+  width:100%; padding:11px 12px; border-radius:10px; border:1px solid var(--line);
+  background:#FCFAF5; color:var(--ink); font-size:13px; line-height:1.62; letter-spacing:-.01em;
+  min-height:108px; resize:vertical; transition:.15s;
+}
+textarea:focus{outline:none;border-color:var(--navy3);background:#fff;box-shadow:0 0 0 3px rgba(51,72,111,.12)}
+textarea::placeholder{color:#B0A692;font-weight:500}
+.draftList{display:grid;gap:6px;margin-top:8px}
+.ditem{display:flex;align-items:center;gap:8px;padding:6px;border:1px solid #E7DCC8;border-radius:10px;background:#fff}
+.ditem .dthumb{width:46px;height:46px;flex:0 0 auto;border-radius:6px;object-fit:cover;border:1px solid #EFE7D8;background:repeating-conic-gradient(#F4F0E8 0% 25%,#fff 0% 50%) 50% / 8px 8px}
+.ditem .dmeta{flex:1;min-width:0}
+.ditem .dno{display:inline-block;font-size:10px;font-weight:800;color:#8A6E3C;background:#F6EFE0;border-radius:999px;padding:1px 7px;margin-bottom:3px;letter-spacing:.02em}
+.ditem .dcap{width:100%;padding:6px 8px;font-size:11.5px;border-radius:7px;border-color:#EDE4D4;background:#FDFBF6}
+.ditem .dbtns{display:flex;flex-direction:column;gap:3px;flex:0 0 auto}
+.ditem .dbtns button{
+  width:26px;height:19px;border:1px solid #E7DCC8;background:#FBF7EF;color:#6E6555;
+  border-radius:6px;font-size:10px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;
+}
+.ditem .dbtns button:hover{background:#F2EAD9}
+.ditem .dbtns button.del{color:#9B4B3F}
+.ditem .dbtns button:disabled{opacity:.3;cursor:not-allowed}
+.dnote{margin:8px 2px 0;font-size:11px;line-height:1.5;color:#9B4B3F;display:none}
+.dnote.on{display:block}
+.draftEmpty{margin:8px 2px 0;font-size:11px;color:#A39884}
+
+/* ---------- A4 시안 페이지 (2p~) ---------- */
+.sheet.draftSheet{font-family:var(--ui);color:#1F2A3D}
+.draftPad{position:absolute;inset:0;padding:15mm 20mm 16mm;display:flex;flex-direction:column}
+.dHead{flex:0 0 auto;margin-bottom:5mm}
+.dTitle{
+  font-family:var(--serif);font-size:13.5pt;font-weight:600;color:#1B2A4A;letter-spacing:.01em;
+  padding-bottom:2.2mm;border-bottom:.45mm solid #1B2A4A;
+}
+.dHead.cont .dTitle{font-size:11pt;padding-bottom:1.6mm;border-bottom:.3mm solid #9FA8B8;color:#33486F}
+.dHead.cont .dTitle span{font-size:9.5pt;color:#6E7789;font-weight:400}
+.dSum{
+  display:flex;flex-wrap:wrap;align-items:center;gap:1.4mm 3mm;
+  margin-top:2.6mm;padding:2.2mm 3mm;border:.3mm solid #DED3BE;border-radius:1.6mm;
+  font-size:9pt;line-height:1.4;
+}
+.dSum .k{font-size:8pt;font-weight:800;color:#8A6E3C;letter-spacing:.06em}
+.dSum .v{font-weight:700;color:#1F2A3D}
+.dSum .sep{width:.3mm;height:3.4mm;background:#DED3BE}
+.dFlow{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:4.5mm}
+.dFlow>*{flex:0 0 auto}
+.dTextBox{border:.3mm solid #D8CDB8;border-radius:1.6mm;padding:4.4mm 5mm 4.8mm;background:#FFFDF9}
+.dTextLbl{font-size:8pt;font-weight:800;color:#8A6E3C;letter-spacing:.08em;margin-bottom:2.6mm}
+.dP{font-size:11pt;line-height:1.74;color:#1F2A3D;white-space:pre-wrap;word-break:keep-all;letter-spacing:-.004em}
+.dP + .dP{margin-top:2.8mm}
+.dFig{margin:0;display:flex;flex-direction:column;align-items:center}
+.dImgBox{
+  width:100%;display:flex;align-items:center;justify-content:center;
+  border:.3mm solid #E4DAC7;border-radius:1.6mm;padding:2mm;background:#fff;
+}
+.dImgBox img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.dCap{margin-top:2.2mm;font-size:9pt;line-height:1.45;color:#4A5568;text-align:center;word-break:keep-all}
+.dCap b{color:#8A6E3C;font-weight:800;margin-right:1.6mm}
+.dRow{display:flex;gap:5mm;align-items:flex-start}
+.dRow .dFig{flex:1 1 0;min-width:0}
+.dPageNo{left:0;right:0;bottom:9mm;text-align:center;font-size:9pt;color:#222}
+#draftMeasure{position:absolute;left:-20000px;top:0;width:210mm;height:297mm;overflow:hidden}
+#draftMeasure .sheet{transform:none!important}
+
 /* ================= 미리보기 ================= */
 .stage{
   background:#FDFBF6;border:1px solid rgba(27,42,74,.09);border-radius:18px;
@@ -232,7 +296,7 @@ input::placeholder{color:#B0A692;font-weight:500}
     linear-gradient(180deg,#F3EDE2,#EDE5D7);
   overflow:auto;
 }
-.paperInner{display:flex;justify-content:center}
+.paperInner{display:flex;flex-direction:column;align-items:center;gap:22px}
 body.zoom-full .paperInner{justify-content:flex-start}
 .paperSizer{
   width:calc(210mm * var(--k)); height:calc(297mm * var(--k));
@@ -385,21 +449,26 @@ table.tbl td .chk{font-family:var(--serif)}
   @page{size:A4 portrait; margin:0;}
   html,body{
     margin:0!important;padding:0!important;background:#fff!important;
-    width:210mm;height:297mm;overflow:hidden!important;
+    width:210mm;height:auto!important;min-height:0!important;overflow:visible!important;
   }
   .appbar,.panel,.stagebar,.tabbar,.toast,.modal,.foot{display:none!important}
   .stage,body.view-edit .stage,body.view-preview .stage{display:block!important;order:0!important;position:static!important}
   .wrap{display:block!important;margin:0!important;padding:0!important;max-width:none!important;gap:0!important}
   .stage{border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;overflow:visible!important}
   .paperBox{padding:0!important;background:#fff!important;overflow:visible!important;display:block}
-  .paperInner{display:block}
-  .paperSizer{width:210mm!important;height:297mm!important;overflow:hidden}
+  .paperInner{display:block;gap:0!important}
+  .paperSizer{
+    width:210mm!important;height:297mm!important;overflow:hidden;
+    break-after:page;page-break-after:always;
+  }
+  .paperSizer:last-child{break-after:auto;page-break-after:auto}
   .sheet{
     transform:none!important;position:static!important;
     width:210mm!important;height:297mm!important;
     box-shadow:none!important;overflow:hidden;
   }
   .mk::after{transition:none!important}
+  #draftMeasure{display:none!important}
 }
 </style>
 </head>
@@ -557,9 +626,36 @@ table.tbl td .chk{font-family:var(--serif)}
       </div>
     </div>
 
-    <!-- 5. 출력 -->
+    <!-- 5. 뒷장 시안 -->
     <div class="sec">
-      <div class="lbl"><span class="no">5</span>출력 · 제출</div>
+      <div class="lbl"><span class="no">5</span>📎 뒷장 시안 첨부 <span class="opt">· 붙임 1</span></div>
+      <p class="hint" style="margin:-2px 2px 9px">글·이미지를 넣으면 신청서 뒤에 <b>2페이지부터</b> 시안이 붙습니다. 비워두면 <b>1장만</b> 출력돼요.</p>
+
+      <label class="mini-lbl" for="fDraft">광고 시안 본문 (글) <span style="color:#B4A994;font-weight:600">· 비우면 글 영역 없음</span></label>
+      <textarea id="fDraft" maxlength="8000" placeholder="게시할 글·카피를 그대로 붙여넣으세요.&#10;(카드뉴스 본문, 당근·인스타 게시 문구, 필수 안내 문구 등)"></textarea>
+      <div style="height:10px"></div>
+
+      <div class="mini-lbl">시안 이미지 <span style="color:#B4A994;font-weight:600">· PNG/JPG/WEBP · 여러 장</span></div>
+      <input type="file" id="draftFile" accept="image/png,image/jpeg,image/webp" multiple hidden>
+      <button class="dropzone" id="draftAdd" type="button">🖼 시안 이미지 추가 (여러 장 선택 가능)</button>
+      <div class="draftList" id="draftList"></div>
+      <p class="draftEmpty" id="draftEmpty">첨부된 시안 이미지가 없어요.</p>
+      <p class="dnote" id="draftNote"></p>
+      <div style="height:10px"></div>
+
+      <label class="mini-lbl">이미지 배치</label>
+      <div class="seg" id="draftLayoutSeg" role="group" aria-label="시안 이미지 배치">
+        <button type="button" data-layout="big" class="on">1장씩 크게</button>
+        <button type="button" data-layout="grid">2열 모아보기</button>
+      </div>
+      <p class="hint" id="draftLayoutHint">카드뉴스 9~10장은 <b>2열 모아보기</b>가 한눈에 보기 좋아요.</p>
+
+      <button class="btn ghost sm" id="draftClear" type="button" style="margin-top:9px">시안 비우기</button>
+    </div>
+
+    <!-- 6. 출력 -->
+    <div class="sec">
+      <div class="lbl"><span class="no">6</span>출력 · 제출</div>
       <div class="opts">
         <label class="opt-row"><input type="checkbox" id="optStats" checked><span>붙임 2. 인용 통계자료 전문 1부 포함</span></label>
         <label class="opt-row"><input type="checkbox" id="optPage" checked><span>페이지 번호(- 7 -) 표시</span></label>
@@ -588,7 +684,7 @@ table.tbl td .chk{font-family:var(--serif)}
   <section class="stage" aria-label="신청서 미리보기">
     <div class="stagebar">
       <span class="t">실시간 미리보기</span>
-      <span class="d">A4 1장 · 210 × 297mm</span>
+      <span class="d" id="pageCount">A4 1장 · 210 × 297mm</span>
       <span class="sp"></span>
       <button class="abtn" id="btnZoom" type="button">확대</button>
       <button class="abtn" id="btnPng2" type="button">PNG 저장</button>
@@ -764,6 +860,7 @@ table.tbl td .chk{font-family:var(--serif)}
 
 /* ============ 상태 ============ */
 var KEY = 'adReview.v1';
+var IMGKEY = 'adReview.draftImg.v1';
 var SERIF = '"Batang","바탕","Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Songti SC",serif';
 var MAIL = 'sw70kim@nate.com';
 
@@ -775,7 +872,8 @@ var DEF = {
   branch:'', branchTel:'', applicant:'윤혜원', applicantTel:'010-8197-1082',
   y:String(TODAY.getFullYear()), m:pad2(TODAY.getMonth()+1), d:pad2(TODAY.getDate()),
   includeStats:true, showPage:true, mark:'navy',
-  sigMode:'manual', sigPad:'', sigImg:''
+  sigMode:'manual', sigPad:'', sigImg:'',
+  draftText:'', draftLayout:'big', draftImages:[]
 };
 var S = load();
 
@@ -789,18 +887,55 @@ function load(){
       for (var k2 in out) if (Object.prototype.hasOwnProperty.call(o, k2)) out[k2] = o[k2];
     }
   }catch(e){}
+  out.draftImages = [];
+  try{
+    var rawI = localStorage.getItem(IMGKEY);
+    if (rawI){
+      var arr = JSON.parse(rawI);
+      if (arr && arr.length){
+        out.draftImages = arr.filter(function(it){ return it && it.src; });
+      }
+    }
+  }catch(e){}
+  if (!Array.isArray(out.draftImages)) out.draftImages = [];
   return out;
 }
 var saveTimer = null, savedTag = document.getElementById('savedTag');
+var draftStoreWarned = false;
 function persist(){
   clearTimeout(saveTimer);
   saveTimer = setTimeout(function(){
     try{
-      localStorage.setItem(KEY, JSON.stringify(S));
+      /* 이미지는 따로 저장 — 여기서는 무거운 dataURL을 빼고 저장 */
+      var copy = {};
+      for (var k in S) if (k !== 'draftImages') copy[k] = S[k];
+      localStorage.setItem(KEY, JSON.stringify(copy));
       savedTag.classList.add('on');
       setTimeout(function(){ savedTag.classList.remove('on'); }, 1400);
     }catch(e){}
   }, 220);
+}
+/* 시안 이미지 저장 (용량 초과 시 안전하게 포기 + 안내) */
+function saveDraftImages(){
+  try{
+    var light = (S.draftImages || []).map(function(it){
+      return {id:it.id, name:it.name, cap:it.cap || '', src:it.src, w:it.w, h:it.h};
+    });
+    localStorage.setItem(IMGKEY, JSON.stringify(light));
+    if (!draftStoreWarned) noteDraft('');
+  }catch(e){
+    try{ localStorage.removeItem(IMGKEY); }catch(e2){}
+    if (!draftStoreWarned){
+      draftStoreWarned = true;
+      noteDraft('이미지가 커서 휴대폰 저장공간에 저장하지 못했어요. 지금 화면 그대로 PDF로 먼저 저장해 주세요. (글은 계속 저장됩니다)');
+    }
+  }
+}
+function noteDraft(msg){
+  var el = document.getElementById('draftNote');
+  if (!el) return;
+  if (msg){ el.textContent = msg; el.classList.add('on'); }
+  else { el.textContent = ''; el.classList.remove('on'); }
 }
 
 var $ = function(s){ return document.querySelector(s); };
@@ -864,6 +999,7 @@ function render(){
   $$('#mediaChips .chip').forEach(function(b){ b.classList.toggle('on', b.dataset.media === S.media); });
   $$('#regionSeg button').forEach(function(b){ b.classList.toggle('on', b.dataset.region === S.region); });
   $$('#sigModes .sigmode').forEach(function(b){ b.classList.toggle('on', b.dataset.mode === S.sigMode); });
+  $$('#draftLayoutSeg button').forEach(function(b){ b.classList.toggle('on', b.dataset.layout === (S.draftLayout === 'grid' ? 'grid' : 'big')); });
   $('#padWrap').classList.toggle('on', S.sigMode === 'pad');
   $('#upWrap').classList.toggle('on', S.sigMode === 'image');
   $('#insChips').style.opacity = isSang ? '1' : '.45';
@@ -872,6 +1008,7 @@ function render(){
     : '업무광고는 보험종류 표시 없이 그대로 제출됩니다.';
 
   refitTable();
+  renderDraft();
 }
 
 function setCell(sel, txt){
@@ -1132,6 +1269,350 @@ function renderSign(){
   }
 }
 
+/* ============ 뒷장 시안 (붙임 1) ============ */
+var draftHost = null;
+function draftMeasureHost(){
+  if (draftHost && draftHost.parentNode) return draftHost;
+  draftHost = document.createElement('div');
+  draftHost.id = 'draftMeasure';
+  draftHost.setAttribute('aria-hidden','true');
+  document.body.appendChild(draftHost);
+  return draftHost;
+}
+
+function hasDraft(){
+  return !!(((S.draftText || '').trim()) || (S.draftImages || []).length);
+}
+
+function buildDraftHead(isFirst){
+  var h = document.createElement('div');
+  h.className = 'dHead' + (isFirst ? '' : ' cont');
+  var t = document.createElement('div');
+  t.className = 'dTitle';
+  if (isFirst) t.textContent = '붙임 1. 광고·선전의 시안';
+  else {
+    t.textContent = '붙임 1. 광고·선전의 시안 ';
+    var sp = document.createElement('span'); sp.textContent = '(계속)'; t.appendChild(sp);
+  }
+  h.appendChild(t);
+
+  var bar = document.createElement('div'); bar.className = 'dSum';
+  function pair(k, v){
+    var kb = document.createElement('span'); kb.className = 'k'; kb.textContent = k;
+    var vb = document.createElement('span'); vb.className = 'v'; vb.textContent = v || '—';
+    bar.appendChild(kb); bar.appendChild(vb);
+  }
+  pair('광고명칭', (S.name || '').trim());
+  var sep = document.createElement('span'); sep.className = 'sep'; bar.appendChild(sep);
+  pair('매체종류', (S.media || '').trim());
+  if ((S.kind || '').trim()){
+    var sep2 = document.createElement('span'); sep2.className = 'sep'; bar.appendChild(sep2);
+    pair('심의', S.kind + ' 심의');
+  }
+  h.appendChild(bar);
+  return h;
+}
+
+function draftFig(it, idx, widthMm, maxHMm){
+  var fig = document.createElement('figure'); fig.className = 'dFig';
+  var box = document.createElement('div'); box.className = 'dImgBox';
+  var ratio = (it.w && it.h) ? (it.h / it.w) : 1.4;
+  var innerH = Math.min(maxHMm, widthMm * ratio);
+  box.style.height = (innerH + 4).toFixed(2) + 'mm';
+  var im = document.createElement('img');
+  im.src = it.src; im.alt = '시안 ' + (idx + 1);
+  im.style.maxHeight = innerH.toFixed(2) + 'mm';
+  box.appendChild(im);
+  var cap = document.createElement('figcaption'); cap.className = 'dCap';
+  var b = document.createElement('b'); b.textContent = '시안 ' + (idx + 1);
+  cap.appendChild(b);
+  var note = (it.cap || '').trim();
+  if (note) cap.appendChild(document.createTextNode(note));
+  fig.appendChild(box); fig.appendChild(cap);
+  return fig;
+}
+
+function splitParas(text){
+  return text.replace(/\u00a0/g,' ').split(/\n[ \t]*\n+/)
+    .map(function(p){ return p.replace(/^\s*\n/,'').replace(/\s+$/,''); })
+    .filter(function(p){ return p.trim() !== ''; });
+}
+
+function renderDraft(){
+  var paperInner = document.querySelector('.paperInner');
+  var pc = document.getElementById('pageCount');
+  $$('.paperInner .draftPage').forEach(function(n){ n.parentNode && n.parentNode.removeChild(n); });
+
+  var text = (S.draftText || '').replace(/\r\n/g,'\n').replace(/\r/g,'\n');
+  var hasT = text.trim() !== '';
+  var imgs = (S.draftImages || []).slice();
+
+  if (!hasT && !imgs.length){
+    if (pc) pc.textContent = 'A4 1장 · 210 × 297mm';
+    return;
+  }
+
+  var mh = draftMeasureHost();
+  mh.innerHTML = '';
+  var pages = [];
+  var cur = null;
+
+  function newPage(isFirst){
+    var sizer = document.createElement('div'); sizer.className = 'paperSizer draftPage';
+    var sheet = document.createElement('div'); sheet.className = 'sheet draftSheet';
+    var pad = document.createElement('div'); pad.className = 'draftPad';
+    pad.appendChild(buildDraftHead(isFirst));
+    var flow = document.createElement('div'); flow.className = 'dFlow';
+    pad.appendChild(flow);
+    sheet.appendChild(pad);
+    var pn = document.createElement('div'); pn.className = 'a dPageNo';
+    sheet.appendChild(pn);
+    sizer.appendChild(sheet);
+    mh.appendChild(sizer);
+    cur = {sizer:sizer, flow:flow, pn:pn};
+    pages.push(cur);
+    return cur;
+  }
+  function overflows(){
+    return cur.flow.scrollHeight > cur.flow.clientHeight + 1;
+  }
+  function fits(el){
+    cur.flow.appendChild(el);
+    if (!overflows()) return true;
+    cur.flow.removeChild(el);
+    return false;
+  }
+
+  /* ---- 글 ---- */
+  if (hasT){
+    newPage(true);
+    var box = null;
+    function newBox(cont){
+      var b = document.createElement('div'); b.className = 'dTextBox';
+      var lab = document.createElement('div'); lab.className = 'dTextLbl';
+      lab.textContent = cont ? '광고 시안 본문 (계속)' : '광고 시안 본문';
+      b.appendChild(lab);
+      cur.flow.appendChild(b);
+      return b;
+    }
+    box = newBox(false);
+    splitParas(text).forEach(function(par){
+      var pel = document.createElement('div'); pel.className = 'dP'; pel.textContent = par;
+      box.appendChild(pel);
+      if (!overflows()) return;
+      box.removeChild(pel);
+      var filled = box.querySelectorAll('.dP').length > 0;
+      if (!filled){
+        /* 문단 하나가 한 장을 넘김 → 줄 단위로 쪼개기 */
+        var lines = par.split('\n');
+        var chunk = document.createElement('div'); chunk.className = 'dP'; box.appendChild(chunk);
+        var buf = [];
+        for (var i = 0; i < lines.length; i++){
+          chunk.textContent = buf.concat(lines[i]).join('\n');
+          if (overflows()){
+            chunk.textContent = buf.join('\n');
+            if (!buf.length) box.removeChild(chunk);
+            newPage(false); box = newBox(true);
+            chunk = document.createElement('div'); chunk.className = 'dP';
+            buf = [lines[i]]; chunk.textContent = buf[0]; box.appendChild(chunk);
+          } else {
+            buf.push(lines[i]);
+          }
+        }
+        return;
+      }
+      newPage(false); box = newBox(true);
+      box.appendChild(pel);
+    });
+  }
+
+  /* ---- 이미지 ---- */
+  if (imgs.length){
+    if (!cur) newPage(true);
+    if (S.draftLayout === 'grid'){
+      var cellW = (210 - 40 - 5) / 2;
+      for (var i = 0; i < imgs.length; i += 2){
+        var row = document.createElement('div'); row.className = 'dRow';
+        for (var j = i; j < Math.min(i + 2, imgs.length); j++){
+          row.appendChild(draftFig(imgs[j], j, cellW, 92));
+        }
+        if (fits(row)) continue;
+        newPage(false);
+        cur.flow.appendChild(row);
+      }
+    } else {
+      for (var k = 0; k < imgs.length; k++){
+        var fig = draftFig(imgs[k], k, 170, 190);
+        if (fits(fig)) continue;
+        newPage(false);
+        cur.flow.appendChild(fig);
+      }
+    }
+  }
+
+  /* 페이지 번호(- 8 - 부터) */
+  pages.forEach(function(pg, i){
+    if (S.showPage){ pg.pn.textContent = '- ' + (8 + i) + ' -'; pg.pn.style.display = ''; }
+    else pg.pn.style.display = 'none';
+  });
+
+  /* 측정용에서 본문으로 옮기기 */
+  while (mh.firstChild) paperInner.appendChild(mh.firstChild);
+  if (pc) pc.textContent = 'A4 ' + (1 + pages.length) + '장 · 210 × 297mm';
+}
+
+/* ---- 시안 UI ---- */
+function renderDraftList(){
+  var list = document.getElementById('draftList');
+  var empty = document.getElementById('draftEmpty');
+  if (!list) return;
+  list.innerHTML = '';
+  var imgs = S.draftImages || [];
+  if (empty) empty.style.display = imgs.length ? 'none' : '';
+  imgs.forEach(function(it, i){
+    var row = document.createElement('div'); row.className = 'ditem';
+
+    var th = document.createElement('img');
+    th.className = 'dthumb'; th.src = it.src; th.alt = '';
+    row.appendChild(th);
+
+    var meta = document.createElement('div'); meta.className = 'dmeta';
+    var no = document.createElement('span'); no.className = 'dno'; no.textContent = '시안 ' + (i + 1);
+    meta.appendChild(no);
+    var cap = document.createElement('input');
+    cap.type = 'text'; cap.className = 'dcap'; cap.maxLength = 80;
+    cap.placeholder = '설명 (비우면 번호만)'; cap.value = it.cap || '';
+    cap.addEventListener('input', function(){ it.cap = cap.value; persist(); scheduleDraft(); scheduleImgSave(); });
+    meta.appendChild(cap);
+    row.appendChild(meta);
+
+    var btns = document.createElement('div'); btns.className = 'dbtns';
+    function mkbtn(label, cls, dis, fn){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = cls || ''; b.textContent = label; b.disabled = !!dis;
+      b.setAttribute('aria-label', label === '↑' ? '위로' : label === '↓' ? '아래로' : '삭제');
+      b.addEventListener('click', fn);
+      btns.appendChild(b); return b;
+    }
+    mkbtn('↑','', i === 0, function(){ moveImg(i, -1); });
+    mkbtn('↓','', i === imgs.length - 1, function(){ moveImg(i, 1); });
+    mkbtn('×','del', false, function(){ delImg(i); });
+    row.appendChild(btns);
+    list.appendChild(row);
+  });
+}
+
+function moveImg(i, dir){
+  var a = S.draftImages;
+  var j = i + dir;
+  if (!a || j < 0 || j >= a.length) return;
+  var t = a[i]; a[i] = a[j]; a[j] = t;
+  saveDraftImages(); persist(); renderDraftList(); scheduleDraft(20);
+}
+function delImg(i){
+  if (!S.draftImages) return;
+  S.draftImages.splice(i, 1);
+  saveDraftImages(); persist(); renderDraftList(); scheduleDraft(20);
+}
+
+var draftTimer = null;
+function scheduleDraft(ms){
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(function(){ renderDraft(); }, ms || 180);
+}
+var imgSaveTimer = null;
+function scheduleImgSave(){
+  clearTimeout(imgSaveTimer);
+  imgSaveTimer = setTimeout(saveDraftImages, 500);
+}
+
+/* 파일 → 축소된 dataURL */
+function ingestImage(file){
+  return new Promise(function(resolve){
+    if (!/^image\/(png|jpeg|jpg|webp)$/i.test(file.type || '')) return resolve(null);
+    var fr = new FileReader();
+    fr.onload = function(){
+      var im = new Image();
+      im.onload = function(){
+        var maxSide = 1600;
+        var k = Math.min(1, maxSide / Math.max(im.width || 1, im.height || 1));
+        var w = Math.max(1, Math.round((im.width || 1) * k));
+        var h = Math.max(1, Math.round((im.height || 1) * k));
+        var src = fr.result;
+        try{
+          var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+          var c = cv.getContext('2d');
+          c.fillStyle = '#fff'; c.fillRect(0, 0, w, h);
+          c.drawImage(im, 0, 0, w, h);
+          src = cv.toDataURL('image/jpeg', 0.86);
+        }catch(e){}
+        resolve({
+          id: 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          name: file.name || '', cap: '', src: src,
+          w: im.width || w, h: im.height || h
+        });
+      };
+      im.onerror = function(){ resolve(null); };
+      im.src = fr.result;
+    };
+    fr.onerror = function(){ resolve(null); };
+    fr.readAsDataURL(file);
+  });
+}
+
+function addDraftFiles(files){
+  var list = Array.prototype.slice.call(files || []);
+  if (!list.length) return;
+  toast('시안 이미지를 넣는 중… (' + list.length + '장)');
+  Promise.all(list.map(ingestImage)).then(function(res){
+    var ok = res.filter(Boolean);
+    if (!ok.length){ toast('PNG · JPG · WEBP 이미지만 넣을 수 있어요'); return; }
+    S.draftImages = (S.draftImages || []).concat(ok);
+    saveDraftImages(); persist(); renderDraftList(); render();
+    toast('시안 ' + ok.length + '장을 붙였어요' + (ok.length < list.length ? ' · ' + (list.length - ok.length) + '장은 그림 파일이 아니에요' : ''));
+  });
+}
+
+(function bindDraft(){
+  var ta = document.getElementById('fDraft');
+  if (!ta) return;
+  ta.value = S.draftText || '';
+  ta.addEventListener('input', function(){
+    S.draftText = ta.value;
+    persist();
+    scheduleDraft(200);
+  });
+
+  var fi = document.getElementById('draftFile');
+  document.getElementById('draftAdd').addEventListener('click', function(){ fi.click(); });
+  fi.addEventListener('change', function(e){
+    addDraftFiles(e.target.files);
+    e.target.value = '';
+  });
+
+  $$('#draftLayoutSeg button').forEach(function(b){
+    b.addEventListener('click', function(){
+      S.draftLayout = b.dataset.layout === 'grid' ? 'grid' : 'big';
+      $$('#draftLayoutSeg button').forEach(function(x){ x.classList.toggle('on', x === b); });
+      persist(); renderDraft();
+      toast(S.draftLayout === 'grid' ? '2열 모아보기로 배치했어요' : '1장씩 크게 배치했어요');
+    });
+  });
+
+  document.getElementById('draftClear').addEventListener('click', function(){
+    if (!hasDraft()){ toast('비울 시안이 없어요'); return; }
+    if (!confirm('시안 글과 이미지를 모두 비울까요?')) return;
+    S.draftText = ''; S.draftImages = [];
+    ta.value = '';
+    try{ localStorage.removeItem(IMGKEY); }catch(e){}
+    draftStoreWarned = false; noteDraft('');
+    persist(); renderDraftList(); render();
+    toast('시안을 비웠어요 · 신청서 1장으로 돌아왔어요');
+  });
+
+  renderDraftList();
+})();
+
 /* ============ 파일명 · 복사 ============ */
 function fileName(){
   var clean = (S.name || '광고명')
@@ -1196,7 +1677,9 @@ function exportPNG(){
     a.href = url;
     a.download = fileName().replace(/\.PDF$/i, '') + '.png';
     document.body.appendChild(a); a.click(); a.remove();
-    toast('PNG로 저장했어요');
+    toast(hasDraft()
+      ? 'PNG는 신청서 1장만 저장돼요 · 뒷장 시안은 인쇄·PDF로 저장해 주세요'
+      : 'PNG로 저장했어요');
   }).catch(function(err){
     console.error(err);
     toast('이미지 저장에 실패했어요 — 인쇄로 PDF를 저장해 주세요');
@@ -1425,8 +1908,8 @@ document.addEventListener('keydown', function(e){
   if (e.key === 'Escape') $('#tipsModal').classList.remove('on');
 });
 $('#btnReset').addEventListener('click', function(){
-  if (!confirm('저장된 입력 내용과 서명을 모두 지울까요?')) return;
-  try{ localStorage.removeItem(KEY); }catch(e){}
+  if (!confirm('저장된 입력 내용과 첨부한 시안까지 모두 지울까요?')) return;
+  try{ localStorage.removeItem(KEY); localStorage.removeItem(IMGKEY); }catch(e){}
   location.reload();
 });
 
