@@ -1587,7 +1587,7 @@ function renderDraft(){
     }
   }
 
-  /* 페이지 번호(- 8 - 부터) */
+  /* 페이지 번호(- 2 - 부터: 신청서가 1쪽) */
   pages.forEach(function(pg, i){
     if (S.showPage){ pg.pn.textContent = '- ' + (2 + i) + ' -'; pg.pn.style.display = ''; }
     else pg.pn.style.display = 'none';
