@@ -136,6 +136,51 @@ textarea{resize:vertical;min-height:64px}
 .tabs button{flex:1;border:1px solid var(--ui-line);background:#fff;border-radius:8px;padding:6px 2px;font-size:11.5px;font-weight:700;cursor:pointer;color:var(--muted)}
 .tabs button.on{background:var(--ui);color:#fff;border-color:var(--ui)}
 
+/* ---------- 내용 자동 조합 ---------- */
+.abwrap{max-width:1560px;margin:14px auto 0;padding:0 14px}
+.autobuild{background:var(--card);border:1px solid var(--ui-line);border-radius:var(--radius);overflow:hidden;box-shadow:0 6px 18px rgba(74,28,46,.05)}
+.ab-head{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:linear-gradient(180deg,#fff, #FCF8F9);padding:11px 14px;cursor:pointer}
+.ab-head:hover{background:var(--ui-soft)}
+.ab-emoji{width:30px;height:30px;border-radius:9px;background:var(--ui);color:#fff;display:grid;place-items:center;font-size:15px;flex:0 0 auto}
+.ab-titles{min-width:0;flex:1}
+.ab-titles b{display:block;font-size:14.5px;color:var(--ui);letter-spacing:-.2px}
+.ab-titles small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:1px}
+.ab-badge{background:#FBE9E4;border:1px solid #E9BFB1;color:#8E4330;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.ab-badge.safe{background:#E9F3EE;border-color:#BEDCCC;color:#2E7D5B}
+.ab-toggle{font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}
+.ab-body{padding:0 14px 14px}
+.ab-body[hidden]{display:none}
+.ab-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;border-top:1px solid var(--ui-line);padding-top:12px}
+.ab-side{border-left:1px solid var(--ui-line);padding-left:14px}
+.ab-side .field:first-child{margin-top:0}
+.preset{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.preset button{border:1.5px solid var(--ui-line);background:#fff;border-radius:9px;padding:7px 6px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;line-height:1.25}
+.preset button:hover{background:var(--ui-soft)}
+.preset button.on{border-color:var(--ui2);background:#fff;color:var(--ui);box-shadow:0 0 0 2px rgba(181,99,124,.14)}
+.preset button i{display:block;font-style:normal;font-size:15px;margin-bottom:2px}
+.ab-actions{display:grid;gap:6px;margin-top:10px}
+.ab-actions .btn{justify-content:center;padding:10px 12px;font-size:14px}
+.ab-hint{font-size:11px;color:var(--muted);font-weight:500;line-height:1.4;margin-top:8px}
+.ab-result{margin-top:12px;border-top:1px dashed var(--ui-line);padding-top:12px}
+.ab-result[hidden]{display:none}
+.ab-sum{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ok)}
+.ab-sum .btn{margin-left:auto}
+.ab-slides{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.ab-slides span{background:var(--ui-soft);color:var(--ui);border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:700}
+.review{margin-top:10px}
+.review .rhead{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:5px}
+.review .rhead b{color:var(--ui)}
+.review .chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{display:inline-flex;align-items:baseline;gap:5px;background:#FBE9E4;border:1px solid #E9BFB1;color:#8E4330;border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:700;line-height:1.3;max-width:100%}
+.chip b{font-weight:800}
+.chip.good{background:#E9F3EE;border-color:#BEDCCC;color:#2E7D5B}
+.rlist{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.rrow{background:#FDF6F3;border:1px solid #F0D9D0;border-radius:8px;padding:7px 9px;font-size:12px;line-height:1.45;color:#7A3B29}
+.rrow b{color:#8E4330}
+.rrow .fix{color:var(--muted);display:block;font-weight:600;margin-top:2px}
+.slide-item.has-issue{position:relative}
+.slide-item.has-issue::after{content:"";position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#D2553C;box-shadow:0 0 0 2px #fff}
+
 /* toast */
 #toast{
   position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);
@@ -162,6 +207,10 @@ textarea{resize:vertical;min-height:64px}
   .topbar{padding:8px 10px;gap:6px}
   .logo small{display:none}
   .actions .btn{padding:7px 9px;font-size:12.5px}
+  .abwrap{margin-top:10px;padding:0 10px}
+  .ab-grid{grid-template-columns:1fr;gap:10px}
+  .ab-side{border-left:0;border-top:1px solid var(--ui-line);padding-left:0;padding-top:10px}
+  .preset button{font-size:12.5px;padding:8px 6px}
 }
 @media (max-width:560px){
   .actions{width:100%;justify-content:space-between}
@@ -184,6 +233,48 @@ textarea{resize:vertical;min-height:64px}
     <button class="btn sm accent" id="btnAll" title="모든 슬라이드를 순서대로 PNG 저장">전체 PNG</button>
   </div>
 </header>
+
+<section class="abwrap">
+  <div class="autobuild" id="autobuild">
+    <button type="button" class="ab-head" id="abHead" aria-expanded="true" aria-controls="abBody">
+      <span class="ab-emoji">✨</span>
+      <span class="ab-titles">
+        <b>내용 자동 조합</b>
+        <small>긴 글·메모를 한 번 붙여넣으면 표지부터 마무리까지 9~10장으로 나눠 담아요</small>
+      </span>
+      <span class="ab-badge safe" id="abReviewBadge">심의 점검</span>
+      <span class="ab-toggle" id="abToggleText">접기 ▴</span>
+    </button>
+    <div class="ab-body" id="abBody">
+      <div class="ab-grid">
+        <div class="ab-main">
+          <div class="field">
+            <label for="abTitle">주제 · 제목 <span style="font-weight:600;color:var(--muted)">(선택 — 비우면 본문 첫 줄에서 자동으로 뽑아요)</span></label>
+            <input type="text" id="abTitle" placeholder="예) 노후 병원비, 실손 하나면 충분할까요?">
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label for="abText">내용 붙여넣기</label>
+            <textarea id="abText" rows="7" placeholder="메모·블로그 글·보험 안내글을 그대로 붙여넣으세요.&#10;빈 줄로 문단을 나누고, - 나 1. 로 목록을 적으면 더 잘 나뉘어요."></textarea>
+            <div class="review" id="abInputReview"></div>
+            <div class="ab-hint">붙여넣은 글은 이 브라우저 안에서만 처리되고 어디로도 보내지 않아요.</div>
+          </div>
+        </div>
+        <div class="ab-side">
+          <div class="field">
+            <label>유형 프리셋</label>
+            <div class="preset" id="abPresets"></div>
+          </div>
+          <div class="ab-actions">
+            <button type="button" class="btn primary" id="abBuild">✨ 슬라이드 자동 조합하기</button>
+            <button type="button" class="btn" id="abExample">예시 글 채우기</button>
+          </div>
+          <div class="ab-hint">마지막 장의 프로필 사진·설계사 정보·필수안내 문구는 지금 쓰고 있는 그대로 남겨 둬요. 조합한 뒤에도 각 장에서 자유롭게 고칠 수 있어요.</div>
+        </div>
+      </div>
+      <div class="ab-result" id="abResult" hidden></div>
+    </div>
+  </div>
+</section>
 
 <main>
   <section class="panel slides-panel">
@@ -240,6 +331,7 @@ textarea{resize:vertical;min-height:64px}
 
   <section class="panel editor" id="editor">
     <h3>편집</h3>
+    <div class="review" id="reviewBar"></div>
     <div id="editorBody"></div>
   </section>
 </main>
@@ -656,6 +748,7 @@ Pen.prototype.text = function(str, x, y, o){
 };
 Pen.prototype.h = function(str, maxW, o){ // 높이만
   o = o || {};
+  if(!String(str == null ? '' : str).trim()) return 0;
   const sizePx = (o.size || 32) * this.S;
   const lines = layoutRich(this.ctx, str, maxW || 600, sizePx, o.weight || 400, o.ls || 0);
   return lines.length * (o.lh || 1.44) * (o.size || 32) * this.S;
@@ -973,6 +1066,18 @@ LAYOUTS.checklist = function(ctx, th, s, idx, S, limit){
     rowH.push(h); innerH += h;
   });
   innerH += 8;
+  /* 자동 조합 슬라이드: 아래가 비지 않게 줄 간격을 조금 넓힌다 */
+  if(s.auto && rowH.length){
+    const boxLines0 = (s.box || []).filter(t => String(t).trim() !== '');
+    const boxH0 = boxLines0.length ? 18 + boxLines0.length * 38 * 1.34 * S + 12 + 22 : 0;
+    const avail = limit - y - boxH0 - 24;
+    const room = avail - innerH;
+    if(room > 20){
+      const pad = Math.min(46, Math.floor(room / rowH.length));
+      for(let i = 0; i < rowH.length; i++) rowH[i] = Math.round(rowH[i] + pad);
+      innerH = 12 + rowH.reduce((a, b) => a + b, 0) + 8;
+    }
+  }
 
   const boxTop = y;
   p.box(X0 + 10, boxTop + 10, CW, innerH, { fill: th.tint });
@@ -1020,7 +1125,19 @@ LAYOUTS.table2col = function(ctx, th, s, idx, S, limit){
   }
 
   const rows = (s.rows || []).filter(r => String(r.k||'').trim() || String(r.v||'').trim());
-  const kx = 264, rh = 70;
+  const kx = 264;
+  let rh = 70;
+  if(s.auto && rows.length){
+    let extra = 20;
+    if(String(s.caption||'').trim()) extra += 44;
+    (s.callouts || []).forEach(c => {
+      const w0 = CW - 34;
+      extra += (String(c.a||'').trim() ? p.h(c.a, w0, { size:31, lh:1.46 }) : 0) +
+               (String(c.b||'').trim() ? p.h(c.b, w0, { size:31, lh:1.46 }) : 0) + 34 + 14;
+    });
+    const avail = limit - y - extra;
+    rh = Math.max(70, Math.min(96, Math.floor(avail / rows.length)));
+  }
   const th0 = y;
   p.box(X0 + 10, th0 + 10, CW, rows.length * rh, { fill: th.tint });
   p.box(X0, th0, CW, rows.length * rh, { fill: th.paper, stroke: th.border, lw: 2.2 });
@@ -1072,7 +1189,19 @@ LAYOUTS.flow = function(ctx, th, s, idx, S, limit){
   }
 
   const rows = (s.rows || []).filter(r => String(r.b||'').trim() || String(r.d||'').trim());
-  const lw = 330, rw = 512, lx = X0, rx = X1 - rw, rh = 100;
+  const lw = 330, rw = 512, lx = X0, rx = X1 - rw;
+  let rh = 100;
+  if(s.auto && rows.length){
+    let extra = 40;
+    if(String(s.caption||'').trim()) extra += 44;
+    (s.callouts || []).forEach(c => {
+      const w0 = CW - 36;
+      extra += (String(c.h||'').trim() ? p.h(c.h, w0, { size:32, lh:1.36 }) : 0) +
+               (String(c.b||'').trim() ? p.h(c.b, w0, { size:29, lh:1.46 }) : 0) + 32 + 12;
+    });
+    const avail = limit - y - extra;
+    rh = Math.max(100, Math.min(172, Math.floor(avail / rows.length)));
+  }
 
   rows.forEach((r, i) => {
     const style = i % 3;
@@ -1139,7 +1268,14 @@ LAYOUTS.bars = function(ctx, th, s, idx, S, limit){
   }
 
   const bars = (s.bars || []).filter(b => String(b.label||'').trim());
-  const rowH = 64;
+  let rowH = 64;
+  if(s.auto && bars.length){
+    let extra = 60;
+    if(String(s.caption||'').trim()) extra += 44;
+    if((s.box || []).filter(t => String(t).trim() !== '').length) extra += 120;
+    const avail = limit - y - extra;
+    rowH = Math.max(64, Math.min(96, Math.floor(avail / bars.length)));
+  }
   const panelTop = y;
   const panelH = 40 + bars.length * rowH + 14;
   p.box(X0 + 10, panelTop + 10, CW, panelH, { fill: th.tint });
@@ -1544,6 +1680,7 @@ function drawPreview(force){
     document.getElementById('metaType').textContent = typeName(state.slides[cur].type);
     document.getElementById('count').textContent = `${state.slides.length}장`;
     renderThumb(cur);
+    if(typeof abAudit === 'function') abAudit();
   });
 }
 
@@ -1924,6 +2061,913 @@ async function exportAll(){
   toast(`${n}장을 PNG로 저장했어요. 다운로드 폴더를 확인해 주세요.`);
 }
 
+/* ===== AB_MODULE_START ===== */
+/* =========================================================
+   🛡️ 심의 금지어·주의 표현 점검
+   ========================================================= */
+const REVIEW_RULES = [
+  { re:/무조건/g, label:'무조건', why:'객관적 근거 없는 단정적 표현', fix:'「보장 조건에 따라 다를 수 있어요」처럼 조건을 붙여 주세요.' },
+  { re:/100\s*%|100\s*퍼센트/g, label:'100%', why:'지급률·보장률을 100%로 단정하면 오인 위험', fix:'실제 지급 비율은 약관·자기부담금에 따라 다르니 숫자 대신 조건을 적어 주세요.' },
+  { re:/전액\s*(?:보상|지급|환급|보장)|모두\s*(?:보상|돌려)|다\s*돌려\s*받|병원비\s*쓴\s*만큼/g, label:'전액 보상', why:'실손보험 전액 보상으로 오인시키는 표현(금지)', fix:'「자기부담금을 뺀 나머지를 보장」처럼 실제 구조로 적어 주세요.' },
+  { re:/폭탄/g, label:'폭탄', why:'자극적·과장 표현(예: 보험료 폭탄)', fix:'「보험료가 오를 수 있어요」처럼 담담하게 적어 주세요.' },
+  { re:/뒤통수|뒷통수/g, label:'뒤통수', why:'지나친 감탄사·자극적 표현', fix:'사실 위주로 다시 적어 주세요.' },
+  { re:/씹어\s*먹/g, label:'씹어먹는다', why:'자극적 표현', fix:'중립적인 표현으로 바꿔 주세요.' },
+  { re:/눈탱이/g, label:'눈탱이', why:'자극적 표현', fix:'중립적인 표현으로 바꿔 주세요.' },
+  { re:/한\s*방에/g, label:'한방에', why:'과장된 표현', fix:'「한 번에 확인」처럼 담담하게 적어 주세요.' },
+  { re:/줄줄\s*새/g, label:'줄줄 새는', why:'자극적 표현', fix:'「불필요한 특약」처럼 구체적으로 적어 주세요.' },
+  { re:/죽음\s*보다|죽음보다/g, label:'죽음보다 무서운', why:'지나치게 자극적인 표현', fix:'사실 위주로 다시 적어 주세요.' },
+  { re:/최저가|최저\s*보험료|가장\s*(?:싼|저렴)|제일\s*(?:싼|저렴)/g, label:'최저가', why:'객관적 근거 없는 최상급 비교', fix:'비교 기준과 출처를 함께 적거나 표현을 빼 주세요.' },
+  { re:/업계\s*최고|국내\s*최고|최고의\s*(?:보험|상품|서비스)|최고\s*보장/g, label:'최고', why:'객관적 근거 없는 최상급 표현', fix:'구체적인 보장 내용으로 바꿔 주세요.' },
+  { re:/답이다|정답이다|그것이\s*답|정답은/g, label:'답이다', why:'단정적 표현(예: 비갱신형이 답이다)', fix:'「~한 경우에 적합해요」처럼 조건을 붙여 주세요.' },
+  { re:/누구나\s*(?:가입|가능)|병력\s*상관\s*없|나이\s*상관\s*없|무심사|심사\s*없이\s*누구나/g, label:'누구나 가입', why:'유병자보험을 누구나 가입 가능한 것으로 오인', fix:'「인수 기준에 따라 가입이 거절될 수 있어요」를 함께 적어 주세요.' },
+  { re:/다이렉트\s*보험|온라인\s*보험/g, label:'다이렉트보험', why:'직판보험과 비교해 저렴한 것으로 오인시키는 표현(불허)', fix:'특정 판매채널과 비교하는 표현은 빼 주세요.' },
+  { re:/리모델링|보험료\s*(?:가|는)?\s*(?:DOWN|다운)|보장은\s*UP|보험료\s*절감|보험료를\s*줄/g, label:'리모델링', why:'객관적 기준 없이 보험료를 줄일 수 있다고 오인시키는 표현', fix:'실제 보험료 차이와 조건을 근거와 함께 적어 주세요.' },
+  { re:/갱신형(?:이|은|보다)?\s*(?:더\s*)?(?:불리|손해)|비갱신형이\s*(?:더\s*)?유리/g, label:'갱신형 불리', why:'갱신형이 비갱신형보다 불리하다고 단정', fix:'갱신 주기와 보험료 변동을 사실대로 적어 주세요.' },
+  { re:/100세까지\s*오르지|오르지\s*않는\s*(?:암|보험)/g, label:'오르지 않는', why:'보험료가 오르지 않는다고 단정', fix:'갱신·조정 조건을 함께 적어 주세요.' },
+  { re:/확실한\s*보장|반드시\s*보장|무조건\s*보장/g, label:'반드시 보장', why:'단정적 보장 표현', fix:'「약관에 정한 범위에서 지급」처럼 적어 주세요.' },
+  { re:/삼성화재|현대해상|KB손해보험|KB손보|DB손해보험|DB손보|메리츠화재|한화손해보험|흥국화재|롯데손해보험|라이나생명|교보생명|신한라이프|삼성생명|한화생명|동양생명|미래에셋생명|ABL생명|AIA생명|메트라이프|푸르덴셜|처브라이프/g, label:'보험회사명', why:'보험회사명·보험상품명 노출 금지', fix:'회사명은 빼고 「A보험사」처럼 익명으로 적어 주세요.' }
+];
+
+function abPlain(s){ return String(s == null ? '' : s).replace(/\*\*/g, '').replace(/\s+/g, ' ').trim(); }
+
+function abReviewText(text){
+  const src = String(text || '');
+  const out = [];
+  const seen = new Set();
+  for(const r of REVIEW_RULES){
+    let m = null;
+    try { m = src.match(r.re); } catch(e){ m = null; }
+    if(!m || !m.length) continue;
+    if(seen.has(r.label)) continue;
+    seen.add(r.label);
+    out.push({ word:m[0], label:r.label, why:r.why, fix:r.fix, count:m.length });
+  }
+  return out;
+}
+
+const AB_SKIP_KEYS = new Set(['type', 'photo', 'theme', 'useCommon', 'star', 'ring', 'hl']);
+function abSlideText(slide){
+  if(!slide) return '';
+  const buf = [];
+  (function walk(v, key){
+    if(v == null) return;
+    if(typeof v === 'string'){
+      if(!AB_SKIP_KEYS.has(key) && !/^data:/.test(v)) buf.push(v);
+      return;
+    }
+    if(Array.isArray(v)){ v.forEach(x => walk(x, key)); return; }
+    if(typeof v === 'object') Object.keys(v).forEach(k => walk(v[k], k));
+  })(slide, '');
+  return buf.join('\n');
+}
+
+function abDeckReview(slides){
+  return (slides || []).map((s, i) => ({ i, hits: abReviewText(abSlideText(s)) }));
+}
+
+function abChip(h){
+  return `<span class="chip" title="${esc(h.why)} · ${esc(h.fix)}">🛡️ <b>${esc(h.label)}</b>${esc(h.why)}</span>`;
+}
+
+/* =========================================================
+   ✨ 원문 한 번에 넣어 자동 조합 (스마트 빌더)
+   ========================================================= */
+const AB_KEY = 'boday-carousel-ab-v1';
+const AB_PRESETS = [
+  { id:'health', icon:'🩺', name:'건강·보장 정보',
+    badge:'미리 알아두면 좋은 · 건강·보장 정보', kicker:'병원비·치료비가 걱정된다면',
+    lead:'미리 알아두는', cta:'내 보장, 한 번 점검해 보세요',
+    checkTitle:'이런 경우에 해당되나요', checkIntro:'아래 중 하나라도 해당된다면\n**한 번 짚어 보세요.**',
+    checkBox:['보장은', '**약관 기준**으로 확인하세요.'],
+    tableTitle:'한눈에 보는 핵심', tableIntro:'알아두면 좋은 내용을 **한 장으로** 정리했어요.',
+    flowTitle:'달라지는 점', barsTitle:'숫자로 보기',
+    cautionTitle:'꼭 확인할 점', cautionIntro:'놓치기 쉬운 부분이에요.',
+    cautionBox:['확인한 내용은', '**상담 때 함께 정리**해 드려요.'],
+    actionTitle:'이렇게 준비하세요',
+    faqTitle:'자주 묻는 질문', closing:'지금 내 보장부터 확인해 보세요.' },
+  { id:'product', icon:'📊', name:'상품·담보 비교',
+    badge:'한눈에 비교하는 · 보장 설계', kicker:'어떤 담보가 맞는지 고민된다면',
+    lead:'비교해서 보는', cta:'내게 맞는 조합은 상담으로 확인하세요',
+    checkTitle:'이런 분께 맞아요', checkIntro:'조건이 맞는지 **먼저 확인**해 보세요.',
+    checkBox:['같은 이름의 담보도', '**조건은 다를 수 있어요.**'],
+    tableTitle:'비교 기준', tableIntro:'같은 항목끼리 **나란히** 놓고 봤어요.',
+    flowTitle:'이렇게 달라져요', barsTitle:'수치로 비교',
+    cautionTitle:'가입 전 확인', cautionIntro:'같은 상품도 조건에 따라 달라져요.',
+    cautionBox:['가입 조건은', '**상품별로** 다릅니다.'],
+    actionTitle:'가입 전 준비',
+    faqTitle:'가입 전 자주 묻는 질문', closing:'조건은 사람마다 달라요. 상담으로 확인해 보세요.' },
+  { id:'claim', icon:'🧾', name:'청구·사례 안내',
+    badge:'청구 전에 보는 · 보상 안내', kicker:'청구가 막막하게 느껴진다면',
+    lead:'청구 전에 보는', cta:'청구 전에 한 번 확인해 보세요',
+    checkTitle:'이런 경우 청구를 확인하세요', checkIntro:'해당되는 상황이 있다면 **미리 준비**해 두세요.',
+    checkBox:['서류는', '**미리 준비**해 두면 빨라요.'],
+    tableTitle:'청구에 필요한 기준', tableIntro:'서류와 기준을 **한 장으로** 정리했어요.',
+    flowTitle:'청구 흐름', barsTitle:'숫자로 보는 보상',
+    cautionTitle:'청구 전에 확인', cautionIntro:'이 부분에서 자주 막혀요.',
+    cautionBox:['청구 전에', '**서류·기준을 확인**하세요.'],
+    actionTitle:'청구 준비 순서',
+    faqTitle:'청구 자주 묻는 질문', closing:'청구 전에 궁금한 점은 상담으로 확인하세요.' },
+  { id:'checklist', icon:'✅', name:'체크리스트형',
+    badge:'하나씩 체크하는 · 보장 점검', kicker:'내 보장, 빠진 건 없을까요?',
+    lead:'하나씩 체크하는', cta:'체크리스트로 내 보장을 점검해 보세요',
+    checkTitle:'먼저 체크할 것', checkIntro:'순서대로 **하나씩** 확인해 보세요.',
+    checkBox:['체크한 내용은', '**메모해 두면** 좋아요.'],
+    tableTitle:'점검 기준', tableIntro:'기준을 알고 보면 **훨씬 빨라요.**',
+    flowTitle:'점검 순서', barsTitle:'숫자로 보기',
+    cautionTitle:'놓치기 쉬운 부분', cautionIntro:'여기서 많이 놓쳐요.',
+    cautionBox:['빠진 항목은', '**상담 때 채워** 드려요.'],
+    actionTitle:'이렇게 점검하세요',
+    faqTitle:'자주 묻는 질문', closing:'한 장씩 체크하다 보면 내 보장이 보여요.' }
+];
+function abPresetOf(id){ return AB_PRESETS.find(p => p.id === id) || AB_PRESETS[0]; }
+
+const AB_BULLET = /^(?:[-–—•·▪◦‣*✓✔☑]|\d{1,2}[.)]|[①-⑳])\s*/;
+
+function abNorm(raw){
+  return String(raw || '')
+    .replace(/\r\n?/g, '\n')
+    .replace(/\u00a0/g, ' ')
+    .replace(/[\u200b-\u200d\ufeff]/g, '')
+    .replace(/[ \t]+\n/g, '\n');
+}
+
+/* 문장 나누기 — 소수점(25.9년)은 자르지 않음 */
+function abSentences(text){
+  const s = String(text || '');
+  const out = [];
+  let buf = '';
+  for(let i = 0; i < s.length; i++){
+    const c = s[i];
+    if(c === '\n'){ if(buf.trim()) out.push(buf.trim()); buf = ''; continue; }
+    buf += c;
+    let end = (c === '!' || c === '?' || c === '…');
+    if(c === '.'){
+      const prev = s[i-1] || '', next = s[i+1] || '';
+      end = !(/[0-9]/.test(prev) && /[0-9]/.test(next));
+    }
+    if(end){
+      let j = i + 1;
+      while(j < s.length && /[.!?…"'”’)\]]/.test(s[j])){ buf += s[j]; j++; }
+      i = j - 1;
+      out.push(buf.trim());
+      buf = '';
+    }
+  }
+  if(buf.trim()) out.push(buf.trim());
+  return out.filter(x => x.replace(/[.\s!?…]/g, '').length > 1);
+}
+
+function abIsQ(t){
+  const s = abPlain(t);
+  return /\?\s*$/.test(s) || /(?:까요|나요|을까요|ㄹ까요|습니까|입니까|인가요)\s*$/i.test(s);
+}
+function abCleanQ(t){
+  let s = abPlain(t).replace(/^[-–—•·]\s*/, '').replace(/[.?!…]+\s*$/, '').trim();
+  if(s.length > 62) s = s.slice(0, 61).replace(/\s+\S*$/, '') + '…';
+  return s + '?';
+}
+
+function abAnalyze(raw){
+  const text = abNorm(raw);
+  const lines = text.split('\n');
+  const blocks = [];
+  lines.forEach(l => {
+    const t = l.trim();
+    if(!t){ blocks.push({ kind:'blank' }); return; }
+    if(/^#{1,6}\s+/.test(t)){
+      blocks.push({ kind:'heading', text: t.replace(/^#{1,6}\s+/, '').replace(/\*\*/g, '').trim() });
+      return;
+    }
+    if(AB_BULLET.test(t) && t.replace(AB_BULLET, '').trim().length > 1){
+      blocks.push({ kind:'bullet', text: t.replace(AB_BULLET, '').replace(/\*\*/g, '').trim() });
+      return;
+    }
+    /* 마침표 없이 짧게 끝나는 줄은 소제목으로 본다 */
+    const plainLine = t.replace(/\*\*/g, '');
+    if(plainLine.length >= 3 && plainLine.length <= 22 && !/[.!?…]$/.test(plainLine) && !/[,:]$/.test(plainLine)){
+      blocks.push({ kind:'heading', text: plainLine.trim() });
+      return;
+    }
+    blocks.push({ kind:'para', text: plainLine });
+  });
+
+  const bullets = blocks.filter(b => b.kind === 'bullet').map(b => b.text);
+  const headings = blocks.filter(b => b.kind === 'heading').map(b => b.text);
+  const stream = [];
+  blocks.forEach((b, bi) => {
+    if(b.kind === 'blank') return;
+    if(b.kind === 'heading'){ stream.push({ text:b.text, kind:'heading', bi }); return; }
+    if(b.kind === 'bullet'){
+      stream.push({ text:b.text, kind:'bullet', bi });
+      return;
+    }
+    abSentences(b.text).forEach(s => stream.push({ text:s, kind:'para', bi }));
+  });
+
+  /* 숫자 뽑기 */
+  const facts = [];
+  stream.forEach(e => {
+    const re = /(\d[\d,]*(?:\.\d+)?)\s*(?:([~～\-–])\s*(\d[\d,]*(?:\.\d+)?)\s*)?(%|퍼센트|만원|억원|원|개월|년|세|살|배|명|건|회|일|주)/g;
+    let m;
+    while((m = re.exec(e.text)) !== null){
+      const unit = m[4];
+      const val = parseFloat(String(m[1]).replace(/,/g, ''));
+      if(unit === '년' && !m[2] && val >= 1900 && val <= 2100) continue;
+      facts.push({ text:m[0].replace(/\s+/g, ''), unit, value:val, at:m.index, sentence:e.text });
+    }
+  });
+
+  return { stream, bullets, headings, facts };
+}
+
+function abTidy(s, max){
+  let t = abPlain(s).replace(/^(?:[-–—•·▪◦‣*✓✔☑]\s*|\d{1,2}[.)]\s+|[①-⑳]\s*)/, '').trim();
+  t = t.replace(/\s*[,;:·]\s*$/, '');
+  if(max && t.length > max) t = t.slice(0, max - 1).replace(/[\s,·]+$/, '') + '…';
+  return t;
+}
+
+function abKey(t){ return abPlain(t).replace(/[\s.,!?…"'“”‘’()\[\]·:;\-]/g, ''); }
+
+function abPickTitle(rawTitle, an){
+  let t = abPlain(rawTitle);
+  if(!t && an.stream.length && an.stream[0].kind !== 'bullet'){
+    const first = abTidy(an.stream[0].text, 0).replace(/[.!?…]+$/, '');
+    if(first.length >= 4 && first.length <= 40) t = first;
+  }
+  if(!t){
+    const h = an.headings.find(x => abPlain(x).length >= 4 && abPlain(x).length <= 34);
+    if(h) t = abPlain(h);
+  }
+  if(!t){
+    const first = abTidy(an.stream.length ? an.stream[0].text : '', 0);
+    t = first.replace(/[.!?…]+$/, '');
+    if(t.length > 32) t = t.slice(0, 32).replace(/\s+\S*$/, '');
+  }
+  if(!t) t = '카드뉴스';
+  return t;
+}
+
+function abSplitTitle(t){
+  const s = String(t).trim();
+  const words = s.split(/\s+/).filter(Boolean);
+  if(words.length <= 1) return ['', s];
+  const comma = s.search(/[,，]/);
+  if(comma > 1 && comma <= 18){
+    return [s.slice(0, comma).trim(), s.slice(comma + 1).trim()];
+  }
+  let best = 1, bestDiff = 1e9;
+  for(let i = 1; i < words.length; i++){
+    const a = words.slice(0, i).join(' ').length;
+    const b = words.slice(i).join(' ').length;
+    const d = Math.abs(a - b);
+    if(d < bestDiff){ bestDiff = d; best = i; }
+  }
+  return [words.slice(0, best).join(' '), words.slice(best).join(' ')];
+}
+
+function abPickSub(title, an){
+  const key = abKey(title);
+  const cand = an.stream.find(e => {
+    const t = abPlain(e.text);
+    return e.kind === 'para' && t.length >= 8 && t.length <= 34 &&
+      abKey(t) !== key && !abIsQ(t) && !/[:：]$/.test(t);
+  });
+  if(cand) return abTidy(cand.text, 36);
+  return '핵심만 한 장에 담았어요';
+}
+
+const AB_STOP = new Set(['그리고','하지만','그러나','또한','그래서','따라서','그런데','때문에','위해','대한','대해','하는','있는','없는','합니다','입니다','있습니다','없습니다','됩니다','경우','이것','저것','여러분','우리','저는','제가','같은','다른','먼저','따로','정도','이상','이하','가장','모두','반드시','그리고','또는','및','또','그','이','저','수','것','때','분','등','안','잘','더','꼭','한','두','세','네','만원','억원','개당','정도','경우','때문','보장률','보험료가','보험은','보험을','실손보험','여러분','입니다','합니다']);
+
+function abTags(an, title){
+  const titleWords = new Set((abPlain(title).match(/[가-힣]{2,6}/g) || []));
+  const counts = new Map();
+  const addTok = raw => {
+    let t = abPlain(raw).replace(/[^가-힣]/g, '');
+    t = t.replace(/(은|는|이|가|을|를|의|에|로|으로|와|과|도|만|까지|부터|에서|에게|라고|라는|으로서)$/, '');
+    if(t.length < 2 || t.length > 6) return;
+    if(AB_STOP.has(t) || titleWords.has(t)) return;
+    counts.set(t, (counts.get(t) || 0) + 1);
+  };
+  an.stream.forEach(e => { (abPlain(e.text).match(/[가-힣]{2,6}/g) || []).forEach(addTok); });
+  const ranked = [...counts.entries()].sort((a, b) => b[1] - a[1] || b[0].length - a[0].length)
+    .filter(([, c]) => c >= 2).map(([t]) => t);
+  const out = [];
+  const push = t => {
+    const v = abPlain(t).slice(0, 9);
+    if(v.length < 2) return;
+    if(out.some(x => x.includes(v) || v.includes(x.replace('# ', '')))) return;
+    out.push('# ' + v);
+  };
+  ranked.slice(0, 3).forEach(push);
+  if(out.length < 3){
+    an.headings.forEach(h => { if(out.length < 3 && abPlain(h).length <= 10) push(h); });
+  }
+  if(out.length < 3){
+    an.bullets.filter(b => !abIsQ(b)).forEach(b => { if(out.length < 3) push(abPlain(b).split(/\s+/)[0]); });
+  }
+  const filler = ['보장 정리', '확인 포인트', '상담 안내'];
+  let fi = 0;
+  while(out.length < 3 && fi < filler.length){ push(filler[fi]); fi++; }
+  while(out.length < 3) out.push('# 핵심 요약');
+  return out.slice(0, 3);
+}
+
+/* 목록 → (작은 글씨, 굵은 글씨) */
+function abPair(text){
+  const s = abTidy(text, 72);
+  const m = s.match(/^(.{2,26}?)\s*(?:,(?!\d)|→|\s[-–—]\s)\s*(.{2,70})$/);
+  if(m && !/\d$/.test(m[1])) return { a: m[1].trim(), b: m[2].trim() };
+  return { a: '', b: s };
+}
+
+function abFactLabel(f){
+  let pre = f.sentence.slice(0, f.at);
+  const arrowIdx = Math.max(pre.lastIndexOf('→'), pre.lastIndexOf('➡'));
+  if(arrowIdx >= 0) pre = pre.slice(0, arrowIdx);
+  const colonIdx = Math.max(pre.lastIndexOf(':'), pre.lastIndexOf('：'));
+  if(colonIdx >= 0) pre = pre.slice(0, colonIdx);
+  const enumIdx = Math.max(pre.lastIndexOf('·'), pre.lastIndexOf(','));
+  if(enumIdx >= 0) pre = pre.slice(enumIdx + 1);
+  pre = pre.replace(/[,\s]+$/, '');
+  const words = abPlain(pre).split(/\s+/).filter(Boolean);
+  let tailWords = words.slice(-2);
+  if(tailWords.length === 2){
+    const w0 = tailWords[0];
+    if(w0.length <= 1 || /(어|해|여|서|면|고|며|로|에)$/.test(w0)) tailWords = [tailWords[1]];
+  }
+  let tail = tailWords.join(' ');
+  tail = tail.replace(/[^가-힣A-Za-z0-9 ]/g, '').trim();
+  tail = tail.replace(/(은|는|이|가|을|를|의|에|로|으로|와|과|도)$/, '');
+  if(tail.length > 6) tail = tail.split(' ').pop();
+  if(tail.length < 2 || /^\d/.test(tail)) return '';
+  return tail;
+}
+
+/* 표 행 만들기 — mode:'kv' 라벨형 / 'num' 숫자형 */
+function abRows(an, n, used, mode){
+  const rows = [];
+  const push = (k, v, src) => {
+    if(rows.length >= n) return;
+    k = abTidy(k, 16);
+    if(k.length > 7){
+      const last = k.split(' ').pop();
+      k = last.length >= 2 ? last : k.slice(0, 7);
+    }
+    v = abTidy(v, 48);
+    if(!k || !v) return;
+    const kk = abKey(k);
+    if(used.has(kk) || rows.some(r => abKey(r.k) === kk)) return;
+    used.add(kk);
+    rows.push({ k, v, src: src || '' });
+  };
+  if(mode === 'num'){
+    an.facts.forEach(f => {
+      if(rows.length >= n) return;
+      if(f.unit === '%' || f.unit === '퍼센트') return;
+      if(AB_NEG.test(f.sentence)) return;
+      if(!(f.unit === '년' || f.unit === '개월' || f.unit === '세' || f.unit === '만원' || f.unit === '억원' || f.unit === '원')) return;
+      const k = abFactLabel(f);
+      if(k) push(k, '**' + f.text + '**', f.sentence);
+    });
+    return rows;
+  }
+  /* 라벨: 값 */
+  an.stream.forEach(e => {
+    const m = e.text.match(/^\s*([^:：]{2,18})\s*[:：]\s*(.+)$/);
+    if(m){ push(m[1], m[2], e.text); used.add(abKey(e.text)); }
+  });
+  /* 두 토막으로 된 목록 */
+  if(rows.length < n){
+    an.bullets.forEach(b => {
+      if(rows.length >= n || abIsQ(b) || used.has(abKey(b))) return;
+      const m = abPlain(b).match(/^(.{2,26}?)\s*(?:,(?!\d)|\s[-–—]\s)\s*(.{2,60})$/);
+      if(m && !/\d$/.test(m[1])) push(m[1], m[2], b);
+    });
+  }
+  /* 남는 칸은 숫자로 채운다 */
+  if(rows.length < n){
+    an.facts.forEach(f => {
+      if(rows.length >= n) return;
+      if(AB_NEG.test(f.sentence)) return;
+      if(!(f.unit === '만원' || f.unit === '억원' || f.unit === '원')) return;
+      const k = abFactLabel(f);
+      if(k) push(k, '**' + f.text + '**', f.sentence);
+    });
+  }
+  return rows;
+}
+
+/* 비교 짝 (→, vs) */
+function abPairs(an){
+  const out = [];
+  an.stream.forEach(e => {
+    if(abIsQ(e.text) || e.kind === 'heading') return;
+    const b = e.text;
+    const m = abPlain(b).match(/^(.{2,30}?)\s*(?:→|➡|=>|\bvs\.?\b|\bVS\b)\s*(.{2,60})$/);
+    if(m){
+      let left = m[1].trim(), right = m[2].trim();
+      const colon = left.lastIndexOf(':') >= 0 ? left.lastIndexOf(':') : left.lastIndexOf('：');
+      if(colon > 0){ right = left.slice(colon + 1).trim() + ' → ' + right; left = left.slice(0, colon).trim(); }
+      out.push({ a:'', b: abTidy(left, 12), c:'', d: abTidy(right, 18), src: b });
+    }
+  });
+  if(out.length < 2){
+    an.stream.forEach(e => {
+      if(abIsQ(e.text)) return;
+      const m = abPlain(e.text).match(/^(.{2,26}?)\s*(?:보다는|대신에?|\bvs\.?\b)\s*(.{2,52}?)[.!]?$/);
+      if(m && out.length < 4) out.push({ a:'', b: abTidy(m[1], 22), c:'', d: abTidy(m[2], 20), src: e.text });
+    });
+  }
+  return out;
+}
+
+function abHeadingFor(an, text){
+  if(!text) return '';
+  const key = abKey(text);
+  let idx = an.stream.findIndex(e => abKey(e.text) === key);
+  if(idx < 0) idx = an.stream.findIndex(e => key.startsWith(abKey(e.text)) || abKey(e.text).startsWith(key));
+  if(idx < 0) return '';
+  for(let i = idx - 1; i >= 0; i--){
+    const e = an.stream[i];
+    if(e.kind === 'heading'){
+      const h = abPlain(e.text);
+      if(h.length >= 4 && h.length <= 22) return h;
+      return '';
+    }
+  }
+  return '';
+}
+
+const AB_CAUTION = /(?:주의|확인|단,|다만|제한|면책|거절|불이익|자기부담|약관|유의|어렵|안\s*될|안\s*되|불가|제외)/;
+const AB_ACTION = /(?:확인합니다|확인해야|확인하세요|점검합니다|점검해야|비교해|비교해야|신청합니다|청구합니다|체크합니다|준비해야|준비합니다|보관합니다|제출합니다|챙기)/;
+const AB_LEADIN = /(?:이렇게|다음과\s*같이|아래와\s*같이).{0,12}(?:하세요|합니다|정리했어요|봅니다)[.!]?$/;
+const AB_NEG = /(?:아닙|않|없|못하|불가|아니라|아니에요)/;
+
+function abCompose(rawTitle, rawText, presetId){
+  const P = abPresetOf(presetId);
+  const an = abAnalyze(rawText);
+  if(!an.stream.length) return null;
+
+  const title = abPickTitle(rawTitle, an);
+  const used = new Set([abKey(title)]);
+  const take = (list, n) => {
+    const out = [];
+    for(const t of list){
+      if(out.length >= n) break;
+      const k = abKey(t);
+      if(!k || used.has(k) || abPlain(t).length < 3) continue;
+      used.add(k);
+      out.push(t);
+    }
+    return out;
+  };
+  const left = list => list.filter(t => !used.has(abKey(t)) && abPlain(t).length >= 3 && !abIsQ(t));
+  const slides = [];
+  const usedTitles = new Set([abKey(title)]);
+  const pickTitle2 = (cand, fallback) => {
+    const alt = ['한눈에 정리', '비교해서 보기', '다시 보기', '확인 포인트'];
+    const tryOne = t => {
+      const c = abPlain(t);
+      if(!c || c.length < 4 || c.length > 22) return '';
+      if(usedTitles.has(abKey(c))) return '';
+      usedTitles.add(abKey(c));
+      return c;
+    };
+    return tryOne(cand) || tryOne(fallback) || alt.find(t => tryOne(t)) || fallback;
+  };
+  const minRows = an.stream.length < 16 ? 2 : 3;
+
+  /* 01 표지 */
+  const [t1, t2] = abSplitTitle(title);
+  const sub = abPickSub(title, an);
+  used.add(abKey(sub));
+  slides.push({
+    type: 'cover',
+    badge: P.badge,
+    kicker: P.kicker,
+    title1: t1 || P.lead,
+    title2: t2,
+    sub,
+    tags: abTags(an, title),
+    cta: P.cta
+  });
+
+  /* 04 비교 짝 (먼저 계산해서 쓰인 목록을 표시) */
+  const pairs = abPairs(an).filter(p => !used.has(abKey(p.b)));
+  const useFlow = pairs.length >= 2;
+  if(useFlow) pairs.forEach(p => { used.add(abKey(p.b)); used.add(abKey(p.src)); });
+
+  /* 02 체크리스트 — 해당 여부 */
+  const plainBullets = an.bullets.filter(b => !abIsQ(b) && !/[:：→➡]/.test(b));
+  const itemSrcs = take(plainBullets, 6);
+  if(itemSrcs.length < 3){
+    take(an.bullets.filter(b => !abIsQ(b)), 6 - itemSrcs.length).forEach(t => itemSrcs.push(t));
+  }
+  if(itemSrcs.length < 3){
+    take(an.stream.filter(e => e.kind === 'para' && !abIsQ(e.text) && abPlain(e.text).length <= 46).map(e => e.text), 5 - itemSrcs.length)
+      .forEach(t => itemSrcs.push(t));
+  }
+  const items = itemSrcs.map(abPair);
+  const itemHead = abHeadingFor(an, itemSrcs.length ? itemSrcs[0] : '');
+  slides.push({
+    type: 'checklist',
+    title: pickTitle2(itemHead, P.checkTitle),
+    intro: P.checkIntro,
+    items: items.length >= 2 ? items : [{ a:'', b:'확인할 항목을 적어 주세요' }],
+    box: items.length >= 2 ? P.checkBox.slice() : []
+  });
+
+  /* 05 퍼센트 막대 (먼저 계산) */
+  let barsSlide = null;
+  const pctAll = an.facts.filter(f => {
+    if(!(f.unit === '%' || f.unit === '퍼센트')) return false;
+    if(AB_NEG.test(f.sentence)) return false;
+    const clause = f.sentence.slice(0, f.at).split(/[,·]/).pop();
+    if(/자기\s*부담/.test(clause)) return false;   /* 보장률과 자기부담률을 섞지 않도록 */
+    return true;
+  });
+  /* 한 문장 안에서 나온 비율만 막대로 — 서로 다른 맥락의 숫자를 섞으면 오해를 부를 수 있어요 */
+  const bySentence = new Map();
+  pctAll.forEach(f => {
+    const k = f.sentence;
+    if(!bySentence.has(k)) bySentence.set(k, []);
+    bySentence.get(k).push(f);
+  });
+  let pctFacts = [];
+  bySentence.forEach(list => { if(list.length > pctFacts.length) pctFacts = list; });
+  if(pctFacts.length >= 3){
+    const seenLab = new Set(), seenPct = new Set();
+    const bars = [];
+    pctFacts.forEach(f => {
+      const lab = abFactLabel(f) || abTidy(f.sentence, 10);
+      if(!lab || seenLab.has(lab) || seenPct.has(f.text)) return;
+      seenLab.add(lab); seenPct.add(f.text);
+      bars.push({ label: lab, pct: f.text, amount: '' });
+    });
+    if(bars.length >= 3){
+      bars.forEach(b => used.add(abKey(b.label)));
+      const src = pctFacts[0].sentence.replace(/(\d[\d,.]*\s*%)/g, '**$1**');
+      barsSlide = { type:'bars', title:P.barsTitle, intro:'', barCaption:'',
+        bars: bars.slice(0, 5), caption:'', box: [abTidy(src, 44)] };
+    }
+  }
+
+  /* 06 행동·주의 문장 먼저 확보 (표 설명글이 가져가지 않도록) */
+  const actionSrc = an.stream.filter(e => e.kind !== 'heading' && AB_ACTION.test(abPlain(e.text)) && !abIsQ(e.text) && !AB_LEADIN.test(abPlain(e.text)));
+  const actionItems = take(actionSrc.map(e => e.text), 4).map(abPair);
+  const cautionSrc = an.stream.filter(e => e.kind !== 'heading' && AB_CAUTION.test(abPlain(e.text)) && !abIsQ(e.text) && !AB_LEADIN.test(abPlain(e.text)));
+  const cautionItems = take(cautionSrc.map(e => e.text), 4)
+    .sort((a, b) => abPlain(a).length - abPlain(b).length).map(abPair);
+
+  /* 03 표 — 핵심 요약 (라벨 + 숫자) */
+  const rows1 = abRows(an, 6, used, 'kv');
+  if(rows1.length >= minRows){
+    const calloutSrc = take(an.stream.filter(e => e.kind === 'para' && !abIsQ(e.text) && !AB_LEADIN.test(abPlain(e.text)) && !AB_CAUTION.test(abPlain(e.text)) && abPlain(e.text).length >= 16 && abPlain(e.text).length <= 70).map(e => e.text), 2);
+    const rowHead = abHeadingFor(an, rows1[0].src);
+    slides.push({
+      type:'table2col', title: pickTitle2(rowHead, P.tableTitle), intro:P.tableIntro, rows:rows1, caption:'',
+      callouts: calloutSrc.map(t => ({ a: t, b: '' }))
+    });
+  }
+
+  /* 04 비교 플로우 넣기 */
+  if(useFlow){
+    const flowHead = abHeadingFor(an, pairs[0].src);
+    const kw = pairs.map(p => abPlain(p.b).split(' ')[0]).filter(x => x.length >= 2);
+    const pool = an.stream.filter(e => e.kind === 'para' && !abIsQ(e.text) && abPlain(e.text).length >= 14 && abPlain(e.text).length <= 60);
+    const notes = [];
+    const first = pool.find(e => kw.some(k => abPlain(e.text).includes(k))) ||
+      pool.find(e => /(따라|차이|달라|비교|반면|경우)/.test(abPlain(e.text)));
+    if(first) notes.push(first);
+    const second = pool.find(e => e !== first && !notes.includes(e) && abPlain(e.text).length <= 52 && !pairs.some(p => abKey(p.src) === abKey(e.text)));
+    if(second) notes.push(second);
+    slides.push({ type:'flow', title: pickTitle2(flowHead, P.flowTitle), intro:'', star:false,
+      rows: pairs.slice(0, 3), caption:'',
+      callouts: notes.map(e => ({ h:'', b: abTidy(e.text, 72) })) });
+  }
+
+  /* 05 막대 넣기 */
+  if(barsSlide) slides.push(barsSlide);
+
+  /* 06 표 — 숫자로 보는 기준 (금액·기간) */
+  const rows2 = abRows(an, 5, used, 'num');
+  if(rows2.length >= minRows){
+    const note2 = take(an.stream.filter(e => e.kind === 'para' && !abIsQ(e.text) && !AB_LEADIN.test(abPlain(e.text)) && !AB_CAUTION.test(abPlain(e.text)) && abPlain(e.text).length >= 16 && abPlain(e.text).length <= 70).map(e => e.text), 2);
+    slides.push({ type:'table2col', title:'숫자로 보는 기준', intro:'금액·기간만 **모아 봤어요.**', rows:rows2, caption:'',
+      callouts: note2.map(t => ({ a: t, b: '' })) });
+  }
+
+  /* 07 꼭 확인할 점 → 08 이렇게 준비하세요 */
+  if(cautionItems.length >= (an.stream.length < 16 ? 1 : 2)){
+    slides.push({ type:'checklist', title: pickTitle2('', P.cautionTitle), intro:P.cautionIntro, items:cautionItems, box:P.cautionBox.slice() });
+  }
+  if(actionItems.length >= (an.stream.length < 16 ? 2 : 3)){
+    slides.push({ type:'checklist', title: pickTitle2('', P.actionTitle), intro:'순서대로 **하나씩** 해보면 어렵지 않아요.', items:actionItems, box:[] });
+  }
+
+  /* 09 남은 내용으로 한 장 더 (9장에 못 미칠 때) */
+  if(slides.length < 7){
+    const more = take(an.stream.filter(e => e.kind === 'para' && !abIsQ(e.text) && !AB_LEADIN.test(abPlain(e.text)) && abPlain(e.text).length >= 12 && abPlain(e.text).length <= 52).map(e => e.text), 4).map(abPair);
+    if(more.length >= 3){
+      slides.push({ type:'checklist', title:'한 번 더 정리', intro:'앞에서 담지 못한 내용을 **모아 봤어요.**', items:more, box:[] });
+    } else {
+      const rows3 = abRows(an, 5, used, 'num');
+      if(rows3.length >= 3) slides.push({ type:'table2col', title:'다시 보는 기준', intro:'같은 내용을 **표로** 묶었어요.', rows:rows3, caption:'', callouts:[] });
+    }
+  }
+
+  /* 10 FAQ */
+  const qItems = [];
+  let pending = [], gap = 0;
+  an.stream.forEach(e => {
+    if(abIsQ(e.text) && abKey(e.text) !== abKey(title)){
+      const item = { q: abCleanQ(e.text), a: '', quote: '', source: '' };
+      if(abPlain(item.q).length >= 4){ qItems.push(item); pending.push(item); }
+      if(pending.length > 4) pending.shift();
+      gap = 0;
+    } else if(pending.length && e.kind !== 'heading' && abPlain(e.text).length > 4){
+      pending.shift().a = abTidy(e.text, 96);
+      gap = 0;
+    } else {
+      gap++;
+      if(gap > 2) pending = [];
+    }
+  });
+  let faqItems = qItems.slice(0, 4);
+  if(faqItems.length < 2){
+    const firstItem = (slides[1].items || [])[0];
+    if(firstItem && firstItem.b) faqItems.push({ q:`'${abTidy(title, 20)}'에서 가장 먼저 볼 것은?`, a: abTidy(firstItem.b, 80), quote:'', source:'' });
+    faqItems.push({ q:'보장 내용은 어디까지 확인해야 하나요?', a:'보장 범위·자기부담금·면책 조건을 약관에서 확인해 주세요.', quote:'', source:'' });
+  }
+
+  /* 11 엔딩 — 프로필·필수안내는 그대로 */
+  const prevEnding = (state.slides || []).find(s => s.type === 'ending');
+  const ending = prevEnding ? deep(prevEnding) : blankSlide('ending');
+  ending.type = 'ending';
+  ending.quote = [`“${abTidy(title, 28)}”`, '**' + P.closing + '**'];
+
+  const out = slides.map(sl => { sl.auto = true; return sl; });
+  out.push({ type:'faq', title:P.faqTitle, items:faqItems.slice(0, 4), auto:true });
+  out.push(ending);
+
+  return { title, slides: out, preset: P };
+}
+/* ===== AB_MODULE_END ===== */
+
+/* ===== AB_UI_START ===== */
+const AB_EXAMPLE = `노후 병원비, 실손 하나면 충분할까요?
+
+2023년 60세 기준 기대여명은 25.9년, 건강수명은 19.4년입니다. 두 지표의 차이는 6.5년으로, 이 기간에는 간병이나 치료가 필요한 시간이 생길 수 있습니다.
+
+노후에 먼저 확인할 것
+- 실손 자기부담금과 보장 범위 확인
+- 개인 간병인 비용은 따로 점검
+- 3대 질병 진단비는 1,000만원 이상 준비
+- 치아·안과처럼 실손 보장이 적은 항목 확인
+- 갱신 주기와 보험료 인상 조건 확인
+
+병원비는 이렇게 나뉩니다
+- 입원비: 하루 10만원 안팎
+- 수술비: 수술 종류에 따라 50만~500만원
+- 간병비: 하루 8만~12만원
+
+세대별로 달라지는 점
+- 1세대 실손 → 자기부담금이 거의 없음
+- 4세대 실손 → 급여 80%·비급여 70% 보장
+
+실손보험은 가입 시기와 세대에 따라 보장 구조가 다릅니다. 4세대 실손은 급여 80%, 비급여 70%를 보장하고 자기부담금은 급여 20%, 비급여 30%입니다. 다만 자기부담금과 비급여 특약 조건은 꼭 확인해야 합니다.
+
+가입 전에는 이렇게 준비하세요. 보장 범위를 먼저 확인합니다. 자기부담금과 비급여 조건을 점검합니다. 갱신 주기와 보험료 인상 조건을 비교해 봅니다.
+
+질문
+- 실손보험 하나로 병원비 전부가 해결되나요?
+- 간병비도 실손으로 받을 수 있나요?
+- 60대에도 가입할 수 있나요?
+
+실손은 자기부담금이 있어 병원비를 100% 돌려받는 구조가 아닙니다. 간병비는 실손 특약이나 간병보험으로 따로 준비해야 합니다. 가입 나이는 상품마다 다르고, 병력에 따라 인수 심사가 진행됩니다.`;
+let abPreset = 'health';
+let abUndoState = null;
+
+function abSaveInputs(){
+  try{
+    localStorage.setItem(AB_KEY, JSON.stringify({
+      title: document.getElementById('abTitle').value,
+      text: document.getElementById('abText').value,
+      preset: abPreset
+    }));
+  }catch(e){}
+}
+let abSaveTimer = null;
+function abScheduleSaveInputs(){ clearTimeout(abSaveTimer); abSaveTimer = setTimeout(abSaveInputs, 700); }
+
+function abReviewInput(){
+  const box = document.getElementById('abInputReview');
+  if(!box) return;
+  const text = document.getElementById('abText').value;
+  if(!text.trim()){ box.innerHTML = ''; return; }
+  const hits = abReviewText(text);
+  if(!hits.length){
+    box.innerHTML = `<div class="chips"><span class="chip good">🛡️ 원문에서 걸리는 표현은 없어요</span></div>`;
+    return;
+  }
+  box.innerHTML = `<div class="rhead">🛡️ <b>원문 점검 ${hits.length}</b><span>· 저장을 막지는 않아요</span></div>
+    <div class="chips">${hits.map(abChip).join('')}</div>`;
+}
+let abInputTimer = null;
+function abScheduleReviewInput(){ clearTimeout(abInputTimer); abInputTimer = setTimeout(abReviewInput, 350); }
+
+function abRenderPresets(){
+  const box = document.getElementById('abPresets');
+  box.innerHTML = AB_PRESETS.map(p =>
+    `<button type="button" data-preset="${p.id}" class="${p.id === abPreset ? 'on' : ''}"><i>${p.icon}</i>${esc(p.name)}</button>`
+  ).join('');
+}
+
+function abSetBody(open, remember){
+  const body = document.getElementById('abBody');
+  body.hidden = !open;
+  document.getElementById('abToggleText').textContent = open ? '접기 ▴' : '펼치기 ▾';
+  document.getElementById('abHead').setAttribute('aria-expanded', open ? 'true' : 'false');
+  if(remember !== false){ try{ localStorage.setItem(AB_KEY + ':open', open ? '1' : '0'); }catch(e){} }
+}
+
+/* 슬라이드별 심의 점검 → 배지·편집 상단·목록 점 */
+function abAudit(){
+  const issues = abDeckReview(state.slides);
+  const total = issues.reduce((a, x) => a + x.hits.length, 0);
+  const badge = document.getElementById('abReviewBadge');
+  if(badge){
+    badge.textContent = total ? `🛡️ 주의 ${total}` : '🛡️ 심의 이상 없음';
+    badge.classList.toggle('safe', !total);
+  }
+  const curSlide = state.slides[cur];
+  const hits = curSlide ? abReviewText(abSlideText(curSlide)) : [];
+  const bar = document.getElementById('reviewBar');
+  if(bar){
+    if(hits.length){
+      bar.innerHTML = `<div class="rhead">🛡️ <b>이 슬라이드 주의 표현 ${hits.length}</b><span>· 광고 문구로 쓰기 전에 바꿔 주세요</span></div>
+        <div class="chips">${hits.map(abChip).join('')}</div>`;
+    } else {
+      bar.innerHTML = `<div class="chips"><span class="chip good">🛡️ 이 슬라이드에서 걸리는 표현은 없어요</span></div>`;
+    }
+  }
+  document.querySelectorAll('.slide-item').forEach(el => {
+    const i = +el.dataset.idx;
+    const has = issues[i] && issues[i].hits.length;
+    el.classList.toggle('has-issue', !!has);
+  });
+  return issues;
+}
+
+function abRenderResult(meta){
+  const box = document.getElementById('abResult');
+  const issues = abAudit();
+  const total = issues.reduce((a, x) => a + x.hits.length, 0);
+  const names = state.slides.map((s, i) => `${pad2(i + 1)} ${typeShort(s.type)}`);
+  let html = `<div class="ab-sum"><span>✅ ${state.slides.length}장으로 조합했어요</span>
+    <span style="font-weight:600;color:var(--muted)">제목: ${esc(abTidy(meta.title, 30))}</span>
+    <button type="button" class="btn sm" id="abUndo">↩ 되돌리기</button></div>
+    <div class="ab-slides">${names.map(n => `<span>${esc(n)}</span>`).join('')}</div>`;
+  if(total){
+    const rows = [];
+    issues.forEach(it => {
+      if(!it.hits.length) return;
+      it.hits.forEach(h => {
+        rows.push(`<div class="rrow"><b>${pad2(it.i + 1)}장 · ${esc(h.label)}</b> — ${esc(h.why)}
+          <span class="fix">권장: ${esc(h.fix)} <a href="#" data-goto="${it.i}">이 슬라이드 열기</a></span></div>`);
+      });
+    });
+    html += `<div class="review">
+      <div class="rhead">🛡️ <b>심의 점검</b> — ${issues.filter(it => it.hits.length).length}장에서 ${total}가지 표현이 걸려요
+      <span>· 입력·저장을 막지는 않아요. 단어만 보고 표시하니 문맥은 직접 확인해 주세요.</span></div>
+      <div class="chips">${issues.flatMap(it => it.hits.map(abChip)).slice(0, 8).join('')}</div>
+      <div class="rlist">${rows.slice(0, 6).join('')}</div>
+    </div>`;
+  } else {
+    html += `<div class="review"><div class="rhead">🛡️ <b>심의 점검</b> — 걸리는 표현이 없어요</div></div>`;
+  }
+  box.innerHTML = html;
+  box.hidden = false;
+}
+
+function abHasWork(){
+  try{
+    return state.slides.length > 1 || JSON.stringify(state.slides) !== JSON.stringify(defaultState().slides);
+  }catch(e){ return true; }
+}
+
+function abBuild(){
+  const textEl = document.getElementById('abText');
+  const raw = textEl.value;
+  if(!raw || !raw.trim()){ toast('조합할 내용을 먼저 붙여넣어 주세요.'); textEl.focus(); return; }
+  if(abHasWork() && !confirm('지금 편집 중인 내용을 새로 조합한 내용으로 바꿀까요?\n조합한 뒤 [되돌리기]로 원래대로 돌릴 수 있어요.')){
+    return;
+  }
+  const meta = abCompose(document.getElementById('abTitle').value, raw, abPreset);
+  if(!meta || !meta.slides.length){ toast('내용을 읽지 못했어요. 글이 조금 더 있으면 좋아요.'); return; }
+  abUndoState = deep(state);
+  state.slides = meta.slides;
+  cur = 0;
+  rebuildList();
+  renderEditor();
+  drawPreview(true);
+  saveNow();
+  abSaveInputs();
+  abRenderResult(meta);
+  document.getElementById('abResult').scrollIntoView({ block:'nearest', behavior:'smooth' });
+  toast(`${state.slides.length}장으로 조합했어요. 마음에 안 들면 [되돌리기]를 눌러 주세요.`);
+}
+
+function abUndo(){
+  if(!abUndoState){ toast('되돌릴 내용이 없어요.'); return; }
+  state = abUndoState;
+  abUndoState = null;
+  cur = 0;
+  document.getElementById('brandInput').value = state.brand || '';
+  document.getElementById('footInput').value = (state.footer || []).join('\n');
+  syncColorInputs();
+  buildThemeGrid();
+  profileImg = null;
+  const ph = state.slides.find(s => s.photo);
+  if(ph) setPhoto(ph.photo);
+  rebuildList();
+  renderEditor();
+  drawPreview(true);
+  saveNow();
+  document.getElementById('abResult').hidden = true;
+  toast('조합 전 내용으로 되돌렸어요.');
+}
+
+function abInit(){
+  abRenderPresets();
+  let open = window.innerWidth > 640;
+  try{
+    const savedOpen = localStorage.getItem(AB_KEY + ':open');
+    if(savedOpen !== null) open = savedOpen === '1';
+  }catch(e){}
+  abSetBody(open, false);
+  try{
+    const saved = JSON.parse(localStorage.getItem(AB_KEY) || 'null');
+    if(saved){
+      if(saved.preset && abPresetOf(saved.preset).id === saved.preset) abPreset = saved.preset;
+      if(saved.title) document.getElementById('abTitle').value = saved.title;
+      if(saved.text) document.getElementById('abText').value = saved.text;
+      abRenderPresets();
+    }
+  }catch(e){}
+  const head = document.getElementById('abHead');
+  head.addEventListener('click', () => abSetBody(document.getElementById('abBody').hidden));
+  abReviewInput();
+  document.getElementById('abPresets').addEventListener('click', e => {
+    const b = e.target.closest('[data-preset]');
+    if(!b) return;
+    abPreset = b.dataset.preset;
+    abRenderPresets();
+    abSaveInputs();
+  });
+  document.getElementById('abBuild').addEventListener('click', abBuild);
+  document.getElementById('abExample').addEventListener('click', () => {
+    document.getElementById('abExample').blur();
+    document.getElementById('abText').value = AB_EXAMPLE;
+    document.getElementById('abTitle').value = '';
+    abSaveInputs();
+    toast('예시 글을 채웠어요. [✨ 슬라이드 자동 조합하기]를 눌러 보세요.');
+  });
+  document.getElementById('abTitle').addEventListener('input', abScheduleSaveInputs);
+  document.getElementById('abText').addEventListener('input', () => { abScheduleSaveInputs(); abScheduleReviewInput(); });
+  document.getElementById('abResult').addEventListener('click', e => {
+    if(e.target.id === 'abUndo'){ abUndo(); return; }
+    const go = e.target.closest('[data-goto]');
+    if(go){ e.preventDefault(); selectSlide(+go.dataset.goto); document.getElementById('abResult').scrollIntoView({block:'nearest'}); }
+  });
+  abAudit();
+}
+/* ===== AB_UI_END ===== */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* ---------- 이벤트 ---------- */
 document.addEventListener('DOMContentLoaded', init);
 
@@ -2076,6 +3120,7 @@ function init(){
     if((e.ctrlKey || e.metaKey) && e.key === 's'){ e.preventDefault(); exportPNG(cur); }
   });
 
+  abInit();
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => drawPreview(true));
   window.addEventListener('resize', () => {});
 }
