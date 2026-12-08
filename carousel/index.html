@@ -1110,7 +1110,8 @@ function drawPlanCompare(ctx, P, k){
   ctx.fillStyle = 'rgba(0,0,0,.18)';
   ctx.fillRect(0, FY, W, 1.2);
   const fLines = planFooterLines(P);
-  pFineFit(ctx, fLines, 56, FY + 14, W - 112, FH - 26, {
+  const fh2 = pFineHeight(ctx, fLines, W - 112, 12.5, 1.55);
+  pFineFit(ctx, fLines, 56, FY + Math.max(14, (FH - fh2) / 2), W - 112, FH - 28, {
     size:12.5, lh:1.55, align:'center', color:'#5A4C39', weight:500
   });
 
