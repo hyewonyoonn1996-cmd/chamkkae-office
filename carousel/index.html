@@ -910,128 +910,201 @@ function drawPlanTable(ctx, P, k){
 }
 
 /* =========================================================
-   ② 전광판 비교형 — 1080 × 1080
+   ② 전광판 비교형 — 1080 × 1080 (실제 지하철역 전광판 배경)
    ========================================================= */
+const BILLBOARD_SRC = 'assets/billboard-subway.png';
+let billboardImg = null;
+(function loadBillboard(){
+  const im = new Image();
+  im.onload = () => {
+    billboardImg = im;
+    try { if(typeof planDrawPreview === 'function') planDrawPreview(); } catch(e){}
+  };
+  im.onerror = () => { billboardImg = null; };
+  im.src = BILLBOARD_SRC;
+})();
+
 function drawPlanCompare(ctx, P, k){
   const c = planPal(), W = 1080, H = 1080;
   ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha = 1;
 
-  /* 배경: 어두운 전광판 */
-  const bg = mix(c.dark, '#000000', 0.62);
-  ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
-  ctx.save();
-  ctx.globalAlpha = 0.055; ctx.fillStyle = '#FFFFFF';
-  for(let i = 0; i < 5; i++) ctx.fillRect(0, 26 + i*24, W, 8);
-  ctx.globalAlpha = 0.05;
-  for(let i = 0; i < 4; i++) ctx.fillRect(0, 150 + i*4, W, 1.5);
-  const g = ctx.createLinearGradient(0, H - 330, 0, H);
-  g.addColorStop(0, 'rgba(255,255,255,0)');
-  g.addColorStop(1, 'rgba(255,255,255,.08)');
-  ctx.fillStyle = g; ctx.fillRect(0, H - 330, W, 330);
-  ctx.globalAlpha = 0.06;
-  ctx.fillStyle = c.mid; ctx.fillRect(0, 0, 16, H);
-  ctx.restore();
+  /* ---------- 배경: 지하철 승강장 전광판 ---------- */
+  const img = billboardImg;
+  const NW = (img && img.naturalWidth) ? img.naturalWidth : 1254;
+  const NH = (img && img.naturalHeight) ? img.naturalHeight : 1254;
+  /* 원본 이미지 안 흰 전광판(검은 프레임 안쪽)의 비율 좌표 */
+  const FX0 = 312/NW, FX1 = 964/NW, FY0 = 402/NW, FY1 = 816/NW;
 
-  /* 카드 */
-  const CX = 52, CY = 84, CW = 976, CH = 700;
-  ctx.save();
-  ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 12;
-  ctx.fillStyle = '#FFFFFF'; rr(ctx, CX, CY, CW, CH, 10); ctx.fill();
-  ctx.restore();
-  ctx.strokeStyle = mix(c.dark, '#000000', 0.30); ctx.lineWidth = 3;
-  rr(ctx, CX, CY, CW, CH, 10); ctx.stroke();
+  const PW = Math.round(W * 0.805);                 /* 전광판 흰 화면 가로 폭 */
+  const sc = PW / ((FX1 - FX0) * NW);                /* 원본 → 캔버스 배율 */
+  const PY = 190;                                    /* 전광판 흰 화면 위쪽 y */
+  const PX = Math.round((W - PW) / 2);
+  const PH = Math.round((FY1 - FY0) * NH * sc);
 
-  /* 제목 */
-  const tk = pTitle(ctx, P.title, CX + 44, CY + 38, {
-    size:44*k, weight:900, maxW:CW - 88, lh:1.30, color:'#141414', align:'center',
-    lineColors:null
+  if(img){
+    const cropW = W / sc;                            /* 원본에서 잘라올 정사각 크롭 */
+    const sx = ((FX0 + FX1) / 2) * NW - cropW / 2;
+    const sy = FY0 * NH - (PY / sc);
+    ctx.drawImage(img, sx, sy, cropW, cropW, 0, 0, W, H);
+    /* 아래쪽을 살짝 눌러 심의필 띠가 자연스럽게 얹히도록 */
+    const vg = ctx.createLinearGradient(0, H - 240, 0, H);
+    vg.addColorStop(0, 'rgba(0,0,0,0)');
+    vg.addColorStop(1, 'rgba(0,0,0,0.28)');
+    ctx.fillStyle = vg; ctx.fillRect(0, H - 240, W, 240);
+    /* AI 제작 표기 */
+    ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = 'rgba(255,255,255,.62)';
+    ctx.font = `500 10.5px ${FONT}`;
+    ctx.fillText('해당 이미지는 AI로 제작되었습니다.', W - 22, 26);
+  } else {
+    /* 이미지 로드 전 fallback — 기존 어두운 전광판 톤 */
+    const bg = mix(c.dark, '#000000', 0.62);
+    ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+    ctx.save();
+    ctx.globalAlpha = 0.055; ctx.fillStyle = '#FFFFFF';
+    for(let i = 0; i < 5; i++) ctx.fillRect(0, 26 + i*24, W, 8);
+    const g = ctx.createLinearGradient(0, H - 330, 0, H);
+    g.addColorStop(0, 'rgba(255,255,255,0)');
+    g.addColorStop(1, 'rgba(255,255,255,.08)');
+    ctx.fillStyle = g; ctx.fillRect(0, H - 330, W, 330);
+    ctx.restore();
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 10;
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(PX - 8, PY - 8, PW + 16, PH + 16);
+    ctx.restore();
+  }
+
+  /* ---------- 전광판 내부 콘텐츠 ---------- */
+  const padX = 34, padT = 24, padB = 22;
+  const IX = PX + padX, IW = PW - padX*2;
+  const IT = PY + padT, IB = PY + PH - padB;
+  const availH = IB - IT;
+
+  /* 제목 (큰따옴표 포함 중앙 정렬) */
+  const tk = pTitle(ctx, P.title, IX, IT, {
+    size:41*k, weight:900, maxW:IW, lh:1.28, color:'#101010', align:'center'
   });
+  const titleBottom = IT + tk.height;
+  /* 제목 아래 얇은 구분선 */
+  ctx.strokeStyle = 'rgba(0,0,0,.12)'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(IX + 8, titleBottom + 9); ctx.lineTo(IX + IW - 8, titleBottom + 9); ctx.stroke();
 
-  const bodyTopBase = CY + 38 + tk.height;
-  const LX = CX + 46, LW = 422;
-  const RX = CX + 500, RW = CW - 546;
-  const barTop = CY + CH - 122;
+  /* 하단 비교 바 */
+  const barH = Math.round(74 * Math.min(1, k + 0.02));
+  const barY = IB - barH;
+
+  const bodyTop = titleBottom + 20;
+  const bodyH = barY - 14 - bodyTop;
+
+  const LW = Math.round(IW * 0.415);
+  const LX = IX, RX = IX + LW + 30, RW = IW - LW - 30;
+
   const tags = (P.condTags || []).filter(t => String(t).trim() !== '');
   const checks = (P.checks || []).filter(t => String(t).trim() !== '');
 
-  /* 내용을 카드 안에서 세로 가운데로 */
-  const copyLines = layoutRich(ctx, String(P.copy || ''), LW, 19*k, 400, 0).length;
-  const copyH = copyLines * 19 * k * 1.55;
-  const tagN = Math.min(2, tags.length);
-  const leftH = copyH + (tagN ? 22 + tagN * 46 : 0);
-  let rowH = 34;
-  const availTop = bodyTopBase + 18;
-  const availH = barTop - 14 - availTop;
-  if(checks.length && checks.length * rowH > availH) rowH = Math.max(26, availH / checks.length);
+  /* 오른쪽 체크리스트 높이 계산 */
+  let rowH = Math.min(38*k, checks.length ? bodyH / checks.length : 38);
+  rowH = Math.max(21, rowH);
   const rightH = checks.length * rowH;
-  const bodyTop = availTop + Math.max(0, (availH - Math.max(leftH, rightH)) / 2);
 
-  /* 왼쪽: 카피 + 조건 */
-  let ly = bodyTop;
-  ly += pTxt(ctx, P.copy, LX, ly, { size:19*k, maxW:LW, lh:1.55, color:'#333333' });
-  ly += 22;
-  tags.slice(0, 2).forEach((t, i) => {
-    ctx.fillStyle = c.tintB;
-    ctx.beginPath(); ctx.arc(LX + 18, ly + 17, 18, 0, Math.PI*2); ctx.fill();
-    pIcon(ctx, i === 0 ? 'person' : 'cal', LX + 18, ly + 17, 11, mix(c.dark, c.paper, 0.25));
-    ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#222222';
-    const fs = Math.min(19*k, 19);
-    ctx.font = `700 ${Math.round(fs)}px ${FONT}`;
-    const f = fitFontSize(ctx, t, LW - 56, fs, 700);
-    ctx.font = `700 ${f}px ${FONT}`;
-    ctx.fillText(t, LX + 46, ly + 18);
-    ly += 46;
-  });
+  /* 왼쪽 카피 + 조건 */
+  const copySize = 15.5*k, copyLh = 1.62;
+  const copyLines = P.copy ? layoutRich(ctx, String(P.copy), LW, copySize, 400, 0).length : 0;
+  const copyH = copyLines * copySize * copyLh;
+  const tagN = Math.min(2, tags.length);
+  const tagRow = Math.round(32 * k);
+  const leftH = copyH + (tagN ? 12 + tagN * (tagRow + 4) : 0);
 
-  /* 오른쪽: 체크리스트 */
-  let ry = bodyTop;
+  const blockH = Math.max(leftH, rightH);
+  const blockTop = bodyTop + Math.max(0, (bodyH - blockH) / 2);
+
+  /* 왼쪽 그리기 */
+  let ly = blockTop + Math.max(0, (blockH - leftH) / 2);
+  if(P.copy){
+    ly += pTxt(ctx, P.copy, LX, ly, {
+      size:copySize, maxW:LW, lh:copyLh, color:'#2E2E2E', weight:500
+    });
+  }
+  if(tagN){
+    ly += 12;
+    tags.slice(0, 2).forEach((t, i) => {
+      const cy = ly + tagRow/2;
+      ctx.fillStyle = mix(c.dark, '#FFFFFF', 0.90);
+      ctx.beginPath(); ctx.arc(LX + 14, cy, 14, 0, Math.PI*2); ctx.fill();
+      pIcon(ctx, i === 0 ? 'person' : 'cal', LX + 14, cy, 8.4, mix(c.dark, '#FFFFFF', 0.16));
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#2B2B2B';
+      const fs = Math.min(14.5*k, 14.5);
+      ctx.font = `700 ${Math.round(fs)}px ${FONT}`;
+      const f = fitFontSize(ctx, t, LW - 42, fs, 700);
+      ctx.font = `700 ${Math.round(f)}px ${FONT}`;
+      ctx.fillText(t, LX + 34, cy + 1);
+      ly += tagRow + 4;
+    });
+  }
+
+  /* 오른쪽 체크리스트 */
+  let ry = blockTop + Math.max(0, (blockH - rightH) / 2);
   checks.forEach(t => {
-    pIcon(ctx, 'check', RX + 12, ry + rowH/2, 12, c.mid);
-    const fs = Math.max(12, Math.min(18.5*k, rowH*0.56));
-    ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#2A2A2A';
-    ctx.font = `600 ${fs}px ${FONT}`;
-    const f = fitFontSize(ctx, t, RW - 42, fs, 600);
-    ctx.font = `600 ${f}px ${FONT}`;
-    ctx.fillText(t, RX + 34, ry + rowH/2 + 1);
+    const cy = ry + rowH/2;
+    pIcon(ctx, 'check', RX + 8, cy, 8.6, mix(c.dark, '#FFFFFF', 0.30));
+    const fs = Math.max(10.5, Math.min(15*k, rowH * 0.58));
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#232323';
+    ctx.font = `600 ${fs.toFixed(1)}px ${FONT}`;
+    const f = fitFontSize(ctx, t, RW - 26, fs, 600);
+    ctx.font = `600 ${f.toFixed(1)}px ${FONT}`;
+    ctx.fillText(t, RX + 24, cy + 1);
     ry += rowH;
   });
 
-  /* 하단 A/B 비교 바 */
-  const by = barTop, bh = 92;
+  /* 하단 A사 / B사 비교 바 */
+  const bx = IX, bw = IW;
+  ctx.save();
   ctx.fillStyle = '#FFFFFF';
-  rr(ctx, CX + 46, by, CW - 92, bh, 8); ctx.fill();
-  ctx.strokeStyle = mix(c.dark, '#000000', 0.28); ctx.lineWidth = 2.6;
-  rr(ctx, CX + 46, by, CW - 92, bh, 8); ctx.stroke();
-  const halfX = CX + CW/2;
-  ctx.beginPath(); ctx.moveTo(halfX, by + 16); ctx.lineTo(halfX, by + bh - 16);
-  ctx.strokeStyle = '#DEDEDE'; ctx.lineWidth = 2; ctx.stroke();
+  rr(ctx, bx, barY, bw, barH, 7); ctx.fill();
+  ctx.strokeStyle = 'rgba(0,0,0,.22)'; ctx.lineWidth = 2;
+  rr(ctx, bx, barY, bw, barH, 7); ctx.stroke();
+  const halfX = bx + bw/2;
+  ctx.beginPath(); ctx.moveTo(halfX, barY + 13); ctx.lineTo(halfX, barY + barH - 13);
+  ctx.strokeStyle = 'rgba(0,0,0,.14)'; ctx.lineWidth = 1.6; ctx.stroke();
+  ctx.restore();
 
   const cp = P.compare || {};
-  [[CX + 76, cp.aLabel, cp.aValue], [halfX + 30, cp.bLabel, cp.bValue]].forEach(([x, label, value]) => {
-    ctx.fillStyle = c.tintA;
-    ctx.beginPath(); ctx.arc(x + 20, by + bh/2, 20, 0, Math.PI*2); ctx.fill();
-    pIcon(ctx, 'coin', x + 20, by + bh/2, 12, mix(c.dark, c.paper, 0.20));
+  const cells = [
+    [bx + 22, cp.aLabel, cp.aValue],
+    [halfX + 22, cp.bLabel, cp.bValue]
+  ];
+  cells.forEach(([x, label, value], i) => {
+    const cw = bw/2 - 40;
+    ctx.save();
+    ctx.fillStyle = i === 0 ? mix(c.mid, '#FFFFFF', 0.80) : mix(c.dark, '#FFFFFF', 0.90);
+    ctx.beginPath(); ctx.arc(x + 15, barY + barH/2, 15, 0, Math.PI*2); ctx.fill();
+    pIcon(ctx, 'coin', x + 15, barY + barH/2, 8.6, i === 0 ? mix(c.dark, '#FFFFFF', 0.18) : mix(c.dark, '#FFFFFF', 0.22));
     ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#666666'; ctx.font = `700 ${Math.round(15*k)}px ${FONT}`;
-    ctx.fillText(`${label || ''} 월 보험료`, x + 50, by + bh/2 - 16);
-    ctx.fillStyle = '#111111';
-    let fsz = 30*k;
+    ctx.fillStyle = '#6A6A6A'; ctx.font = `700 ${(11.5*k).toFixed(1)}px ${FONT}`;
+    const lb = fitFontSize(ctx, `${label || ''} 월 보험료`, cw - 20, 11.5*k, 700);
+    ctx.font = `700 ${lb.toFixed(1)}px ${FONT}`;
+    ctx.fillText(`${label || ''} 월 보험료`, x + 40, barY + barH/2 - 12);
+    ctx.fillStyle = '#0E0E0E';
+    let fsz = 24*k;
     ctx.font = `900 ${Math.round(fsz)}px ${FONT}`;
-    fsz = fitFontSize(ctx, String(value||''), 320, fsz, 900);
-    ctx.font = `900 ${fsz}px ${FONT}`;
-    ctx.fillText(String(value||''), x + 50, by + bh/2 + 15);
+    fsz = fitFontSize(ctx, String(value || ''), cw - 16, fsz, 900);
+    ctx.font = `900 ${Math.round(fsz)}px ${FONT}`;
+    ctx.fillText(String(value || ''), x + 40, barY + barH/2 + 13);
+    ctx.restore();
   });
 
-  /* 하단 필수안내 (전광판 아래 크림색 띠) */
-  const FY = 800;
-  ctx.fillStyle = '#EFE7D6'; ctx.fillRect(0, FY, W, H - FY);
+  /* ---------- 하단 심의필 띠 (바닥 영역 최하단) ---------- */
+  const FY = H - 176, FH = H - FY;
+  ctx.fillStyle = 'rgba(240,233,219,.95)';
+  ctx.fillRect(0, FY, W, FH);
+  ctx.fillStyle = 'rgba(0,0,0,.18)';
+  ctx.fillRect(0, FY, W, 1.2);
   const fLines = planFooterLines(P);
-  const fh2 = pFineHeight(ctx, fLines, W - 104, 14, 1.55);
-  pFineFit(ctx, fLines, 52, FY + Math.max(18, (H - FY - fh2) / 2), W - 104, H - FY - 24, {
-    size:14, lh:1.55, align:'center', color:'#6B5D47', weight:500
+  pFineFit(ctx, fLines, 56, FY + 14, W - 112, FH - 26, {
+    size:12.5, lh:1.55, align:'center', color:'#5A4C39', weight:500
   });
 
-  return { bottom: Math.max(by + bh, ly, ry), limit: CY + CH - 10 };
+  return { bottom: barY + barH, limit: IB + padB };
 }
 
 /* =========================================================
