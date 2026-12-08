@@ -951,11 +951,14 @@ function drawPlanCompare(ctx, P, k){
     vg.addColorStop(0, 'rgba(0,0,0,0)');
     vg.addColorStop(1, 'rgba(0,0,0,0.28)');
     ctx.fillStyle = vg; ctx.fillRect(0, H - 240, W, 240);
-    /* AI 제작 표기 */
+    /* AI 제작 표기 (심의필 띠 바로 위 바닥) */
+    ctx.save();
     ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = 'rgba(255,255,255,.62)';
+    ctx.fillStyle = 'rgba(255,255,255,.55)';
+    ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 6;
     ctx.font = `500 10.5px ${FONT}`;
-    ctx.fillText('해당 이미지는 AI로 제작되었습니다.', W - 22, 22);
+    ctx.fillText('해당 이미지는 AI로 제작되었습니다.', W - 26, 898);
+    ctx.restore();
   } else {
     /* 이미지 로드 전 fallback — 기존 어두운 전광판 톤 */
     const bg = mix(c.dark, '#000000', 0.62);
@@ -1019,7 +1022,7 @@ function drawPlanCompare(ctx, P, k){
   const blockTop = bodyTop + Math.max(0, (bodyH - blockH) / 2);
 
   /* 왼쪽 그리기 */
-  let ly = blockTop + Math.max(0, (blockH - leftH) / 2);
+  let ly = blockTop + Math.max(0, Math.min(18, (blockH - leftH) / 2));
   if(P.copy){
     ly += pTxt(ctx, P.copy, LX, ly, {
       size:copySize, maxW:LW, lh:copyLh, color:'#2E2E2E', weight:500
