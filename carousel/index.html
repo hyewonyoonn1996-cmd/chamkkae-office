@@ -935,9 +935,9 @@ function drawPlanCompare(ctx, P, k){
   /* 원본 이미지 안 흰 전광판(검은 프레임 안쪽)의 비율 좌표 */
   const FX0 = 312/NW, FX1 = 964/NW, FY0 = 402/NW, FY1 = 816/NW;
 
-  const PW = Math.round(W * 0.805);                 /* 전광판 흰 화면 가로 폭 */
+  const PW = Math.round(W * 0.78);                  /* 전광판 흰 화면 가로 폭 */
   const sc = PW / ((FX1 - FX0) * NW);                /* 원본 → 캔버스 배율 */
-  const PY = 190;                                    /* 전광판 흰 화면 위쪽 y */
+  const PY = 156;                                    /* 전광판 흰 화면 위쪽 y */
   const PX = Math.round((W - PW) / 2);
   const PH = Math.round((FY1 - FY0) * NH * sc);
 
@@ -982,7 +982,7 @@ function drawPlanCompare(ctx, P, k){
 
   /* 제목 (큰따옴표 포함 중앙 정렬) */
   const tk = pTitle(ctx, P.title, IX, IT, {
-    size:41*k, weight:900, maxW:IW, lh:1.28, color:'#101010', align:'center'
+    size:43*k, weight:900, maxW:IW, lh:1.26, color:'#101010', align:'center'
   });
   const titleBottom = IT + tk.height;
   /* 제목 아래 얇은 구분선 */
@@ -990,7 +990,7 @@ function drawPlanCompare(ctx, P, k){
   ctx.beginPath(); ctx.moveTo(IX + 8, titleBottom + 9); ctx.lineTo(IX + IW - 8, titleBottom + 9); ctx.stroke();
 
   /* 하단 비교 바 */
-  const barH = Math.round(74 * Math.min(1, k + 0.02));
+  const barH = Math.round(76 * Math.min(1, k + 0.02));
   const barY = IB - barH;
 
   const bodyTop = titleBottom + 20;
@@ -1008,7 +1008,7 @@ function drawPlanCompare(ctx, P, k){
   const rightH = checks.length * rowH;
 
   /* 왼쪽 카피 + 조건 */
-  const copySize = 15.5*k, copyLh = 1.62;
+  const copySize = 16.5*k, copyLh = 1.62;
   const copyLines = P.copy ? layoutRich(ctx, String(P.copy), LW, copySize, 400, 0).length : 0;
   const copyH = copyLines * copySize * copyLh;
   const tagN = Math.min(2, tags.length);
@@ -1033,7 +1033,7 @@ function drawPlanCompare(ctx, P, k){
       ctx.beginPath(); ctx.arc(LX + 14, cy, 14, 0, Math.PI*2); ctx.fill();
       pIcon(ctx, i === 0 ? 'person' : 'cal', LX + 14, cy, 8.4, mix(c.dark, '#FFFFFF', 0.16));
       ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#2B2B2B';
-      const fs = Math.min(14.5*k, 14.5);
+      const fs = Math.min(15*k, 15);
       ctx.font = `700 ${Math.round(fs)}px ${FONT}`;
       const f = fitFontSize(ctx, t, LW - 42, fs, 700);
       ctx.font = `700 ${Math.round(f)}px ${FONT}`;
@@ -1047,7 +1047,7 @@ function drawPlanCompare(ctx, P, k){
   checks.forEach(t => {
     const cy = ry + rowH/2;
     pIcon(ctx, 'check', RX + 8, cy, 8.6, mix(c.dark, '#FFFFFF', 0.30));
-    const fs = Math.max(10.5, Math.min(15*k, rowH * 0.58));
+    const fs = Math.max(11, Math.min(16.5*k, rowH * 0.60));
     ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#232323';
     ctx.font = `600 ${fs.toFixed(1)}px ${FONT}`;
     const f = fitFontSize(ctx, t, RW - 26, fs, 600);
@@ -1085,7 +1085,7 @@ function drawPlanCompare(ctx, P, k){
     ctx.font = `700 ${lb.toFixed(1)}px ${FONT}`;
     ctx.fillText(`${label || ''} 월 보험료`, x + 40, barY + barH/2 - 12);
     ctx.fillStyle = '#0E0E0E';
-    let fsz = 24*k;
+    let fsz = 26*k;
     ctx.font = `900 ${Math.round(fsz)}px ${FONT}`;
     fsz = fitFontSize(ctx, String(value || ''), cw - 16, fsz, 900);
     ctx.font = `900 ${Math.round(fsz)}px ${FONT}`;
@@ -1094,8 +1094,8 @@ function drawPlanCompare(ctx, P, k){
   });
 
   /* ---------- 하단 심의필 띠 (바닥 영역 최하단) ---------- */
-  const FY = H - 176, FH = H - FY;
-  ctx.fillStyle = 'rgba(240,233,219,.95)';
+  const FY = H - 172, FH = H - FY;
+  ctx.fillStyle = 'rgba(240,233,219,.94)';
   ctx.fillRect(0, FY, W, FH);
   ctx.fillStyle = 'rgba(0,0,0,.18)';
   ctx.fillRect(0, FY, W, 1.2);
