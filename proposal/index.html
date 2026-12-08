@@ -29,7 +29,7 @@ button{font-family:inherit}
 
 /* ---------- app chrome (screen only) ---------- */
 .appbar{
-  position:sticky;top:0;z-index:60;
+  position:-webkit-sticky;position:sticky;top:0;z-index:60;
   display:flex;align-items:center;gap:14px;flex-wrap:wrap;
   padding:10px 18px;background:linear-gradient(180deg,#102a4d,#0d2340);color:#fff;
   box-shadow:0 2px 14px rgba(9,24,44,.28);
@@ -102,7 +102,10 @@ button{font-family:inherit}
 .btn-clear-attach{flex:0 0 auto;border:1px solid #c98282;background:#fff;color:#9b2c2c;border-radius:8px;padding:6px 11px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
 .btn-clear-attach:hover{background:#fdeeee}
 
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none;
+  position:-webkit-sticky;position:sticky;top:var(--appbar-h,56px);z-index:55;
+  background:#e9eef5;box-shadow:0 0 0 100vmax #e9eef5;clip-path:inset(0 -100vmax);
+}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:0 0 auto;border:1px solid #d7e0eb;background:#fff;color:#3b5574;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s}
 .tabs button:hover{border-color:#b9c9dc;background:#f7fafd}
@@ -2754,6 +2757,13 @@ function autoDensity(){
   });
 }
 
+function syncAppbarHeight(){
+  const bar=document.querySelector('.appbar');
+  if(!bar) return;
+  const h=Math.round(bar.getBoundingClientRect().height);
+  document.documentElement.style.setProperty('--appbar-h', h+'px');
+}
+
 function init(){
   loadState();
   buildTabs();
@@ -2796,7 +2806,13 @@ function init(){
   ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev, e=>{ e.preventDefault(); dz.classList.remove('over'); }));
   dz.addEventListener('drop', e=>{ const f=e.dataTransfer.files&&e.dataTransfer.files[0]; if(f) handleFile(f); });
 
-  window.addEventListener('resize', ()=>{ fitScreen(); });
+  syncAppbarHeight();
+  window.addEventListener('resize', ()=>{ fitScreen(); syncAppbarHeight(); });
+  window.addEventListener('orientationchange', syncAppbarHeight);
+  if(window.ResizeObserver){
+    const bar=document.querySelector('.appbar');
+    if(bar) new ResizeObserver(syncAppbarHeight).observe(bar);
+  }
   window.addEventListener('load', ()=>setTimeout(fitScreen, 30));
   window.addEventListener('beforeprint', ()=>{ formatAllAmounts(); fitRestoredSheets(); });
   if(document.fonts && document.fonts.ready){ document.fonts.ready.then(()=>{ autoDensity(); fitRestoredSheets(); }); }
