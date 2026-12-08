@@ -912,16 +912,23 @@ function drawPlanTable(ctx, P, k){
 /* =========================================================
    ② 전광판 비교형 — 1080 × 1080 (실제 지하철역 전광판 배경)
    ========================================================= */
-const BILLBOARD_SRC = 'assets/billboard-subway.png';
+const BILLBOARD_SRC = 'assets/billboard-subway.png';       /* 원본 (고화질) */
+const BILLBOARD_SRC_FAST = 'assets/billboard-subway.jpg';  /* 같은 그림, 10분의 1 용량 — 먼저 이걸로 */
 let billboardImg = null;
+function billboardReady(im){
+  billboardImg = im;
+  try { if(typeof planDrawPreview === 'function') planDrawPreview(); } catch(e){}
+}
 (function loadBillboard(){
-  const im = new Image();
-  im.onload = () => {
-    billboardImg = im;
-    try { if(typeof planDrawPreview === 'function') planDrawPreview(); } catch(e){}
+  const fast = new Image();
+  fast.onload = () => billboardReady(fast);
+  fast.onerror = () => {
+    const orig = new Image();
+    orig.onload = () => billboardReady(orig);
+    orig.onerror = () => { billboardImg = null; };
+    orig.src = BILLBOARD_SRC;
   };
-  im.onerror = () => { billboardImg = null; };
-  im.src = BILLBOARD_SRC;
+  fast.src = BILLBOARD_SRC_FAST;
 })();
 
 function drawPlanCompare(ctx, P, k){
