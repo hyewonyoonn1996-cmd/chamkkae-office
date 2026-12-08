@@ -1007,7 +1007,7 @@ function drawPlanCompare(ctx, P, k){
 
   /* 오른쪽 체크리스트 높이 계산 */
   let rowH = Math.min(38*k, checks.length ? bodyH / checks.length : 38);
-  rowH = Math.max(21, rowH);
+  rowH = Math.max(16, rowH);
   const rightH = checks.length * rowH;
 
   /* 왼쪽 카피 + 조건 */
@@ -1050,7 +1050,7 @@ function drawPlanCompare(ctx, P, k){
   checks.forEach(t => {
     const cy = ry + rowH/2;
     pIcon(ctx, 'check', RX + 8, cy, 8.6, mix(c.dark, '#FFFFFF', 0.30));
-    const fs = Math.max(11, Math.min(16.5*k, rowH * 0.60));
+    const fs = Math.max(9.5, Math.min(16.5*k, rowH * 0.64));
     ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#232323';
     ctx.font = `600 ${fs.toFixed(1)}px ${FONT}`;
     const f = fitFontSize(ctx, t, RW - 26, fs, 600);
