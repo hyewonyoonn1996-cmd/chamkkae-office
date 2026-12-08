@@ -935,9 +935,9 @@ function drawPlanCompare(ctx, P, k){
   /* 원본 이미지 안 흰 전광판(검은 프레임 안쪽)의 비율 좌표 */
   const FX0 = 312/NW, FX1 = 964/NW, FY0 = 402/NW, FY1 = 816/NW;
 
-  const PW = Math.round(W * 0.78);                  /* 전광판 흰 화면 가로 폭 */
+  const PW = Math.round(W * 0.72);                  /* 전광판 흰 화면 가로 폭 */
   const sc = PW / ((FX1 - FX0) * NW);                /* 원본 → 캔버스 배율 */
-  const PY = 156;                                    /* 전광판 흰 화면 위쪽 y */
+  const PY = 300;                                    /* 전광판 흰 화면 위쪽 y (천장 조명·바닥이 함께 보이도록) */
   const PX = Math.round((W - PW) / 2);
   const PH = Math.round((FY1 - FY0) * NH * sc);
 
@@ -955,7 +955,7 @@ function drawPlanCompare(ctx, P, k){
     ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = 'rgba(255,255,255,.62)';
     ctx.font = `500 10.5px ${FONT}`;
-    ctx.fillText('해당 이미지는 AI로 제작되었습니다.', W - 22, 26);
+    ctx.fillText('해당 이미지는 AI로 제작되었습니다.', W - 22, 22);
   } else {
     /* 이미지 로드 전 fallback — 기존 어두운 전광판 톤 */
     const bg = mix(c.dark, '#000000', 0.62);
@@ -975,7 +975,7 @@ function drawPlanCompare(ctx, P, k){
   }
 
   /* ---------- 전광판 내부 콘텐츠 ---------- */
-  const padX = 34, padT = 24, padB = 22;
+  const padX = 32, padT = 22, padB = 20;
   const IX = PX + padX, IW = PW - padX*2;
   const IT = PY + padT, IB = PY + PH - padB;
   const availH = IB - IT;
