@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>bg test</title>
+<style>body{background:#222;color:#eee;font:13px/1.4 system-ui;margin:0;padding:12px}
+.wrap{display:flex;flex-wrap:wrap;gap:10px}
+.box{width:480px}
+canvas{width:480px;height:480px;display:block;background:#000}
+h4{margin:4px 0;font-size:13px;color:#9fd}</style></head>
+<body>
+<div class="wrap" id="w"></div>
+<script>
+const variants = [
+  {n:'A 0.78 / top156', r:0.78, top:156},
+  {n:'B 0.72 / top 300', r:0.72, top:300},
+  {n:'C 0.70 / top 290', r:0.70, top:290},
+  {n:'D 0.62 / top 300', r:0.62, top:300},
+  {n:'E 0.72 / top 200', r:0.72, top:200},
+  {n:'F 0.66 / top 250', r:0.66, top:250}
+];
+const img = new Image();
+img.onload = () => variants.forEach(draw);
+img.src = 'assets/billboard-subway.png';
+
+function draw(v){
+  const W=1080,H=1080, NW=img.naturalWidth, NH=img.naturalHeight;
+  const FX0=312/NW, FX1=964/NW, FY0=402/NW, FY1=816/NW;
+  const PW=Math.round(W*v.r), sc=PW/((FX1-FX0)*NW);
+  const PX=Math.round((W-PW)/2), PY=v.top, PH=Math.round((FY1-FY0)*NH*sc);
+  const box=document.createElement('div'); box.className='box';
+  const h=document.createElement('h4'); h.textContent=v.n+`  (panel ${PW}×${PH})`; box.appendChild(h);
+  const cv=document.createElement('canvas'); cv.width=W; cv.height=H; box.appendChild(cv);
+  document.getElementById('w').appendChild(box);
+  const ctx=cv.getContext('2d');
+  const cropW=W/sc;
+  const sx=((FX0+FX1)/2)*NW-cropW/2, sy=FY0*NH-(PY/sc);
+  ctx.drawImage(img,sx,sy,cropW,cropW,0,0,W,H);
+  // content placeholder
+  const pad=34, IX=PX+pad, IW=PW-pad*2, IT=PY+24, IB=PY+PH-22;
+  ctx.fillStyle='#111'; ctx.textAlign='center'; ctx.textBaseline='top';
+  ctx.font='900 43px sans-serif';
+  ctx.fillText('“ 24살 여자 보험,', IX+IW/2, IT+4);
+  ctx.fillText('월 보험료가 3만 원 넘게 차이 납니다. ”', IX+IW/2, IT+58);
+  const bodyTop=IB-76-14-260;
+  ctx.fillStyle='#333'; ctx.textAlign='left'; ctx.font='600 16.5px sans-serif';
+  for(let i=0;i<7;i++) ctx.fillText('유사암 진단비 2천만 원 [A사 각각 연간 1회]', IX+IW*0.45, bodyTop+i*36);
+  for(let i=0;i<3;i++) ctx.fillText('보험은 회사 이름만 보고', IX, bodyTop+i*27);
+  ctx.strokeStyle='#888'; ctx.lineWidth=2; ctx.strokeRect(IX, IB-76, IW, 76);
+  // footer band
+  ctx.fillStyle='rgba(240,233,219,.94)'; ctx.fillRect(0,H-172,W,172);
+  ctx.fillStyle='#5A4C39'; ctx.textAlign='center'; ctx.font='500 12.5px sans-serif';
+  for(let i=0;i<4;i++) ctx.fillText('보험설계사 윤혜원 · (주)한국보험금융 보험대리점 등록번호 제2004048143호', W/2, H-150+i*20);
+  // guides
+  ctx.strokeStyle='rgba(255,0,0,.8)'; ctx.lineWidth=1;
+  ctx.strokeRect(PX,PY,PW,PH);
+}
+</script></body></html>
