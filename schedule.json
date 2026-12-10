@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10 17:00",
+  "updatedAt": "2026-12-10 20:00",
   "planDate": "2026-12-10",
   "dateLabel": "12.10",
   "weekdayLabel": "목요일",
@@ -25,6 +25,14 @@
       "weekday": "목",
       "title": "인천큰아빠 기일",
       "meta": "매년 반복 · 오전 9시 알림",
+      "accent": "sage"
+    },
+    {
+      "date": "2026-12-11",
+      "dateLabel": "12/11",
+      "weekday": "금",
+      "title": "19:00 양",
+      "meta": "종일 · 오전 9시 알림",
       "accent": "sage"
     },
     {
@@ -199,9 +207,9 @@
   ],
   "todos": [
     {
-      "date": "2026-12-11",
-      "dateLabel": "12/11",
-      "weekday": "금",
+      "date": "2026-12-13",
+      "dateLabel": "12/13",
+      "weekday": "일",
       "title": "신세계상품권 교환",
       "meta": "할일 · 미완료",
       "done": false
