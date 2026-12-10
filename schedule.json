@@ -1,32 +1,16 @@
 {
-  "updatedAt": "2026-12-10 22:00",
-  "planDate": "2026-12-10",
-  "dateLabel": "12.10",
-  "weekdayLabel": "목요일",
-  "greeting": "오늘 천안 날씨: 9시 비 5° · 12시 이슬비 6°\n15시 흐림 7° · 18시 구름많음 7°\n오늘 일정: 본부장대표님 본사미팅, 인천큰아빠 기일",
-  "todayCount": 2,
-  "todaySummary": "본부장대표님 본사미팅 · 인천큰아빠 기일",
-  "nextEventTitle": "본부장대표님 본사미팅",
-  "nextEventDate": "2026-12-10",
-  "nextEventRange": "12/10(목)",
+  "updatedAt": "2026-12-11 06:00",
+  "planDate": "2026-12-11",
+  "dateLabel": "12.11",
+  "weekdayLabel": "금요일",
+  "greeting": "오늘 천안 날씨: 9시 구름많음 5° · 12시 흐림 8°\n15시 흐림 8° · 18시 구름조금 6°\n오늘 일정: 19:00 양",
+  "todayCount": 1,
+  "todaySummary": "19:00 양",
+  "nextEventTitle": "19:00 양",
+  "nextEventDate": "2026-12-11",
+  "nextEventRange": "12/11(금)",
   "nextEventMeta": "종일 · 오전 9시 알림",
   "events": [
-    {
-      "date": "2026-12-10",
-      "dateLabel": "12/10",
-      "weekday": "목",
-      "title": "본부장대표님 본사미팅",
-      "meta": "종일 · 오전 9시 알림",
-      "accent": "lav"
-    },
-    {
-      "date": "2026-12-10",
-      "dateLabel": "12/10",
-      "weekday": "목",
-      "title": "인천큰아빠 기일",
-      "meta": "매년 반복 · 오전 9시 알림",
-      "accent": "sage"
-    },
     {
       "date": "2026-12-11",
       "dateLabel": "12/11",
