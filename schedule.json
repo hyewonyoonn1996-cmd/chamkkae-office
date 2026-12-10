@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10 15:00",
+  "updatedAt": "2026-12-10 17:00",
   "planDate": "2026-12-10",
   "dateLabel": "12.10",
   "weekdayLabel": "목요일",
@@ -82,6 +82,14 @@
       "title": "📱",
       "meta": "종일 · 오전 9시 알림",
       "accent": "mustard"
+    },
+    {
+      "date": "2026-12-19",
+      "dateLabel": "12/19",
+      "weekday": "토",
+      "title": "리뉴스킨(신부동)",
+      "meta": "14:00 · 오전 9시 알림",
+      "accent": "lav"
     },
     {
       "date": "2026-12-19",
