@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-11 12:00",
+  "updatedAt": "2026-12-11 15:00",
   "planDate": "2026-12-11",
   "dateLabel": "12.11",
   "weekdayLabel": "금요일",
-  "greeting": "오늘 천안 날씨: 9시 구름조금 5° · 12시 구름조금 8°\n15시 구름많음 8° · 18시 구름조금 6°\n오늘 일정: 19:00 양",
+  "greeting": "오늘 천안 날씨: 9시 구름조금 5° · 12시 구름조금 8°\n15시 구름조금 8° · 18시 구름조금 6°\n오늘 일정: 19:00 양",
   "todayCount": 1,
   "todaySummary": "19:00 양",
   "nextEventTitle": "19:00 양",
@@ -44,20 +44,22 @@
       "accent": "pink"
     },
     {
-      "date": "2026-12-16",
-      "dateLabel": "12/16",
-      "weekday": "수",
-      "title": "단대",
-      "meta": "8:00 · 오전 9시 알림",
-      "accent": "lav"
+      "date": "2026-12-12",
+      "endDate": "2026-12-16",
+      "dateLabel": "12/12",
+      "weekday": "토",
+      "title": "심의자료 5개 만들기",
+      "meta": "12/12(토)~12/16(수) · 구간 일정",
+      "accent": "pink"
     },
     {
-      "date": "2026-12-16",
-      "dateLabel": "12/16",
-      "weekday": "수",
-      "title": "고모건강검진",
-      "meta": "종일 · 오전 9시 알림",
-      "accent": "sage"
+      "date": "2026-12-13",
+      "endDate": "2026-12-14",
+      "dateLabel": "12/13",
+      "weekday": "일",
+      "title": "12월 DM 준비",
+      "meta": "12/13(일)~12/14(월) · 구간 일정",
+      "accent": "mustard"
     },
     {
       "date": "2026-12-18",
@@ -89,6 +91,23 @@
       "weekday": "토",
       "title": "둥이생파 🎂",
       "meta": "19:00 · 오전 9시 알림",
+      "accent": "pink"
+    },
+    {
+      "date": "2026-12-24",
+      "dateLabel": "12/24",
+      "weekday": "목",
+      "title": "네일제거",
+      "meta": "종일 · 오전 9시 알림",
+      "accent": "mustard"
+    },
+    {
+      "date": "2026-12-24",
+      "endDate": "2026-12-28",
+      "dateLabel": "12/24",
+      "weekday": "목",
+      "title": "1월 심의자료 만들기",
+      "meta": "12/24(목)~12/28(월) · 구간 일정",
       "accent": "pink"
     },
     {
@@ -125,11 +144,11 @@
     },
     {
       "date": "2026-12-29",
-      "endDate": "2026-12-30",
+      "endDate": "2026-12-31",
       "dateLabel": "12/29",
       "weekday": "화",
-      "title": "12월 DM 준비",
-      "meta": "12/29(화)~12/30(수) · 구간 일정",
+      "title": "1월 DM 자료제작",
+      "meta": "12/29(화)~12/31(목) · 구간 일정",
       "accent": "mustard"
     },
     {
@@ -147,6 +166,15 @@
       "title": "할아버지제사",
       "meta": "음력 반복 · 오전 9시 알림",
       "accent": "sage"
+    },
+    {
+      "date": "2027-01-04",
+      "endDate": "2027-01-06",
+      "dateLabel": "1/4",
+      "weekday": "월",
+      "title": "1월 DM자료 발송",
+      "meta": "1/4(월)~1/6(수) · 구간 일정",
+      "accent": "mustard"
     },
     {
       "date": "2027-01-09",
@@ -173,12 +201,30 @@
       "accent": "sage"
     },
     {
+      "date": "2027-01-18",
+      "endDate": "2027-01-24",
+      "dateLabel": "1/18",
+      "weekday": "월",
+      "title": "2월 심의자료 만들기",
+      "meta": "1/18(월)~1/24(일) · 구간 일정",
+      "accent": "pink"
+    },
+    {
       "date": "2027-01-22",
       "dateLabel": "1/22",
       "weekday": "금",
       "title": "쫑인현아",
       "meta": "종일 · 오전 9시 알림",
       "accent": "lav"
+    },
+    {
+      "date": "2027-01-26",
+      "endDate": "2027-01-28",
+      "dateLabel": "1/26",
+      "weekday": "화",
+      "title": "1월 DM 자료제작",
+      "meta": "1/26(화)~1/28(목) · 구간 일정",
+      "accent": "mustard"
     },
     {
       "date": "2027-01-30",
