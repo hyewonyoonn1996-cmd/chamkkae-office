@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-13 22:00",
-  "planDate": "2026-12-13",
-  "dateLabel": "12.13",
-  "weekdayLabel": "일요일",
-  "greeting": "오늘 천안 날씨: 9시 흐림 3° · 12시 흐림 6°\n15시 흐림 7° · 18시 흐림 7°\n오늘 일정: 12월 DM 준비(12/13~14) · 심의자료 5개 만들기(12/13~17)",
+  "updatedAt": "2026-12-14 06:00",
+  "planDate": "2026-12-14",
+  "dateLabel": "12.14",
+  "weekdayLabel": "월요일",
+  "greeting": "오늘 천안 날씨: 9시 흐림 5° · 12시 흐림 8°\n15시 흐림 8° · 18시 흐림 6°\n오늘 일정: 12월 DM 준비(오늘 마감) · 심의자료 5개 만들기(12/13~17)",
   "todayCount": 2,
   "todaySummary": "12월 DM 준비 · 심의자료 5개 만들기",
-  "nextEventTitle": "12월 DM 준비",
-  "nextEventDate": "2026-12-13",
-  "nextEventRange": "12/13(일)~12/14(월)",
-  "nextEventMeta": "구간 일정",
+  "nextEventTitle": "NRD설정팀모임",
+  "nextEventDate": "2026-12-18",
+  "nextEventRange": "12/18(금)",
+  "nextEventMeta": "종일 · 오전 9시 알림",
   "events": [
     {
       "date": "2026-12-13",
@@ -213,9 +213,9 @@
   ],
   "todos": [
     {
-      "date": "2026-12-13",
-      "dateLabel": "12/13",
-      "weekday": "일",
+      "date": "2026-12-14",
+      "dateLabel": "12/14",
+      "weekday": "월",
       "title": "신세계상품권 교환",
       "meta": "할일 · 미완료",
       "done": false
