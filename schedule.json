@@ -1,25 +1,16 @@
 {
-  "updatedAt": "2026-12-14 06:00",
+  "updatedAt": "2026-12-14 09:00",
   "planDate": "2026-12-14",
   "dateLabel": "12.14",
   "weekdayLabel": "월요일",
-  "greeting": "오늘 천안 날씨: 9시 흐림 5° · 12시 흐림 8°\n15시 흐림 8° · 18시 흐림 6°\n오늘 일정: 12월 DM 준비(오늘 마감) · 심의자료 5개 만들기(12/13~17)",
-  "todayCount": 2,
-  "todaySummary": "12월 DM 준비 · 심의자료 5개 만들기",
-  "nextEventTitle": "NRD설정팀모임",
+  "greeting": "오늘 천안 날씨: 9시 흐림 5° · 12시 흐림 8°\n15시 흐림 8° · 18시 흐림 7°\n오늘 일정: 심의자료 5개 만들기(12/13~17) · 신세계상품권 교환(할일)",
+  "todayCount": 1,
+  "todaySummary": "심의자료 5개 만들기",
+  "nextEventTitle": "NRD설계팀모임",
   "nextEventDate": "2026-12-18",
   "nextEventRange": "12/18(금)",
   "nextEventMeta": "종일 · 오전 9시 알림",
   "events": [
-    {
-      "date": "2026-12-13",
-      "endDate": "2026-12-14",
-      "dateLabel": "12/13",
-      "weekday": "일",
-      "title": "12월 DM 준비",
-      "meta": "12/13(일)~12/14(월) · 구간 일정",
-      "accent": "mustard"
-    },
     {
       "date": "2026-12-13",
       "endDate": "2026-12-17",
