@@ -1,25 +1,16 @@
 {
-  "updatedAt": "2026-12-14 17:00",
+  "updatedAt": "2026-12-14 20:00",
   "planDate": "2026-12-14",
   "dateLabel": "12.14",
   "weekdayLabel": "월요일",
-  "greeting": "오늘 천안 날씨: 9시 흐림 5° · 12시 흐림 8°\n15시 흐림 8° · 18시 흐림 7°\n오늘 일정: 12월 심의자료 만들기(12/14~18) · 신세계상품권 교환(할일)",
-  "todayCount": 1,
-  "todaySummary": "12월 심의자료 만들기",
-  "nextEventTitle": "펫보험강의",
+  "greeting": "오늘 천안 날씨: 9시 흐림 5° · 12시 구름많음 8°\n15시 흐림 8° · 18시 흐림 6°\n오늘 일정: 없음 · 신세계상품권 교환(할일)",
+  "todayCount": 0,
+  "todaySummary": "여유로운 하루",
+  "nextEventTitle": "12월 DM 준비",
   "nextEventDate": "2026-12-15",
-  "nextEventRange": "12/15(화)",
-  "nextEventMeta": "19:00",
+  "nextEventRange": "12/15(화)~12/16(수)",
+  "nextEventMeta": "구간 일정",
   "events": [
-    {
-      "date": "2026-12-14",
-      "endDate": "2026-12-18",
-      "dateLabel": "12/14",
-      "weekday": "월",
-      "title": "12월 심의자료 만들기",
-      "meta": "12/14(월)~12/18(금) · 구간 일정",
-      "accent": "pink"
-    },
     {
       "date": "2026-12-15",
       "endDate": "2026-12-16",
