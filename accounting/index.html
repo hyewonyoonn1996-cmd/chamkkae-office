@@ -364,21 +364,23 @@
   .form-actions .btn{flex:1 1 130px}
   .submit-wide{width:100%; margin-top:3px}
 
-  /* ---------- 입력 상세 접기 ---------- */
-  .entry-more{margin-top:13px; border-top:1px dashed var(--line); padding-top:11px}
-  .entry-more-toggle{
-    width:100%; display:flex; align-items:center; gap:8px;
-    border:none; background:none; padding:0; cursor:pointer;
-    font-family:inherit; color:var(--ink); text-align:left;
+  /* ---------- 입력 상세 (결제수단·할부·메모 항상 펼침) ---------- */
+  .entry-more{margin-top:13px; border-top:1px dashed var(--line); padding-top:12px}
+  .entry-more-body{display:flex; flex-direction:column; gap:9px}
+
+  /* ---------- 하단 내역 카드 접기/펼치기 ---------- */
+  .head-tools{display:flex; align-items:center; gap:6px; flex:0 0 auto}
+  .hs-toggle{
+    display:inline-flex; align-items:center; gap:3px;
+    border:1.5px solid #F1E8DC; background:#fff; border-radius:999px;
+    padding:4px 9px 4px 10px; cursor:pointer; font-family:inherit;
+    font-size:10.5px; font-weight:800; letter-spacing:-0.02em; color:var(--pink-ink);
+    transition:background .15s, border-color .15s, transform .12s;
   }
-  .em-title{flex:0 0 auto; font-size:12.5px; font-weight:800; letter-spacing:-0.01em}
-  .em-sum{
-    flex:1 1 auto; min-width:0; font-size:10.5px; color:var(--muted); letter-spacing:0;
-    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
-  }
-  .entry-more-toggle .cb-pill{margin-left:auto}
-  .entry-more.is-open .cb-caret{transform:rotate(180deg)}
-  .entry-more-body{margin-top:11px; display:flex; flex-direction:column; gap:9px}
+  .hs-toggle:hover{background:var(--pink)}
+  .hs-toggle:active{transform:scale(.96)}
+  .hs-toggle .cb-caret{font-size:9px; line-height:1}
+  .card.is-folded .section-head{margin-bottom:0}
 
   /* ---------- filters & entries ---------- */
   .filters{display:flex; flex-direction:column; gap:7px; margin-bottom:4px}
@@ -1193,12 +1195,7 @@
             <div class="chips" id="catChips"></div>
           </div>
           <div class="entry-more" id="entryMore">
-            <button type="button" class="entry-more-toggle" id="entryMoreToggle" aria-expanded="false" aria-controls="entryMoreBody">
-              <span class="em-title">상세 입력</span>
-              <span class="em-sum" id="entryMoreSum">현금/체크</span>
-              <span class="cb-pill"><span id="entryMorePill">펼치기</span> <span class="cb-caret" aria-hidden="true">▾</span></span>
-            </button>
-            <div class="entry-more-body" id="entryMoreBody" hidden>
+            <div class="entry-more-body" id="entryMoreBody">
               <div class="field">
                 <label for="entryMethod">결제수단</label>
                 <select id="entryMethod">
@@ -1239,8 +1236,17 @@
         </form>
       </div>
 
-      <div class="card">
-        <div class="section-head"><h2>🧾 내역</h2><span class="head-sub" id="listCount">0건</span></div>
+      <div class="card" id="historyCard">
+        <div class="section-head">
+          <h2>🧾 내역</h2>
+          <div class="head-tools">
+            <span class="head-sub" id="listCount">0건</span>
+            <button type="button" class="hs-toggle" id="historyToggle" aria-expanded="true" aria-controls="historyBody" aria-label="내역 목록 접기 또는 펼치기">
+              <span id="historyToggleLabel">접기</span><span class="cb-caret" id="historyCaret" aria-hidden="true">▾</span>
+            </button>
+          </div>
+        </div>
+        <div id="historyBody">
         <div class="filters">
           <div class="seg seg-small" id="typeFilter" role="group" aria-label="내역 필터">
             <button type="button" class="seg-btn active" data-filter="all">전체</button>
@@ -1263,6 +1269,7 @@
         <p class="date-note" id="dateNote" hidden></p>
         <div id="entryList"></div>
         <p class="fineprint inst-note" id="instNote" hidden></p>
+        </div>
       </div>
     </section>
 
@@ -2160,11 +2167,10 @@
   var filterCat = "all";
   var filterQ = "";
   var filterDate = "";
-  var MORE_KEY = "chamkkae-accounting.entryMore.v1";
-  var moreOpen = false;
-  var morePref = false;
-  try { morePref = localStorage.getItem(MORE_KEY) === "1"; } catch (e) { morePref = false; }
-  moreOpen = morePref;
+  /* 하단 내역 카드 접기/펼치기 (기본: 펼침) */
+  var HISTORY_KEY = "chamkkae-accounting.historyFold.v1";
+  var historyOpen = true;
+  try { historyOpen = localStorage.getItem(HISTORY_KEY) !== "0"; } catch (e) { historyOpen = true; }
   var unlocked = !state.lock.enabled;
 
   var VIEWS = {
@@ -2568,53 +2574,34 @@
     var v = Math.round(Number(sel.value) || 1);
     return (v >= 1 && v <= INST_MAX) ? v : 1;
   }
-  /* 상세 입력(결제수단·할부·메모) 접기 */
-  function setEntryMore(open, persist) {
-    var box = el("entryMore");
+  /* 상세 입력(결제수단·할부·메모)은 이제 항상 펼쳐 둡니다 */
+  function setEntryMore() {
     var body = el("entryMoreBody");
-    var btn = el("entryMoreToggle");
-    if (!body || !btn) return;
-    moreOpen = !!open;
-    body.hidden = !moreOpen;
-    btn.setAttribute("aria-expanded", moreOpen ? "true" : "false");
-    if (box) box.classList.toggle("is-open", moreOpen);
-    var pill = el("entryMorePill");
-    if (pill) pill.textContent = moreOpen ? "접기" : "펼치기";
-    if (persist) {
-      morePref = moreOpen;
-      try { localStorage.setItem(MORE_KEY, moreOpen ? "1" : "0"); } catch (e) {}
-    }
+    if (body) body.hidden = false;
   }
 
-  // 접힌 상태에서도 결제수단·할부·메모를 한 줄로 엿볼 수 있게
-  function updateEntryMoreSum() {
-    var span = el("entryMoreSum");
-    if (!span) return;
-    var mv = el("entryMethod") ? el("entryMethod").value : "cash";
-    var sel = el("entryMethod");
-    var label = "현금/체크";
-    if (mv === "acct") {
-      label = "계좌";
-    } else if (methodIsCredit(mv)) {
-      var card = cardById(mv.slice(5));
-      label = card ? card.name : "카드";
-    } else if (sel && sel.selectedIndex >= 0) {
-      label = sel.options[sel.selectedIndex].text;
+  /* 하단 내역 카드 접기/펼치기 */
+  function setHistoryOpen(open, persist) {
+    var card = el("historyCard");
+    var body = el("historyBody");
+    var btn = el("historyToggle");
+    var label = el("historyToggleLabel");
+    var caret = el("historyCaret");
+    if (!body || !btn) return;
+    historyOpen = !!open;
+    body.hidden = !historyOpen;
+    if (card) card.classList.toggle("is-folded", !historyOpen);
+    btn.setAttribute("aria-expanded", historyOpen ? "true" : "false");
+    if (label) label.textContent = historyOpen ? "접기" : "펼치기";
+    if (caret) caret.textContent = historyOpen ? "▾" : "▸";
+    if (persist) {
+      try { localStorage.setItem(HISTORY_KEY, historyOpen ? "1" : "0"); } catch (e) {}
     }
-    var bits = [label];
-    if (formType === "expense" && methodIsCredit(mv)) {
-      var n = currentInstallments();
-      if (n > 1) bits.push(n + "개월 할부");
-    }
-    var memo = el("entryMemo") ? el("entryMemo").value.trim() : "";
-    if (memo) bits.push("메모 · " + (memo.length > 16 ? memo.slice(0, 16) + "…" : memo));
-    span.textContent = bits.join(" · ");
   }
 
   function syncInstallmentUI() {
     var field = el("instField");
     if (!field) return;
-    updateEntryMoreSum();
     var show = formType === "expense" && methodIsCredit(el("entryMethod").value);
     field.hidden = !show;
     if (!show) return;
@@ -2688,7 +2675,6 @@
     el("cancelEditBtn").hidden = false;
     showEntryError("");
     renderCatChips();
-    setEntryMore(true, false); // 수정할 때는 결제수단·할부·메모를 바로 보여 줍니다
     syncInstallmentUI();
     switchView("entries");
     el("formCard").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2707,7 +2693,6 @@
     showEntryError("");
     renderMethodSelect("cash");
     setDefaultDate(true);
-    setEntryMore(morePref, false);
     syncInstallmentUI();
   }
 
@@ -3891,9 +3876,8 @@
   });
   el("filterDateAll").addEventListener("click", function () { clearDateFilter(); });
 
-  // 상세 입력 접기/펼치기
-  el("entryMoreToggle").addEventListener("click", function () { setEntryMore(!moreOpen, true); });
-  el("entryMemo").addEventListener("input", updateEntryMoreSum);
+  // 하단 내역 카드 접기/펼치기
+  el("historyToggle").addEventListener("click", function () { setHistoryOpen(!historyOpen, true); });
 
   // 목록 수정/삭제
   el("entryList").addEventListener("click", function (e) {
@@ -4039,8 +4023,7 @@
       el("entryDate").value = loanDueDate(cursor, dd);
       renderMethodSelect("acct");
       el("entryMemo").value = target.name;
-      setEntryMore(true, false); // 담아 온 항목 이름이 보이도록 상세 입력을 펼쳐 둡니다
-      updateEntryMoreSum();
+      syncInstallmentUI();
       el("formTitle").textContent = "✏️ 내역 입력";
       el("entrySubmit").textContent = "내역 추가";
       el("cancelEditBtn").hidden = true;
@@ -5563,8 +5546,8 @@
   });
 
   /* ================= 시작 ================= */
-  setEntryMore(morePref, false);
-  updateEntryMoreSum();
+  setEntryMore();
+  setHistoryOpen(historyOpen, false);
   setDefaultDate(true);
   renderAll();
   applyLock();
