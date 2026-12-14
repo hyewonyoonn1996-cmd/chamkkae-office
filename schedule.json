@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14 15:00",
+  "updatedAt": "2026-12-14 17:00",
   "planDate": "2026-12-14",
   "dateLabel": "12.14",
   "weekdayLabel": "월요일",
@@ -19,6 +19,15 @@
       "title": "12월 심의자료 만들기",
       "meta": "12/14(월)~12/18(금) · 구간 일정",
       "accent": "pink"
+    },
+    {
+      "date": "2026-12-15",
+      "endDate": "2026-12-16",
+      "dateLabel": "12/15",
+      "weekday": "화",
+      "title": "12월 DM 준비",
+      "meta": "12/15(화)~12/16(수) · 구간 일정",
+      "accent": "mustard"
     },
     {
       "date": "2026-12-15",
@@ -197,7 +206,7 @@
       "endDate": "2027-01-28",
       "dateLabel": "1/26",
       "weekday": "화",
-      "title": "1월 DM 자료제작",
+      "title": "2월 DM 자료제작",
       "meta": "1/26(화)~1/28(목) · 구간 일정",
       "accent": "mustard"
     },
