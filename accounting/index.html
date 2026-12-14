@@ -351,6 +351,17 @@
   .money-field{position:relative; display:flex; align-items:center}
   .money-field input{text-align:right; padding-right:30px; font-weight:800; font-size:16.5px; font-variant-numeric:tabular-nums}
   .money-field span{position:absolute; right:12px; font-size:11.5px; color:var(--muted); font-weight:700; pointer-events:none}
+  /* 입력 상단 2×2: 메모·금액 / 날짜·결제수단 (좁은 화면에서도 2열 유지) */
+  .entry-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:9px 9px; margin-bottom:11px}
+  .entry-grid > .field{margin-bottom:0}
+  .entry-grid .field input,.entry-grid .field select{font-size:13px; padding:10px 9px; height:42px}
+  .entry-grid .field > label{margin-bottom:4px; font-size:10px}
+  .entry-grid .money-field input{font-size:15px; padding:10px 24px 10px 9px; letter-spacing:-0.04em; font-weight:800}
+  .entry-grid .money-field span{right:8px; font-size:10.5px}
+  .entry-grid .field input[type="date"]{padding:10px 4px 10px 7px; letter-spacing:-0.03em}
+  .entry-grid .field input[type="date"]::-webkit-calendar-picker-indicator{margin:0 0 0 0; padding:0; width:15px; height:15px; opacity:.5}
+  .entry-grid .field select{padding-right:22px}
+  .entry-grid .inst-field{grid-column:1 / -1}
   .chips{display:flex; flex-wrap:wrap; gap:6px}
   .chip{
     border:1.5px solid #F1E8DC; background:#fff; border-radius:999px;
@@ -1176,16 +1187,51 @@
             <button type="button" class="seg-btn active" data-type="expense" id="typeExpense">지출</button>
             <button type="button" class="seg-btn" data-type="income" id="typeIncome">수입</button>
           </div>
-          <div class="field">
-            <label for="entryAmount">금액</label>
-            <div class="money-field">
-              <input id="entryAmount" class="money-input" inputmode="numeric" placeholder="0" />
-              <span>원</span>
+          <div class="entry-grid">
+            <div class="field">
+              <label for="entryMemo">메모</label>
+              <input id="entryMemo" type="text" maxlength="60" placeholder="예: 점심 김치찌개" />
+            </div>
+            <div class="field">
+              <label for="entryAmount">금액</label>
+              <div class="money-field">
+                <input id="entryAmount" class="money-input" inputmode="numeric" placeholder="0" />
+                <span>원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="entryDate">날짜</label>
+              <input id="entryDate" type="date" />
+            </div>
+            <div class="field">
+              <label for="entryMethod">결제수단</label>
+              <select id="entryMethod">
+                <option value="cash">현금/체크</option>
+                <option value="acct">계좌</option>
+              </select>
             </div>
           </div>
-          <div class="field">
-            <label for="entryDate">날짜</label>
-            <input id="entryDate" type="date" />
+          <div class="field inst-field" id="instField" hidden>
+            <div class="field-label-row">
+              <label class="label" for="entryInstallments">할부</label>
+              <span class="inst-hint">신용카드 결제만 할부로 나눌 수 있어요</span>
+            </div>
+            <select id="entryInstallments" aria-label="할부 개월 수">
+              <option value="1">일시불</option>
+              <option value="2">2개월</option>
+              <option value="3">3개월</option>
+              <option value="4">4개월</option>
+              <option value="5">5개월</option>
+              <option value="6">6개월</option>
+              <option value="10">10개월</option>
+              <option value="12">12개월</option>
+              <option value="custom">직접입력 (2~36개월)</option>
+            </select>
+            <div class="inst-custom" id="instCustomWrap" hidden>
+              <input id="entryInstCustom" type="number" min="2" max="36" step="1" inputmode="numeric" placeholder="예: 24" aria-label="할부 개월 수 직접 입력" />
+              <span>개월</span>
+            </div>
+            <p class="inst-preview" id="instPreview" hidden></p>
           </div>
           <div class="field">
             <div class="field-label-row">
@@ -1193,43 +1239,6 @@
               <button type="button" class="link-btn cat-mgr-link" id="catMgrShortcut">🏷️ 카테고리 관리</button>
             </div>
             <div class="chips" id="catChips"></div>
-          </div>
-          <div class="entry-more" id="entryMore">
-            <div class="entry-more-body" id="entryMoreBody">
-              <div class="field">
-                <label for="entryMethod">결제수단</label>
-                <select id="entryMethod">
-                  <option value="cash">현금/체크</option>
-                  <option value="acct">계좌</option>
-                </select>
-              </div>
-              <div class="field inst-field" id="instField" hidden>
-                <div class="field-label-row">
-                  <label class="label" for="entryInstallments">할부</label>
-                  <span class="inst-hint">신용카드 결제만 할부로 나눌 수 있어요</span>
-                </div>
-                <select id="entryInstallments" aria-label="할부 개월 수">
-                  <option value="1">일시불</option>
-                  <option value="2">2개월</option>
-                  <option value="3">3개월</option>
-                  <option value="4">4개월</option>
-                  <option value="5">5개월</option>
-                  <option value="6">6개월</option>
-                  <option value="10">10개월</option>
-                  <option value="12">12개월</option>
-                  <option value="custom">직접입력 (2~36개월)</option>
-                </select>
-                <div class="inst-custom" id="instCustomWrap" hidden>
-                  <input id="entryInstCustom" type="number" min="2" max="36" step="1" inputmode="numeric" placeholder="예: 24" aria-label="할부 개월 수 직접 입력" />
-                  <span>개월</span>
-                </div>
-                <p class="inst-preview" id="instPreview" hidden></p>
-              </div>
-              <div class="field">
-                <label for="entryMemo">메모</label>
-                <input id="entryMemo" type="text" maxlength="60" placeholder="예: 점심 김치찌개" />
-              </div>
-            </div>
           </div>
           <p class="form-error" id="entryError" hidden></p>
           <button type="submit" class="btn btn-primary submit-wide" id="entrySubmit">내역 추가</button>
@@ -2574,7 +2583,7 @@
     var v = Math.round(Number(sel.value) || 1);
     return (v >= 1 && v <= INST_MAX) ? v : 1;
   }
-  /* 상세 입력(결제수단·할부·메모)은 이제 항상 펼쳐 둡니다 */
+  /* 상세 입력(결제수단·메모·할부)은 상단 2×2 칸과 바로 아래 할부 행에 모두 펼쳐 둡니다 */
   function setEntryMore() {
     var body = el("entryMoreBody");
     if (body) body.hidden = false;
