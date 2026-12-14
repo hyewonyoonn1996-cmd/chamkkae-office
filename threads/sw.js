@@ -1,7 +1,7 @@
 /* 스레드 보험 연구소 서비스 워커 (범위: /chamkkae-office/threads/)
    - 화면·스크립트·데이터는 네트워크 우선 → 고친 내용이 바로 반영됩니다.
    - 아이콘은 캐시 우선 → 오프라인에서도 앱이 열립니다. */
-const CACHE = "chamkkae-threads-v3";
+const CACHE = "chamkkae-threads-v4";
 const CORE = [
   "./",
   "./index.html",
