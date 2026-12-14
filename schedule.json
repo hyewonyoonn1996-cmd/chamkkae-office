@@ -1,16 +1,24 @@
 {
-  "updatedAt": "2026-12-14 22:00",
-  "planDate": "2026-12-14",
-  "dateLabel": "12.14",
-  "weekdayLabel": "월요일",
-  "greeting": "오늘 천안 날씨: 9시 흐림 5° · 12시 구름많음 8°\n15시 흐림 8° · 18시 구름많음 7°\n오늘 일정: 없음 · 신세계상품권 교환(할일)",
-  "todayCount": 0,
-  "todaySummary": "여유로운 하루",
-  "nextEventTitle": "12월 DM 준비",
+  "updatedAt": "2026-12-15 06:00",
+  "planDate": "2026-12-15",
+  "dateLabel": "12.15",
+  "weekdayLabel": "화요일",
+  "greeting": "오늘 천안 날씨: 9시 구름많음 4° · 12시 구름많음 7° · 15시 구름많음 8° · 18시 흐림 7°\n오늘 일정: 19:00 펫보험강의 · 12월 DM 준비(12/15~16)",
+  "todayCount": 2,
+  "todaySummary": "저녁 강의 하루",
+  "nextEventTitle": "19:00 펫보험강의",
   "nextEventDate": "2026-12-15",
-  "nextEventRange": "12/15(화)~12/16(수)",
-  "nextEventMeta": "구간 일정",
+  "nextEventRange": "12/15(화) 19:00",
+  "nextEventMeta": "오늘 저녁 7시",
   "events": [
+    {
+      "date": "2026-12-15",
+      "dateLabel": "12/15",
+      "weekday": "화",
+      "title": "19:00 펫보험강의",
+      "meta": "19:00",
+      "accent": "mustard"
+    },
     {
       "date": "2026-12-15",
       "endDate": "2026-12-16",
@@ -18,14 +26,6 @@
       "weekday": "화",
       "title": "12월 DM 준비",
       "meta": "12/15(화)~12/16(수) · 구간 일정",
-      "accent": "mustard"
-    },
-    {
-      "date": "2026-12-15",
-      "dateLabel": "12/15",
-      "weekday": "화",
-      "title": "19:00 펫보험강의",
-      "meta": "19:00",
       "accent": "mustard"
     },
     {
@@ -216,8 +216,8 @@
       "dateLabel": "12/14",
       "weekday": "월",
       "title": "신세계상품권 교환",
-      "meta": "할일 · 미완료",
-      "done": false
+      "meta": "할일 · 완료",
+      "done": true
     }
   ],
   "routines": [
