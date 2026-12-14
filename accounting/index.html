@@ -364,6 +364,22 @@
   .form-actions .btn{flex:1 1 130px}
   .submit-wide{width:100%; margin-top:3px}
 
+  /* ---------- 입력 상세 접기 ---------- */
+  .entry-more{margin-top:13px; border-top:1px dashed var(--line); padding-top:11px}
+  .entry-more-toggle{
+    width:100%; display:flex; align-items:center; gap:8px;
+    border:none; background:none; padding:0; cursor:pointer;
+    font-family:inherit; color:var(--ink); text-align:left;
+  }
+  .em-title{flex:0 0 auto; font-size:12.5px; font-weight:800; letter-spacing:-0.01em}
+  .em-sum{
+    flex:1 1 auto; min-width:0; font-size:10.5px; color:var(--muted); letter-spacing:0;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .entry-more-toggle .cb-pill{margin-left:auto}
+  .entry-more.is-open .cb-caret{transform:rotate(180deg)}
+  .entry-more-body{margin-top:11px; display:flex; flex-direction:column; gap:9px}
+
   /* ---------- filters & entries ---------- */
   .filters{display:flex; flex-direction:column; gap:7px; margin-bottom:4px}
   .filter-row{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:7px}
@@ -371,6 +387,34 @@
   .filter-row select{width:100%; min-width:0; border:1.5px solid var(--line); background:var(--cream-3); border-radius:12px; padding:9px 10px; font-family:inherit; font-size:12px; color:var(--ink-soft); font-weight:700}
   .search input{width:100%; border:1.5px solid var(--line); background:var(--cream-3); border-radius:12px; padding:9px 12px; font-family:inherit; font-size:12.5px; color:var(--ink)}
   .search input::placeholder{color:#BCB2A4}
+  .date-row{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:7px}
+  .date-field{
+    display:flex; align-items:center; gap:6px; min-width:0;
+    border:1.5px solid var(--line); background:var(--cream-3); border-radius:12px; padding:0 10px;
+    transition:border-color .15s, box-shadow .15s, background .15s;
+  }
+  .date-field:focus-within{border-color:#EFC3CE; background:#fff; box-shadow:0 0 0 4px rgba(228,137,159,.12)}
+  .date-field input{
+    flex:1 1 auto; min-width:0; width:100%;
+    border:none; background:transparent; padding:8px 0; height:36px;
+    font-family:inherit; font-size:12px; font-weight:700; color:var(--ink-soft);
+  }
+  .date-field input:focus{outline:none}
+  .date-field input::-webkit-date-and-time-value{text-align:left}
+  .date-all{
+    flex:0 0 auto; border:1.5px solid #F1E8DC; background:#fff; border-radius:12px;
+    padding:0 13px; min-height:38px; cursor:pointer; font-family:inherit;
+    font-size:12px; font-weight:800; color:var(--ink-soft); letter-spacing:-0.01em;
+    transition:background .15s, border-color .15s, color .15s, transform .12s;
+  }
+  .date-all:hover{background:var(--cream-3)}
+  .date-all:active{transform:scale(.97)}
+  .date-all.is-on{background:var(--pink); border-color:#F3D3DD; color:var(--pink-ink)}
+  .date-note{
+    font-size:10.5px; color:var(--muted); letter-spacing:0; line-height:1.5;
+    display:flex; align-items:center; gap:5px; flex-wrap:wrap;
+  }
+  .date-note b{color:var(--pink-ink); font-weight:800}
   .day-group{margin-top:12px}
   .day-head{
     display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap;
@@ -1137,40 +1181,9 @@
               <span>원</span>
             </div>
           </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="entryDate">날짜</label>
-              <input id="entryDate" type="date" />
-            </div>
-            <div class="field">
-              <label for="entryMethod">결제수단</label>
-              <select id="entryMethod">
-                <option value="cash">현금/체크</option>
-                <option value="acct">계좌</option>
-              </select>
-            </div>
-          </div>
-          <div class="field inst-field" id="instField" hidden>
-            <div class="field-label-row">
-              <label class="label" for="entryInstallments">할부</label>
-              <span class="inst-hint">신용카드 결제만 할부로 나눌 수 있어요</span>
-            </div>
-            <select id="entryInstallments" aria-label="할부 개월 수">
-              <option value="1">일시불</option>
-              <option value="2">2개월</option>
-              <option value="3">3개월</option>
-              <option value="4">4개월</option>
-              <option value="5">5개월</option>
-              <option value="6">6개월</option>
-              <option value="10">10개월</option>
-              <option value="12">12개월</option>
-              <option value="custom">직접입력 (2~36개월)</option>
-            </select>
-            <div class="inst-custom" id="instCustomWrap" hidden>
-              <input id="entryInstCustom" type="number" min="2" max="36" step="1" inputmode="numeric" placeholder="예: 24" aria-label="할부 개월 수 직접 입력" />
-              <span>개월</span>
-            </div>
-            <p class="inst-preview" id="instPreview" hidden></p>
+          <div class="field">
+            <label for="entryDate">날짜</label>
+            <input id="entryDate" type="date" />
           </div>
           <div class="field">
             <div class="field-label-row">
@@ -1179,9 +1192,47 @@
             </div>
             <div class="chips" id="catChips"></div>
           </div>
-          <div class="field">
-            <label for="entryMemo">메모</label>
-            <input id="entryMemo" type="text" maxlength="60" placeholder="예: 점심 김치찌개" />
+          <div class="entry-more" id="entryMore">
+            <button type="button" class="entry-more-toggle" id="entryMoreToggle" aria-expanded="false" aria-controls="entryMoreBody">
+              <span class="em-title">상세 입력</span>
+              <span class="em-sum" id="entryMoreSum">현금/체크</span>
+              <span class="cb-pill"><span id="entryMorePill">펼치기</span> <span class="cb-caret" aria-hidden="true">▾</span></span>
+            </button>
+            <div class="entry-more-body" id="entryMoreBody" hidden>
+              <div class="field">
+                <label for="entryMethod">결제수단</label>
+                <select id="entryMethod">
+                  <option value="cash">현금/체크</option>
+                  <option value="acct">계좌</option>
+                </select>
+              </div>
+              <div class="field inst-field" id="instField" hidden>
+                <div class="field-label-row">
+                  <label class="label" for="entryInstallments">할부</label>
+                  <span class="inst-hint">신용카드 결제만 할부로 나눌 수 있어요</span>
+                </div>
+                <select id="entryInstallments" aria-label="할부 개월 수">
+                  <option value="1">일시불</option>
+                  <option value="2">2개월</option>
+                  <option value="3">3개월</option>
+                  <option value="4">4개월</option>
+                  <option value="5">5개월</option>
+                  <option value="6">6개월</option>
+                  <option value="10">10개월</option>
+                  <option value="12">12개월</option>
+                  <option value="custom">직접입력 (2~36개월)</option>
+                </select>
+                <div class="inst-custom" id="instCustomWrap" hidden>
+                  <input id="entryInstCustom" type="number" min="2" max="36" step="1" inputmode="numeric" placeholder="예: 24" aria-label="할부 개월 수 직접 입력" />
+                  <span>개월</span>
+                </div>
+                <p class="inst-preview" id="instPreview" hidden></p>
+              </div>
+              <div class="field">
+                <label for="entryMemo">메모</label>
+                <input id="entryMemo" type="text" maxlength="60" placeholder="예: 점심 김치찌개" />
+              </div>
+            </div>
           </div>
           <p class="form-error" id="entryError" hidden></p>
           <button type="submit" class="btn btn-primary submit-wide" id="entrySubmit">내역 추가</button>
@@ -1202,7 +1253,14 @@
             </select>
             <div class="search"><input id="filterQ" type="search" placeholder="메모 검색" aria-label="메모 검색" /></div>
           </div>
+          <div class="date-row">
+            <label class="date-field" for="filterDate">
+              <input id="filterDate" type="date" aria-label="날짜로 내역 보기" />
+            </label>
+            <button type="button" class="date-all" id="filterDateAll" aria-label="날짜 선택을 지우고 월 전체 내역 보기">전체</button>
+          </div>
         </div>
+        <p class="date-note" id="dateNote" hidden></p>
         <div id="entryList"></div>
         <p class="fineprint inst-note" id="instNote" hidden></p>
       </div>
@@ -2101,6 +2159,12 @@
   var filterType = "all";
   var filterCat = "all";
   var filterQ = "";
+  var filterDate = "";
+  var MORE_KEY = "chamkkae-accounting.entryMore.v1";
+  var moreOpen = false;
+  var morePref = false;
+  try { morePref = localStorage.getItem(MORE_KEY) === "1"; } catch (e) { morePref = false; }
+  moreOpen = morePref;
   var unlocked = !state.lock.enabled;
 
   var VIEWS = {
@@ -2504,9 +2568,53 @@
     var v = Math.round(Number(sel.value) || 1);
     return (v >= 1 && v <= INST_MAX) ? v : 1;
   }
+  /* 상세 입력(결제수단·할부·메모) 접기 */
+  function setEntryMore(open, persist) {
+    var box = el("entryMore");
+    var body = el("entryMoreBody");
+    var btn = el("entryMoreToggle");
+    if (!body || !btn) return;
+    moreOpen = !!open;
+    body.hidden = !moreOpen;
+    btn.setAttribute("aria-expanded", moreOpen ? "true" : "false");
+    if (box) box.classList.toggle("is-open", moreOpen);
+    var pill = el("entryMorePill");
+    if (pill) pill.textContent = moreOpen ? "접기" : "펼치기";
+    if (persist) {
+      morePref = moreOpen;
+      try { localStorage.setItem(MORE_KEY, moreOpen ? "1" : "0"); } catch (e) {}
+    }
+  }
+
+  // 접힌 상태에서도 결제수단·할부·메모를 한 줄로 엿볼 수 있게
+  function updateEntryMoreSum() {
+    var span = el("entryMoreSum");
+    if (!span) return;
+    var mv = el("entryMethod") ? el("entryMethod").value : "cash";
+    var sel = el("entryMethod");
+    var label = "현금/체크";
+    if (mv === "acct") {
+      label = "계좌";
+    } else if (methodIsCredit(mv)) {
+      var card = cardById(mv.slice(5));
+      label = card ? card.name : "카드";
+    } else if (sel && sel.selectedIndex >= 0) {
+      label = sel.options[sel.selectedIndex].text;
+    }
+    var bits = [label];
+    if (formType === "expense" && methodIsCredit(mv)) {
+      var n = currentInstallments();
+      if (n > 1) bits.push(n + "개월 할부");
+    }
+    var memo = el("entryMemo") ? el("entryMemo").value.trim() : "";
+    if (memo) bits.push("메모 · " + (memo.length > 16 ? memo.slice(0, 16) + "…" : memo));
+    span.textContent = bits.join(" · ");
+  }
+
   function syncInstallmentUI() {
     var field = el("instField");
     if (!field) return;
+    updateEntryMoreSum();
     var show = formType === "expense" && methodIsCredit(el("entryMethod").value);
     field.hidden = !show;
     if (!show) return;
@@ -2580,6 +2688,7 @@
     el("cancelEditBtn").hidden = false;
     showEntryError("");
     renderCatChips();
+    setEntryMore(true, false); // 수정할 때는 결제수단·할부·메모를 바로 보여 줍니다
     syncInstallmentUI();
     switchView("entries");
     el("formCard").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2598,6 +2707,7 @@
     showEntryError("");
     renderMethodSelect("cash");
     setDefaultDate(true);
+    setEntryMore(morePref, false);
     syncInstallmentUI();
   }
 
@@ -2615,6 +2725,42 @@
       out.push(id);
     });
     return out;
+  }
+
+  function dateLabelLong(dateStr) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ""));
+    if (!m) return String(dateStr || "");
+    var dt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    if (isNaN(dt.getTime())) return String(dateStr);
+    return Number(m[2]) + "월 " + Number(m[3]) + "일 (" + WEEK[dt.getDay()] + ")";
+  }
+
+  // 일자로 골라 보는 중이면 그 사실과 하루 합계를 목록 위에 적어 둡니다
+  function renderDateNote() {
+    var note = el("dateNote");
+    var btn = el("filterDateAll");
+    if (btn) btn.classList.toggle("is-on", !!filterDate);
+    if (!note) return;
+    if (!filterDate) { note.hidden = true; note.innerHTML = ""; return; }
+    var day = state.entries.filter(function (e) { return String(e.date || "") === filterDate; });
+    var exp = sum(day.filter(function (e) { return e.type !== "income"; }), function (e) { return e.amount; });
+    var inc = sum(day.filter(function (e) { return e.type === "income"; }), function (e) { return e.amount; });
+    var bits = [];
+    if (exp > 0) bits.push("지출 " + won(exp));
+    if (inc > 0) bits.push("수입 " + won(inc));
+    note.innerHTML = "📅 <b>" + esc(dateLabelLong(filterDate)) + "</b> 하루만 보는 중" +
+      (bits.length ? " · " + esc(bits.join(" · ")) : "") +
+      ' <button type="button" class="link-btn" id="dateNoteClear">이 달 전체 보기</button>';
+    note.hidden = false;
+    var clr = el("dateNoteClear");
+    if (clr) clr.addEventListener("click", function () { clearDateFilter(); });
+  }
+
+  function clearDateFilter() {
+    filterDate = "";
+    var input = el("filterDate");
+    if (input) input.value = "";
+    renderEntryList();
   }
 
   function renderFilters() {
@@ -2637,7 +2783,11 @@
   }
 
   function renderEntryList() {
-    var list = entriesOfMonth(cursor).slice();
+    // 날짜를 골랐으면 그 날 기록만, 아니면 이번 달 전체를 봐요
+    var base = filterDate
+      ? state.entries.filter(function (e) { return String(e.date || "") === filterDate; })
+      : entriesOfMonth(cursor);
+    var list = base.slice();
     if (filterType !== "all") list = list.filter(function (e) { return e.type === filterType; });
     if (filterCat !== "all") list = list.filter(function (e) { return e.category === filterCat; });
     if (filterQ) {
@@ -2652,11 +2802,14 @@
       return d !== 0 ? d : (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
     });
     el("listCount").textContent = list.length + "건";
+    renderDateNote();
     var box = el("entryList");
     if (!list.length) {
-      var any = entriesOfMonth(cursor).length;
-      box.innerHTML = '<div class="empty"><span class="emo">🧾</span><p>' +
-        (any ? "조건에 맞는 내역이 없어요." : "이 달에는 아직 내역이 없어요. 위에서 첫 기록을 남겨 보세요.") + "</p></div>";
+      var any = filterDate ? 0 : entriesOfMonth(cursor).length;
+      var msg = "이 달에는 아직 내역이 없어요. 위에서 첫 기록을 남겨 보세요.";
+      if (filterDate) msg = dateLabelLong(filterDate) + "에는 기록한 내역이 없어요. 다른 날짜를 골라 보시거나 ‘전체’를 누르면 이 달 전체가 보여요.";
+      else if (any) msg = "조건에 맞는 내역이 없어요.";
+      box.innerHTML = '<div class="empty"><span class="emo">' + (filterDate ? "📅" : "🧾") + "</span><p>" + msg + "</p></div>";
       renderInstNote([]);
       return;
     }
@@ -3491,6 +3644,10 @@
   // 월 이동
   function moveMonth(delta) {
     cursor = shiftMonth(cursor, delta);
+    if (filterDate) { // 다른 달로 넘어가면 일자 선택은 풀어요
+      filterDate = "";
+      if (el("filterDate")) el("filterDate").value = "";
+    }
     renderHeader();
     renderSummary();
     renderDashboard();
@@ -3727,6 +3884,16 @@
     filterQ = el("filterQ").value.trim();
     renderEntryList();
   });
+  el("filterDate").addEventListener("change", function () {
+    var v = el("filterDate").value;
+    filterDate = /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : "";
+    renderEntryList();
+  });
+  el("filterDateAll").addEventListener("click", function () { clearDateFilter(); });
+
+  // 상세 입력 접기/펼치기
+  el("entryMoreToggle").addEventListener("click", function () { setEntryMore(!moreOpen, true); });
+  el("entryMemo").addEventListener("input", updateEntryMoreSum);
 
   // 목록 수정/삭제
   el("entryList").addEventListener("click", function (e) {
@@ -4122,8 +4289,9 @@
       unlocked = true;
       cursor = thisMonthKey();
       editingId = null;
-      filterType = "all"; filterCat = "all"; filterQ = "";
+      filterType = "all"; filterCat = "all"; filterQ = ""; filterDate = "";
       el("filterQ").value = "";
+      if (el("filterDate")) el("filterDate").value = "";
       endEdit();
       save();
       renderAll();
@@ -5393,6 +5561,8 @@
   });
 
   /* ================= 시작 ================= */
+  setEntryMore(morePref, false);
+  updateEntryMoreSum();
   setDefaultDate(true);
   renderAll();
   applyLock();

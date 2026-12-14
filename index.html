@@ -248,6 +248,106 @@
   .tl-item[data-accent="lav"] .tl-date{background:#F1ECFA; color:var(--lav-ink)}
   .tl-item[data-accent="mustard"] .tl-date{background:var(--mustard-soft); color:var(--mustard-ink)}
 
+  /* ---------- calendar ---------- */
+  .head-tools{display:flex; align-items:center; gap:6px; flex:0 0 auto}
+  .fold-btn{
+    display:inline-flex; align-items:center; gap:5px;
+    border:none; cursor:pointer; font-family:inherit;
+    font-size:10.5px; font-weight:800; letter-spacing:-0.01em;
+    color:var(--pink-ink); background:var(--pink); border-radius:999px;
+    padding:4px 10px; box-shadow:0 2px 6px -3px rgba(93,74,52,.35);
+    transition:transform .15s, box-shadow .15s;
+  }
+  .fold-btn:hover{box-shadow:0 4px 11px -4px rgba(93,74,52,.45)}
+  .fold-btn:active{transform:scale(.96)}
+  .fold-caret{font-size:9px; line-height:1; transition:transform .18s ease}
+  .fold-btn[aria-expanded="false"] .fold-caret{transform:rotate(-90deg)}
+
+  .cal-wrap{min-width:0}
+  .cal-bar{display:flex; align-items:center; gap:7px; margin-bottom:9px}
+  .cal-nav{
+    flex:0 0 auto; width:28px; height:28px; border-radius:9px; cursor:pointer;
+    border:1px solid var(--line); background:var(--cream-3); color:var(--ink-soft);
+    font-size:9px; line-height:1; display:grid; place-items:center; padding:0;
+    transition:background .15s, border-color .15s, transform .12s;
+  }
+  .cal-nav:hover{background:#fff; border-color:#EBDCC9}
+  .cal-nav:active{transform:scale(.95)}
+  .cal-title{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; line-height:1.25}
+  .cal-title b{font-size:13.5px; font-weight:800; letter-spacing:-0.02em}
+  .cal-title span{font-size:10px; color:var(--muted); letter-spacing:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .cal-today{
+    flex:0 0 auto; border:1px solid #F3DCE2; background:#FDEEF2; color:var(--pink-ink);
+    font-family:inherit; font-size:10.5px; font-weight:800; border-radius:999px;
+    padding:5px 10px; cursor:pointer; transition:transform .12s, background .15s;
+  }
+  .cal-today:hover{background:#FBE3EA}
+  .cal-today:active{transform:scale(.96)}
+  .cal-week{display:grid; grid-template-columns:repeat(7,1fr); gap:3px; margin-bottom:4px}
+  .cal-week span{text-align:center; font-size:9.5px; font-weight:800; color:var(--muted); letter-spacing:0}
+  .cal-week span.sun{color:#C97E8E}
+  .cal-week span.sat{color:#8A9BBB}
+  .cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:3px}
+  .cal-cell{
+    position:relative; min-height:50px; border-radius:10px; cursor:pointer;
+    border:1px solid transparent; background:var(--cream-3);
+    padding:3px 3px 4px; display:flex; flex-direction:column; gap:2px;
+    font-family:inherit; text-align:left; color:var(--ink); overflow:hidden;
+    transition:background .15s, border-color .15s, box-shadow .15s;
+  }
+  .cal-cell:hover{background:#fff; border-color:#F0E2D3}
+  .cal-cell.is-out{background:transparent; opacity:.42}
+  .cal-cell.is-today{background:#FDF4E6; border-color:#F6E3C2}
+  .cal-cell.is-sel{border-color:#E4899F; background:#fff; box-shadow:0 6px 16px -12px rgba(93,74,52,.65)}
+  .cal-cell.is-today.is-sel{background:#FFFCF7}
+  .cal-day{
+    flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
+    width:17px; height:17px; border-radius:50%;
+    font-size:10px; font-weight:800; letter-spacing:-0.02em; line-height:1;
+  }
+  .cal-cell.is-sun .cal-day{color:#C97E8E}
+  .cal-cell.is-sat .cal-day{color:#8A9BBB}
+  .cal-cell.is-today .cal-day{background:#E4899F; color:#fff}
+  .cal-evs{display:flex; flex-wrap:wrap; gap:2px; min-width:0}
+  .cal-ev{
+    flex:0 0 auto; width:6px; height:6px; border-radius:50%;
+    background:var(--mustard-deep); font-size:0; line-height:0; overflow:hidden;
+  }
+  .cal-ev[data-accent="pink"]{background:var(--pink-deep)}
+  .cal-ev[data-accent="sage"]{background:var(--sage-deep)}
+  .cal-ev[data-accent="lav"]{background:#A48FC9}
+  .cal-ev[data-accent="mustard"]{background:var(--mustard-deep)}
+  .cal-ev.is-todo{background:var(--sage-deep); border-radius:2px}
+  .cal-more{font-size:8px; font-weight:800; color:var(--muted); line-height:1}
+
+  .cal-detail{margin-top:12px; padding-top:11px; border-top:1px solid #F5EDE2}
+  .cal-detail-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px}
+  .cal-detail-head b{font-size:12.5px; font-weight:800; letter-spacing:-0.02em}
+  .cal-detail-head span{font-size:10px; color:var(--muted); letter-spacing:0}
+  .cal-rows{display:flex; flex-direction:column; gap:6px}
+  .cal-row{
+    display:grid; grid-template-columns:24px minmax(0,1fr); gap:8px; align-items:start;
+    padding:8px 9px; border-radius:12px; background:var(--cream-3); border:1px solid #F5EEE3;
+  }
+  .cal-row.is-todo{background:#FCFAF4; border-style:dashed}
+  .cal-row-ico{width:24px; height:24px; border-radius:8px; display:grid; place-items:center; background:#fff; border:1px solid #F3EADF}
+  .cal-row-ico::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--mustard-deep)}
+  .cal-row[data-accent="pink"] .cal-row-ico::before{background:var(--pink-deep)}
+  .cal-row[data-accent="sage"] .cal-row-ico::before{background:var(--sage-deep)}
+  .cal-row[data-accent="lav"] .cal-row-ico::before{background:#A48FC9}
+  .cal-row.is-todo .cal-row-ico::before{background:var(--sage-deep); border-radius:2px}
+  .cal-row-title{
+    font-size:12.5px; font-weight:700; letter-spacing:-0.02em; word-break:keep-all;
+    display:flex; align-items:center; gap:5px; flex-wrap:wrap;
+  }
+  .cal-row-title .tag{font-size:9.5px; padding:1px 6px}
+  .cal-row-meta{font-size:10.5px; color:var(--muted); letter-spacing:0; margin-top:1px; line-height:1.5; display:block}
+  .cal-empty{
+    display:flex; align-items:center; gap:7px; padding:9px 2px;
+    font-size:11.5px; color:#B2A798; letter-spacing:0; line-height:1.55;
+  }
+  .cal-empty span.emo{font-size:15px; opacity:.85}
+
   /* ---------- routines ---------- */
   .routines{display:grid; gap:9px}
   .routine{
@@ -747,6 +847,21 @@
     .hero-copy{padding:20px 22px 22px}
     .bubble{font-size:14.5px}
     .routine-body .routine-title{font-size:14px}
+    .cal-cell{min-height:74px; padding:5px 5px 6px; gap:3px}
+    .cal-day{width:19px; height:19px; font-size:10.5px}
+    .cal-evs{flex-direction:column; flex-wrap:nowrap; gap:2px; width:100%}
+    .cal-ev{
+      width:auto; height:auto; max-width:100%; border-radius:4px;
+      font-size:8.5px; font-weight:700; line-height:1.35; letter-spacing:-0.02em;
+      padding:1px 3px; background:var(--mustard-soft); color:var(--mustard-ink);
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:left;
+    }
+    .cal-ev[data-accent="pink"]{background:#FDEEF2; color:var(--pink-ink)}
+    .cal-ev[data-accent="sage"]{background:#EDF4E9; color:var(--sage-ink)}
+    .cal-ev[data-accent="lav"]{background:#F1ECFA; color:var(--lav-ink)}
+    .cal-ev[data-accent="mustard"]{background:var(--mustard-soft); color:var(--mustard-ink)}
+    .cal-ev.is-todo{background:#fff; border:1px dashed #CFE0C6; border-radius:4px; color:var(--sage-ink)}
+    .cal-more{font-size:9px}
   }
   @media (min-width:900px){
     body{font-size:15.5px}
@@ -920,71 +1035,43 @@
   <section id="schedule" class="section card">
     <div class="section-head">
       <h2>다가오는 타임블록스 일정</h2>
-      <span class="head-sub" id="monthLabel">12월</span>
+      <div class="head-tools">
+        <span class="head-sub" id="monthLabel">12월</span>
+        <button type="button" class="fold-btn" id="schedFold" aria-expanded="true" aria-controls="scheduleBody">
+          <span id="schedFoldLabel">접기</span><span class="fold-caret" aria-hidden="true">▾</span>
+        </button>
+      </div>
     </div>
 
-    <div class="schedule-grid">
-      <aside class="next-up">
-        <span class="next-label">NEXT UP</span>
-        <span class="next-title" id="nextUpTitle">김장의날</span>
-        <span class="dday" id="nextUpDday" aria-label="4일 남음">D-4</span>
-        <span class="next-sub" id="nextUpSub">12/5(토)~12/6(일) · 종일 · 오전 9시 알림</span>
-      </aside>
+    <div id="scheduleBody">
+      <div class="schedule-grid">
+        <aside class="next-up">
+          <span class="next-label">NEXT UP</span>
+          <span class="next-title" id="nextUpTitle">김장의날</span>
+          <span class="dday" id="nextUpDday" aria-label="4일 남음">D-4</span>
+          <span class="next-sub" id="nextUpSub">12/5(토)~12/6(일) · 종일 · 오전 9시 알림</span>
+        </aside>
 
-      <ol class="timeline" id="timeline">
-        <li class="tl-item" data-accent="mustard">
-          <div class="tl-date"><b>12/5</b><span>토</span></div>
-          <div class="tl-body">
-            <div class="tl-title">김장의날 <span class="tag">D-4</span></div>
-            <div class="tl-meta">12/6(일)까지 · 종일 · 오전 9시 알림</div>
+        <div class="cal-wrap">
+          <div class="cal-bar">
+            <button type="button" class="cal-nav" id="calPrev" aria-label="이전 달">◀</button>
+            <div class="cal-title">
+              <b id="calTitle">2026년 12월</b>
+              <span id="calSub">오늘 12/14(월) · 일정 8건</span>
+            </div>
+            <button type="button" class="cal-nav" id="calNext" aria-label="다음 달">▶</button>
+            <button type="button" class="cal-today" id="calToday">오늘</button>
           </div>
-        </li>
-        <li class="tl-item" data-accent="lav">
-          <div class="tl-date"><b>12/10</b><span>목</span></div>
-          <div class="tl-body">
-            <div class="tl-title">인천큰아빠</div>
-            <div class="tl-meta">종일 · 매년 반복</div>
+          <div class="cal-week" aria-hidden="true">
+            <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
           </div>
-        </li>
-        <li class="tl-item" data-accent="pink">
-          <div class="tl-date"><b>12/12</b><span>토</span></div>
-          <div class="tl-body">
-            <div class="tl-title">홍연미지점장딸 결혼</div>
-            <div class="tl-meta">11:30 · 같은 날 “만반잘부”</div>
-          </div>
-        </li>
-        <li class="tl-item" data-accent="sage">
-          <div class="tl-date"><b>12/16</b><span>수</span></div>
-          <div class="tl-body">
-            <div class="tl-title">연차예정</div>
-            <div class="tl-meta">종일</div>
-          </div>
-        </li>
-        <li class="tl-item" data-accent="pink">
-          <div class="tl-date"><b>12/19</b><span>토</span></div>
-          <div class="tl-body">
-            <div class="tl-title">둥이생파 🎂</div>
-            <div class="tl-meta">종일</div>
-          </div>
-        </li>
-        <li class="tl-item" data-accent="sage">
-          <div class="tl-date"><b>12/25</b><span>금</span></div>
-          <div class="tl-body">
-            <div class="tl-title">크리스마스 🎄</div>
-            <div class="tl-meta">종일</div>
-          </div>
-        </li>
-        <li class="tl-item" data-accent="sage">
-          <div class="tl-date"><b>12/26</b><span>토</span></div>
-          <div class="tl-body">
-            <div class="tl-title">KMI강남 검사</div>
-            <div class="tl-meta">오전 6:00</div>
-          </div>
-        </li>
-      </ol>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="cal-detail" id="calDetail" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <p class="fineprint">달력에서 날짜를 누르면 그날 일정·할일이 아래에 보여요. 구간 일정은 시작일부터 끝일까지 칸마다 표시돼요. 일정을 바꾸실 때는 타임블록스에서 직접 하시면 돼요.</p>
     </div>
-
-    <p class="fineprint">12/10 이후 일정은 타임블록스 월간 보기에서 확인한 내용이라 시간·알림이 비어 있을 수 있어요. 일정을 바꾸실 때는 타임블록스에서 직접 하시면 돼요.</p>
   </section>
 
   <!-- 루틴 -->
@@ -1672,6 +1759,236 @@
     return d.getFullYear() + "." + pad(d.getMonth() + 1) + "." + pad(d.getDate()) + "(" + WEEKDAYS[d.getDay()] + ")";
   }
 
+  /* ---------------- 달력 (월간 그리드) ---------------- */
+  var CAL_FOLD_KEY = "chamkkae-office.schedule.fold.v1";
+  var prefersReduce = false;
+  try { prefersReduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { }
+
+  var calState = { data: null, month: null, selected: null, marks: null };
+
+  function keyOfDate(d) {
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+  function todayKey() { return keyOfDate(startOfToday()); }
+  function firstOfMonth(d) { return new Date(d.getFullYear(), d.getMonth(), 1); }
+
+  // events의 구간 일정(date~endDate)을 날짜마다 펼치고, todos도 같은 지도에 담아요.
+  function buildMarks(data) {
+    var map = {};
+    function put(k, item) {
+      if (!map[k]) map[k] = [];
+      map[k].push(item);
+    }
+    var events = Array.isArray(data.events) ? data.events : [];
+    events.forEach(function (ev) {
+      var s = parseDate(ev && ev.date);
+      if (!s) return;
+      var e = parseDate(ev.endDate) || s;
+      if (e < s) e = s;
+      var cur = new Date(s.getFullYear(), s.getMonth(), s.getDate());
+      var guard = 0;
+      while (cur <= e && guard < 400) {
+        put(keyOfDate(cur), { kind: "event", ev: ev });
+        cur = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + 1);
+        guard += 1;
+      }
+    });
+    var todos = Array.isArray(data.todos) ? data.todos : [];
+    todos.forEach(function (td) {
+      var d = parseDate(td && td.date);
+      if (!d) return;
+      put(keyOfDate(d), { kind: "todo", todo: td });
+    });
+    return map;
+  }
+
+  function eventsInMonth(events, y, m) {
+    var from = new Date(y, m, 1);
+    var to = new Date(y, m + 1, 0);
+    var n = 0;
+    (events || []).forEach(function (ev) {
+      var s = parseDate(ev && ev.date);
+      if (!s) return;
+      var e = parseDate(ev.endDate) || s;
+      if (s <= to && e >= from) n += 1;
+    });
+    return n;
+  }
+
+  function renderCalendar() {
+    var data = calState.data;
+    var grid = byId("calGrid");
+    if (!data || !grid) return;
+    var marks = calState.marks = buildMarks(data);
+    var today = todayKey();
+    var tD = parseDate(today);
+    if (!calState.month) calState.month = firstOfMonth(tD || startOfToday());
+    if (!calState.selected) calState.selected = today;
+
+    var y = calState.month.getFullYear();
+    var m = calState.month.getMonth();
+    var sel = calState.selected;
+
+    setText("calTitle", y + "년 " + (m + 1) + "월");
+    setText("monthLabel", (m + 1) + "월");
+
+    var todoInMonth = 0;
+    (Array.isArray(data.todos) ? data.todos : []).forEach(function (td) {
+      var d = parseDate(td && td.date);
+      if (d && d.getFullYear() === y && d.getMonth() === m) todoInMonth += 1;
+    });
+    var sub = [];
+    if (tD) sub.push("오늘 " + (tD.getMonth() + 1) + "/" + tD.getDate() + "(" + WEEKDAYS[tD.getDay()] + ")");
+    sub.push("일정 " + eventsInMonth(data.events, y, m) + "건");
+    if (todoInMonth) sub.push("할일 " + todoInMonth + "건");
+    setText("calSub", sub.join(" · "));
+
+    var firstDow = new Date(y, m, 1).getDay();
+    var start = new Date(y, m, 1 - firstDow);
+    var html = "";
+    for (var i = 0; i < 42; i++) {
+      var dt = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+      var key = keyOfDate(dt);
+      var items = marks[key] || [];
+      var cls = "cal-cell";
+      if (dt.getMonth() !== m) cls += " is-out";
+      if (dt.getDay() === 0) cls += " is-sun";
+      if (dt.getDay() === 6) cls += " is-sat";
+      if (key === today) cls += " is-today";
+      if (key === sel) cls += " is-sel";
+      var shown = items.slice(0, 4).map(function (it) {
+        if (it.kind === "todo") {
+          return '<i class="cal-ev is-todo" title="' + esc((it.todo.title || "") + " (할일)") + '">' + esc(it.todo.title) + "</i>";
+        }
+        return '<i class="cal-ev" data-accent="' + esc(it.ev.accent || "sage") + '" title="' + esc(it.ev.title) + '">' + esc(it.ev.title) + "</i>";
+      }).join("");
+      if (items.length > 4) shown += '<span class="cal-more">+' + (items.length - 4) + "</span>";
+      var label = (dt.getMonth() + 1) + "월 " + dt.getDate() + "일 " + WEEKDAYS[dt.getDay()] + "요일 · " +
+        (items.length ? "일정 " + items.length + "건" : "일정 없음");
+      html += '<button type="button" class="' + cls + '" data-date="' + key + '" aria-pressed="' + (key === sel) + '" aria-label="' + esc(label) + '">' +
+        '<span class="cal-day">' + dt.getDate() + "</span>" +
+        '<span class="cal-evs">' + shown + "</span>" +
+      "</button>";
+    }
+    grid.innerHTML = html;
+    renderCalDetail();
+  }
+
+  function renderCalDetail() {
+    var box = byId("calDetail");
+    if (!box) return;
+    var sel = calState.selected || todayKey();
+    var d = parseDate(sel);
+    var items = (calState.marks && calState.marks[sel]) || [];
+    var now = new Date();
+    var title = d
+      ? (d.getFullYear() !== now.getFullYear() ? d.getFullYear() + "년 " : "") +
+        (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + WEEKDAYS[d.getDay()] + ")"
+      : sel;
+    var eN = 0, tN = 0;
+    items.forEach(function (it) { if (it.kind === "todo") tN += 1; else eN += 1; });
+    var head = [];
+    if (eN) head.push("일정 " + eN + "건");
+    if (tN) head.push("할일 " + tN + "건");
+    var diff = daysUntil(sel);
+    if (diff !== null) head.push(diff === 0 ? "오늘" : (diff > 0 ? "D-" + diff : Math.abs(diff) + "일 지남"));
+
+    var body;
+    if (!items.length) {
+      body = '<div class="cal-empty"><span class="emo" aria-hidden="true">🐾</span><span>이 날은 일정이 없어요. 달력에서 다른 날짜를 눌러 보세요.</span></div>';
+    } else {
+      body = '<div class="cal-rows">' + items.map(function (it) {
+        if (it.kind === "todo") {
+          var done = !!it.todo.done;
+          return '<div class="cal-row is-todo" data-accent="sage">' +
+            '<span class="cal-row-ico" aria-hidden="true"></span>' +
+            '<span><span class="cal-row-title">' + esc(it.todo.title) +
+              ' <span class="tag sage">' + (done ? "완료" : "할일") + "</span></span>" +
+            '<span class="cal-row-meta">' + esc(it.todo.meta || "할일") + "</span></span>" +
+          "</div>";
+        }
+        var ev = it.ev;
+        var tag = "";
+        if (String(ev.date || "") === sel) {
+          var lb = ddayLabel(ev.date);
+          if (lb && lb.indexOf("D-") === 0) tag = ' <span class="tag">' + esc(lb) + "</span>";
+        }
+        return '<div class="cal-row" data-accent="' + esc(ev.accent || "sage") + '">' +
+          '<span class="cal-row-ico" aria-hidden="true"></span>' +
+          '<span><span class="cal-row-title">' + esc(ev.title) + tag + "</span>" +
+          '<span class="cal-row-meta">' + esc(ev.meta || rangeLabel(ev)) + "</span></span>" +
+        "</div>";
+      }).join("") + "</div>";
+    }
+    box.innerHTML = '<div class="cal-detail-head"><b>' + esc(title) + "</b><span>" + esc(head.join(" · ")) + "</span></div>" + body;
+  }
+
+  function goMonth(delta) {
+    var t = startOfToday();
+    var base = calState.month || firstOfMonth(t);
+    var next = new Date(base.getFullYear(), base.getMonth() + delta, 1);
+    calState.month = next;
+    calState.selected = (t.getFullYear() === next.getFullYear() && t.getMonth() === next.getMonth())
+      ? todayKey()
+      : keyOfDate(next);
+    renderCalendar();
+  }
+
+  (function bindCalendar() {
+    var prev = byId("calPrev"), next = byId("calNext"), todayBtn = byId("calToday"), grid = byId("calGrid");
+    if (prev) prev.addEventListener("click", function () { goMonth(-1); });
+    if (next) next.addEventListener("click", function () { goMonth(1); });
+    if (todayBtn) todayBtn.addEventListener("click", function () {
+      var t = startOfToday();
+      calState.month = firstOfMonth(t);
+      calState.selected = todayKey();
+      renderCalendar();
+    });
+    if (grid) grid.addEventListener("click", function (e) {
+      var cell = e.target && e.target.closest ? e.target.closest(".cal-cell") : null;
+      if (!cell) return;
+      var key = cell.getAttribute("data-date");
+      var d = parseDate(key);
+      if (!d) return;
+      calState.selected = key;
+      if (!calState.month || d.getFullYear() !== calState.month.getFullYear() || d.getMonth() !== calState.month.getMonth()) {
+        calState.month = firstOfMonth(d);
+      }
+      renderCalendar();
+      var detail = byId("calDetail");
+      if (detail && window.innerWidth < 600) {
+        var r = detail.getBoundingClientRect();
+        if (r.bottom > window.innerHeight - 80) {
+          detail.scrollIntoView({ behavior: prefersReduce ? "auto" : "smooth", block: "nearest" });
+        }
+      }
+    });
+  })();
+
+  /* ---------------- 일정 접기/펼치기 (localStorage에 기억) ---------------- */
+  function applyFold(folded, persist) {
+    var body = byId("scheduleBody");
+    var btn = byId("schedFold");
+    if (!body || !btn) return;
+    body.hidden = !!folded;
+    btn.setAttribute("aria-expanded", folded ? "false" : "true");
+    var lb = byId("schedFoldLabel");
+    if (lb) lb.textContent = folded ? "펼치기" : "접기";
+    if (persist) {
+      try { localStorage.setItem(CAL_FOLD_KEY, folded ? "1" : "0"); } catch (e) { }
+    }
+  }
+  (function initFold() {
+    var saved = null;
+    try { saved = localStorage.getItem(CAL_FOLD_KEY); } catch (e) { }
+    applyFold(saved === "1", false);
+    var btn = byId("schedFold");
+    if (btn) btn.addEventListener("click", function () {
+      var body = byId("scheduleBody");
+      applyFold(body ? body.hidden === false : false, true);
+    });
+  })();
+
   function render(data) {
     if (!data || typeof data !== "object") return;
 
@@ -1741,65 +2058,16 @@
     setText("waitingValue", waiting ? (waiting.short || waiting.title) : "없음");
     setText("waitingSubValue", waiting ? String(waiting.status || "대기 중").replace(/\s*대기$/, "") : "모두 가동 중");
 
-    /* 일정 목록 */
-    var timeline = byId("timeline");
-    if (timeline) {
-      timeline.innerHTML = "";
-      var list = upcoming.length ? upcoming : events;
-
-      if (!list.length) {
-        var empty = document.createElement("li");
-        empty.className = "tl-item";
-        empty.setAttribute("data-accent", "sage");
-        var emptyDate = document.createElement("div");
-        emptyDate.className = "tl-date";
-        emptyDate.innerHTML = "<b>—</b>";
-        var emptyBody = document.createElement("div");
-        emptyBody.className = "tl-body";
-        emptyBody.innerHTML = '<div class="tl-title">다가오는 일정이 없어요</div><div class="tl-meta">새 일정이 잡히면 참깨가 채워 둘게요</div>';
-        empty.appendChild(emptyDate);
-        empty.appendChild(emptyBody);
-        timeline.appendChild(empty);
-      }
-
-      list.forEach(function (ev) {
-        var li = document.createElement("li");
-        li.className = "tl-item";
-        li.setAttribute("data-accent", ev.accent || "sage");
-
-        var date = document.createElement("div");
-        date.className = "tl-date";
-        var dateNum = document.createElement("b");
-        dateNum.textContent = dayLabel(ev);
-        var dateWeek = document.createElement("span");
-        dateWeek.textContent = weekLabel(ev);
-        date.appendChild(dateNum);
-        date.appendChild(dateWeek);
-
-        var body = document.createElement("div");
-        body.className = "tl-body";
-        var title = document.createElement("div");
-        title.className = "tl-title";
-        title.textContent = ev.title || "";
-        var label = ddayLabel(ev.date);
-        if (label && label.indexOf("D-") === 0) {
-          title.appendChild(document.createTextNode(" "));
-          var tag = document.createElement("span");
-          tag.className = "tag";
-          tag.textContent = label;
-          title.appendChild(tag);
-        }
-        var meta = document.createElement("div");
-        meta.className = "tl-meta";
-        meta.textContent = ev.meta || "";
-        body.appendChild(title);
-        body.appendChild(meta);
-
-        li.appendChild(date);
-        li.appendChild(body);
-        timeline.appendChild(li);
-      });
+    /* 달력 */
+    calState.data = data;
+    if (!calState.month) {
+      var anchorDate = parseDate(data.planDate) || startOfToday();
+      var todayD = startOfToday();
+      var sameMonth = anchorDate.getFullYear() === todayD.getFullYear() && anchorDate.getMonth() === todayD.getMonth();
+      calState.month = firstOfMonth(anchorDate);
+      calState.selected = sameMonth ? todayKey() : keyOfDate(anchorDate);
     }
+    renderCalendar();
 
     /* 루틴 목록 */
     var routineList = byId("routineList");
