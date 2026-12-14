@@ -733,10 +733,10 @@
     <!-- 최초 비밀번호 설정 -->
     <form id="setupForm" autocomplete="off" novalidate hidden>
       <label for="setupPin" class="sr-only">새 비밀번호</label>
-      <input id="setupPin" class="lock-input" type="password" inputmode="text" autocomplete="new-password" placeholder="비밀번호 (숫자 4~8자리 또는 문자)" maxlength="32" />
+      <input id="setupPin" class="lock-input" type="password" inputmode="numeric" autocomplete="new-password" placeholder="비밀번호 (숫자 4~8자리 또는 문자)" maxlength="32" />
       <div class="lock-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <label for="setupPin2" class="sr-only">비밀번호 확인</label>
-      <input id="setupPin2" class="lock-input" type="password" inputmode="text" autocomplete="new-password" placeholder="한 번 더 입력" maxlength="32" style="margin-top:8px" />
+      <input id="setupPin2" class="lock-input" type="password" inputmode="numeric" autocomplete="new-password" placeholder="한 번 더 입력" maxlength="32" style="margin-top:8px" />
       <p class="lock-error" id="setupError" hidden></p>
       <button type="submit" class="btn btn-primary" id="setupBtn">이 비밀번호로 잠그기</button>
     </form>
@@ -744,7 +744,7 @@
     <!-- 잠금 해제 -->
     <form id="unlockForm" autocomplete="off" novalidate hidden>
       <label for="unlockPin" class="sr-only">비밀번호</label>
-      <input id="unlockPin" class="lock-input" type="password" inputmode="text" autocomplete="current-password" placeholder="비밀번호" maxlength="32" />
+      <input id="unlockPin" class="lock-input" type="password" inputmode="numeric" autocomplete="current-password" placeholder="비밀번호" maxlength="32" />
       <p class="lock-error" id="unlockError" hidden>비밀번호가 맞지 않아요. 다시 입력해 주세요.</p>
       <button type="submit" class="btn btn-primary" id="unlockBtn">열기</button>
       <div class="lock-switch"><span>비밀번호를 잊으셨나요?</span><button type="button" id="forgotBtn">복원 안내</button></div>
@@ -2878,9 +2878,9 @@
       '<div class="modal-head"><h3>비밀번호 바꾸기</h3>' +
       '<button type="button" class="modal-close" data-close="1" aria-label="닫기">✕</button></div>' +
       '<p class="m-desc">바꾸면 지금 기기의 장부가 새 비밀번호로 다시 잠겨요. 이전에 받아 둔 백업 파일은 그때의 비밀번호로 열립니다.</p>' +
-      '<div class="field" style="margin-top:10px"><label for="cp-cur">지금 비밀번호</label><input id="cp-cur" type="password" autocomplete="current-password" /></div>' +
-      '<div class="field" style="margin-top:8px"><label for="cp-new">새 비밀번호</label><input id="cp-new" type="password" autocomplete="new-password" placeholder="숫자 4~8자리 또는 문자" /></div>' +
-      '<div class="field" style="margin-top:8px"><label for="cp-new2">새 비밀번호 확인</label><input id="cp-new2" type="password" autocomplete="new-password" /></div>' +
+      '<div class="field" style="margin-top:10px"><label for="cp-cur">지금 비밀번호</label><input id="cp-cur" type="password" inputmode="numeric" autocomplete="current-password" /></div>' +
+      '<div class="field" style="margin-top:8px"><label for="cp-new">새 비밀번호</label><input id="cp-new" type="password" inputmode="numeric" autocomplete="new-password" placeholder="숫자 4~8자리 또는 문자" /></div>' +
+      '<div class="field" style="margin-top:8px"><label for="cp-new2">새 비밀번호 확인</label><input id="cp-new2" type="password" inputmode="numeric" autocomplete="new-password" /></div>' +
       '<p class="form-error" id="cp-err" style="color:var(--red-ink);font-size:11px;font-weight:700;margin-top:8px" hidden></p>' +
       '<div class="modal-actions"><button type="button" class="btn btn-ghost" data-close="1">취소</button>' +
       '<button type="button" class="btn btn-primary" id="cp-save">바꾸기</button></div>',
@@ -3646,7 +3646,7 @@
       '<button type="button" class="modal-close" data-close="1" aria-label="닫기">✕</button></div>' +
       '<p class="m-desc"><b>' + esc(fileName || 'backup.json') + '</b><br />' +
       (enc ? '이 백업을 만들 때 쓴 비밀번호를 입력해 주세요.' : '이 파일은 암호화되지 않은 예전 형식이에요.') + '</p>' +
-      (enc ? '<div class="field" style="margin-top:10px"><label for="bp-pin">백업 비밀번호</label><input id="bp-pin" type="password" autocomplete="off" /></div>' : '') +
+      (enc ? '<div class="field" style="margin-top:10px"><label for="bp-pin">백업 비밀번호</label><input id="bp-pin" type="password" inputmode="numeric" autocomplete="off" /></div>' : '') +
       '<p class="form-error" id="bp-err" style="color:var(--red-ink);font-size:11px;font-weight:700;margin-top:8px" hidden></p>' +
       '<div class="modal-actions"><button type="button" class="btn btn-ghost" data-close="1">취소</button>' +
       '<button type="button" class="btn btn-primary" id="bp-open">열기</button></div>',
@@ -4471,7 +4471,7 @@
       '<div class="modal-head"><h3>백업 열기</h3>' +
       '<button type="button" class="modal-close" data-close="1" aria-label="닫기">✕</button></div>' +
       '<p class="m-desc">' + esc(fileName || '') + (enc ? '<br />백업을 만들 때 쓴 비밀번호를 입력해 주세요.' : '') + '</p>' +
-      (enc ? '<div class="field" style="margin-top:10px"><label for="rs-pin">백업 비밀번호</label><input id="rs-pin" type="password" /></div>' : '') +
+      (enc ? '<div class="field" style="margin-top:10px"><label for="rs-pin">백업 비밀번호</label><input id="rs-pin" type="password" inputmode="numeric" /></div>' : '') +
       '<p class="form-error" id="rs-err" style="color:var(--red-ink);font-size:11px;font-weight:700;margin-top:8px" hidden></p>' +
       '<div class="modal-actions"><button type="button" class="btn btn-ghost" data-close="1">취소</button>' +
       '<button type="button" class="btn btn-primary" id="rs-open">열기</button></div>',
