@@ -481,6 +481,26 @@
     state.savedArchive = state.savedArchive.filter(function (s) { return s.id !== id; });
     if (state.savedArchive.length !== before) writeLS(LS.savedArchive, state.savedArchive);
   }
+  /* 예전 버전에서 id만 담아 둔 글도 스냅샷을 채워 둡니다 */
+  function syncBookmarkSnaps() {
+    var base = allItems();
+    var have = {};
+    state.savedArchive.forEach(function (s) { have[s.id] = 1; });
+    var changed = false;
+    state.bookmarks.forEach(function (id) {
+      if (have[id]) return;
+      var it = base.filter(function (x) { return x.id === id; })[0];
+      if (!it) return;
+      state.savedArchive.push({
+        id: it.id, mine: !!it.mine, type: it.type, title: it.title,
+        tags: (it.tags || []).slice(), body: it.body, tip: it.tip || "",
+        savedAt: new Date().toISOString()
+      });
+      have[id] = 1;
+      changed = true;
+    });
+    if (changed) writeLS(LS.savedArchive, state.savedArchive);
+  }
   /* data.js에 아직 있는 글을 우선하고, 사라진 예전 저장 글은 스냅샷에서 되살립니다 */
   function archiveSource() {
     var base = allItems();
@@ -503,6 +523,7 @@
   }
 
   function renderArchive() {
+    syncBookmarkSnaps();
     var items = archiveSource();
     var q = state.q.trim().toLowerCase();
     var shown = items.filter(function (it) {
