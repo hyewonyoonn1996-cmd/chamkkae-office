@@ -19,7 +19,7 @@
 <title>🧵 스레드 보험 연구소 · 분석 · 추천 · 아카이브</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-<link rel="stylesheet" href="./app.css?v=3" />
+<link rel="stylesheet" href="./app.css?v=4" />
 </head>
 <body>
 <div class="wrap">
@@ -222,13 +222,16 @@
       <div class="lead">
         <h2>오늘 쓸 글, 여기서 고르세요</h2>
         <p>후킹 · 스토리라인 · CTA · 해시태그까지 한 카드에 담았습니다. <b>초안 복사</b>를 누르면 스레드에 그대로 붙여넣을 수 있는 형태로 나옵니다.</p>
+        <p class="fine">카드의 ⭐를 누르면 이 기기에 담아 두고, 다음에 데이터가 새로 바뀌어도 담은 아이디어는 그대로 남아요.</p>
       </div>
       <div class="chips" id="ideaChips" role="group" aria-label="아이디어 분류"></div>
       <div class="list-head">
         <span class="total" id="ideaTotal">0개</span>
-        <span class="hint">숫자·한도는 보험사별로 다르니 게시 전 증권 확인</span>
+        <button class="link-btn" id="ideaStarOnly" type="button" aria-pressed="false">⭐ 담은 아이디어만</button>
       </div>
+      <p class="hint list-note" id="ideaHint">숫자·한도는 보험사별로 다르니 게시 전 증권 확인</p>
       <div class="stack" id="ideaList"></div>
+      <p class="empty" id="ideaEmpty" hidden></p>
     </section>
 
     <!-- ══════════════════ 탭 3 : 아카이브 & 검색 ══════════════════ -->
@@ -329,6 +332,6 @@
 <noscript><p style="padding:16px;text-align:center">이 앱은 자바스크립트가 필요해요.</p></noscript>
 
 <script src="./data.js"></script>
-<script src="./app.js?v=3"></script>
+<script src="./app.js?v=4"></script>
 </body>
 </html>

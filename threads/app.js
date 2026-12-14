@@ -8,6 +8,8 @@
     theme: "chamkkae-threads-theme",
     tab: "chamkkae-threads-tab",
     bookmarks: "chamkkae-threads-bookmarks-v1",
+    savedIdeas: "chamkkae-threads-saved-ideas-v1",
+    savedArchive: "chamkkae-threads-saved-archive-v1",
     drafts: "chamkkae-threads-drafts-v1",
     accounts: "chamkkae-threads-accounts-v1"
   };
@@ -93,7 +95,10 @@
     cats: [],
     type: "",
     starOnly: false,
+    ideaStarOnly: false,
     bookmarks: readLS(LS.bookmarks, []) || [],
+    savedIdeas: readLS(LS.savedIdeas, []) || [],
+    savedArchive: readLS(LS.savedArchive, []) || [],
     drafts: readLS(LS.drafts, []) || [],
     accounts: readLS(LS.accounts, []) || [],
     expanded: {},
@@ -104,6 +109,8 @@
     armedTimer: null
   };
   if (!Array.isArray(state.bookmarks)) state.bookmarks = [];
+  if (!Array.isArray(state.savedIdeas)) state.savedIdeas = [];
+  if (!Array.isArray(state.savedArchive)) state.savedArchive = [];
   if (!Array.isArray(state.drafts)) state.drafts = [];
   if (!Array.isArray(state.accounts)) state.accounts = [];
 
@@ -296,14 +303,66 @@
     }).join("");
   }
 
+  /* ⭐ 담은 아이디어 — data.js가 새 내용으로 바뀌어도 남도록 스냅샷으로 저장 */
+  function ideaSource() {
+    return state.ideaStarOnly ? state.savedIdeas : (D.ideas || []);
+  }
+  function ideaById(id) {
+    var pick = function (arr) {
+      return (arr || []).filter(function (x) { return x.id === id; })[0];
+    };
+    return pick(ideaSource()) || pick(D.ideas) || pick(state.savedIdeas) || null;
+  }
+  function ideaSavedIdx(id) {
+    var at = -1;
+    state.savedIdeas.forEach(function (s, i) { if (s.id === id) at = i; });
+    return at;
+  }
+  function ideaSnapshot(i) {
+    return {
+      id: i.id, title: i.title, cat: i.cat, type: i.type, goal: i.goal,
+      hook: i.hook, lines: (i.lines || []).slice(), cta: i.cta,
+      tags: (i.tags || []).slice(), savedAt: new Date().toISOString()
+    };
+  }
+  function toggleIdeaStar(id) {
+    var at = ideaSavedIdx(id);
+    if (at >= 0) {
+      state.savedIdeas.splice(at, 1);
+      writeLS(LS.savedIdeas, state.savedIdeas);
+      toast("⭐ 담기를 풀었어요");
+    } else {
+      var idea = ideaById(id);
+      if (!idea) return;
+      state.savedIdeas.unshift(ideaSnapshot(idea));
+      writeLS(LS.savedIdeas, state.savedIdeas);
+      toast("⭐ 담아 뒀어요 — 데이터가 바뀌어도 남아요");
+    }
+    renderIdeas();
+  }
+
   function renderIdeas() {
-    var list = (D.ideas || []).filter(function (i) {
+    var list = ideaSource().filter(function (i) {
       return state.ideaCat === "all" || i.cat === state.ideaCat;
     });
     $("ideaTotal").innerHTML = "<b>" + list.length + "</b>개";
+    var hint = $("ideaHint");
+    if (hint) hint.textContent = state.ideaStarOnly
+      ? "이 기기에 저장된 목록 — 데이터가 새로 바뀌어도 그대로 남아요"
+      : "숫자·한도는 보험사별로 다르니 게시 전 증권 확인";
+    var empty = $("ideaEmpty");
+    if (empty) {
+      empty.hidden = list.length > 0;
+      empty.textContent = state.ideaStarOnly
+        ? (state.savedIdeas.length
+          ? "이 분류에 담은 아이디어가 없어요. 다른 분류를 눌러 보세요."
+          : "아직 담은 아이디어가 없어요. 카드의 ☆를 눌러 담아 보세요.")
+        : "조건에 맞는 아이디어가 없어요.";
+    }
     $("ideaList").innerHTML = list.map(function (i) {
       var catLabel = (D.ideaCats || []).filter(function (c) { return c.id === i.cat; }).map(function (c) { return c.label; })[0] || "";
       var open = !!state.ideaOpen[i.id];
+      var saved = ideaSavedIdx(i.id) >= 0;
       var bid = "ideaBody-" + i.id;
       return '<article class="idea' + (open ? " open" : "") + '" data-id="' + esc(i.id) + '">' +
         '<div class="idea-head">' +
@@ -316,6 +375,8 @@
             "</span>" +
           "</button>" +
           '<div class="idea-tools">' +
+            '<button class="star' + (saved ? " on" : "") + '" type="button" data-star="' + esc(i.id) + '" aria-pressed="' + saved + '" aria-label="아이디어 담아 두기" title="⭐ 담아 두기">' +
+              (saved ? "★" : "☆") + "</button>" +
             '<button class="mini icon" type="button" data-copy="' + esc(i.id) + '" aria-label="초안 복사" title="초안 복사">📋</button>' +
             '<span class="chev" aria-hidden="true"></span>' +
           "</div>" +
@@ -347,23 +408,34 @@
   });
 
   $("ideaList").addEventListener("click", function (e) {
+    var st = e.target.closest("[data-star]");
+    if (st) {
+      toggleIdeaStar(st.getAttribute("data-star"));
+      return;
+    }
     var cp = e.target.closest("[data-copy]");
     if (cp) {
       var id = cp.getAttribute("data-copy");
-      var idea = (D.ideas || []).filter(function (i) { return i.id === id; })[0];
+      var idea = ideaById(id);
       if (idea) copyText(ideaDraft(idea), "초안을 복사했어요 — 스레드에 붙여넣으세요");
       return;
     }
     var go = e.target.closest("[data-to]");
     if (go) {
       var card = e.target.closest(".idea");
-      var idea2 = card ? (D.ideas || []).filter(function (i) { return i.id === card.getAttribute("data-id"); })[0] : null;
+      var idea2 = card ? ideaById(card.getAttribute("data-id")) : null;
       showTab("write");
       prefillFromIdea(idea2);
       return;
     }
     var head = e.target.closest(".idea-head");
     if (head) toggleIdea(head.closest(".idea"));
+  });
+
+  $("ideaStarOnly").addEventListener("click", function () {
+    state.ideaStarOnly = !state.ideaStarOnly;
+    $("ideaStarOnly").setAttribute("aria-pressed", String(state.ideaStarOnly));
+    renderIdeas();
   });
 
   function toggleIdea(card) {
@@ -394,6 +466,30 @@
     return mine.concat(D.archive || []);
   }
 
+  /* ⭐ 담은 글 — id 배열뿐 아니라 글 전문 스냅샷도 함께 남깁니다 */
+  function saveArchiveSnap(item) {
+    state.savedArchive = state.savedArchive.filter(function (s) { return s.id !== item.id; });
+    state.savedArchive.unshift({
+      id: item.id, mine: !!item.mine, type: item.type, title: item.title,
+      tags: (item.tags || []).slice(), body: item.body, tip: item.tip || "",
+      savedAt: new Date().toISOString()
+    });
+    writeLS(LS.savedArchive, state.savedArchive);
+  }
+  function dropArchiveSnap(id) {
+    var before = state.savedArchive.length;
+    state.savedArchive = state.savedArchive.filter(function (s) { return s.id !== id; });
+    if (state.savedArchive.length !== before) writeLS(LS.savedArchive, state.savedArchive);
+  }
+  /* data.js에 아직 있는 글을 우선하고, 사라진 예전 저장 글은 스냅샷에서 되살립니다 */
+  function archiveSource() {
+    var base = allItems();
+    if (!state.starOnly) return base;
+    var have = {};
+    base.forEach(function (it) { have[it.id] = 1; });
+    return base.concat(state.savedArchive.filter(function (s) { return !have[s.id]; }));
+  }
+
   function renderCatChips() {
     $("catChips").innerHTML = (D.categories || []).map(function (c) {
       return '<button type="button" data-tag="' + esc(c.tag) + '"' +
@@ -407,7 +503,7 @@
   }
 
   function renderArchive() {
-    var items = allItems();
+    var items = archiveSource();
     var q = state.q.trim().toLowerCase();
     var shown = items.filter(function (it) {
       if (state.starOnly && state.bookmarks.indexOf(it.id) < 0) return false;
@@ -423,6 +519,9 @@
     $("archiveTotal").innerHTML = "<b>" + shown.length + "</b>개" +
       (shown.length !== items.length ? ' <span class="hint">/ 전체 ' + items.length + "개</span>" : "");
     $("archiveEmpty").hidden = shown.length > 0;
+    $("archiveEmpty").textContent = state.starOnly && !state.savedArchive.length
+      ? "아직 담아 둔 글이 없어요. 글의 ☆를 눌러 담아 보세요."
+      : "조건에 맞는 글이 없어요. 검색어나 태그를 풀어 보세요.";
 
     $("archiveList").innerHTML = shown.map(function (it) {
       var starred = state.bookmarks.indexOf(it.id) >= 0;
@@ -498,13 +597,20 @@
       return;
     }
     var act = btn.getAttribute("data-act");
-    var item = allItems().filter(function (it) { return it.id === id; })[0];
+    var item = archiveSource().filter(function (it) { return it.id === id; })[0];
     if (!item) return;
 
     if (act === "star") {
       var idx = state.bookmarks.indexOf(id);
-      if (idx >= 0) { state.bookmarks.splice(idx, 1); toast("담기를 풀었어요"); }
-      else { state.bookmarks.push(id); toast("⭐ 담아 뒀어요"); }
+      if (idx >= 0) {
+        state.bookmarks.splice(idx, 1);
+        dropArchiveSnap(id);
+        toast("담기를 풀었어요");
+      } else {
+        state.bookmarks.push(id);
+        saveArchiveSnap(item);
+        toast("⭐ 담아 뒀어요 — 데이터가 바뀌어도 남아요");
+      }
       writeLS(LS.bookmarks, state.bookmarks);
       renderArchive();
       return;
@@ -727,6 +833,7 @@
       state.bookmarks = state.bookmarks.filter(function (b) { return b !== id; });
       writeLS(LS.drafts, state.drafts);
       writeLS(LS.bookmarks, state.bookmarks);
+      dropArchiveSnap(id);
       if (state.editing === id) resetForm();
       renderMyList();
       renderArchive();
