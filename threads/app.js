@@ -165,8 +165,8 @@
 
     /* 조합 처방 */
     if (D.mix) {
-      $("mixNote").textContent = D.mix.note || "";
-      $("mixCard").innerHTML = D.mix.rows.map(function (r) {
+      var mixNote = D.mix.note ? '<p class="hint" style="margin:0 0 10px">' + esc(D.mix.note) + "</p>" : "";
+      $("mixCard").innerHTML = mixNote + D.mix.rows.map(function (r) {
         return '<div class="mixrow">' +
           '<span class="nm">' + esc(r.name) + "</span>" +
           '<span class="pc">' + r.pct + "%</span>" +
