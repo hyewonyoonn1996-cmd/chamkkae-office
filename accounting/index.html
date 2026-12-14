@@ -4039,6 +4039,8 @@
       el("entryDate").value = loanDueDate(cursor, dd);
       renderMethodSelect("acct");
       el("entryMemo").value = target.name;
+      setEntryMore(true, false); // 담아 온 항목 이름이 보이도록 상세 입력을 펼쳐 둡니다
+      updateEntryMoreSum();
       el("formTitle").textContent = "✏️ 내역 입력";
       el("entrySubmit").textContent = "내역 추가";
       el("cancelEditBtn").hidden = true;
