@@ -1,24 +1,32 @@
 {
-  "updatedAt": "2026-12-14 12:00",
+  "updatedAt": "2026-12-14 15:00",
   "planDate": "2026-12-14",
   "dateLabel": "12.14",
   "weekdayLabel": "월요일",
-  "greeting": "오늘 천안 날씨: 9시 흐림 5° · 12시 흐림 8°\n15시 흐림 8° · 18시 흐림 7°\n오늘 일정: 심의자료 5개 만들기(12/13~17) · 신세계상품권 교환(할일)",
+  "greeting": "오늘 천안 날씨: 9시 흐림 5° · 12시 흐림 8°\n15시 흐림 8° · 18시 흐림 7°\n오늘 일정: 12월 심의자료 만들기(12/14~18) · 신세계상품권 교환(할일)",
   "todayCount": 1,
-  "todaySummary": "심의자료 5개 만들기",
-  "nextEventTitle": "NRD설계팀모임",
-  "nextEventDate": "2026-12-18",
-  "nextEventRange": "12/18(금)",
-  "nextEventMeta": "종일 · 오전 9시 알림",
+  "todaySummary": "12월 심의자료 만들기",
+  "nextEventTitle": "펫보험강의",
+  "nextEventDate": "2026-12-15",
+  "nextEventRange": "12/15(화)",
+  "nextEventMeta": "19:00",
   "events": [
     {
-      "date": "2026-12-13",
-      "endDate": "2026-12-17",
-      "dateLabel": "12/13",
-      "weekday": "일",
-      "title": "심의자료 5개 만들기",
-      "meta": "12/13(일)~12/17(목) · 구간 일정",
+      "date": "2026-12-14",
+      "endDate": "2026-12-18",
+      "dateLabel": "12/14",
+      "weekday": "월",
+      "title": "12월 심의자료 만들기",
+      "meta": "12/14(월)~12/18(금) · 구간 일정",
       "accent": "pink"
+    },
+    {
+      "date": "2026-12-15",
+      "dateLabel": "12/15",
+      "weekday": "화",
+      "title": "19:00 펫보험강의",
+      "meta": "19:00",
+      "accent": "mustard"
     },
     {
       "date": "2026-12-18",
@@ -92,15 +100,6 @@
       "title": "NRD TF모임",
       "meta": "종일 · 오전 9시 알림",
       "accent": "lav"
-    },
-    {
-      "date": "2026-12-28",
-      "endDate": "2027-01-03",
-      "dateLabel": "12/28",
-      "weekday": "월",
-      "title": "2월 심의자료 만들기",
-      "meta": "12/28(월)~1/3(일) · 구간 일정",
-      "accent": "pink"
     },
     {
       "date": "2026-12-29",
@@ -183,6 +182,15 @@
       "title": "쫑인현아",
       "meta": "종일 · 오전 9시 알림",
       "accent": "lav"
+    },
+    {
+      "date": "2027-01-23",
+      "endDate": "2027-01-29",
+      "dateLabel": "1/23",
+      "weekday": "토",
+      "title": "2월 심의자료 만들기",
+      "meta": "1/23(토)~1/29(금) · 구간 일정",
+      "accent": "pink"
     },
     {
       "date": "2027-01-26",
