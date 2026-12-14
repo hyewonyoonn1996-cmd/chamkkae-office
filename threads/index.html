@@ -75,93 +75,147 @@
         <p class="fine">실시간으로 스레드 계정을 수집해 오는 화면은 아니에요. 정리된 분석 기준과 예시 글 DB로 내 글을 점검하는 도구입니다.</p>
       </div>
 
-      <div class="sec-head">
-        <h3>① 4대 계정 유형</h3>
-        <span class="sec-sub">프로필 · 구조 · 톤 · 바이럴 포인트</span>
-      </div>
-      <div id="typeList" class="stack"></div>
-
-      <div class="sec-head">
-        <h3>내 계정 조합 처방</h3>
-        <span class="sec-sub" id="mixNote"></span>
-      </div>
-      <div class="card mixcard" id="mixCard"></div>
-
-      <div class="sec-head">
-        <h3>② 스레드 알고리즘 &amp; 바이럴 글 공식</h3>
-        <span class="sec-sub">무엇이 먼저 움직이는가</span>
-      </div>
-      <div class="card" id="algoIntro"></div>
-      <div class="stack-sm" id="principles"></div>
-
-      <div class="card">
-        <h4 class="card-h">반응 신호 순위 <span class="hint">운영 경험 기준</span></h4>
-        <ul class="signal" id="signals"></ul>
-      </div>
-
-      <div class="sec-head sub">
-        <h3>바이럴 글 구조 공식</h3>
-        <span class="sec-sub">300~500자, 이 순서로</span>
-      </div>
-      <ol class="formula" id="formula"></ol>
-      <div class="card">
-        <h4 class="card-h">호흡 규칙</h4>
-        <ul class="bullets" id="breathing"></ul>
-      </div>
-
-      <div class="sec-head sub">
-        <h3>바로 쓰는 후킹 문장</h3>
-        <span class="sec-sub">눌러서 복사</span>
-      </div>
-      <ul class="hooks" id="hooks"></ul>
-
-      <div class="sec-head">
-        <h3>③ 금융소비자보호법 안전 가이드</h3>
-        <span class="sec-sub">정보성 vs 광고</span>
-      </div>
-      <div class="card" id="legalIntro"></div>
-      <div class="two">
-        <div class="card green">
-          <h4 class="card-h">✅ 정보성 — 심의 부담 낮음</h4>
-          <dl class="dl" id="safeList"></dl>
+      <section class="sec">
+        <button class="sec-head" type="button" data-sec aria-expanded="false" aria-controls="sec-types">
+          <span class="sec-txt">
+            <span class="sec-ttl">① 4대 계정 유형</span>
+            <span class="sec-sub">프로필 · 구조 · 톤 · 바이럴 포인트</span>
+          </span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <div class="sec-body" id="sec-types" hidden>
+          <div id="typeList" class="stack"></div>
         </div>
-        <div class="card amber">
-          <h4 class="card-h">⚠️ 광고 — 심의 대상</h4>
-          <dl class="dl" id="mustList"></dl>
-        </div>
-      </div>
+      </section>
 
-      <div class="sec-head sub">
-        <h3>위험한 표현 → 안전한 표현</h3>
-        <span class="sec-sub">문장만 바꿔도 톤이 산다</span>
-      </div>
-      <div class="card swapcard" id="swapList"></div>
-
-      <div class="card">
-        <h4 class="card-h">게시 전 7가지 점검</h4>
-        <ul class="check" id="legalCheck"></ul>
-        <div class="row-btns">
-          <a class="btn btn-ghost" href="../simui/">심의필 카드 만들기</a>
-          <a class="btn btn-ghost" href="../ad-review/">광고심의 신청서</a>
+      <section class="sec">
+        <button class="sec-head" type="button" data-sec aria-expanded="false" aria-controls="sec-mix">
+          <span class="sec-txt">
+            <span class="sec-ttl">내 계정 조합 처방</span>
+            <span class="sec-sub" id="mixNote"></span>
+          </span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <div class="sec-body" id="sec-mix" hidden>
+          <div class="card mixcard" id="mixCard"></div>
         </div>
-      </div>
+      </section>
 
-      <div class="sec-head">
-        <h3>내가 관찰한 계정 기록</h3>
-        <span class="sec-sub">핸들 · 유형 · 메모</span>
-      </div>
-      <div class="card">
-        <p class="hint" style="margin:0 0 10px">비슷한 계정을 보다가 기억할 것을 남겨 두세요. 이 기기에만 저장됩니다.</p>
-        <div class="acct-form">
-          <input id="acctHandle" type="text" placeholder="핸들 (@없이)" autocomplete="off" maxlength="40" aria-label="계정 핸들" />
-          <select id="acctType" aria-label="계정 유형">
-            <option value="">유형 선택</option>
-          </select>
-          <input id="acctMemo" type="text" placeholder="메모 (예: 부지급 사례 위주, 톤 담담함)" autocomplete="off" maxlength="80" aria-label="메모" />
-          <button class="btn btn-primary" id="acctAdd" type="button">추가</button>
+      <section class="sec">
+        <button class="sec-head" type="button" data-sec aria-expanded="false" aria-controls="sec-algo">
+          <span class="sec-txt">
+            <span class="sec-ttl">② 스레드 알고리즘 &amp; 바이럴 글 공식</span>
+            <span class="sec-sub">무엇이 먼저 움직이는가 · 반응 신호 순위</span>
+          </span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <div class="sec-body" id="sec-algo" hidden>
+          <div class="card" id="algoIntro"></div>
+          <div class="stack-sm" id="principles"></div>
+          <div class="card">
+            <h4 class="card-h">반응 신호 순위 <span class="hint">운영 경험 기준</span></h4>
+            <ul class="signal" id="signals"></ul>
+          </div>
         </div>
-        <ul class="acct-list" id="acctList"></ul>
-      </div>
+      </section>
+
+      <section class="sec">
+        <button class="sec-head sub" type="button" data-sec aria-expanded="false" aria-controls="sec-formula">
+          <span class="sec-txt">
+            <span class="sec-ttl">바이럴 글 구조 공식</span>
+            <span class="sec-sub">300~500자, 이 순서로 · 호흡 규칙</span>
+          </span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <div class="sec-body" id="sec-formula" hidden>
+          <ol class="formula" id="formula"></ol>
+          <div class="card">
+            <h4 class="card-h">호흡 규칙</h4>
+            <ul class="bullets" id="breathing"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <button class="sec-head sub" type="button" data-sec aria-expanded="false" aria-controls="sec-hooks">
+          <span class="sec-txt">
+            <span class="sec-ttl">바로 쓰는 후킹 문장</span>
+            <span class="sec-sub">눌러서 복사</span>
+          </span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <div class="sec-body" id="sec-hooks" hidden>
+          <ul class="hooks" id="hooks"></ul>
+        </div>
+      </section>
+
+      <section class="sec">
+        <button class="sec-head" type="button" data-sec aria-expanded="false" aria-controls="sec-legal">
+          <span class="sec-txt">
+            <span class="sec-ttl">③ 금융소비자보호법 안전 가이드</span>
+            <span class="sec-sub">정보성 vs 광고</span>
+          </span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <div class="sec-body" id="sec-legal" hidden>
+          <div class="card" id="legalIntro"></div>
+          <div class="two">
+            <div class="card green">
+              <h4 class="card-h">✅ 정보성 — 심의 부담 낮음</h4>
+              <dl class="dl" id="safeList"></dl>
+            </div>
+            <div class="card amber">
+              <h4 class="card-h">⚠️ 광고 — 심의 대상</h4>
+              <dl class="dl" id="mustList"></dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <button class="sec-head sub" type="button" data-sec aria-expanded="false" aria-controls="sec-swap">
+          <span class="sec-txt">
+            <span class="sec-ttl">위험한 표현 → 안전한 표현</span>
+            <span class="sec-sub">문장만 바꿔도 톤이 산다 · 게시 전 7가지 점검</span>
+          </span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <div class="sec-body" id="sec-swap" hidden>
+          <div class="card swapcard" id="swapList"></div>
+          <div class="card">
+            <h4 class="card-h">게시 전 7가지 점검</h4>
+            <ul class="check" id="legalCheck"></ul>
+            <div class="row-btns">
+              <a class="btn btn-ghost" href="../simui/">심의필 카드 만들기</a>
+              <a class="btn btn-ghost" href="../ad-review/">광고심의 신청서</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <button class="sec-head" type="button" data-sec aria-expanded="false" aria-controls="sec-accounts">
+          <span class="sec-txt">
+            <span class="sec-ttl">내가 관찰한 계정 기록</span>
+            <span class="sec-sub">핸들 · 유형 · 메모</span>
+          </span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <div class="sec-body" id="sec-accounts" hidden>
+          <div class="card">
+            <p class="hint" style="margin:0 0 10px">비슷한 계정을 보다가 기억할 것을 남겨 두세요. 이 기기에만 저장됩니다.</p>
+            <div class="acct-form">
+              <input id="acctHandle" type="text" placeholder="핸들 (@없이)" autocomplete="off" maxlength="40" aria-label="계정 핸들" />
+              <select id="acctType" aria-label="계정 유형">
+                <option value="">유형 선택</option>
+              </select>
+              <input id="acctMemo" type="text" placeholder="메모 (예: 부지급 사례 위주, 톤 담담함)" autocomplete="off" maxlength="80" aria-label="메모" />
+              <button class="btn btn-primary" id="acctAdd" type="button">추가</button>
+            </div>
+            <ul class="acct-list" id="acctList"></ul>
+          </div>
+        </div>
+      </section>
     </section>
 
     <!-- ══════════════════ 탭 2 : 콘텐츠 아이디어 ══════════════════ -->
@@ -255,7 +309,7 @@
         <p class="hint" id="editHint" hidden>수정 중이에요. 저장하면 기존 글이 바뀝니다.</p>
       </div>
 
-      <div class="sec-head">
+      <div class="sec-plain">
         <h3>내 글 <span class="count-badge" id="myCount">0</span></h3>
         <span class="sec-sub">복사 · 수정 · 삭제</span>
       </div>

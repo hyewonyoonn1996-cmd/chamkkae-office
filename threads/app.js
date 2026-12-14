@@ -97,6 +97,7 @@
     drafts: readLS(LS.drafts, []) || [],
     accounts: readLS(LS.accounts, []) || [],
     expanded: {},
+    ideaOpen: {},
     editing: null,
     dTags: [],
     armed: null,
@@ -129,23 +130,26 @@
   /* ═════════════════ 탭 1 : 분석 ═════════════════ */
   function renderAnalysis() {
     /* 계정 유형 */
-    $("typeList").innerHTML = (D.accountTypes || []).map(function (t) {
+    $("typeList").innerHTML = (D.accountTypes || []).map(function (t, ti) {
       function ul(items) {
         return "<ul>" + items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
       }
+      var bid = "typeBody-" + ti;
       return '<article class="acct-type">' +
-        '<div class="type-head">' +
-          '<div class="type-title">' +
+        '<button class="type-head" type="button" aria-expanded="false" aria-controls="' + bid + '">' +
+          '<span class="chev" aria-hidden="true"></span>' +
+          '<span class="type-title">' +
             '<span class="type-no">' + esc(t.no) + "</span>" +
             "<strong>" + esc(t.name) + "</strong>" +
             '<span class="type-badge">' + esc(t.badge) + "</span>" +
-          "</div>" +
-          '<p class="type-tagline">' + esc(t.tagline) + "</p>" +
-          '<p class="type-sum">' + esc(t.summary) + "</p>" +
-          '<div class="pills" style="margin-top:9px">' +
+          "</span>" +
+          '<span class="type-tagline">' + esc(t.tagline) + "</span>" +
+          '<span class="type-sum">' + esc(t.summary) + "</span>" +
+          '<span class="pills" style="margin-top:9px">' +
             (t.strength || []).map(function (s) { return '<span class="pill ok">' + esc(s) + "</span>"; }).join("") +
-          "</div>" +
-        "</div>" +
+          "</span>" +
+        "</button>" +
+        '<div class="type-body" id="' + bid + '" hidden>' +
         '<div class="type-body">' +
           '<div class="type-block"><h5>프로필 세팅</h5>' + ul(t.profile) + "</div>" +
           '<div class="type-block"><h5>콘텐츠 구조</h5>' + ul(t.structure) + "</div>" +
@@ -212,6 +216,32 @@
     renderAccounts();
   }
 
+  /* 섹션 아코디언 (기본 닫힘) */
+  function initSections() {
+    var heads = document.querySelectorAll(".sec-head[data-sec]");
+    Array.prototype.forEach.call(heads, function (h) {
+      h.addEventListener("click", function () {
+        var open = h.getAttribute("aria-expanded") === "true";
+        h.setAttribute("aria-expanded", String(!open));
+        var body = document.getElementById(h.getAttribute("aria-controls"));
+        if (body) body.hidden = open;
+      });
+    });
+  }
+
+  /* 계정 유형 카드 아코디언 (기본 닫힘) */
+  $("typeList").addEventListener("click", function (e) {
+    var head = e.target.closest(".type-head");
+    if (!head) return;
+    var card = head.closest(".acct-type");
+    if (!card) return;
+    var open = head.getAttribute("aria-expanded") === "true";
+    head.setAttribute("aria-expanded", String(!open));
+    card.classList.toggle("open", !open);
+    var body = card.querySelector(".type-body");
+    if (body) body.hidden = open;
+  });
+
   function renderAccounts() {
     var el = $("acctList");
     if (!state.accounts.length) { el.innerHTML = ""; return; }
@@ -273,16 +303,24 @@
     $("ideaTotal").innerHTML = "<b>" + list.length + "</b>개";
     $("ideaList").innerHTML = list.map(function (i) {
       var catLabel = (D.ideaCats || []).filter(function (c) { return c.id === i.cat; }).map(function (c) { return c.label; })[0] || "";
-      return '<article class="idea" data-id="' + esc(i.id) + '">' +
+      var open = !!state.ideaOpen[i.id];
+      var bid = "ideaBody-" + i.id;
+      return '<article class="idea' + (open ? " open" : "") + '" data-id="' + esc(i.id) + '">' +
         '<div class="idea-head">' +
-          "<h4>" + esc(i.title) + "</h4>" +
-          '<div class="idea-meta">' +
-            '<span class="tagb type">' + esc(i.type) + "</span>" +
-            '<span class="tagb">' + esc(catLabel) + "</span>" +
-            '<span class="tagb">' + esc(i.goal) + "</span>" +
+          '<button class="idea-toggle" type="button" aria-expanded="' + open + '" aria-controls="' + bid + '">' +
+            '<span class="idea-ttl">' + esc(i.title) + "</span>" +
+            '<span class="idea-meta">' +
+              '<span class="tagb type">' + esc(i.type) + "</span>" +
+              '<span class="tagb">' + esc(catLabel) + "</span>" +
+              '<span class="tagb">' + esc(i.goal) + "</span>" +
+            "</span>" +
+          "</button>" +
+          '<div class="idea-tools">' +
+            '<button class="mini icon" type="button" data-copy="' + esc(i.id) + '" aria-label="초안 복사" title="초안 복사">📋</button>' +
+            '<span class="chev" aria-hidden="true"></span>' +
           "</div>" +
         "</div>" +
-        '<div class="idea-body">' +
+        '<div class="idea-body" id="' + bid + '"' + (open ? "" : " hidden") + '>' +
           '<div class="blk hook"><span class="lbl">첫 줄 후킹</span><p>' + esc(i.hook) + "</p></div>" +
           '<div class="blk"><span class="lbl">본문 스토리라인</span><ol>' +
             (i.lines || []).map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") +
@@ -322,8 +360,23 @@
       var idea2 = card ? (D.ideas || []).filter(function (i) { return i.id === card.getAttribute("data-id"); })[0] : null;
       showTab("write");
       prefillFromIdea(idea2);
+      return;
     }
+    var head = e.target.closest(".idea-head");
+    if (head) toggleIdea(head.closest(".idea"));
   });
+
+  function toggleIdea(card) {
+    if (!card) return;
+    var id = card.getAttribute("data-id");
+    var open = !state.ideaOpen[id];
+    state.ideaOpen[id] = open;
+    card.classList.toggle("open", open);
+    var btn = card.querySelector(".idea-toggle");
+    var body = card.querySelector(".idea-body");
+    if (btn) btn.setAttribute("aria-expanded", String(open));
+    if (body) body.hidden = !open;
+  }
 
   /* ═════════════════ 탭 3 : 아카이브 ═════════════════ */
   function mineToItem(d) {
@@ -374,25 +427,28 @@
     $("archiveList").innerHTML = shown.map(function (it) {
       var starred = state.bookmarks.indexOf(it.id) >= 0;
       var open = !!state.expanded[it.id];
-      var lines = (it.body || "").split("\n").length;
-      var long = (it.body || "").length > 150 || lines > 4;
-      return '<article class="post" data-id="' + esc(it.id) + '">' +
+      var bid = "postBody-" + it.id;
+      return '<article class="post' + (open ? " open" : "") + '" data-id="' + esc(it.id) + '">' +
         '<div class="post-head">' +
-          '<h3 class="post-title">' + esc(it.title) + "</h3>" +
-          '<button class="star' + (starred ? " on" : "") + '" type="button" data-act="star" aria-pressed="' + starred + '" aria-label="담아 두기">' +
-            (starred ? "★" : "☆") + "</button>" +
+          '<button class="post-toggle" type="button" aria-expanded="' + open + '" aria-controls="' + bid + '">' +
+            '<span class="post-title">' + esc(it.title) + "</span>" +
+            '<span class="post-meta">' +
+              '<span class="tagb type">' + esc(it.type) + "</span>" +
+              (it.mine ? '<span class="tagb mine">내 글</span>' : "") +
+              (it.tags || []).map(function (t) { return '<span class="tagb">' + esc(t) + "</span>"; }).join("") +
+            "</span>" +
+          "</button>" +
+          '<div class="post-tools">' +
+            '<button class="star' + (starred ? " on" : "") + '" type="button" data-act="star" aria-pressed="' + starred + '" aria-label="담아 두기">' +
+              (starred ? "★" : "☆") + "</button>" +
+            '<button class="mini icon" type="button" data-act="copy" aria-label="본문 복사" title="본문 복사">복사</button>' +
+            '<span class="chev" aria-hidden="true"></span>' +
+          "</div>" +
         "</div>" +
-        '<div class="post-meta">' +
-          '<span class="tagb type">' + esc(it.type) + "</span>" +
-          (it.mine ? '<span class="tagb mine">내 글</span>' : "") +
-          (it.tags || []).map(function (t) { return '<span class="tagb">' + esc(t) + "</span>"; }).join("") +
-        "</div>" +
-        '<p class="post-body' + (open || !long ? "" : " clamped") + '">' + esc(it.body) + "</p>" +
-        (it.tip ? '<p class="post-tip">' + esc(it.tip) + "</p>" : "") +
-        '<div class="post-actions">' +
-          (long ? '<button class="mini' + (open ? " on" : "") + '" type="button" data-act="toggle">' + (open ? "접기" : "펼치기") + "</button>" : "") +
-          '<button class="mini" type="button" data-act="copy">본문 복사</button>' +
-          (it.mine ? '<button class="mini" type="button" data-act="edit">수정</button>' : "") +
+        '<div class="post-bodywrap" id="' + bid + '"' + (open ? "" : " hidden") + '>' +
+          '<p class="post-body">' + esc(it.body) + "</p>" +
+          (it.tip ? '<p class="post-tip">' + esc(it.tip) + "</p>" : "") +
+          (it.mine ? '<div class="post-actions"><button class="mini" type="button" data-act="edit">수정</button></div>' : "") +
         "</div>" +
       "</article>";
     }).join("");
@@ -433,10 +489,14 @@
 
   $("archiveList").addEventListener("click", function (e) {
     var btn = e.target.closest("[data-act]");
-    if (!btn) return;
-    var card = btn.closest(".post");
+    var card = e.target.closest(".post");
     if (!card) return;
     var id = card.getAttribute("data-id");
+
+    if (!btn) {
+      if (e.target.closest(".post-head")) togglePost(card);
+      return;
+    }
     var act = btn.getAttribute("data-act");
     var item = allItems().filter(function (it) { return it.id === id; })[0];
     if (!item) return;
@@ -446,11 +506,6 @@
       if (idx >= 0) { state.bookmarks.splice(idx, 1); toast("담기를 풀었어요"); }
       else { state.bookmarks.push(id); toast("⭐ 담아 뒀어요"); }
       writeLS(LS.bookmarks, state.bookmarks);
-      renderArchive();
-      return;
-    }
-    if (act === "toggle") {
-      state.expanded[id] = !state.expanded[id];
       renderArchive();
       return;
     }
@@ -464,6 +519,18 @@
       return;
     }
   });
+
+  function togglePost(card) {
+    if (!card) return;
+    var id = card.getAttribute("data-id") || card.getAttribute("data-mid");
+    var open = !state.expanded[id];
+    state.expanded[id] = open;
+    card.classList.toggle("open", open);
+    var btn = card.querySelector(".post-toggle");
+    var body = card.querySelector(".post-bodywrap");
+    if (btn) btn.setAttribute("aria-expanded", String(open));
+    if (body) body.hidden = !open;
+  }
 
   /* ═════════════════ 탭 4 : 글감 메모 ═════════════════ */
   function renderDTags() {
@@ -599,14 +666,23 @@
     el.innerHTML = state.drafts.map(function (d) {
       var tags = uniq((d.cats || []).concat((d.hashtags || "").split(/\s+/).filter(function (t) { return t.charAt(0) === "#"; })));
       var armed = state.armed === d.id;
-      return '<article class="post" data-mid="' + esc(d.id) + '">' +
-        '<div class="post-head"><h3 class="post-title">' + esc(d.title || "(제목 없음)") + "</h3></div>" +
-        '<div class="post-meta">' +
-          '<span class="tagb type">' + esc(d.type || "") + "</span>" +
-          '<span class="tagb mine">' + todayLabel(d.updated) + "</span>" +
-          tags.map(function (t) { return '<span class="tagb">' + esc(t) + "</span>"; }).join("") +
+      var open = !!state.expanded[d.id];
+      var bid = "myBody-" + d.id;
+      return '<article class="post' + (open ? " open" : "") + '" data-mid="' + esc(d.id) + '">' +
+        '<div class="post-head">' +
+          '<button class="post-toggle" type="button" aria-expanded="' + open + '" aria-controls="' + bid + '">' +
+            '<span class="post-title">' + esc(d.title || "(제목 없음)") + "</span>" +
+            '<span class="post-meta">' +
+              '<span class="tagb type">' + esc(d.type || "") + "</span>" +
+              '<span class="tagb mine">' + todayLabel(d.updated) + "</span>" +
+              tags.map(function (t) { return '<span class="tagb">' + esc(t) + "</span>"; }).join("") +
+            "</span>" +
+          "</button>" +
+          '<div class="post-tools"><span class="chev" aria-hidden="true"></span></div>' +
         "</div>" +
-        '<p class="post-body clamped">' + esc(d.body || "(본문 없음)") + "</p>" +
+        '<div class="post-bodywrap" id="' + bid + '"' + (open ? "" : " hidden") + '>' +
+          '<p class="post-body">' + esc(d.body || "(본문 없음)") + "</p>" +
+        "</div>" +
         '<div class="post-actions">' +
           '<button class="mini" type="button" data-mact="copy">복사</button>' +
           '<button class="mini" type="button" data-mact="edit">수정</button>' +
@@ -619,9 +695,12 @@
 
   $("myList").addEventListener("click", function (e) {
     var btn = e.target.closest("[data-mact]");
-    if (!btn) return;
-    var card = btn.closest("[data-mid]");
+    var card = e.target.closest("[data-mid]");
     if (!card) return;
+    if (!btn) {
+      if (e.target.closest(".post-head")) togglePost(card);
+      return;
+    }
     var id = card.getAttribute("data-mid");
     var d = state.drafts.filter(function (x) { return x.id === id; })[0];
     if (!d) return;
@@ -681,6 +760,7 @@
 
   /* ═════════════════ 시작 ═════════════════ */
   function init() {
+    initSections();
     renderAnalysis();
     renderIdeaChips();
     renderIdeas();
