@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<meta name="description" content="스레드 보험 콘텐츠 — 계정 유형 분석, 콘텐츠 아이디어 추천, 모범 글 아카이브 검색, 내 글감 메모." />
+<meta name="theme-color" content="#F8F7F5" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="스레드 연구소" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="application-name" content="스레드 보험 연구소" />
+<meta name="format-detection" content="telephone=no" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
+<title>🧵 스레드 보험 연구소 · 분석 · 추천 · 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="./app.css" />
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">🧵</span>
+      <div class="brand-txt">
+        <h1>스레드 보험 연구소</h1>
+        <p>분석 · 추천 · 아카이브</p>
+      </div>
+    </div>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="다크 모드로 전환" title="라이트/다크 전환">
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a7 7 0 0 0 11.1 11.1Z"/>
+      </svg>
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2"/>
+        <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"/>
+      </svg>
+    </button>
+  </header>
+
+  <nav class="quick" aria-label="바로가기">
+    <a href="../">비서실</a>
+    <a href="../consult/">보담 상담</a>
+    <a href="../links/">링크함</a>
+    <a href="../carousel/">카드뉴스</a>
+  </nav>
+
+  <nav class="tabs" id="tabs" aria-label="탭">
+    <button type="button" data-tab="analysis" class="on">
+      <b aria-hidden="true">🔍</b><span>계정 분석</span>
+    </button>
+    <button type="button" data-tab="ideas">
+      <b aria-hidden="true">💡</b><span>아이디어</span>
+    </button>
+    <button type="button" data-tab="archive">
+      <b aria-hidden="true">📚</b><span>아카이브</span>
+    </button>
+    <button type="button" data-tab="write">
+      <b aria-hidden="true">✍️</b><span>글감 메모</span>
+    </button>
+  </nav>
+
+  <main>
+
+    <!-- ══════════════════ 탭 1 : 계정 & 트렌드 분석 ══════════════════ -->
+    <section class="panel" id="tab-analysis" aria-label="계정과 트렌드 분석">
+      <div class="lead">
+        <h2>스레드 보험 계정은 네 갈래로 갈립니다</h2>
+        <p>같은 보험 이야기라도 <b>무엇으로 증명하느냐</b>가 계정의 성격을 정합니다. 내 계정이 어디에 서 있는지 먼저 확인하고, 비어 있는 유형을 채우는 순서로 쓰면 됩니다.</p>
+        <p class="fine">실시간으로 스레드 계정을 수집해 오는 화면은 아니에요. 정리된 분석 기준과 예시 글 DB로 내 글을 점검하는 도구입니다.</p>
+      </div>
+
+      <div class="sec-head">
+        <h3>① 4대 계정 유형</h3>
+        <span class="sec-sub">프로필 · 구조 · 톤 · 바이럴 포인트</span>
+      </div>
+      <div id="typeList" class="stack"></div>
+
+      <div class="sec-head">
+        <h3>내 계정 조합 처방</h3>
+        <span class="sec-sub" id="mixNote"></span>
+      </div>
+      <div class="card mixcard" id="mixCard"></div>
+
+      <div class="sec-head">
+        <h3>② 스레드 알고리즘 &amp; 바이럴 글 공식</h3>
+        <span class="sec-sub">무엇이 먼저 움직이는가</span>
+      </div>
+      <div class="card" id="algoIntro"></div>
+      <div class="stack-sm" id="principles"></div>
+
+      <div class="card">
+        <h4 class="card-h">반응 신호 순위 <span class="hint">운영 경험 기준</span></h4>
+        <ul class="signal" id="signals"></ul>
+      </div>
+
+      <div class="sec-head sub">
+        <h3>바이럴 글 구조 공식</h3>
+        <span class="sec-sub">300~500자, 이 순서로</span>
+      </div>
+      <ol class="formula" id="formula"></ol>
+      <div class="card">
+        <h4 class="card-h">호흡 규칙</h4>
+        <ul class="bullets" id="breathing"></ul>
+      </div>
+
+      <div class="sec-head sub">
+        <h3>바로 쓰는 후킹 문장</h3>
+        <span class="sec-sub">눌러서 복사</span>
+      </div>
+      <ul class="hooks" id="hooks"></ul>
+
+      <div class="sec-head">
+        <h3>③ 금융소비자보호법 안전 가이드</h3>
+        <span class="sec-sub">정보성 vs 광고</span>
+      </div>
+      <div class="card" id="legalIntro"></div>
+      <div class="two">
+        <div class="card green">
+          <h4 class="card-h">✅ 정보성 — 심의 부담 낮음</h4>
+          <dl class="dl" id="safeList"></dl>
+        </div>
+        <div class="card amber">
+          <h4 class="card-h">⚠️ 광고 — 심의 대상</h4>
+          <dl class="dl" id="mustList"></dl>
+        </div>
+      </div>
+
+      <div class="sec-head sub">
+        <h3>위험한 표현 → 안전한 표현</h3>
+        <span class="sec-sub">문장만 바꿔도 톤이 산다</span>
+      </div>
+      <div class="card swapcard" id="swapList"></div>
+
+      <div class="card">
+        <h4 class="card-h">게시 전 7가지 점검</h4>
+        <ul class="check" id="legalCheck"></ul>
+        <div class="row-btns">
+          <a class="btn btn-ghost" href="../simui/">심의필 카드 만들기</a>
+          <a class="btn btn-ghost" href="../ad-review/">광고심의 신청서</a>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h3>내가 관찰한 계정 기록</h3>
+        <span class="sec-sub">핸들 · 유형 · 메모</span>
+      </div>
+      <div class="card">
+        <p class="hint" style="margin:0 0 10px">비슷한 계정을 보다가 기억할 것을 남겨 두세요. 이 기기에만 저장됩니다.</p>
+        <div class="acct-form">
+          <input id="acctHandle" type="text" placeholder="핸들 (@없이)" autocomplete="off" maxlength="40" aria-label="계정 핸들" />
+          <select id="acctType" aria-label="계정 유형">
+            <option value="">유형 선택</option>
+          </select>
+          <input id="acctMemo" type="text" placeholder="메모 (예: 부지급 사례 위주, 톤 담담함)" autocomplete="off" maxlength="80" aria-label="메모" />
+          <button class="btn btn-primary" id="acctAdd" type="button">추가</button>
+        </div>
+        <ul class="acct-list" id="acctList"></ul>
+      </div>
+    </section>
+
+    <!-- ══════════════════ 탭 2 : 콘텐츠 아이디어 ══════════════════ -->
+    <section class="panel" id="tab-ideas" aria-label="콘텐츠 아이디어 추천" hidden>
+      <div class="lead">
+        <h2>오늘 쓸 글, 여기서 고르세요</h2>
+        <p>후킹 · 스토리라인 · CTA · 해시태그까지 한 카드에 담았습니다. <b>초안 복사</b>를 누르면 스레드에 그대로 붙여넣을 수 있는 형태로 나옵니다.</p>
+      </div>
+      <div class="chips" id="ideaChips" role="group" aria-label="아이디어 분류"></div>
+      <div class="list-head">
+        <span class="total" id="ideaTotal">0개</span>
+        <span class="hint">숫자·한도는 보험사별로 다르니 게시 전 증권 확인</span>
+      </div>
+      <div class="stack" id="ideaList"></div>
+    </section>
+
+    <!-- ══════════════════ 탭 3 : 아카이브 & 검색 ══════════════════ -->
+    <section class="panel" id="tab-archive" aria-label="스레드 자료 아카이브" hidden>
+      <div class="lead">
+        <h2>모범 글 아카이브</h2>
+        <p>구조를 참고해 내 사례로 바꿔 쓰는 용도예요. 검색과 태그로 찾고, ⭐로 담아 두세요.</p>
+        <p class="fine">실제 게시물을 그대로 옮긴 것이 아니라, 구조를 보여 주는 예시 정리본입니다.</p>
+      </div>
+
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>
+        </svg>
+        <label class="sr-only" for="q">검색</label>
+        <input id="q" type="search" placeholder="제목 · 본문 · 태그 검색" autocomplete="off" />
+        <button class="clear-q" id="clearQ" type="button" aria-label="검색어 지우기" hidden>×</button>
+      </div>
+
+      <div class="chips" id="catChips" role="group" aria-label="태그 필터"></div>
+      <div class="chips chips-sm" id="typeChips" role="group" aria-label="글 유형 필터"></div>
+
+      <div class="list-head">
+        <span class="total" id="archiveTotal">0개</span>
+        <button class="link-btn" id="starOnly" type="button" aria-pressed="false">⭐ 담은 글만</button>
+      </div>
+      <div class="stack" id="archiveList"></div>
+      <p class="empty" id="archiveEmpty" hidden>조건에 맞는 글이 없어요. 검색어나 태그를 풀어 보세요.</p>
+    </section>
+
+    <!-- ══════════════════ 탭 4 : 글감 메모 & 초안 ══════════════════ -->
+    <section class="panel" id="tab-write" aria-label="글감 메모와 초안 작성" hidden>
+      <div class="lead">
+        <h2>글감 메모 &amp; 초안</h2>
+        <p>스레드를 보다가 떠오른 생각, 고객에게 들은 말을 그대로 적어 두세요. 저장하면 아카이브에 <b>내 글</b>로 바로 올라갑니다.</p>
+      </div>
+
+      <div class="card form">
+        <label class="field">
+          <span>제목</span>
+          <input id="dTitle" type="text" placeholder="예: 부지급 통보 받았을 때 순서" maxlength="60" autocomplete="off" />
+        </label>
+
+        <div class="field">
+          <span>태그</span>
+          <div class="chips chips-sm" id="dTags" role="group" aria-label="글 태그"></div>
+        </div>
+
+        <label class="field">
+          <span>글 유형</span>
+          <select id="dType"></select>
+        </label>
+
+        <label class="field">
+          <span>본문</span>
+          <textarea id="dBody" rows="7" placeholder="첫 줄은 후킹으로. 300~500자, 한 문장에 한 줄씩 끊어 쓰면 읽힙니다." maxlength="2000"></textarea>
+        </label>
+
+        <div class="counter">
+          <div class="gauge"><i id="gaugeBar"></i></div>
+          <div class="counter-row">
+            <span id="countTxt">0자</span>
+            <span class="hint" id="countHint">스레드 500자 기준</span>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>해시태그 <em>(선택)</em></span>
+          <input id="dHashtags" type="text" placeholder="#보상청구 #실손보험" maxlength="80" autocomplete="off" />
+        </label>
+
+        <div class="row-btns">
+          <button class="btn btn-primary" id="dSave" type="button">아카이브에 저장</button>
+          <button class="btn btn-ghost" id="dCopy" type="button">초안 복사</button>
+          <button class="btn btn-ghost" id="dReset" type="button">새로 쓰기</button>
+        </div>
+        <p class="hint" id="editHint" hidden>수정 중이에요. 저장하면 기존 글이 바뀝니다.</p>
+      </div>
+
+      <div class="sec-head">
+        <h3>내 글 <span class="count-badge" id="myCount">0</span></h3>
+        <span class="sec-sub">복사 · 수정 · 삭제</span>
+      </div>
+      <div class="stack" id="myList"></div>
+      <p class="empty" id="myEmpty">아직 저장한 글이 없어요. 위에 적고 저장해 보세요.</p>
+      <p class="fine">내 글과 ⭐ 표시는 이 기기 브라우저에만 저장돼요. 서버로 보내지 않습니다.</p>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <p>🧵 스레드 보험 연구소 · <span id="updatedTxt"></span></p>
+    <p class="fine">보험금·보험료·한도는 상품과 약관에 따라 다릅니다. 게시 전 본인 증권과 보험사 안내를 확인하세요.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:16px;text-align:center">이 앱은 자바스크립트가 필요해요.</p></noscript>
+
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
