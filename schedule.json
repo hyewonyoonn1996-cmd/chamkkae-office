@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-15 06:00",
+  "updatedAt": "2026-12-15 09:00",
   "planDate": "2026-12-15",
   "dateLabel": "12.15",
   "weekdayLabel": "화요일",
-  "greeting": "오늘 천안 날씨: 9시 구름많음 4° · 12시 구름많음 7° · 15시 구름많음 8° · 18시 흐림 7°\n오늘 일정: 19:00 펫보험강의 · 12월 DM 준비(12/15~16)",
+  "greeting": "오늘 천안 날씨: 9시 구름많음 4° · 12시 구름많음 7° · 15시 구름많음 8° · 18시 구름많음 7°\n오늘 일정: 19:00 펫보험강의 · 12월 DM 준비(12/15~16)",
   "todayCount": 2,
   "todaySummary": "저녁 강의 하루",
   "nextEventTitle": "19:00 펫보험강의",
@@ -218,6 +218,22 @@
       "title": "신세계상품권 교환",
       "meta": "할일 · 완료",
       "done": true
+    },
+    {
+      "date": "2026-12-17",
+      "dateLabel": "12/17",
+      "weekday": "목",
+      "title": "두",
+      "meta": "할일",
+      "done": false
+    },
+    {
+      "date": "2026-12-19",
+      "dateLabel": "12/19",
+      "weekday": "토",
+      "title": "헬스장",
+      "meta": "할일",
+      "done": false
     }
   ],
   "routines": [
