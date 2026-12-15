@@ -1,39 +1,31 @@
 {
-  "updatedAt": "2026-12-15 22:00",
-  "planDate": "2026-12-15",
-  "dateLabel": "12.15",
-  "weekdayLabel": "화요일",
-  "greeting": "오늘 천안 날씨: 9시 구름많음 4° · 12시 구름많음 7° · 15시 구름많음 8° · 18시 흐림 6°\n오늘 일정: 19:00 펫보험강의 · 12월 DM 준비(12/15~16)",
-  "todayCount": 2,
-  "todaySummary": "저녁 강의 하루",
-  "nextEventTitle": "19:00 펫보험강의",
-  "nextEventDate": "2026-12-15",
-  "nextEventRange": "12/15(화) 19:00",
+  "updatedAt": "2026-12-16 06:00",
+  "planDate": "2026-12-16",
+  "dateLabel": "12.16",
+  "weekdayLabel": "수요일",
+  "greeting": "오늘 천안 날씨: 9시 비 5° · 12시 이슬비 6° · 15시 이슬비 6° · 18시 비 6°\n오늘 일정: 19:00 현",
+  "todayCount": 1,
+  "todaySummary": "저녁 일정 하나",
+  "nextEventTitle": "19:00 현",
+  "nextEventDate": "2026-12-16",
+  "nextEventRange": "12/16(수) 19:00",
   "nextEventMeta": "오늘 저녁 7시",
   "events": [
-    {
-      "date": "2026-12-15",
-      "dateLabel": "12/15",
-      "weekday": "화",
-      "title": "19:00 펫보험강의",
-      "meta": "19:00",
-      "accent": "mustard"
-    },
-    {
-      "date": "2026-12-15",
-      "endDate": "2026-12-16",
-      "dateLabel": "12/15",
-      "weekday": "화",
-      "title": "12월 DM 준비",
-      "meta": "12/15(화)~12/16(수) · 구간 일정",
-      "accent": "mustard"
-    },
     {
       "date": "2026-12-16",
       "dateLabel": "12/16",
       "weekday": "수",
       "title": "19:00 현",
       "meta": "19:00",
+      "accent": "mustard"
+    },
+    {
+      "date": "2026-12-17",
+      "endDate": "2026-12-18",
+      "dateLabel": "12/17",
+      "weekday": "목",
+      "title": "12월 DM 준비",
+      "meta": "12/17(목)~12/18(금) · 구간 일정",
       "accent": "mustard"
     },
     {
@@ -117,6 +109,15 @@
       "title": "NRD TF모임",
       "meta": "종일 · 오전 9시 알림",
       "accent": "lav"
+    },
+    {
+      "date": "2026-12-28",
+      "endDate": "2026-12-31",
+      "dateLabel": "12/28",
+      "weekday": "월",
+      "title": "연말정산 취합",
+      "meta": "12/28(월)~12/31(목) · 구간 일정",
+      "accent": "mustard"
     },
     {
       "date": "2026-12-29",
