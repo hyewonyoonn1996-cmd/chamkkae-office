@@ -7,6 +7,8 @@
 <meta name="description" content="반려동물 이름·사진·보장 조건을 넣으면 고객에게 보여줄 펫보험 안내서가 만들어집니다. 병원비 계산기 포함.">
 <meta name="theme-color" content="#0050B8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230050B8'/%3E%3Ctext x='16' y='23' font-size='17' text-anchor='middle'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style id="appStyle">
 /* ===== 보담 펫보험 고객 안내서 ===== */
 *,*::before,*::after{box-sizing:border-box}
@@ -178,7 +180,8 @@ input,select,textarea{font:inherit;color:inherit}
 /* CTA */
 .pv-cta{margin-top:30px;background:#fff;border-radius:20px;padding:18px;border:1px solid #EEF1F6;box-shadow:0 10px 30px -24px rgba(15,27,45,.5)}
 .pv-cta-top{display:flex;gap:12px;align-items:center}
-.pv-cta-mark{width:44px;height:44px;flex:0 0 44px;border-radius:14px;background:linear-gradient(135deg,#0050B8,#1B64DA);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;letter-spacing:-.5px}
+.pv-cta-mark{width:44px;height:44px;flex:0 0 44px;border-radius:14px;background:linear-gradient(135deg,#0050B8,#1B64DA);color:#fff;display:flex;align-items:center;justify-content:center}
+.pv-cta-mark svg{width:24px;height:24px}
 .pv-cta-top b{display:block;font-size:14px;letter-spacing:-.3px}
 .pv-cta-top span{display:block;font-size:12px;color:var(--sub);margin-top:2px;letter-spacing:-.2px}
 .pv-cta a{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;background:var(--blue);color:#fff;text-decoration:none;border-radius:14px;padding:15px;font-size:15px;font-weight:800;letter-spacing:-.3px}
@@ -565,8 +568,8 @@ select.ipt-s{width:100%;padding:10px;border-radius:10px;border:1px solid var(--l
 
     /* 8. 상담 + 안내 */
     if (D.agent.show && D.agent.name) {
-      var mark = (D.agent.brand || D.agent.name).slice(0, 1);
-      h.push('<div class="pv-cta"><div class="pv-cta-top"><span class="pv-cta-mark">' + esc(mark) + '</span><div>' +
+      var mark = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6.8" cy="8.6" rx="2" ry="2.7"/><ellipse cx="12" cy="7" rx="2" ry="2.9"/><ellipse cx="17.2" cy="8.6" rx="2" ry="2.7"/><path d="M12 11.6c2.7 0 4.9 2 4.9 4.2 0 1.8-1.6 2.9-4.9 2.9s-4.9-1.1-4.9-2.9c0-2.2 2.2-4.2 4.9-4.2Z"/></svg>';
+      h.push('<div class="pv-cta"><div class="pv-cta-top"><span class="pv-cta-mark">' + mark + '</span><div>' +
         '<b>' + esc((D.agent.brand ? D.agent.brand + ' · ' : '') + D.agent.name) + '</b>' +
         '<span>궁금한 점은 편하게 물어보세요</span></div></div>' +
         (D.agent.link ? '<a href="' + esc(D.agent.link) + '" target="_blank" rel="noopener">상담하기' + IC.arrow + '</a>' : '') +
@@ -606,7 +609,7 @@ select.ipt-s{width:100%;padding:10px;border-radius:10px;border:1px solid var(--l
     function setChip(v) {
       var on = false;
       chips.forEach(function (b) {
-        var is = Number(b.getAttribute('data-amt')) === v;
+        var is = Number(b.getAttribute('data-amt')) * 10000 === v;
         b.classList.toggle('on', is);
         if (is) on = true;
       });
@@ -1236,6 +1239,7 @@ select.ipt-s{width:100%;padding:10px;border-radius:10px;border:1px solid var(--l
     return '<!DOCTYPE html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n' +
       '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
       '<meta name="theme-color" content="#0050B8">\n<title>' + esc(title) + '</title>\n' +
+      '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">\n' +
       '<style>\n' + css + '\n</style>\n</head>\n<body class="pv-only">\n<div id="root"></div>\n' +
       '<script>\n' + core + '\n<\/script>\n' +
       '<script>\nwindow.renderCustomerView(document.getElementById("root"), ' + data + ', {preview:false});\n<\/script>\n' +
