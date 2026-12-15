@@ -447,8 +447,8 @@ select.ipt-s{width:100%;padding:10px;border-radius:10px;border:1px solid var(--l
     var pane = (opts.pane === 'calc' || opts.pane === 'all') ? opts.pane : (root.__pvPane || 'all');
     root.__pvPane = pane;
     h.push('<div class="pv-navwrap"><nav class="pv-nav" data-nav>');
-    h.push('<button type="button" class="pv-nav-btn' + (pane === 'all' ? ' on' : '') + '" data-pane="all">전체 안내</button>');
-    h.push('<button type="button" class="pv-nav-btn' + (pane === 'calc' ? ' on' : '') + '" data-pane="calc"><em>🧮</em>계산해 보기</button>');
+    h.push('<button type="button" class="pv-nav-btn' + (pane === 'all' ? ' on' : '') + '" data-pane="all" aria-label="전체 안내">전체 안내</button>');
+    h.push('<button type="button" class="pv-nav-btn' + (pane === 'calc' ? ' on' : '') + '" data-pane="calc" aria-label="계산해 보기"><em>🧮</em>계산해 보기</button>');
     h.push('</nav></div>');
 
     /* 2. 한눈에 보기 */
