@@ -1118,6 +1118,7 @@ select.ipt-s{width:100%;padding:10px;border-radius:10px;border:1px solid var(--l
       if (t.hasAttribute('data-reset')) {
         if (!confirm('지금 입력한 내용을 지우고 기본 예시로 돌아갈까요?')) return;
         state = clone(DEFAULT);
+        state.date = todayStr();
         saveState(); buildPanel(); renderPreview(true);
         toast('기본 예시로 되돌렸어요.'); return;
       }
