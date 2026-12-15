@@ -1205,17 +1205,22 @@ select.ipt-s{width:100%;padding:10px;border-radius:10px;border:1px solid var(--l
 
   async function makeLink() {
     var D = withDate(state);
-    var LIMIT = 6000;
+    var LIMIT = 8000;
     var base = location.origin + location.pathname + '?view=1&d=';
     var enc = await encodeData(D);
     var url = base + enc;
     var note = '';
     if (url.length > LIMIT && D.pet.photo) {
-      var small = await shrinkTo(D.pet.photo, 120, 0.45);
-      var D2 = clone(D); D2.pet.photo = small;
-      var url2 = base + await encodeData(D2);
-      if (url2.length <= LIMIT) { url = url2; note = '사진을 작게 줄여서 링크에 담았어요.'; }
-      else {
+      var tries = [[120, 0.45], [88, 0.4]];
+      var done = false;
+      for (var i = 0; i < tries.length && !done; i++) {
+        var sm = await shrinkTo(D.pet.photo, tries[i][0], tries[i][1]);
+        if (!sm) continue;
+        var Dt = clone(D); Dt.pet.photo = sm;
+        var u = base + await encodeData(Dt);
+        if (u.length <= LIMIT) { url = u; note = '사진을 작게 줄여서 링크에 담았어요.'; done = true; }
+      }
+      if (!done) {
         var D3 = clone(D); D3.pet.photo = '';
         url = base + await encodeData(D3);
         note = '사진은 링크에 담지 못했어요(용량). 사진까지 그대로 보내려면 [📄 고객용 HTML 저장]을 쓰세요.';
