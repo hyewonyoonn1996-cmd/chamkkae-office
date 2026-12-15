@@ -834,23 +834,24 @@ select.ipt-s{width:100%;padding:10px;border-radius:10px;border:1px solid var(--l
   /* ---------------- 편집 패널 ---------------- */
   function fld(label, path, o) {
     o = o || {};
+    var kind = o.kind || 'text';
     var v = getPath(state, path);
     var val;
-    if (o.kind === 'man') val = v == null || v === '' ? '' : Math.round(Number(v) / 10000);
-    else if (o.kind === 'lines') val = (v || []).join('\n');
+    if (kind === 'man') val = v == null || v === '' ? '' : Math.round(Number(v) / 10000);
+    else if (kind === 'lines') val = (v || []).join('\n');
     else val = v == null ? '' : v;
-    var attrs = 'data-path="' + path + '" data-kind="' + (o.kind || 'text') + '"';
+    var attrs = 'data-path="' + path + '" data-kind="' + kind + '"';
     var inner;
-    if (o.kind === 'lines' || o.area) {
+    if (kind === 'lines' || o.area) {
       inner = '<textarea class="ipt-t" rows="' + (o.rows || 3) + '" ' + attrs + '>' + esc(val) + '</textarea>';
     } else if (o.select) {
       inner = '<select class="ipt-s" ' + attrs + '>' + o.select.map(function (op) {
         return '<option value="' + op[0] + '"' + (String(op[0]) === String(v) ? ' selected' : '') + '>' + op[1] + '</option>';
       }).join('') + '</select>';
     } else {
-      inner = '<span class="ipt"><input type="' + (o.kind === 'text' ? 'text' : 'number') + '" ' + attrs + ' value="' + esc(val) + '"' +
+      inner = '<span class="ipt"><input type="' + (kind === 'text' ? 'text' : 'number') + '" ' + attrs + ' value="' + esc(val) + '"' +
         (o.ph ? ' placeholder="' + esc(o.ph) + '"' : '') + (o.step ? ' step="' + o.step + '"' : '') +
-        ' inputmode="' + (o.kind === 'text' ? 'text' : 'numeric') + '">' + (o.unit ? '<i>' + o.unit + '</i>' : '') + '</span>';
+        ' inputmode="' + (kind === 'text' ? 'text' : 'numeric') + '">' + (o.unit ? '<i>' + o.unit + '</i>' : '') + '</span>';
     }
     return '<label class="fld' + (o.full ? ' full' : '') + '"><span>' + label + '</span>' + inner + '</label>';
   }
@@ -1026,6 +1027,12 @@ select.ipt-s{width:100%;padding:10px;border-radius:10px;border:1px solid var(--l
       else if (kind === 'num') v = Number(String(el.value).replace(/[^\d.-]/g, '')) || 0;
       else if (kind === 'lines') v = el.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
       else v = el.value;
+      if (p === 'pet.name') {
+        var oldName = state.pet.name;
+        if (oldName && oldName !== v && state.guarantee.desc && state.guarantee.desc.indexOf(oldName) !== -1) {
+          state.guarantee.desc = state.guarantee.desc.split(oldName).join(v);
+        }
+      }
       setPath(state, p, v);
       saveState();
       renderPreview();
