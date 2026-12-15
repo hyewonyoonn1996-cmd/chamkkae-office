@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15 20:00",
+  "updatedAt": "2026-12-15 22:00",
   "planDate": "2026-12-15",
   "dateLabel": "12.15",
   "weekdayLabel": "화요일",
@@ -67,6 +67,15 @@
       "title": "둥이생파 🎂",
       "meta": "19:00 · 오전 9시 알림",
       "accent": "pink"
+    },
+    {
+      "date": "2026-12-20",
+      "endDate": "2026-12-23",
+      "dateLabel": "12/20",
+      "weekday": "일",
+      "title": "자동차교육 복습",
+      "meta": "12/20(일)~12/23(수) · 구간 일정",
+      "accent": "mustard"
     },
     {
       "date": "2026-12-24",
