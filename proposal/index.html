@@ -2741,6 +2741,7 @@ function rowAmounts(line, allowBare){
 function cleanRowName(s){
   let t = String(s==null?'':s).replace(/[\u00a0\t]/g,' ');
   t = t.replace(/^[\s\-–—•·▪◦ㅇ○●*※#>|:]+/,'');
+  t = t.replace(/^\d{1,3}\s+(?=[가-힣A-Za-z])/,'');   /* 연번만 있는 앞 숫자 제거 */
   t = t.replace(/^\d{1,2}\s*[).]\s*/,'');
   t = t.replace(/^[\[({]+|[\])}]+$/g,'');
   t = t.replace(/\s*(가입금액|보장금액|보험금|지급금액|담보명|특약명)$/,'');
@@ -2767,11 +2768,18 @@ function parseCoverageRows(text){
   lines.forEach(line=>{
     const amts = rowAmounts(line, allowBare);
     if(!amts.length){ const h=cleanHeaderLine(line); if(h) header=h; return; }
-    const first = amts[0];
-    const name = cleanRowName(line.slice(0, first.start));
-    if(!name) return;
+    /* 연번·페이지 같은 앞쪽 숫자가 먼저 잡히면 건너뛰고 담보명이 있는 지점부터 읽습니다. */
+    let pick = null;
+    for(let i=0;i<amts.length;i++){
+      const from = i===0 ? 0 : amts[i-1].end;
+      const nm = cleanRowName(line.slice(from, amts[i].start));
+      if(nm){ pick = {name:nm, first:amts[i], rest:amts.slice(i+1)}; break; }
+    }
+    if(!pick) return;
+    const first = pick.first;
+    const name = pick.name;
     const flatName = name.replace(/\s+/g,'');
-    const rest = amts.slice(1);
+    const rest = pick.rest;
     let amount = first.value, premiumWon = null, term = '';
     const isPremiumRow = /보험료/.test(flatName) && !/납입면제|면제/.test(flatName);
     if(isPremiumRow && first.won){
@@ -2870,6 +2878,52 @@ function commonPrefixLen(a, b){
 }
 /* 화면 항목명(그룹명 + 담보명)과 담보 행 이름의 앞부분이 얼마나 같은지 — 세기조절방사선/항암방사선처럼
    같은 별명을 공유하는 칸 중 더 정확한 칸을 고르는 데 씁니다. */
+/* 칸 하나에 담보 행 하나가 들어갈 수 있는지 판단하는 공통 규칙 —
+   행 기반 채우기와 기존 텍스트 기반 채우기가 같은 기준을 쓰도록 한곳에 둡니다. */
+const CLS_SUB_GATE = {'일반암':'일반암 진단', '소액암':'유사암·소액암', '특정암':'고액·특정암', '유사암':'유사암·소액암'};
+const CLS_GENERIC_ITEMS = new Set(['수술','입원','진단','치료','입원일당','수술비','치료비','약물치료','간병인 사용','병원']);
+const CLS_GROUP_STOP = new Set(['치료','수술','입원','진단','종합병원','상급병원','1인실','중환자실','간병인','사용','일당','기타','보장']);
+function cellRowGate(cell, it, normName, hit){
+  const g = cell.group || '';
+  const itemNorm = String(cell.item||'').replace(/\s+/g,'');
+  const ctx = (it.name+' '+(it.header||'')+' '+clsLabel(it.main)+' '+(it.sub||'')).replace(/\s+/g,'');
+  if(cell.caseTable) return false;                 /* 치료 사례 · 직접 입력 칸 */
+  if(CLS_SUB_GATE[cell.item] && String(it.sub||'')!==CLS_SUB_GATE[cell.item]) return false;
+  if(/직접 입력/.test(g) && normName!==hit) return false;
+  /* '수술'·'입원일당'처럼 두루 쓰는 칸은 그 칸이 속한 소제목의 핵심 단어(뇌혈관·신의료 등)가
+     행의 문맥에도 있어야 합니다. */
+  if(CLS_GENERIC_ITEMS.has(cell.item) && g){
+    const words = g.split(/[\s·\/>()]+/).map(w=>w.trim()).filter(w=>w.length>=2 && !CLS_GROUP_STOP.has(w));
+    if(words.length && !words.some(w=>ctx.indexOf(w)>=0)) return false;
+  }
+  /* 1인실·중환자실을 이름에 단 행은 그 칸에만 넣습니다. */
+  if(/1인실/.test(normName) && !/1인실/.test(g+itemNorm)) return false;
+  if(/중환자실/.test(normName) && !/중환자실/.test(g+itemNorm)) return false;
+  if(cell.kind==='matrix'){
+    const d = (cell.disease||'').replace(/\s+/g,'');
+    if(!d || (normName+ctx).indexOf(d)<0) return false;
+  }
+  if(/전이/.test(g) && !/전이/.test(ctx)) return false;
+  if(/최초/.test(g) && /전이/.test(ctx)) return false;
+  if(/상급병원/.test(g) && !/상급/.test(ctx)) return false;
+  if(/종합병원/.test(g) && !/상급병원/.test(g) && /상급/.test(ctx)) return false;
+  if(/1인실/.test(g) && !/1인실/.test(ctx)) return false;
+  if(/중환자실/.test(g) && !/중환자실/.test(ctx)) return false;
+  if(/반복/.test(cell.item) && !/반복/.test(ctx)) return false;
+  if(/치료마다/.test(cell.item) && !/치료마다|매회|회당|1회당/.test(ctx)) return false;
+  if(/^상급병원 1인실|^상급병원1인실/.test(cell.item) && !/상급/.test(ctx)) return false;
+  if(cell.kind==='freq'){
+    const anchors = (GROUP_ANCHORS[cell.group]||[]).map(a=>a.replace(/\s+/g,''));
+    if(anchors.length && !anchors.some(a=>ctx.indexOf(a)>=0)) return false;
+  }
+  if(cell.page==='한 장 요약'){
+    if(/산정특례/.test(ctx) && !/산정특례/.test(g)) return false;
+    if(g==='산정특례' && !/산정특례/.test(ctx)) return false;
+    if(g==='간병인 사용 일당' && !/간병|간호간병/.test(ctx)) return false;
+    if(cell.item==='병원' && !/입원일당|병원입원일당/.test(ctx)) return false;
+  }
+  return true;
+}
 function fillsFromRowsDetail(items){
   const best = {};
   const resolved = {};            /* 페이지|그룹 → 그 그룹에서 선택된 칸 */
@@ -2878,38 +2932,12 @@ function fillsFromRowsDetail(items){
     if(it.amount==null) return;
     const normName = String(it.name||'').replace(/\s+/g,'');
     if(normName.length<2) return;
-    const ctx = (it.name+' '+(it.header||'')+' '+clsLabel(it.main)+' '+(it.sub||'')).replace(/\s+/g,'');
     const cands = [];
     CELLS.forEach(cell=>{
       const aliases = aliasesFor(cell.item).filter(a=>a && a.length>=2);
       const hit = aliases.find(a=>normName.indexOf(a)>=0);
       if(!hit) return;
-      const g = cell.group || '';
-      if(cell.caseTable) return;                 /* 치료 사례 · 직접 입력 칸은 자동 반영 제외 */
-      if(/직접 입력/.test(g) && normName!==hit) return;
-      if(cell.kind==='matrix'){
-        const d = (cell.disease||'').replace(/\s+/g,'');
-        if(!d || (normName+ctx).indexOf(d)<0) return;
-      }
-      if(/전이/.test(g) && !/전이/.test(ctx)) return;
-      if(/최초/.test(g) && /전이/.test(ctx)) return;
-      if(/상급병원/.test(g) && !/상급/.test(ctx)) return;
-      if(/종합병원/.test(g) && !/상급병원/.test(g) && /상급/.test(ctx)) return;
-      if(/1인실/.test(g) && !/1인실/.test(ctx)) return;
-      if(/중환자실/.test(g) && !/중환자실/.test(ctx)) return;
-      if(/반복/.test(cell.item) && !/반복/.test(ctx)) return;
-      if(/치료마다/.test(cell.item) && !/치료마다|매회|회당|1회당/.test(ctx)) return;
-      if(/^상급병원 1인실|^상급병원1인실/.test(cell.item) && !/상급/.test(ctx)) return;
-      if(cell.kind==='freq'){
-        const anchors = (GROUP_ANCHORS[cell.group]||[]).map(a=>a.replace(/\s+/g,''));
-        if(anchors.length && !anchors.some(a=>ctx.indexOf(a)>=0)) return;
-      }
-      if(cell.page==='한 장 요약'){
-        if(/산정특례/.test(ctx) && !/산정특례/.test(g)) return;
-        if(g==='산정특례' && !/산정특례/.test(ctx)) return;
-        if(g==='간병인 사용 일당' && !/간병|간호간병/.test(ctx)) return;
-        if(cell.item==='병원' && !/입원일당|병원입원일당/.test(ctx)) return;
-      }
+      if(!cellRowGate(cell, it, normName, hit)) return;
       const itemNorm = String(cell.item||'').replace(/\s+/g,'');
       let score = 140 + hit.length*2 + commonPrefixLen(itemNorm, normName)*6;
       if(normName===hit) score += 40;
@@ -3221,17 +3249,25 @@ async function pdfToText(file){
 /* 기존 텍스트 방식 결과와 분류표(행) 결과를 합칩니다.
    — 점수가 높은 쪽을 쓰고, 같은 소제목에서 이미 다른 칸으로 정리된 칸·
      어떤 담보 행도 언급하지 않은 칸·직접 입력 칸은 자동 반영에서 제외합니다. */
-function mergeFills(rowBest, textBest, items, resolved, preferRow){
+function mergeFills(rowBest, textBest, items, resolved, preferRow, opts){
+  opts = opts||{};
   const merged = {};
   const cellOf = {};
   CELLS.forEach(c=>{ cellOf[c.key] = c; });
   const rowNames = (items||[]).map(it=>String(it.name||'').replace(/\s+/g,'')).filter(Boolean);
   const bucketOf = key=>{ const c = cellOf[key]; return c ? ((c.page||'')+'|'+(c.group ? c.group : ('item:'+key))) : ''; };
-  const mention = key=>{
+  /* 텍스트 방식 결과도 "이 칸을 말하는 담보 행이 있고, 그 행이 조건을 통과하는지"를 같게 따집니다. */
+  const rowSupports = key=>{
     const cell = cellOf[key];
     if(!cell) return true;
+    if(cell.caseTable) return false;
     const al = aliasesFor(cell.item).filter(a=>a && a.length>=2);
-    return rowNames.some(n=>al.some(a=>n.indexOf(a)>=0));
+    return (items||[]).some(it=>{
+      const n = String(it.name||'').replace(/\s+/g,'');
+      const hit = al.find(a=>n.indexOf(a)>=0);
+      if(!hit) return false;
+      return cellRowGate(cell, it, n, hit);
+    });
   };
   const blocked = key=>{
     const win = resolved ? resolved[bucketOf(key)] : null;
@@ -3240,8 +3276,10 @@ function mergeFills(rowBest, textBest, items, resolved, preferRow){
   Object.entries(textBest||{}).forEach(([k,o])=>{
     const cell = cellOf[k];
     if(cell && cell.caseTable) return;
-    if(blocked(k)) return;
-    if(rowNames.length && !mention(k)) return;
+    if(!opts.noTextGate){
+      if(blocked(k)) return;
+      if(rowNames.length && !rowSupports(k)) return;
+    }
     merged[k] = o;
   });
   Object.entries(rowBest||{}).forEach(([k,o])=>{
@@ -3268,6 +3306,7 @@ function fillFromText(text, fileName, isCsv){
   const rowAnalysis = fillsFromRowsDetail(items);
   const rowBest = rowAnalysis.best;
   const structured = isCsv ? importCSV(text) : {};   /* 표 구조 CSV는 기존 방식 그대로 우선 */
+  const hasStructured = !!(structured && Object.keys(structured).length);
   const basics = extractBasics(text);
   const meta = Object.assign({}, basics);
   const totalPrem = (csvRows && csvRows.totalPremium) || parsed.totalPremium;
@@ -3276,7 +3315,9 @@ function fillFromText(text, fileName, isCsv){
   clsState.textBest = textBest;
   setClassification(items, meta, fileName, {open:true});
 
-  const best = mergeFills(rowBest, (structured && Object.keys(structured).length) ? structured : textBest, items, rowAnalysis.resolved);
+  const best = hasStructured
+    ? mergeFills(rowBest, structured, items, rowAnalysis.resolved, false, {noTextGate:true})
+    : mergeFills(rowBest, textBest, items, rowAnalysis.resolved);
   const n = applyFills(best, fileName);
   const summary = items.length ? `담보 ${items.length}건을 대분류·소분류로 정리했습니다 (${countMains(items)}).` : '';
   if(n){
