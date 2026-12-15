@@ -41,6 +41,16 @@ input,select,textarea{font:inherit;color:inherit}
 .pv-hero h1{margin:0;font-size:21px;line-height:1.3;letter-spacing:-.6px;font-weight:800}
 .pv-hero-sub{margin:5px 0 0;font-size:13px;color:var(--sub);letter-spacing:-.2px}
 
+/* 고객 화면 탭 (전체 안내 / 계산해 보기) */
+.pv-navwrap{position:sticky;top:0;z-index:20;margin:16px -16px 0;padding:10px 16px 10px;background:var(--bg)}
+.pv-nav{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:4px;box-shadow:0 8px 22px -18px rgba(15,27,45,.6)}
+.pv-nav-btn{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 6px;border:0;border-radius:11px;background:transparent;font-size:14px;font-weight:800;letter-spacing:-.4px;color:var(--sub);-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}
+.pv-nav-btn.on{background:var(--blue);color:#fff;box-shadow:0 8px 18px -12px rgba(0,80,184,.9)}
+.pv-nav-btn em{font-style:normal;font-size:15px;line-height:1}
+[data-pv][data-pane="calc"] .pv-sec:not([data-sec="calc"]){display:none}
+[data-pv][data-pane="calc"] .pv-cta,[data-pv][data-pane="calc"] .pv-foot{display:none}
+[data-pv][data-pane="calc"] .pv-sec[data-sec="calc"]{margin-top:16px}
+
 .pv-sec{margin-top:28px}
 .pv-sec>h2{margin:0 0 4px;font-size:20px;letter-spacing:-.7px;font-weight:800}
 .pv-sec>p.lead{margin:0 0 14px;font-size:13.5px;color:var(--sub);letter-spacing:-.2px}
@@ -208,8 +218,8 @@ body.pv-only .pv{box-shadow:0 0 0 1px rgba(15,27,45,.05)}
 .ed-panel{padding:14px 14px 40px;display:flex;flex-direction:column;gap:10px}
 .ed-panel>*{flex:0 0 auto}
 .ed-prev{display:none;padding:16px 12px 30px;justify-content:center}
-.ed-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 14px 0;background:#EDF1F7}
-.ed-tabs button{padding:10px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:700;color:var(--sub)}
+.ed-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 14px 0;background:#EDF1F7}
+.ed-tabs button{padding:10px 4px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:700;color:var(--sub);letter-spacing:-.3px;white-space:nowrap}
 .ed-tabs button.on{background:#0F1B2D;border-color:#0F1B2D;color:#fff}
 
 .grp{background:#fff;border-radius:16px;border:1px solid var(--line);overflow:hidden}
@@ -433,6 +443,14 @@ select.ipt-s{width:100%;padding:10px;border-radius:10px;border:1px solid var(--l
       '<p class="pv-hero-sub">' + esc([D.insurer, D.product].filter(Boolean).join(' ')) + (D.premium ? ' · 월 ' + won(D.premium) : '') + '</p>' +
       '</div></header>');
 
+    /* 1-1. 탭 (전체 안내 / 계산해 보기) */
+    var pane = (opts.pane === 'calc' || opts.pane === 'all') ? opts.pane : (root.__pvPane || 'all');
+    root.__pvPane = pane;
+    h.push('<div class="pv-navwrap"><nav class="pv-nav" data-nav>');
+    h.push('<button type="button" class="pv-nav-btn' + (pane === 'all' ? ' on' : '') + '" data-pane="all">전체 안내</button>');
+    h.push('<button type="button" class="pv-nav-btn' + (pane === 'calc' ? ' on' : '') + '" data-pane="calc"><em>🧮</em>계산해 보기</button>');
+    h.push('</nav></div>');
+
     /* 2. 한눈에 보기 */
     var minis = [];
     minis.push(miniCard(IC.shieldPlus, '병원비', '1년 ' + man(c.annual), man(c.deduct) + '을 뺀 치료비의 ' + c.rate + '%'));
@@ -444,10 +462,10 @@ select.ipt-s{width:100%;padding:10px;border-radius:10px;border:1px solid var(--l
     }
     if (D.rainbow.on && num(D.rainbow.amount) > 0) minis.push(miniCard(IC.heart, '무지개다리위로금', man(D.rainbow.amount), D.rainbow.note || '사망했을 때'));
     if (D.funeral.on && num(D.funeral.amount) > 0) minis.push(miniCard(IC.case, '장례비용', '최대 ' + man(D.funeral.amount), D.funeral.note || ''));
-    h.push('<section class="pv-sec"><h2>한눈에 보기</h2><div class="pv-grid">' + minis.join('') + '</div></section>');
+    h.push('<section class="pv-sec" data-sec="overview"><h2>한눈에 보기</h2><div class="pv-grid">' + minis.join('') + '</div></section>');
 
     /* 3. 계산기 */
-    h.push('<section class="pv-sec">');
+    h.push('<section class="pv-sec" data-sec="calc">');
     h.push('<h2>병원비, 얼마나 받나요</h2>');
     h.push('<p class="lead">하루 치료비에서 ' + man(c.deduct) + '을 빼고, 그 ' + c.rate + '%를 받습니다.</p>');
     h.push('<div class="pv-formula">' +
@@ -483,7 +501,7 @@ select.ipt-s{width:100%;padding:10px;border-radius:10px;border:1px solid var(--l
     /* 4. 주요치료 */
     if (D.extras.length) {
       var mx = Math.max.apply(null, D.extras.map(function (e) { return num(e.amount); }));
-      h.push('<section class="pv-sec"><h2>주요치료는 한 번 더 받습니다</h2>');
+      h.push('<section class="pv-sec" data-sec="extras"><h2>주요치료는 한 번 더 받습니다</h2>');
       h.push('<p class="lead">병원비 보험금을 받고 남은 치료비에서 ' + man(c.deduct) + '을 빼고, 그 ' + c.rate + '%를 아래 한도까지 더 받습니다.</p>');
       h.push('<div class="pv-card"><div class="pv-extra">');
       D.extras.forEach(function (e) {
@@ -500,7 +518,7 @@ select.ipt-s{width:100%;padding:10px;border-radius:10px;border:1px solid var(--l
 
     /* 5. 언제부터 */
     if (D.waiting.length) {
-      h.push('<section class="pv-sec"><h2>언제부터 보장되나요</h2><div class="pv-time">');
+      h.push('<section class="pv-sec" data-sec="waiting"><h2>언제부터 보장되나요</h2><div class="pv-time">');
       D.waiting.forEach(function (w, i) {
         h.push('<div class="pv-time-item"><div class="pv-num">' + (i + 1) + '</div>' +
           '<div class="pv-time-body"><b>' + esc(w.title) + '</b>' +
@@ -514,7 +532,7 @@ select.ipt-s{width:100%;padding:10px;border-radius:10px;border:1px solid var(--l
     /* 6. 재가입·갱신 + 유의사항 */
     var R = D.renewal || {};
     if (D.guarantee.title || R.currentAge != null || D.notes.length) {
-      h.push('<section class="pv-sec"><h2>재가입·갱신 &amp; 가입 시 알아둘 것</h2>');
+      h.push('<section class="pv-sec" data-sec="renew"><h2>재가입·갱신 &amp; 가입 시 알아둘 것</h2>');
       if (D.guarantee.title) {
         h.push('<div class="pv-guard"><span class="ic">' + IC.check + '</span><div><b>' + esc(D.guarantee.title) + '</b>' +
           (D.guarantee.desc ? '<p>' + esc(D.guarantee.desc) + '</p>' : '') + '</div></div>');
@@ -540,7 +558,7 @@ select.ipt-s{width:100%;padding:10px;border-radius:10px;border:1px solid var(--l
     if (D.riders.length) {
       var COLORS = ['#0050B8', '#1B64DA', '#3B82F6', '#7EA9E8', '#B8CBE6', '#D9E2F0'];
       var tot = D.riders.reduce(function (s, r) { return s + num(r.premium); }, 0) || D.premium || 1;
-      h.push('<section class="pv-sec"><h2>가입 담보 자세히</h2>');
+      h.push('<section class="pv-sec" data-sec="riders"><h2>가입 담보 자세히</h2>');
       h.push('<div class="pv-riders">');
       D.riders.forEach(function (r, i) {
         h.push('<details class="pv-rider"><summary><span class="no">' + (i + 1) + '</span>' +
@@ -583,10 +601,59 @@ select.ipt-s{width:100%;padding:10px;border-radius:10px;border:1px solid var(--l
     if (D.date) footBits.push(esc(D.date) + ' 기준');
     h.push('<p class="pv-foot">' + footBits.join(' ') + '</p>');
 
-    root.innerHTML = '<div class="pv" data-pv>' + h.join('') + '</div>';
+    root.innerHTML = '<div class="pv" data-pv data-pane="' + pane + '">' + h.join('') + '</div>';
+    wireNav(root);
     wireCalc(root, D, c);
     return root;
   }
+
+  /* ---------- 탭 동작 ---------- */
+  function scrollToNav(nav) {
+    try {
+      var p = nav.parentElement;
+      while (p && p !== document.body) {
+        var st = window.getComputedStyle(p);
+        if (p.scrollHeight > p.clientHeight + 4 && /(auto|scroll)/.test(st.overflowY)) {
+          p.scrollTop += nav.getBoundingClientRect().top - p.getBoundingClientRect().top - 2;
+          return;
+        }
+        p = p.parentElement;
+      }
+      var y = nav.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 2;
+      window.scrollTo(0, Math.max(0, y));
+    } catch (e) { }
+  }
+  function applyPane(root, pane) {
+    var pv = root.querySelector('[data-pv]');
+    if (!pv) return;
+    pane = pane === 'calc' ? 'calc' : 'all';
+    pv.setAttribute('data-pane', pane);
+    root.__pvPane = pane;
+    var btns = pv.querySelectorAll('[data-nav] [data-pane]');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('on', btns[i].getAttribute('data-pane') === pane);
+  }
+  function wireNav(root) {
+    var pv = root.querySelector('[data-pv]');
+    if (!pv) return;
+    var btns = pv.querySelectorAll('[data-nav] [data-pane]');
+    for (var i = 0; i < btns.length; i++) {
+      (function (b) {
+        b.addEventListener('click', function () {
+          var pane = b.getAttribute('data-pane');
+          if (pv.getAttribute('data-pane') === pane) return;
+          applyPane(root, pane);
+          var nav = pv.querySelector('[data-nav]');
+          if (nav) scrollToNav(nav);
+        });
+      })(btns[i]);
+    }
+    applyPane(root, pv.getAttribute('data-pane'));
+  }
+  /* 편집기에서 밖으로 계산 탭을 켜는 통로 */
+  window.setCustomerTab = function (root, pane) {
+    if (!root) return;
+    applyPane(root, pane);
+  };
 
   function miniCard(icon, label, value, sub) {
     return '<div class="pv-mini"><span class="ic">' + icon + '</span><span class="pv-mini-l">' + esc(label) + '</span>' +
@@ -1312,7 +1379,7 @@ select.ipt-s{width:100%;padding:10px;border-radius:10px;border:1px solid var(--l
       '<button class="b" type="button" data-act="full">👀 고객 화면으로 보기</button>' +
       '<button class="b primary" type="button" data-act="html">📄 고객용 HTML 저장</button>' +
       '</div></header>' +
-      '<div class="ed-tabs"><button type="button" data-tab="edit" class="on">설정</button><button type="button" data-tab="prev">미리보기</button></div>' +
+      '<div class="ed-tabs"><button type="button" data-tab="edit" class="on">설정</button><button type="button" data-tab="prev">미리보기</button><button type="button" data-tab="calc">🧮 계산해보기</button></div>' +
       '<main class="ed-body">' +
       '<section class="ed-panel" id="panel"></section>' +
       '<section class="ed-prev"><div class="phone"><div class="phone-scroll" id="pv"></div></div>' +
@@ -1337,10 +1404,14 @@ select.ipt-s{width:100%;padding:10px;border-radius:10px;border:1px solid var(--l
       }
       if (b.hasAttribute('data-tab')) {
         var tab = b.getAttribute('data-tab');
-        document.body.classList.toggle('ed-tab-prev', tab === 'prev');
+        document.body.classList.toggle('ed-tab-prev', tab === 'prev' || tab === 'calc');
         document.body.classList.toggle('ed-tab-edit', tab === 'edit');
         $$('.ed-tabs button').forEach(function (o) { o.classList.toggle('on', o === b); });
         if (tab === 'prev') renderPreview(true);
+        if (tab === 'calc') {
+          renderPreview(true);
+          window.setCustomerTab($('#pv'), 'calc');
+        }
       }
     });
     document.body.addEventListener('click', function (e) {
