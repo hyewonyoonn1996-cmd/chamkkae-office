@@ -901,7 +901,8 @@ select.ipt-s{width:100%;padding:10px;border-radius:10px;border:1px solid var(--l
       fld('종', 'pet.species', { select: petsel.map(function (o) { return [o.v, o.t]; }) }) + '</div>' +
       '<div class="frow">' + fld('나이', 'pet.age', { ph: '만 6세' }) + '</div>' +
       '<div class="photo"><div class="thumb" data-thumb></div><div class="pbtns">' +
-      '<label>사진 올리기<input type="file" accept="image/*" data-photo></label>' +
+      '<input type="file" accept="image/*" data-photo>' +
+      '<button type="button" data-pickphoto>사진 올리기</button>' +
       '<button type="button" data-photoclear>사진 지우기</button></div></div>' +
       '<p class="hint">사진은 폰에서 자동으로 줄여서 담아요. 없으면 아래 기본 그림을 씁니다.</p>' +
       '<div class="chipset" data-avatars>' +
@@ -1076,6 +1077,11 @@ select.ipt-s{width:100%;padding:10px;border-radius:10px;border:1px solid var(--l
         if (p.funeral != null) { state.funeral.amount = p.funeral; state.funeral.on = p.funeral > 0; }
         saveState(); buildPanel(); renderPreview(true);
         toast(p.name + ' 기본값을 넣었어요.');
+        return;
+      }
+      if (t.hasAttribute('data-pickphoto')) {
+        var fi = $('input[data-photo]', panel);
+        if (fi) fi.click();
         return;
       }
       if (t.hasAttribute('data-avatar')) {
