@@ -1126,7 +1126,7 @@ select.ipt-s{width:100%;padding:10px;border-radius:10px;border:1px solid var(--l
 
   function readPhoto(file, cb) {
     var fr = new FileReader();
-    fr.onload = function () { shrink(fr.result, 640, 0.75, cb); };
+    fr.onload = function () { shrink(fr.result, 480, 0.7, cb); };
     fr.onerror = function () { cb(null); };
     fr.readAsDataURL(file);
   }
@@ -1204,19 +1204,20 @@ select.ipt-s{width:100%;padding:10px;border-radius:10px;border:1px solid var(--l
 
   async function makeLink() {
     var D = withDate(state);
+    var LIMIT = 6000;
     var base = location.origin + location.pathname + '?view=1&d=';
     var enc = await encodeData(D);
     var url = base + enc;
     var note = '';
-    if (url.length > 12000 && D.pet.photo) {
-      var small = await shrinkTo(D.pet.photo, 160, 0.5);
+    if (url.length > LIMIT && D.pet.photo) {
+      var small = await shrinkTo(D.pet.photo, 120, 0.45);
       var D2 = clone(D); D2.pet.photo = small;
-      var enc2 = await encodeData(D2);
-      if ((base + enc2).length <= 12000) { url = base + enc2; note = '사진을 작게 줄여서 링크에 담았어요.'; }
+      var url2 = base + await encodeData(D2);
+      if (url2.length <= LIMIT) { url = url2; note = '사진을 작게 줄여서 링크에 담았어요.'; }
       else {
         var D3 = clone(D); D3.pet.photo = '';
         url = base + await encodeData(D3);
-        note = '사진은 링크에 담지 못했어요(용량). 사진까지 보내려면 [📄 고객용 HTML 저장]을 쓰세요.';
+        note = '사진은 링크에 담지 못했어요(용량). 사진까지 그대로 보내려면 [📄 고객용 HTML 저장]을 쓰세요.';
       }
     }
     var ok = await copyText(url);
