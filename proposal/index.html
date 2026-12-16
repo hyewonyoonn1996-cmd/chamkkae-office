@@ -1162,7 +1162,7 @@ table.cover-table{width:100%;border-collapse:collapse;table-layout:fixed}
 @media print{.o-page input.nn-input{border-bottom:.5pt solid #b4a08a;background:transparent!important}}
 
 /* ---------- 보험사 가로 비교표 ---------- */
-.classify{margin-top:14px;background:#fff;border:1px solid #e2e9f2;border-radius:14px;box-shadow:0 8px 26px rgba(20,42,70,.08);overflow:hidden}
+.classify{margin-top:14px;background:#fff;border:1px solid #e2e9f2;border-radius:14px;box-shadow:0 8px 26px rgba(20,42,70,.08);overflow:hidden;scroll-margin-top:calc(var(--appbar-h, 56px) + 12px)}
 .classify[hidden]{display:none!important}
 .cls-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 15px;background:linear-gradient(180deg,#f7fafd,#eef4fa);border-bottom:1px solid #e4eaf2}
 .cls-title{display:flex;align-items:center;gap:9px;min-width:0}
@@ -1202,7 +1202,7 @@ table.cmp th.cmp-rh .cmp-rh-in small{font-size:10.5px;color:#9aabbe;font-weight:
 .cmp-main.m-수술입원{background:#eef6ec;color:#3d7a45}
 .cmp-main.m-골절상해{background:#fdf3e6;color:#a26718}
 .cmp-main.m-실손기타{background:#f1f0f5;color:#5d5875}
-input.cmp-rname{width:100%;min-width:0;font-family:inherit;font-size:12px;font-weight:700;color:#22374f;line-height:1.3;background:transparent;border:1px solid transparent;border-radius:6px;padding:3px 5px;margin-left:-5px}
+input.cmp-rname{width:100%;min-width:0;font-family:inherit;font-size:12px;font-weight:700;color:#22374f;line-height:1.3;background:transparent;border:1px solid transparent;border-radius:6px;padding:3px 5px;margin-left:-5px;text-overflow:ellipsis}
 input.cmp-rname:hover{border-color:#e2e9f2;background:#fbfdff}
 input.cmp-rname:focus{outline:0;border-color:var(--gold);background:#fff;box-shadow:0 0 0 3px rgba(224,148,42,.14)}
 .cmp-ico{appearance:none;-webkit-appearance:none;border:1px solid #dde5ee;background:#fff;color:#5d7391;border-radius:7px;width:22px;height:22px;line-height:1;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;flex:0 0 auto}
@@ -1217,7 +1217,7 @@ table.cmp th.cmp-rh{position:sticky;left:0}
 .cmp-col-in{padding:7px 8px 9px;display:flex;flex-direction:column;gap:4px}
 .cmp-col.on{background:#fffaf0!important;box-shadow:inset 0 3px 0 var(--gold)}
 .cmp-col-top{display:flex;align-items:center;gap:4px}
-.cmp-chk{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:#3b5574;cursor:pointer;user-select:none}
+.cmp-chk{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:#3b5574;cursor:pointer;user-select:none;white-space:nowrap;flex:0 0 auto}
 .cmp-chk input{width:15px;height:15px;accent-color:#e0942a;margin:0;cursor:pointer}
 .cmp-moves{display:inline-flex;gap:2px;margin-left:auto}
 .cmp-moves .cmp-ico{width:18px;height:18px;font-size:9px;border-radius:5px}
@@ -1252,9 +1252,12 @@ input.cmp-cname:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rg
   .cls-tools .btn{flex:1 1 auto}
   .cls-title small{max-width:62vw}
   .cls-tools .btn.primary{flex:1 1 100%}
-  table.cmp th.cmp-rh{width:132px;min-width:132px;max-width:132px}
-  input.cmp-rname{font-size:11.5px}
-  .cmp-col{width:120px;min-width:120px;max-width:120px}
+  table.cmp th.cmp-rh{width:150px;min-width:150px;max-width:150px}
+  input.cmp-rname{font-size:11px;letter-spacing:-.02em}
+  .cmp-col{width:124px;min-width:124px;max-width:124px}
+  .cmp-col-in{padding:6px 6px 8px}
+  .cmp-cprem input{font-size:11px;padding:3px 4px}
+  .cmp-moves .cmp-ico{width:17px;height:17px}
   .cmp-scroll{padding:0 10px 8px}
   .cmp-foot,.cmp-add{padding-left:10px;padding-right:10px}
 }
