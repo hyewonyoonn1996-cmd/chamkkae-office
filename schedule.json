@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16 20:00",
+  "updatedAt": "2026-12-16 22:00",
   "planDate": "2026-12-16",
   "dateLabel": "12.16",
   "weekdayLabel": "수요일",
@@ -74,6 +74,14 @@
       "dateLabel": "12/24",
       "weekday": "목",
       "title": "네일제거(셀프)",
+      "meta": "종일 · 오전 9시 알림",
+      "accent": "mustard"
+    },
+    {
+      "date": "2026-12-24",
+      "dateLabel": "12/24",
+      "weekday": "목",
+      "title": "현",
       "meta": "종일 · 오전 9시 알림",
       "accent": "mustard"
     },
