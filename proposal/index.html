@@ -2354,7 +2354,7 @@ function amountsIn(norm, allowBare){
   while((m=AMT_RE.exec(norm))){
     const val = toManwon(m[1], m[2], m[3], m[0], allowBare);
     if(val==null || val<=0 || val>1000000) continue;
-    out.push({value:val, start:m.index, end:m.index+m[0].length});
+    out.push({value:val, start:m.index, end:m.index + m[0].replace(/\s+$/,'').length});
   }
   return out;
 }
@@ -2721,7 +2721,10 @@ function rowAmounts(line, allowBare){
   const re=/(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\s*(억|천만|백만|만)?\s*(원)?/g;
   let m;
   while((m=re.exec(line))){
-    const after = line.slice(m.index+m[0].length);
+    /* 숫자 뒤 공백까지 정규식이 삼키므로, 바로 뒤 글자는 공백을 뺀 끝에서 읽습니다.
+       (표에서 '3,000 8,500원'처럼 칸이 붙여 읽힌 줄도 금액을 놓치지 않게) */
+    const tokEnd = m.index + m[0].replace(/\s+$/,'').length;
+    const after = line.slice(tokEnd);
     const hasWon = !!m[4];
     if(!hasWon){
       /* 단위(원) 없는 숫자는 셀 경계일 때만 금액으로 봅니다 — '1~5종', '120대', '1인실', '20년납' 같은 표기를 금액으로 오해하지 않도록. */
@@ -2733,7 +2736,7 @@ function rowAmounts(line, allowBare){
     if(val==null || val<0) continue;
     const num = parseFloat(m[1].replace(/,/g,'') + (m[2]?('.'+m[2]):''));
     out.push({value:val, num:num, won:hasWon && !m[3], unit:m[3]||'', raw:m[0],
-              start:m.index, end:m.index+m[0].length});
+              start:m.index, end:tokEnd});
   }
   return out;
 }
@@ -2758,9 +2761,37 @@ function cleanHeaderLine(s){
   return t;
 }
 
+/* 설명문 · 해약환급금 예시표 · 표 장식 줄은 담보 행이 아닙니다.
+   (담보명 칸이 길거나 서술문이면 약관 설명이므로 담보 행에서 빼냅니다.) */
+const COVERAGE_SENT_RE = /(지급합니다|하지않습니다|보장합니다|제외합니다|한정합니다|지급되지|보장되지|해당하는|진단확정|수술을받은|입원하여|통원하여|가입금액의|기준으로|1회한|경우|따릅니다|말합니다|포함합니다|적용합니다|전액을|일부를|한도로)/;
+const COVERAGE_NOISE_RE = /^(소계|합계|총계|계|납입면제사유|납입면제|페이지)$/;
+function isNoiseCoverageRow(name, segment, line){
+  const n = String(name||'').replace(/\s+/g,' ');
+  const flat = n.replace(/\s+/g,'');
+  const seg = String(segment||'').replace(/\s+/g,' ').trim();
+  const segFlat = seg.replace(/\s+/g,'');
+  const all = String(line||'');
+  /* 1) 문장형·약관 설명 줄 */
+  if(segFlat.length > 45) return true;
+  if(/(다|요|니다)\.$/.test(seg) && segFlat.length >= 8) return true;
+  if(/[.。]$/.test(seg) && segFlat.length >= 14) return true;
+  if(COVERAGE_SENT_RE.test(segFlat) && segFlat.length >= 14) return true;
+  /* 2) 해약환급금 예시표 — 경과기간 · 납입보험료 누계 · 환급률 */
+  if(/^\d+(년|세|개월|회|주)/.test(flat)) return true;
+  if(/(납입보험료누계|납입보험료합계|해약환급금|해지환급금|환급률|적립금|해약환급률)/.test(flat)) return true;
+  if(/%/.test(all) && /(환급|경과|예시)/.test(all)) return true;
+  /* 3) 소계·합계·쪽번호 같은 표 장식 */
+  const core = flat.replace(/[—–\-·.,\s]/g,'');
+  if(COVERAGE_NOISE_RE.test(core)) return true;
+  if(/^\d+\s*\/\s*\d+$/.test(flat) || /^-\s*\d+\s*-$/.test(flat) || /^page/i.test(flat)) return true;
+  return false;
+}
+
 /* 텍스트(행 단위로 묶인 PDF 텍스트 · TXT)에서 담보 행을 빚어냅니다. */
 function parseCoverageRows(text){
-  const lines = String(text||'').split(/\r?\n/).map(l=>l.replace(/\u00a0/g,' ').trim()).filter(Boolean);
+  const all = String(text||'').split(/\r?\n/).map(l=>l.replace(/\u00a0/g,' ').trim()).filter(Boolean);
+  /* 담보요약 구간만 대상으로 합니다 — 섹션 제목이 없는 .txt/.csv는 전체를 그대로 씁니다. */
+  const lines = coverageSectionOf(all);
   const flat = lines.join(' ').replace(/\s+/g,'');
   const allowBare = /만원|단위/.test(flat);
   const items=[];
@@ -2772,8 +2803,12 @@ function parseCoverageRows(text){
     let pick = null;
     for(let i=0;i<amts.length;i++){
       const from = i===0 ? 0 : amts[i-1].end;
-      const nm = cleanRowName(line.slice(from, amts[i].start));
-      if(nm){ pick = {name:nm, first:amts[i], rest:amts.slice(i+1)}; break; }
+      const seg = line.slice(from, amts[i].start);
+      const nm = cleanRowName(seg);
+      if(!nm) continue;
+      if(isNoiseCoverageRow(nm, seg, line)) continue;   /* 문장형 설명·환급금 행은 담보 행이 아님 */
+      pick = {name:nm, first:amts[i], rest:amts.slice(i+1)};
+      break;
     }
     if(!pick) return;
     const first = pick.first;
@@ -2912,6 +2947,8 @@ function cellRowGate(cell, it, normName, hit){
   if(/반복/.test(cell.item) && !/반복/.test(ctx)) return false;
   if(/치료마다/.test(cell.item) && !/치료마다|매회|회당|1회당/.test(ctx)) return false;
   if(/^상급병원 1인실|^상급병원1인실/.test(cell.item) && !/상급/.test(ctx)) return false;
+  /* '고주파'는 갑상선·유방 특약에도 쓰이므로, 부정맥수술 칸은 심혈관 문맥일 때만 채웁니다. */
+  if(cell.item==='부정맥수술' && !/부정맥|심장|심혈관|관상동맥|고주파절제/.test(ctx)) return false;
   if(cell.kind==='freq'){
     const anchors = (GROUP_ANCHORS[cell.group]||[]).map(a=>a.replace(/\s+/g,''));
     if(anchors.length && !anchors.some(a=>ctx.indexOf(a)>=0)) return false;
@@ -3225,20 +3262,112 @@ function mergePdfRows(items){
   }).filter(Boolean);
 }
 
+/* ---------- 담보요약 구간만 골라내기 ----------
+   가입설계서 PDF는 담보요약표 뒤에 해약환급금 예시표 · 특약별 상세설명 · 약관 유의사항이
+   수십 쪽 이어집니다. 그 구간의 문장·환급금 숫자까지 담보 행으로 읽으면 안내서가
+   엉뚱한 값으로 채워지므로, 페이지 성격을 먼저 판별해 담보요약 구간의 줄만 돌려줍니다. */
+const SUMMARY_HEAD_RE = /(담보\s*요약|가입\s*담보|담보\s*내역|보장\s*내역|특약\s*가입|가입\s*현황|보장\s*현황|담보\s*및\s*특약|보장항목|주요\s*담보)/;
+const SUMMARY_NAME_RE = /(담보명|특약명|보장명|담보\s*\/\s*질환|구분\s*담보)/;
+const SUMMARY_AMT_RE = /(가입금액|보장금액|보험금액|지급금액|가입\s*금액|보장\s*금액)/;
+const EXCLUDE_SECTION_RE = /(해약\s*환급금|해지\s*환급금|환급금\s*예시|예시\s*표|보장내용\s*상세|세부\s*보장내용|특약별\s*상세|약관\s*주요\s*내용|약관\s*요약|상품설명서|청약\s*시\s*유의사항|계약\s*전\s*알릴|알릴\s*의무|비교안내확인서|비교\s*안내|보상하지\s*않는\s*손해|면책\s*사유|유의\s*사항)/;
+
+function textLinesOf(t){
+  return String(t||'').split(/\r?\n/).map(l=>l.replace(/\u00a0/g,' ').trim()).filter(l=>l.length>0);
+}
+
+/* 한 페이지(또는 txt 전체)에서 담보요약 구간만 잘라냅니다.
+   섹션 제목이 없는 파일은 첫 줄부터 그대로 씁니다(아래 행 필터가 걸러 줍니다). */
+function coverageSectionOf(lines){
+  const arr = lines || [];
+  let start = 0;
+  const hi = arr.findIndex(l=> SUMMARY_HEAD_RE.test(l) || (SUMMARY_NAME_RE.test(l) && SUMMARY_AMT_RE.test(l)));
+  if(hi >= 0) start = hi;
+  let end = arr.length;
+  for(let i=start;i<arr.length;i++){
+    if(EXCLUDE_SECTION_RE.test(arr[i])){ end = i; break; }
+  }
+  return arr.slice(start, end);
+}
+
+function coverageTextOf(text){
+  const lines = textLinesOf(text);
+  const sliced = coverageSectionOf(lines);
+  return (sliced.length ? sliced : lines).join('\n');
+}
+
+/* 페이지 한 장의 성격 — 담보요약 제목/표 헤더가 있는지, 제외 구간 제목인지,
+   표 행이 많은지 문장이 많은지. */
+function coveragePageProfile(text){
+  const lines = textLinesOf(text);
+  const titleLines = lines.slice(0,10).filter(l=>l.length<=30 && !/\d/.test(l));   /* 섹션 제목은 짧고 숫자가 없는 줄 */
+  const titleSummary = titleLines.some(l=> SUMMARY_HEAD_RE.test(l) || (SUMMARY_NAME_RE.test(l) && SUMMARY_AMT_RE.test(l)));
+  const tableHead = SUMMARY_NAME_RE.test(text) && SUMMARY_AMT_RE.test(text);
+  const titleExclude = EXCLUDE_SECTION_RE.test(lines.slice(0,3).join(' '));
+  const summaryHead = !titleExclude && (titleSummary || tableHead);
+  const excluded = titleExclude || (EXCLUDE_SECTION_RE.test(lines.slice(0,6).join(' ')) && !summaryHead);
+  let tableRows = 0, sentenceRows = 0;
+  lines.forEach(l=>{
+    if(/(다|요|니다)\.\s*$/.test(l)) sentenceRows++;
+    else if(/[가-힣]/.test(l) && rowAmounts(l, true).some(a=>a.value>0)) tableRows++;
+  });
+  const sentRatio = lines.length ? sentenceRows/lines.length : 0;
+  return {lines:lines, summaryHead:summaryHead, excluded:excluded, tableRows:tableRows, sentRatio:sentRatio};
+}
+
+/* 페이지 텍스트 배열 → 담보요약 구간 텍스트.
+   담보요약 쪽이 있으면 그 쪽(과 이어지는 표 쪽)만, 없으면 제외 구간을 뺀 전체를 씁니다. */
+function extractCoverageSummaryText(pageTexts){
+  const pages = (pageTexts && pageTexts.length ? pageTexts : ['']).map(t=>String(t||''));
+  const total = pages.length;
+  const prof = pages.map(coveragePageProfile);
+  const hasSummary = prof.some(p=>p.summaryHead && !p.excluded);
+  const picked = [];
+  if(hasSummary){
+    prof.forEach((p,i)=>{ if(p.summaryHead && !p.excluded) picked.push(i); });
+    /* 담보요약표가 다음 쪽으로 이어지면(제목 없이 행만 있는 쪽) 바로 뒤 한 쪽까지 함께 읽습니다. */
+    for(let guard=0; guard<6; guard++){
+      let grew = false;
+      prof.forEach((p,i)=>{
+        if(picked.indexOf(i)>=0 || p.excluded) return;
+        if(p.sentRatio >= 0.25 || p.tableRows < 3) return;
+        if(picked.indexOf(i-1)>=0){ picked.push(i); grew = true; }
+      });
+      if(!grew) break;
+    }
+  }else{
+    prof.forEach((p,i)=>{ if(!p.excluded) picked.push(i); });
+    if(!picked.length) prof.forEach((p,i)=>picked.push(i));
+  }
+  picked.sort((a,b)=>a-b);
+  const chunks = picked.map(i=>({page:i+1, lines:coverageSectionOf(prof[i].lines)}))
+                       .filter(c=>c.lines.length);
+  let used = chunks.map(c=>c.page);
+  let text = chunks.map(c=>c.lines.join('\n')).join('\n');
+  if(!text.trim()){                       /* 잡아낸 쪽에 글자가 없으면 제외 구간만 빼고 전체 */
+    const fb = prof.map((p,i)=>({page:i+1, lines:p.excluded?[]:p.lines})).filter(c=>c.lines.length);
+    used = fb.map(c=>c.page);
+    text = fb.map(c=>c.lines.join('\n')).join('\n');
+  }
+  /* 담보요약 제목 없이 제외 구간만 있는 문서 — 본문 설명글로 빈칸을 채우지 않도록 표시합니다. */
+  const loose = !hasSummary && prof.some(p=>p.excluded);
+  return {text:text, pages:used, total:total, hasSummary:hasSummary, loose:loose};
+}
+
 async function pdfToLines(file){
   const lib = await loadPdfLib();
   const buf = await file.arrayBuffer();
   const doc = await lib.getDocument({data:new Uint8Array(buf)}).promise;
-  const lines = [];
+  const pageTexts = [];
   let chars = 0;
   for(let p=1;p<=doc.numPages;p++){
     const page = await doc.getPage(p);
     const tc = await page.getTextContent();
     const rows = mergePdfRows(tc.items);
-    rows.forEach(r=>{ lines.push(r); chars += r.replace(/\s/g,'').length; });
-    lines.push('');
+    rows.forEach(r=>{ chars += r.replace(/\s/g,'').length; });
+    pageTexts.push(rows.join('\n'));
   }
-  return {text:lines.join('\n'), chars:chars, pages:doc.numPages};
+  return {text:pageTexts.join('\n\n'), chars:chars, pages:doc.numPages,
+          pageTexts:pageTexts, summary:extractCoverageSummaryText(pageTexts)};
 }
 
 async function pdfToText(file){
@@ -3298,20 +3427,34 @@ function countMains(items){
   return CLS_TAXONOMY.filter(t=>c[t.key]).map(t=>t.label+' '+c[t.key]).join(' · ');
 }
 
-function fillFromText(text, fileName, isCsv){
+function coverageScopeNote(scope){
+  if(!scope || !scope.total) return '';
+  const pages = scope.pages || [];
+  const cnt = pages.length;
+  const where = cnt ? `${cnt}쪽(${pages.join('·')}쪽)` : '';
+  if(scope.hasSummary && cnt) return `전체 ${scope.total}쪽 중 담보요약 ${where}에서 추출`;
+  if(!scope.hasSummary && cnt === scope.total) return `담보요약 표기가 없어 전체 ${scope.total}쪽에서 검색`;
+  if(!scope.hasSummary && cnt) return `담보요약 표기가 없어 제외 구간을 뺀 ${where}에서 검색`;
+  return '';
+}
+
+function fillFromText(text, fileName, isCsv, ctx){
+  ctx = ctx || {};
+  const basicsText = ctx.basicsText || text;
   const csvRows = isCsv ? rowsFromCSVText(text) : null;
   const parsed = parseCoverageRows(text);
   const items = (csvRows && csvRows.items) || parsed.items;
-  const textBest = autoFillText(text);
+  const textBest = (ctx.scope && ctx.scope.loose) ? {} : autoFillText(text);   /* 걸러진 담보요약 구간에만 적용 */
   const rowAnalysis = fillsFromRowsDetail(items);
   const rowBest = rowAnalysis.best;
   const structured = isCsv ? importCSV(text) : {};   /* 표 구조 CSV는 기존 방식 그대로 우선 */
   const hasStructured = !!(structured && Object.keys(structured).length);
-  const basics = extractBasics(text);
+  const basics = extractBasics(basicsText);
   const meta = Object.assign({}, basics);
   const totalPrem = (csvRows && csvRows.totalPremium) || parsed.totalPremium;
   if(!meta.premium && totalPrem) meta.premium = String(totalPrem);
   const extra = applyBasics(basics);
+  const scopeNote = coverageScopeNote(ctx.scope);
   clsState.textBest = textBest;
   setClassification(items, meta, fileName, {open:true});
 
@@ -3322,10 +3465,10 @@ function fillFromText(text, fileName, isCsv){
   const summary = items.length ? `담보 ${items.length}건을 대분류·소분류로 정리했습니다 (${countMains(items)}).` : '';
   if(n){
     showBanner(`자동 입력 ${n}건 완료`, 'ok',
-      [fileName?'첨부 파일: '+fileName:'', summary, extra?'고객 정보 '+extra+'건도 함께 채웠습니다.':'', '빈칸·세부 조건은 직접 확인·수정해 주세요.'].filter(Boolean).join(' · '), true);
+      [fileName?'첨부 파일: '+fileName:'', scopeNote, summary, extra?'고객 정보 '+extra+'건도 함께 채웠습니다.':'', '빈칸·세부 조건은 직접 확인·수정해 주세요.'].filter(Boolean).join(' · '), true);
   }else{
     showBanner('파일에서 담보 금액을 찾지 못했습니다.', 'warn',
-      [summary, '금액과 담보명이 함께 있는지 확인하거나, 직접 입력해 주세요. (예: “일반암 3,000만원”)'].filter(Boolean).join(' · '), !!fileName);
+      [fileName?'첨부 파일: '+fileName:'', scopeNote, summary, '금액과 담보명이 함께 있는지 확인하거나, 직접 입력해 주세요. (예: “일반암 3,000만원”)'].filter(Boolean).join(' · '), !!fileName);
   }
   return n;
 }
@@ -3344,7 +3487,7 @@ async function handleFile(file){
     }
     if(low.endsWith('.txt') || low.endsWith('.csv')){
       const text=await file.text();
-      fillFromText(text, name, low.endsWith('.csv'));
+      fillFromText(coverageTextOf(text), name, low.endsWith('.csv'), {basicsText:text});
       return;
     }
     if(low.endsWith('.pdf')){
@@ -3360,7 +3503,8 @@ async function handleFile(file){
           '스캔본은 금액을 직접 입력해 주세요. (사진·이미지 PDF는 글자 추출이 되지 않습니다.)', !!name);
         return;
       }
-      fillFromText(res.text, name, false);
+      fillFromText(res.summary && res.summary.text ? res.summary.text : res.text, name, false,
+                   {scope:res.summary, basicsText:(res.pageTexts||[]).slice(0,2).join('\n')+'\n'+((res.summary&&res.summary.text)||res.text)});
       return;
     }
     showBanner('지원하지 않는 파일 형식입니다.', 'warn', 'PDF · CSV · TXT · JSON 파일을 첨부해 주세요.');
