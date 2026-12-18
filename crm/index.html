@@ -690,6 +690,27 @@
   @media (max-width:430px){ .brand p{display:none} #headerAddBtn{display:none} }
   @media (max-width:380px){ .sync-badge .sbt{display:none} .sync-badge{padding:7px 9px} }
 
+  /* ---------- 고객 작성 질문서 (intake) ---------- */
+  .ik-sec-title{font-size:12px; font-weight:900; color:var(--ink); margin-top:14px; letter-spacing:-0.02em}
+  .ik-q{border:1px solid var(--line); border-radius:14px; padding:10px 11px; margin-top:8px; background:var(--cream-3)}
+  .ik-q-top{display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+  .ik-q-title{font-size:12px; font-weight:800; color:var(--ink); letter-spacing:-0.02em}
+  .ik-badge{display:inline-flex; align-items:center; padding:2px 8px; border-radius:999px; font-size:10px; font-weight:800; flex:0 0 auto}
+  .ik-badge.no{background:var(--sage); color:var(--sage-ink)}
+  .ik-badge.yes{background:var(--mustard); color:var(--mustard-ink)}
+  .ik-detail{margin-top:6px; font-size:11.5px; color:var(--ink-soft); line-height:1.6; white-space:pre-wrap; word-break:break-word}
+  .ik-tags{display:flex; flex-wrap:wrap; gap:4px; margin-top:6px}
+  .ik-tag{font-size:10px; font-weight:800; padding:2px 7px; border-radius:8px; background:#EEF2F7; color:#41556F}
+  .ik-sign-box{margin-top:10px; border:1px solid var(--line); border-radius:14px; padding:8px 10px 6px; background:#fff; text-align:center}
+  .ik-sign-box .ik-sign-lb{display:block; font-size:10px; font-weight:800; color:var(--muted); text-align:left}
+  .ik-sign-box img{max-width:100%; max-height:120px; display:block; margin:4px auto 0}
+  .ik-sign-cap{font-size:10.5px; font-weight:700; color:var(--muted); margin-top:3px}
+  .ik-meta{font-size:10.5px; font-weight:700; color:var(--ink-soft); margin-top:8px; line-height:1.65; word-break:keep-all}
+  .ik-meta.warn{color:var(--mustard-ink)}
+  .ik-rows .setting-row b{word-break:break-word}
+  .ik-preview-rrn{font-variant-numeric:tabular-nums}
+  .ik-pre-note{font-size:10.5px; color:var(--muted); line-height:1.6; margin-top:8px}
+
   /* ---------- print ---------- */
   @page{size:A4 portrait; margin:12mm 12mm 14mm}
   @media print{
@@ -764,6 +785,8 @@
     </div>
     <button type="button" class="nav-btn is-on" data-go="list"><span class="ni">🗂️</span>고객 목록</button>
     <button type="button" class="nav-btn" data-go="new"><span class="ni">➕</span>새 고객</button>
+    <button type="button" class="nav-btn" id="sideIntakeLinkBtn"><span class="ni">🔗</span>고객 작성 링크</button>
+    <button type="button" class="nav-btn" id="sideIntakeImportBtn"><span class="ni">📥</span>고객 응답 등록</button>
     <button type="button" class="nav-btn" data-go="upload"><span class="ni">📤</span>엑셀·CSV 올리기</button>
     <button type="button" class="nav-btn" data-go="printAll"><span class="ni">🖨️</span>전체 목록 인쇄</button>
     <button type="button" class="nav-btn" data-go="settings"><span class="ni">🔐</span>보안·백업</button>
@@ -806,6 +829,8 @@
         <p class="hero-sub" id="heroSub">고객을 등록하면 터치 일정과 생일·상령일을 알아서 세어 드려요.</p>
         <div class="hero-actions no-print">
           <button type="button" class="btn btn-primary btn-sm" id="heroAddBtn">➕ 새 고객 등록</button>
+          <button type="button" class="btn btn-soft btn-sm" id="heroIntakeLinkBtn">🔗 고객 작성 링크</button>
+          <button type="button" class="btn btn-soft btn-sm" id="heroIntakeImportBtn">📥 고객 응답 등록</button>
           <button type="button" class="btn btn-ghost btn-sm" id="heroUploadBtn">📤 엑셀·CSV</button>
           <button type="button" class="btn btn-ghost btn-sm" id="heroTemplateBtn">📄 양식 받기</button>
         </div>
@@ -845,6 +870,16 @@
 
     <!-- ============ 설정 ============ -->
     <section class="view" id="view-settings" aria-label="보안과 백업" hidden>
+      <div class="card" id="intakeSettingsCard">
+        <div class="section-head"><h2>🔗 고객 작성 링크 · 응답 등록</h2><span class="head-sub">자동 등록</span></div>
+        <p class="card-desc">고객에게 <b>작성 링크</b>를 카톡으로 보내면, 고객이 개인정보·알릴의무·서명을 작성해 암호화된 응답으로 돌려보내요. 받은 링크나 <code>BODAM1:…</code> 코드를 [고객 응답 등록]에 붙여넣으면 한 번에 등록됩니다.</p>
+        <div class="backup-actions" style="margin-top:12px">
+          <button type="button" class="btn btn-primary" id="setIntakeLinkBtn">🔗 고객 작성 링크 복사</button>
+          <button type="button" class="btn btn-soft" id="setIntakeImportBtn">📥 고객 응답 등록</button>
+        </div>
+        <p class="fineprint">🔐 응답은 이 장부만 열 수 있는 공개키(ECDH P-256 + AES-GCM)로 암호화돼요. 열쇠는 장부와 함께 암호화되어 보관되고, 클라우드 동기화·백업에도 함께 실려요.</p>
+      </div>
+
       <div class="card">
         <div class="section-head"><h2>🔐 잠금·보안</h2><span class="head-sub" id="secModeChip">확인 중</span></div>
         <p class="card-desc">이 장부는 비밀번호로 잠겨 있고, 저장되는 내용도 암호화돼요. 폰에서 파일을 열어도 비밀번호를 모르면 볼 수 없습니다.</p>
@@ -943,7 +978,7 @@
       </div>
 
       <div class="card">
-        <div class="section-head"><h2>ℹ️ 참깨 고객관리 비서</h2><span class="head-sub" id="appVersion">v2.2</span></div>
+        <div class="section-head"><h2>ℹ️ 참깨 고객관리 비서</h2><span class="head-sub" id="appVersion">v2.3</span></div>
         <div class="setting-list">
           <div class="setting-row"><span>파일</span><b>chamkkae-crm.html (단일 파일)</b></div>
           <div class="setting-row"><span>동작 방식</span><b>인터넷 없이 오프라인</b></div>
@@ -1464,7 +1499,7 @@
       id: uid(), createdAt: nowISO(), updatedAt: nowISO(),
       name: '', mobile: '', phone2: '', rrn: '', birth: '', sangryeong: '',
       addrHome: '', job: '', company: '', addrWork: '', email: '',
-      family: [], medical: { notice: '', history: '', treatment: '', meds: '' },
+      family: [], medical: { notice: '', history: '', treatment: '', meds: '' }, intake: null,
       contracts: [], touches: [], nextTouch: '', memo: ''
     };
   }
@@ -1488,14 +1523,16 @@
       return { id: t.id || uid(), date: t.date || '', method: t.method || '전화', note: t.note || '' };
     }) : [];
     out.medical = Object.assign({ notice: '', history: '', treatment: '', meds: '' }, out.medical || {});
+    out.intake = (out.intake && typeof out.intake === 'object') ? out.intake : null;
     return out;
   }
   function normalizeState(raw) {
-    var out = { customers: [], settings: { autoLock: false }, savedAt: null };
+    var out = { customers: [], settings: { autoLock: false }, savedAt: null, intakeKeys: null };
     if (!raw || typeof raw !== 'object') return out;
     out.customers = Array.isArray(raw.customers) ? raw.customers.map(normalizeCustomer) : [];
     out.settings = Object.assign({ autoLock: false }, raw.settings || {});
     out.savedAt = raw.savedAt || null;
+    out.intakeKeys = (raw.intakeKeys && raw.intakeKeys.pub && raw.intakeKeys.priv) ? raw.intakeKeys : null;
     return out;
   }
   function findCustomer(id) {
@@ -1638,7 +1675,7 @@
     saving = true;
     try {
       var at = opts.savedAt || nowISO();
-      var payload = { check: 'chamkkae-crm', v: 1, savedAt: at, customers: S.customers, settings: S.settings };
+      var payload = { check: 'chamkkae-crm', v: 1, savedAt: at, customers: S.customers, settings: S.settings, intakeKeys: S.intakeKeys || null };
       var env = await sealWith({ mode: session.mode, salt: session.salt, iter: session.iter }, session.key, JSON.stringify(payload));
       var ok = writeRaw(JSON.stringify(env));
       S.savedAt = at;
@@ -1716,8 +1753,8 @@
     try {
       var restore = pendingRestore;
       var fresh = restore
-        ? { check: 'chamkkae-crm', v: 1, savedAt: nowISO(), customers: restore.customers, settings: restore.settings || { autoLock: false } }
-        : { check: 'chamkkae-crm', v: 1, savedAt: nowISO(), customers: [], settings: { autoLock: false } };
+        ? { check: 'chamkkae-crm', v: 1, savedAt: nowISO(), customers: restore.customers, settings: restore.settings || { autoLock: false }, intakeKeys: restore.intakeKeys || null }
+        : { check: 'chamkkae-crm', v: 1, savedAt: nowISO(), customers: [], settings: { autoLock: false }, intakeKeys: null };
       var made = await createVault(pin, fresh);
       var ok = writeRaw(JSON.stringify(made.env));
       if (!ok) toast('이 브라우저에서는 저장이 막혀 있어요. 백업 파일로 보관해 주세요.', true);
@@ -1782,7 +1819,9 @@
     renderSettings();
     updateMetaLabels();
     writeAgenda();
-    openHashCustomer();
+    ensureIntakeKeys().catch(function () { }).then(function () {
+      if (!handleIntakeHash()) openHashCustomer();
+    });
   }
 
   /* 비서실에서 '고객관리 비서 열기'로 넘어올 때: crm/#c=고객ID */
@@ -1797,7 +1836,8 @@
   }
 
   window.addEventListener('hashchange', function () {
-    if (session.unlocked) openHashCustomer();
+    if (!session.unlocked) return;
+    if (!handleIntakeHash()) openHashCustomer();
   });
 
   document.addEventListener('visibilitychange', function () {
@@ -2329,6 +2369,7 @@
         '<button type="button" data-scroll="sec-basic" class="is-on">기본</button>' +
         '<button type="button" data-scroll="sec-family">가족</button>' +
         '<button type="button" data-scroll="sec-medical">병력</button>' +
+        (c.intake ? '<button type="button" data-scroll="sec-intake">질문서</button>' : '') +
         '<button type="button" data-scroll="sec-contracts">계약 ' + (c.contracts.length || '') + '</button>' +
         '<button type="button" data-scroll="sec-touch">터치 ' + (c.touches.length || '') + '</button>' +
         '<button type="button" data-scroll="sec-memo">메모</button>' +
@@ -2395,6 +2436,8 @@
             '<textarea id="m-meds" data-medical="meds" placeholder="복용 중인 약과 용량">' + esc(c.medical.meds) + '</textarea></div>' +
         '</div>' +
       '</div>' +
+
+      intakeDetailHTML(c) +
 
       /* ---- 계약 ---- */
       '<div class="card span-2" id="sec-contracts">' +
@@ -2899,7 +2942,7 @@
               var raw = readRaw();
               var opened = await openVault(JSON.parse(raw), cur);
               if (!opened.data || opened.data.check !== 'chamkkae-crm') throw new Error('WRONG_PIN');
-              var made = await createVault(np, { check: 'chamkkae-crm', v: 1, savedAt: nowISO(), customers: S.customers, settings: S.settings });
+              var made = await createVault(np, { check: 'chamkkae-crm', v: 1, savedAt: nowISO(), customers: S.customers, settings: S.settings, intakeKeys: S.intakeKeys || null });
               writeRaw(JSON.stringify(made.env));
               S.savedAt = nowISO();
               session = { pin: np, mode: made.mode, salt: made.env.salt, iter: made.env.iter, key: made.key, unlocked: true, env: made.env };
@@ -3103,14 +3146,16 @@
     var at = localUpdatedAt() || Date.now();
     var env = await syncSeal({
       check: 'chamkkae-crm', v: 1, savedAt: new Date(at).toISOString(),
-      customers: S.customers, settings: S.settings
+      customers: S.customers, settings: S.settings, intakeKeys: S.intakeKeys || null
     }, pin);
     env.updatedAt = at;
     return env;
   }
   function applyRemote(state, updatedAt) {
     var iso = new Date(Number(updatedAt) || Date.now()).toISOString();
+    var prevKeys = S.intakeKeys;
     S = normalizeState(state);
+    if (!S.intakeKeys && prevKeys) S.intakeKeys = prevKeys;
     S.savedAt = iso;
     ui.currentId = null;
     clearTimeout(saveTimer);
@@ -3600,7 +3645,8 @@
       toast('백업 파일을 만드는 중…');
       var payload = {
         app: 'chamkkae-crm', kind: 'backup', v: 1, exportedAt: nowISO(),
-        customers: S.customers, settings: { autoLock: false }, count: S.customers.length
+        customers: S.customers, settings: { autoLock: false }, count: S.customers.length,
+        intakeKeys: S.intakeKeys || null
       };
       var env = await sealWith({ mode: session.mode, salt: session.salt, iter: session.iter }, session.key, JSON.stringify(payload));
       var file = { app: 'chamkkae-crm', kind: 'backup', v: 1, exportedAt: payload.exportedAt, count: S.customers.length, mode: env.mode, enc: env };
@@ -3744,6 +3790,7 @@
     ['notice', 'history', 'treatment', 'meds'].forEach(function (f) {
       if (c.medical && c.medical[f]) hit.medical[f] = c.medical[f];
     });
+    if (c.intake) hit.intake = c.intake;
     (c.contracts || []).forEach(function (k) {
       var exists = (hit.contracts || []).some(function (x) {
         return (k.policyNo && x.policyNo === k.policyNo) || (!k.policyNo && x.insurer === k.insurer && x.product === k.product);
@@ -4352,6 +4399,7 @@
         [['고지사항', c.medical.notice], ['기왕력', c.medical.history], ['치료·수술·입원', c.medical.treatment], ['복용약', c.medical.meds]].map(function (x) {
           return '<div class="p-box"><span class="p-lb">' + esc(x[0]) + '</span>' + (esc(x[1]) || '-') + '</div>';
         }).join('') + '</div>') +
+      intakePrintSection(c) +
       pSection('계약 내역', (c.contracts && c.contracts.length) ?
         '<table class="p-list-table"><thead><tr><th>보험사</th><th>상품명</th><th>증권번호</th><th>월 보험료</th><th>납입기간</th><th>만기</th><th>계약일</th><th>갱신일</th><th>상태</th></tr></thead><tbody>' +
         c.contracts.map(function (k) {
@@ -4505,6 +4553,422 @@
   }
 
   /* ---------------------------------------------------------------------
+     18.5 고객 작성 질문서 (intake) — 공개키 발급 · 응답 복호화 · 자동 등록
+     ---------------------------------------------------------------------
+     - 작성 링크: ../intake/#pk=<base64url(ECDH P-256 raw public key)>
+     - 고객 응답 코드: BODAM1:<base64url(JSON container)>
+       · ECDH:   { v:1, m:'e', e:<eph raw pub>, i:<iv>, c:<AES-GCM ct>, z? }
+       · 휴대폰 뒤4자리: { v:1, m:'p', s:<salt>, i:<iv>, c:<ct>, n:<iter>, z? }
+     --------------------------------------------------------------------- */
+  function b64uFromBytes(bytes) {
+    var s = '';
+    for (var i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function bytesFromB64u(str) {
+    var s = String(str || '').replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    var bin = atob(s);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function intakeCryptoOK() {
+    return !!(window.isSecureContext && window.crypto && crypto.subtle && crypto.subtle.importKey);
+  }
+
+  async function ensureIntakeKeys() {
+    if (S.intakeKeys && S.intakeKeys.pub && S.intakeKeys.priv) return S.intakeKeys;
+    if (!intakeCryptoOK()) return null;
+    var kp = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+    var pubJwk = await crypto.subtle.exportKey('jwk', kp.publicKey);
+    var privJwk = await crypto.subtle.exportKey('jwk', kp.privateKey);
+    S.intakeKeys = {
+      v: 1, createdAt: nowISO(),
+      pub: { kty: pubJwk.kty, crv: pubJwk.crv, x: pubJwk.x, y: pubJwk.y },
+      priv: { kty: privJwk.kty, crv: privJwk.crv, x: privJwk.x, y: privJwk.y, d: privJwk.d }
+    };
+    await persist();
+    return S.intakeKeys;
+  }
+
+  async function buildIntakeLink() {
+    if (!intakeCryptoOK()) {
+      toast('보안 연결(https)에서만 작성 링크를 만들 수 있어요.', true);
+      return '';
+    }
+    var keys = await ensureIntakeKeys();
+    if (!keys) { toast('작성 링크를 만들지 못했어요.', true); return ''; }
+    var pubKey = await crypto.subtle.importKey('jwk', keys.pub, { name: 'ECDH', namedCurve: 'P-256' }, true, []);
+    var raw = new Uint8Array(await crypto.subtle.exportKey('raw', pubKey));
+    return new URL('../intake/', location.href).href + '#pk=' + b64uFromBytes(raw);
+  }
+
+  function copyPlainText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopyText(text); });
+    }
+    return Promise.resolve(legacyCopyText(text));
+  }
+  function legacyCopyText(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', 'readonly');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+
+  async function copyIntakeLink() {
+    var url = '';
+    try { url = await buildIntakeLink(); } catch (e) { console.error(e); }
+    if (!url) return;
+    var ok = await copyPlainText(url);
+    if (ok) toast('고객 작성 링크를 복사했어요. 카톡으로 보내 주세요 🔗');
+    else openIntakeLinkModal(url);
+  }
+  function openIntakeLinkModal(url) {
+    openModal(
+      '<div class="modal-head"><h3>🔗 고객 작성 링크</h3>' +
+      '<button type="button" class="modal-close" data-close="1" aria-label="닫기">✕</button></div>' +
+      '<p class="m-desc">아래 주소를 복사해 고객에게 카톡으로 보내 주세요. 고객이 작성한 내용은 이 장부만 열 수 있는 암호로 돌아와요.</p>' +
+      '<div class="field" style="margin-top:10px"><label for="intakeLinkInp">고객 작성 링크</label>' +
+      '<input id="intakeLinkInp" type="text" readonly value="' + esc(url) + '" /></div>' +
+      '<div class="modal-actions"><button type="button" class="btn btn-ghost" data-close="1">닫기</button>' +
+      '<button type="button" class="btn btn-primary" id="intakeLinkCopy2">복사</button></div>',
+      { onMount: function (root) {
+          var inp = root.querySelector('#intakeLinkInp');
+          inp.addEventListener('focus', function () { try { inp.select(); } catch (e) { } });
+          root.querySelector('#intakeLinkCopy2').addEventListener('click', async function () {
+            inp.select();
+            var ok = await copyPlainText(url);
+            toast(ok ? '고객 작성 링크를 복사했어요 🔗' : '길게 눌러 복사해 주세요.', !ok);
+          });
+        } }
+    );
+  }
+
+  function extractIntakeCode(text) {
+    var m = /BODAM1[:.]([A-Za-z0-9_\-]+)/.exec(String(text || ''));
+    return m ? 'BODAM1:' + m[1] : null;
+  }
+  function parseIntakeContainer(code) {
+    if (!/^BODAM1:/.test(code)) throw new Error('BAD_CODE');
+    var container = JSON.parse(utf8String(bytesFromB64u(code.slice(7))));
+    if (!container || container.v !== 1 || !container.c || !container.i || !container.m) throw new Error('BAD_CODE');
+    return container;
+  }
+  async function inflateIntakeBytes(bytes) {
+    if (typeof DecompressionStream === 'undefined') throw new Error('NO_INFLATE');
+    var ds = new DecompressionStream('deflate-raw');
+    var buf = await new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer();
+    return new Uint8Array(buf);
+  }
+  async function intakePlainFromBytes(container, plainBuf) {
+    var bytes = new Uint8Array(plainBuf);
+    if (container.z) bytes = await inflateIntakeBytes(bytes);
+    var obj = JSON.parse(utf8String(bytes));
+    if (!obj || obj.kind !== 'bodam-intake' || !obj.name) throw new Error('BAD_PAYLOAD');
+    return obj;
+  }
+  async function decryptIntakeEcdh(container) {
+    if (!S.intakeKeys || !S.intakeKeys.priv) throw new Error('NO_KEY');
+    if (!intakeCryptoOK()) throw new Error('NO_CRYPTO');
+    var priv = await crypto.subtle.importKey('jwk', S.intakeKeys.priv, { name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveBits']);
+    var eph = await crypto.subtle.importKey('raw', bytesFromB64u(container.e), { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+    var bits = await crypto.subtle.deriveBits({ name: 'ECDH', public: eph }, priv, 256);
+    var key = await crypto.subtle.importKey('raw', bits, { name: 'AES-GCM' }, false, ['decrypt']);
+    var pt;
+    try { pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytesFromB64u(container.i) }, key, bytesFromB64u(container.c)); }
+    catch (e) { throw new Error('WRONG_KEY'); }
+    return intakePlainFromBytes(container, pt);
+  }
+  async function decryptIntakePw(container, last4) {
+    if (!intakeCryptoOK()) throw new Error('NO_CRYPTO');
+    var pass = String(last4 || '').replace(/[^\d]/g, '');
+    if (pass.length !== 4) throw new Error('NEED_LAST4');
+    var base = await crypto.subtle.importKey('raw', utf8Bytes(pass), 'PBKDF2', false, ['deriveKey']);
+    var key = await crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: bytesFromB64u(container.s), iterations: Number(container.n) || 120000, hash: 'SHA-256' },
+      base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
+    );
+    var pt;
+    try { pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytesFromB64u(container.i) }, key, bytesFromB64u(container.c)); }
+    catch (e) { throw new Error('WRONG_KEY'); }
+    return intakePlainFromBytes(container, pt);
+  }
+
+  var intakeImport = { fromHash: false };
+  function handleIntakeHash() {
+    var h = location.hash || '';
+    if (!/^#import=/.test(h)) return false;
+    var code = extractIntakeCode(h);
+    if (!code) { toast('고객 응답 코드를 읽지 못했어요.', true); return true; }
+    intakeImport.fromHash = true;
+    openIntakePreviewFromCode(code);
+    return true;
+  }
+  function clearIntakeHash() {
+    if (/^#import=/.test(location.hash || '')) {
+      try { history.replaceState(null, '', location.pathname + location.search); }
+      catch (e) { try { location.hash = ''; } catch (e2) { } }
+    }
+  }
+  function intakeAfterModalClose() {
+    if (intakeImport.fromHash) { intakeImport.fromHash = false; clearIntakeHash(); }
+  }
+
+  async function openIntakePreviewFromCode(code) {
+    var container;
+    try { container = parseIntakeContainer(code); }
+    catch (e) { toast('암호화 코드를 읽지 못했어요. 메시지 전체를 다시 붙여넣어 주세요.', true); return; }
+    if (container.m === 'p') { openIntakePwModal(container, code); return; }
+    if (container.m !== 'e') { toast('알 수 없는 응답 형식이에요.', true); return; }
+    toast('고객 응답을 여는 중…');
+    try {
+      var payload = await decryptIntakeEcdh(container);
+      showIntakePreview(payload, code);
+    } catch (e) {
+      console.error(e);
+      var msg = e && e.message === 'NO_KEY' ? '장부의 열쇠가 아직 준비되지 않았어요. 잠시 뒤 다시 시도해 주세요.'
+        : e && e.message === 'NO_CRYPTO' ? '이 브라우저에서는 응답을 열 수 없어요. https 주소에서 다시 열어 주세요.'
+        : '이 장부의 열쇠로 열 수 없는 응답이에요. 다른 장부에서 발급한 작성 링크로 받은 응답인지 확인해 주세요.';
+      toast(msg, true);
+    }
+  }
+
+  function openIntakePwModal(container, code) {
+    openModal(
+      '<div class="modal-head"><h3>🔑 고객 응답 열기</h3>' +
+      '<button type="button" class="modal-close" data-close="1" aria-label="닫기">✕</button></div>' +
+      '<p class="m-desc">고객이 <b>휴대폰 뒤 4자리</b>로 잠근 응답이에요. 고객 휴대폰 번호의 뒤 4자리를 입력해 주세요.</p>' +
+      '<div class="field" style="margin-top:10px"><label for="ikLast4">휴대폰 번호 뒤 4자리</label>' +
+      '<input id="ikLast4" inputmode="numeric" maxlength="4" pattern="[0-9]*" placeholder="예: 5678" autocomplete="off" /></div>' +
+      '<p class="form-error" id="ikPwErr" style="color:var(--red-ink);font-size:11px;font-weight:700;margin-top:8px" hidden></p>' +
+      '<div class="modal-actions"><button type="button" class="btn btn-ghost" data-close="1">취소</button>' +
+      '<button type="button" class="btn btn-primary" id="ikPwOpen">열기</button></div>',
+      { onClose: intakeAfterModalClose, onMount: function (root) {
+          var inp = root.querySelector('#ikLast4');
+          setTimeout(function () { try { inp.focus(); } catch (e) { } }, 100);
+          inp.addEventListener('input', function () { inp.value = numOnly(inp.value).slice(0, 4); });
+          async function tryOpen() {
+            var err = root.querySelector('#ikPwErr');
+            var v = numOnly(inp.value);
+            if (v.length !== 4) { err.textContent = '뒤 4자리를 입력해 주세요.'; err.hidden = false; return; }
+            var btn = root.querySelector('#ikPwOpen');
+            btn.disabled = true; btn.textContent = '여는 중…';
+            try {
+              var payload = await decryptIntakePw(container, v);
+              showIntakePreview(payload, code);
+            } catch (e) {
+              err.textContent = '뒤 4자리가 맞지 않아요. 다시 확인해 주세요.';
+              err.hidden = false;
+              btn.disabled = false; btn.textContent = '열기';
+            }
+          }
+          root.querySelector('#ikPwOpen').addEventListener('click', tryOpen);
+          inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); tryOpen(); } });
+        } }
+    );
+  }
+
+  var Q3_SUB_LABELS = { hosp: '입원', surgery: '수술', care7: '계속하여 7일 이상 치료', med30: '계속하여 30일 이상 투약' };
+  var INTAKE_QS = [
+    { k: 'q1', num: '01', title: '3개월 내 진찰·검사 이력' },
+    { k: 'q2', num: '02', title: '1년 내 진찰·검사 받고 추가검사 이력' },
+    { k: 'q3', num: '03', title: '5년 내 입원·수술·치료·투약 이력' },
+    { k: 'q4', num: '04', title: '5년 내 11대 질병 진찰·검사·의료행위 이력' }
+  ];
+  function safeSignImg(v) {
+    return (typeof v === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v)) ? v : '';
+  }
+  function intakeQuestionsHTML(n) {
+    n = n || {};
+    return INTAKE_QS.map(function (q) {
+      var a = n[q.k] || {};
+      var yes = a.ans === 'yes';
+      var extras = '';
+      if (yes) {
+        if (q.k === 'q3' && a.sub) {
+          var subs = ['hosp', 'surgery', 'care7', 'med30'].filter(function (x) { return a.sub[x]; }).map(function (x) { return Q3_SUB_LABELS[x]; });
+          if (subs.length) extras += '<div class="ik-tags">' + subs.map(function (x) { return '<span class="ik-tag">' + esc(x) + '</span>'; }).join('') + '</div>';
+        }
+        if (q.k === 'q4' && Array.isArray(a.diseases) && a.diseases.length) {
+          extras += '<div class="ik-tags">' + a.diseases.map(function (x) { return '<span class="ik-tag">' + esc(x) + '</span>'; }).join('') + '</div>';
+        }
+        if (a.detail) extras += '<div class="ik-detail">' + esc(a.detail) + '</div>';
+      }
+      return '<div class="ik-q"><div class="ik-q-top"><span class="ik-q-title">' + q.num + '. ' + esc(q.title) + '</span>' +
+        '<span class="ik-badge ' + (yes ? 'yes' : 'no') + '">' + (yes ? '해당 있음' : '해당 없음') + '</span></div>' + extras + '</div>';
+    }).join('');
+  }
+  function intakeNoticeText(p) {
+    var n = (p && p.notice) || {};
+    function yn(a) { return a && a.ans === 'yes' ? '해당 있음' : '해당 없음'; }
+    function det(v) { return String(v || '').replace(/\r\n/g, '\n').split('\n').join('\n     '); }
+    var lines = [];
+    var d = (p && p.sign && p.sign.date) || (p && p.at ? String(p.at).slice(0, 10) : todayISO());
+    lines.push('[보험가입 전 알릴의무 사항] 고객 작성 (' + (d ? fmtDate(d) : '') + ')');
+    lines.push('01. 3개월 내 진찰·검사 이력: ' + yn(n.q1));
+    if (n.q1 && n.q1.ans === 'yes' && n.q1.detail) lines.push('   - 내용: ' + det(n.q1.detail));
+    lines.push('02. 1년 내 진찰·검사 받고 추가검사 이력: ' + yn(n.q2));
+    if (n.q2 && n.q2.ans === 'yes' && n.q2.detail) lines.push('   - 내용: ' + det(n.q2.detail));
+    lines.push('03. 5년 내 입원·수술·치료·투약 이력: ' + yn(n.q3));
+    if (n.q3 && n.q3.ans === 'yes') {
+      var subs = ['hosp', 'surgery', 'care7', 'med30'].filter(function (x) { return n.q3.sub && n.q3.sub[x]; }).map(function (x) { return Q3_SUB_LABELS[x]; });
+      if (subs.length) lines.push('   - 해당: ' + subs.join(', '));
+      if (n.q3.detail) lines.push('   - 내용: ' + det(n.q3.detail));
+    }
+    lines.push('04. 5년 내 11대 질병 진찰·검사·의료행위 이력: ' + yn(n.q4));
+    if (n.q4 && n.q4.ans === 'yes') {
+      if (Array.isArray(n.q4.diseases) && n.q4.diseases.length) lines.push('   - 해당 질병: ' + n.q4.diseases.join(', '));
+      if (n.q4.detail) lines.push('   - 내용: ' + det(n.q4.detail));
+    }
+    return lines.join('\n');
+  }
+  function intakeDetailHTML(c) {
+    var it = c && c.intake;
+    if (!it) return '';
+    var sg = it.sign || {};
+    var img = safeSignImg(sg.img);
+    var signBlock = '';
+    if (img) {
+      signBlock = '<div class="ik-sign-box"><span class="ik-sign-lb">고객 서명</span>' +
+        '<img src="' + esc(img) + '" alt="고객 서명" />' +
+        ((sg.name || sg.phone) ? '<div class="ik-sign-cap">' + esc(sg.name || '') + (sg.phone ? ' · ' + esc(fmtPhone(sg.phone)) : '') + '</div>' : '') + '</div>';
+    } else {
+      signBlock = '<div class="ik-sign-box"><span class="ik-sign-lb">고객 서명</span><div class="ik-sign-cap">서명 이미지가 없어요' + (sg.name ? ' · ' + esc(sg.name) : '') + '</div></div>';
+    }
+    return '<div class="card span-2" id="sec-intake">' +
+      '<div class="section-head"><h2>📝 고객 작성 질문서 <span class="head-sub">알릴의무·서명</span></h2>' +
+      '<span class="head-sub">' + (sg.date ? esc(fmtDate(sg.date)) + ' 작성' : '자동 등록') + '</span></div>' +
+      intakeQuestionsHTML(it.notice) +
+      signBlock +
+      '<p class="ik-meta">✔ 개인정보 수집·이용 동의: ' + (it.consent ? '동의함' : '미동의') +
+      ' · 확인사항 동의: ' + (it.confirm ? '확인함' : '미확인') +
+      (sg.name ? ' · 서명 성명: ' + esc(sg.name) : '') +
+      (sg.phone ? ' · 연락처: ' + esc(fmtPhone(sg.phone)) : '') +
+      '</p></div>';
+  }
+  function intakePrintSection(c) {
+    var it = c && c.intake;
+    if (!it) return '';
+    var sg = it.sign || {};
+    var img = safeSignImg(sg.img);
+    return pSection('고객 작성 질문서 (알릴의무·서명)',
+      '<div class="p-box" style="white-space:pre-wrap">' + esc(c.medical.notice || '') + '</div>' +
+      (img ? '<div style="margin-top:6px"><img src="' + esc(img) + '" alt="고객 서명" style="max-height:70px;display:block" /></div>' : '') +
+      '<p class="p-note">' + (sg.date ? fmtDate(sg.date) + ' 작성 · ' : '') +
+      '개인정보 수집·이용 동의: ' + (it.consent ? '동의함' : '미동의') + ' · 확인사항 동의: ' + (it.confirm ? '확인함' : '미확인') +
+      (sg.name ? ' · 서명: ' + esc(sg.name) : '') + '</p>');
+  }
+
+  function showIntakePreview(payload, code) {
+    var p = payload || {};
+    var n = p.notice || {};
+    var sg = p.sign || {};
+    var rrn = normalizeRRN(p.rrn || '');
+    var phone = fmtPhone(p.phone || '');
+    var img = safeSignImg(sg.img);
+    var dupCount = S.customers.filter(function (c) { return samePerson(c, { name: p.name || '', mobile: phone, rrn: rrn }); }).length;
+    function row(k, v) {
+      return '<div class="setting-row"><span>' + esc(k) + '</span><b>' + esc(v || '-') + '</b></div>';
+    }
+    var html =
+      '<div class="modal-head"><h3>📥 고객 응답 확인</h3>' +
+      '<button type="button" class="modal-close" data-close="1" aria-label="닫기">✕</button></div>' +
+      '<p class="m-desc">고객이 작성·암호화한 질문서를 열었어요. 아래 내용으로 장부에 등록할까요?</p>' +
+      '<div class="ik-rows setting-list" style="margin-top:10px">' +
+        row('성함', p.name) +
+        row('주민등록번호', maskRRN(rrn)) +
+        row('연락처', phone) +
+        row('직업', p.job) +
+        row('주소', p.addr) +
+      '</div>' +
+      '<h4 class="ik-sec-title">📋 보험가입 전 알릴의무 사항</h4>' +
+      intakeQuestionsHTML(n) +
+      '<div class="ik-sign-box">' +
+        '<span class="ik-sign-lb">고객 서명</span>' +
+        (img ? '<img src="' + esc(img) + '" alt="고객 서명" />' : '<div class="ik-detail" style="text-align:center">서명 이미지가 없어요</div>') +
+        '<div class="ik-sign-cap">' + esc(sg.name || p.name || '') + (sg.phone ? ' · ' + esc(fmtPhone(sg.phone)) : '') + (sg.date ? ' · ' + esc(fmtDate(sg.date)) : '') + '</div>' +
+      '</div>' +
+      '<p class="ik-meta">✔ 개인정보 수집·이용 동의: ' + (p.consent ? '동의함' : '미동의') + ' · 확인사항 동의: ' + (p.confirm ? '확인함' : '미확인') + '</p>' +
+      (dupCount ? '<p class="ik-meta warn">⚠️ 같은 이름·연락처 고객이 이미 ' + dupCount + '명 있어요. 등록하면 새 고객으로 추가돼요.</p>' : '') +
+      '<p class="ik-pre-note">등록하면 기본 정보와 알릴의무가 병력사항의 고지사항에 정리되고, 생년월일·상령일은 주민등록번호에서 자동으로 계산돼요.</p>' +
+      '<div class="modal-actions"><button type="button" class="btn btn-ghost" data-close="1">취소</button>' +
+      '<button type="button" class="btn btn-primary" id="intakeRegisterBtn">✅ 고객으로 등록하기</button></div>';
+    openModal(html, { wide: true, onClose: intakeAfterModalClose, onMount: function (root) {
+      root.querySelector('#intakeRegisterBtn').addEventListener('click', function () { registerIntakeCustomer(p); });
+    } });
+  }
+
+  function registerIntakeCustomer(p) {
+    p = p || {};
+    var c = blankCustomer();
+    c.name = String(p.name || '').trim();
+    c.mobile = fmtPhone(p.phone || '');
+    c.rrn = normalizeRRN(p.rrn || '');
+    if (c.rrn) {
+      var b = birthFromRRN(c.rrn);
+      if (b) { c.birth = b; c.sangryeong = addMonthsISO(b, -6); c._sangAuto = true; }
+    }
+    c.job = String(p.job || '').trim();
+    c.addrHome = String(p.addr || '').trim();
+    c.medical.notice = intakeNoticeText(p);
+    c.intake = {
+      v: 1, receivedAt: nowISO(), submittedAt: String(p.at || ''),
+      consent: !!p.consent, confirm: !!p.confirm,
+      notice: p.notice || {},
+      sign: {
+        name: String((p.sign && p.sign.name) || '').trim(),
+        phone: fmtPhone((p.sign && p.sign.phone) || ''),
+        date: String((p.sign && p.sign.date) || '').slice(0, 10),
+        img: safeSignImg(p.sign && p.sign.img)
+      }
+    };
+    S.customers.unshift(c);
+    try { persist(); } catch (e) { }
+    closeModal();
+    clearIntakeHash();
+    renderList();
+    openCustomer(c.id);
+    toast('고객 응답을 등록했어요 ✅ ' + (c.name || ''));
+  }
+
+  function openIntakeImportModal() {
+    openModal(
+      '<div class="modal-head"><h3>📥 고객 응답 등록</h3>' +
+      '<button type="button" class="modal-close" data-close="1" aria-label="닫기">✕</button></div>' +
+      '<p class="m-desc">고객이 카톡으로 보낸 메시지 전체를 그대로 붙여넣어 주세요. 링크(<code>#import=…</code>)와 암호화 코드(<code>BODAM1:…</code>)를 자동으로 찾아 복호화해요.</p>' +
+      '<div class="field" style="margin-top:10px"><label for="intakePaste">받은 메시지 또는 암호화 코드</label>' +
+      '<textarea id="intakePaste" style="min-height:130px" placeholder="예) [보담 고객정보 작성 완료]&#10;성함: 홍길동&#10;… https://…/crm/#import=BODAM1:…"></textarea></div>' +
+      '<p class="form-error" id="intakePasteErr" style="color:var(--red-ink);font-size:11px;font-weight:700;margin-top:8px" hidden></p>' +
+      '<div class="modal-actions"><button type="button" class="btn btn-ghost" data-close="1">취소</button>' +
+      '<button type="button" class="btn btn-primary" id="intakePasteGo">복호화해서 확인</button></div>',
+      { wide: true, onMount: function (root) {
+          var ta = root.querySelector('#intakePaste');
+          var err = root.querySelector('#intakePasteErr');
+          setTimeout(function () { try { ta.focus(); } catch (e) { } }, 120);
+          ta.addEventListener('input', function () { err.hidden = true; });
+          root.querySelector('#intakePasteGo').addEventListener('click', function () {
+            var code2 = extractIntakeCode(ta.value);
+            if (!code2) {
+              err.textContent = '메시지에서 보담 암호화 코드(BODAM1:…)를 찾지 못했어요. 메시지 전체를 붙여넣어 주세요.';
+              err.hidden = false;
+              return;
+            }
+            intakeImport.fromHash = false;
+            openIntakePreviewFromCode(code2);
+          });
+        } }
+    );
+  }
+
+  /* ---------------------------------------------------------------------
      19. 전역 이벤트 · 시작
      --------------------------------------------------------------------- */
   function bindGlobal() {
@@ -4514,6 +4978,12 @@
     $('#lockNowBtn').addEventListener('click', function () { lockApp(); });
     $('#lockNowBtn2').addEventListener('click', function () { lockApp(); });
     $('#headerAddBtn').addEventListener('click', createCustomer);
+    ['#heroIntakeLinkBtn', '#sideIntakeLinkBtn', '#setIntakeLinkBtn'].forEach(function (sel) {
+      var el = $(sel); if (el) el.addEventListener('click', copyIntakeLink);
+    });
+    ['#heroIntakeImportBtn', '#sideIntakeImportBtn', '#setIntakeImportBtn'].forEach(function (sel) {
+      var el = $(sel); if (el) el.addEventListener('click', openIntakeImportModal);
+    });
     $('#heroAddBtn').addEventListener('click', createCustomer);
     $('#heroUploadBtn').addEventListener('click', pickUpload);
     $('#heroTemplateBtn').addEventListener('click', downloadTemplate);
@@ -4607,7 +5077,7 @@
         $('#lockSub').textContent = '이 브라우저는 자동 저장이 막혀 있어요. 장부는 백업 파일로 보관해 주세요.';
       }
     }
-    $('#appVersion').textContent = 'v2.2';
+    $('#appVersion').textContent = 'v2.3';
     $('#todayChip').textContent = todayLabel();
     initSync();
   }

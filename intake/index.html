@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#14233C" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="description" content="보험가입 전 알릴의무 사항 체크 — 보담 고객 작성 질문서. 작성한 내용은 암호화되어 설계사에게만 전달됩니다." />
+<title>보험가입 전 알릴의무 사항 체크 | 보담</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314233C'/%3E%3Cpath d='M16 24c0-6 3-9 8-9-1 6-4 9-8 9Zm0 0c0-6-3-9-8-9 1 6 4 9 8 9Z' fill='%23EDE6DA'/%3E%3C/svg%3E" />
+<style>
+  :root{
+    --navy:#14233C;
+    --navy-2:#1E3455;
+    --navy-3:#2B4A74;
+    --gold:#C89B54;
+    --gold-2:#E2BE7E;
+    --gold-ink:#7E5C24;
+    --gold-soft:#F6EBD7;
+    --beige:#FAF7F2;
+    --beige-2:#F4EEE4;
+    --beige-3:#EBE3D5;
+    --card:#FFFFFF;
+    --field:#FFFDF9;
+    --ink:#1B2433;
+    --ink-soft:#4A5364;
+    --muted:#777262;
+    --muted-2:#98917F;
+    --line:#E4DACA;
+    --line-2:#D6C9B4;
+    --red:#B1432F;
+    --red-soft:#FBEDE9;
+    --green:#2E7D5B;
+    --green-soft:#E6F2EC;
+    --orange:#C0651A;
+    --orange-soft:#FBEFE2;
+    --purple:#58488A;
+    --purple-soft:#EFEBF8;
+    --navy-soft:#E8EDF4;
+    --radius:20px;
+    --shadow:0 16px 38px -28px rgba(20,35,60,.38), 0 2px 6px rgba(20,35,60,.04);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0; min-height:100dvh;
+    background:var(--beige);
+    color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    font-size:15px; line-height:1.6; letter-spacing:-0.01em;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(520px 320px at 86% -6%, rgba(200,155,84,.14), transparent 70%),
+      radial-gradient(460px 360px at 6% 4%, rgba(20,35,60,.07), transparent 70%);
+  }
+  h1,h2,h3,h4,p,ul,ol{margin:0;padding:0}
+  ul,ol{list-style:none}
+  button{font:inherit; color:inherit; cursor:pointer}
+  input,textarea{font:inherit; color:inherit}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--gold); outline-offset:2px; border-radius:6px}
+
+  /* ── top bar ── */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,247,242,.92);
+    -webkit-backdrop-filter:saturate(160%) blur(12px); backdrop-filter:saturate(160%) blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{
+    max-width:600px; margin:0 auto; height:58px; padding:0 16px;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+  }
+  .brand{display:flex; align-items:center; gap:9px; min-width:0}
+  .brand-mark{width:30px; height:30px; flex:0 0 auto}
+  .brand-txt{display:flex; flex-direction:column; line-height:1.15}
+  .brand-txt b{font-size:1.02rem; font-weight:800; letter-spacing:.02em; color:var(--navy)}
+  .brand-txt span{font-size:.64rem; letter-spacing:.14em; color:var(--muted-2); white-space:nowrap; margin-top:1px}
+  .lock-pill{
+    display:inline-flex; align-items:center; gap:5px; flex:0 0 auto;
+    padding:6px 10px; border-radius:999px;
+    font-size:11px; font-weight:800; letter-spacing:-0.01em;
+    background:var(--navy-soft); color:var(--navy);
+    border:1px solid #D6E0EC;
+  }
+  .lock-pill.is-pw{background:var(--gold-soft); color:var(--gold-ink); border-color:#E8D4B2}
+  .lock-pill.is-warn{background:var(--red-soft); color:var(--red); border-color:#EFCEC6}
+
+  /* ── layout ── */
+  .wrap{max-width:600px; margin:0 auto; padding:0 16px calc(44px + env(safe-area-inset-bottom))}
+  .hero{padding:24px 2px 14px}
+  .eyebrow{font-size:11px; font-weight:800; letter-spacing:.22em; color:var(--gold-ink); text-transform:uppercase}
+  .hero h1{
+    margin-top:10px; color:var(--navy);
+    font-size:clamp(26px, 7.4vw, 34px); line-height:1.26; font-weight:800; letter-spacing:-0.04em;
+    word-break:keep-all;
+  }
+  .hero h1 em{font-style:normal; position:relative; white-space:nowrap}
+  .hero h1 em::after{
+    content:""; position:absolute; left:0; right:0; bottom:2px; height:8px; z-index:-1;
+    background:linear-gradient(90deg, rgba(200,155,84,.34), rgba(200,155,84,.12)); border-radius:4px;
+  }
+  .hero-lead{margin-top:12px; color:var(--ink-soft); font-size:14.5px; line-height:1.7; word-break:keep-all}
+  .hero-note{
+    margin-top:14px; padding:11px 13px; border-radius:14px;
+    background:var(--card); border:1px solid var(--line);
+    font-size:12.5px; line-height:1.65; color:var(--ink-soft); word-break:keep-all;
+    box-shadow:var(--shadow);
+  }
+  .hero-note b{color:var(--navy)}
+  .hero-note.is-warn{background:var(--gold-soft); border-color:#E8D4B2; color:var(--gold-ink)}
+  .hero-note.is-warn b{color:var(--gold-ink)}
+
+  .steps{display:flex; gap:6px; margin:14px 0 16px; padding:0 1px; flex-wrap:wrap}
+  .steps span{
+    flex:1 1 0; min-width:66px; text-align:center; white-space:nowrap;
+    padding:7px 4px; border-radius:10px; font-size:10.5px; font-weight:800;
+    background:var(--beige-2); color:var(--muted); border:1px solid var(--line);
+  }
+  .steps span b{color:var(--navy); font-weight:900; margin-right:3px}
+
+  /* ── cards ── */
+  #intakeForm{display:flex; flex-direction:column; gap:14px}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:16px 15px 17px;
+  }
+  .card-head{display:flex; align-items:center; gap:11px; margin-bottom:12px}
+  .step-badge{
+    width:40px; height:40px; flex:0 0 auto; border-radius:13px;
+    display:grid; place-items:center; font-size:13px; font-weight:900; letter-spacing:-0.02em;
+    background:var(--navy); color:#F6EFE2;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 6px 12px -8px rgba(20,35,60,.6);
+  }
+  .step-badge.gold{background:var(--gold); color:var(--navy)}
+  .card-head h2{font-size:17px; font-weight:800; color:var(--navy); letter-spacing:-0.03em; line-height:1.3}
+  .card-head p{font-size:11.5px; color:var(--muted); margin-top:1px; line-height:1.45}
+
+  /* ── consent ── */
+  .policy{
+    border:1px solid var(--line); border-radius:14px; background:var(--field); overflow:hidden;
+  }
+  .policy summary{
+    list-style:none; cursor:pointer; padding:11px 13px;
+    font-size:12.5px; font-weight:800; color:var(--navy);
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+  }
+  .policy summary::-webkit-details-marker{display:none}
+  .policy summary::after{content:"▾"; color:var(--gold-ink); font-size:13px; transition:transform .15s}
+  .policy[open] summary::after{transform:rotate(180deg)}
+  .policy-body{padding:0 13px 13px; border-top:1px dashed var(--line); font-size:12px; color:var(--ink-soft); line-height:1.7}
+  .policy-body dl{margin:10px 0 0; display:flex; flex-direction:column; gap:7px}
+  .policy-body .prow{display:flex; gap:8px}
+  .policy-body dt{flex:0 0 auto; min-width:76px; font-weight:800; color:var(--navy); font-size:11.5px}
+  .policy-body dd{margin:0; flex:1 1 auto; word-break:keep-all; overflow-wrap:anywhere}
+  .policy-body .pnote{
+    margin-top:10px; padding:8px 10px; border-radius:10px; background:var(--gold-soft);
+    color:var(--gold-ink); font-weight:700; font-size:11.5px; line-height:1.6;
+  }
+
+  .check-row{
+    display:flex; align-items:flex-start; gap:10px; cursor:pointer;
+    margin-top:12px; padding:11px 12px; border-radius:14px;
+    background:var(--beige-2); border:1.5px solid var(--line);
+    font-size:13px; line-height:1.55; color:var(--ink); word-break:keep-all;
+    transition:border-color .15s, background .15s;
+  }
+  .check-row input{
+    appearance:none; -webkit-appearance:none;
+    width:21px; height:21px; flex:0 0 auto; margin:1px 0 0;
+    border:1.8px solid var(--line-2); border-radius:7px; background:#fff;
+    position:relative; cursor:pointer; transition:all .15s;
+  }
+  .check-row input:checked{background:var(--navy); border-color:var(--navy)}
+  .check-row input:checked::after{
+    content:""; position:absolute; left:6px; top:2px; width:5px; height:10px;
+    border:solid #fff; border-width:0 2.2px 2.2px 0; transform:rotate(42deg);
+  }
+  .check-row.required-on input:checked{background:var(--gold); border-color:var(--gold)}
+  .check-row.required-on input:checked::after{border-color:var(--navy)}
+  .check-row b{font-weight:800; color:var(--navy)}
+  .check-row em{font-style:normal; font-weight:800; color:var(--gold-ink); font-size:11.5px; white-space:nowrap}
+  .check-row.is-invalid{border-color:#E2A99B; background:var(--red-soft)}
+  .check-row.sm{margin-top:0; padding:8px 10px; font-size:12.5px; background:#fff; border-radius:11px}
+  .check-row.sm input{width:19px; height:19px; border-radius:6px}
+
+  /* ── fields ── */
+  .form-grid{display:grid; grid-template-columns:1fr; gap:12px}
+  .field label,.flabel{
+    display:flex; align-items:baseline; gap:5px; flex-wrap:wrap;
+    font-size:12.5px; font-weight:800; color:var(--navy); margin-bottom:5px; letter-spacing:-0.01em;
+  }
+  .field label .req{color:var(--red); font-size:11px}
+  .field label .opt,.flabel .opt{color:var(--muted-2); font-weight:700; font-size:11px}
+  .field input[type="text"], .field input[type="tel"], .field textarea, .q-extra textarea{
+    width:100%; background:var(--field);
+    border:1.5px solid var(--line-2); border-radius:12px;
+    padding:0 13px; height:48px; font-size:16px; color:var(--ink);
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .q-extra textarea{padding:10px 13px; height:auto; min-height:86px; line-height:1.6; resize:vertical}
+  .field input::placeholder, .q-extra textarea::placeholder{color:#B4AC9C}
+  .field input:focus, .field textarea:focus, .q-extra textarea:focus{
+    outline:none; border-color:var(--navy); box-shadow:0 0 0 3px rgba(20,35,60,.12);
+  }
+  .field input.is-invalid, .field textarea.is-invalid, .q-extra textarea.is-invalid{
+    border-color:#D58B7B; background:var(--red-soft);
+  }
+  .hint{display:block; margin-top:4px; font-size:11px; color:var(--muted-2); line-height:1.5}
+  .err{
+    margin-top:6px; font-size:11.5px; font-weight:800; color:var(--red); line-height:1.5;
+  }
+  .err::before{content:"⚠ "; }
+
+  /* ── 알릴의무 questions ── */
+  .q-intro{
+    margin:-2px 0 12px; padding:11px 13px; border-radius:13px;
+    background:var(--navy); color:#EFE7D8; font-size:12.5px; line-height:1.65; word-break:keep-all;
+  }
+  .q-intro b{color:var(--gold-2)}
+  .q-card{
+    --q:var(--navy); --q-soft:var(--navy-soft);
+    border:1.5px solid var(--line); border-radius:18px; padding:14px 13px;
+    background:#fff; position:relative;
+  }
+  .q-card + .q-card{margin-top:12px}
+  .q-card.q1{--q:#14233C; --q-soft:#E8EDF4}
+  .q-card.q2{--q:#2E7D5B; --q-soft:#E6F2EC}
+  .q-card.q3{--q:#C0651A; --q-soft:#FBEFE2}
+  .q-card.q4{--q:#58488A; --q-soft:#EFEBF8}
+  .q-card.is-invalid{border-color:#D58B7B}
+  .q-head{display:flex; align-items:flex-start; gap:11px}
+  .q-num{
+    flex:0 0 auto; min-width:44px; height:44px; padding:0 7px; border-radius:13px;
+    display:grid; place-items:center; font-size:15px; font-weight:900; letter-spacing:-0.02em;
+    background:var(--q); color:#fff;
+  }
+  .q-head-txt{min-width:0; padding-top:1px}
+  .q-head h3{font-size:15.5px; font-weight:800; color:var(--ink); letter-spacing:-0.03em; line-height:1.35}
+  .q-term{
+    display:inline-block; margin-top:4px; padding:2px 8px; border-radius:999px;
+    background:var(--q-soft); color:var(--q); font-size:10.5px; font-weight:800;
+  }
+  .q-desc{margin-top:11px; font-size:12.5px; line-height:1.7; color:var(--ink-soft); word-break:keep-all}
+  .q-desc b{color:var(--ink); font-weight:800}
+  .q-bullets{margin:8px 0 0; display:flex; flex-direction:column; gap:5px}
+  .q-bullets li{
+    display:flex; align-items:flex-start; gap:7px; font-size:12.5px; font-weight:700; color:var(--ink); line-height:1.5;
+  }
+  .q-bullets li::before{
+    content:"✓"; flex:0 0 auto; width:17px; height:17px; margin-top:1px; border-radius:50%;
+    display:grid; place-items:center; font-size:10px; font-weight:900;
+    background:var(--q-soft); color:var(--q);
+  }
+
+  .yn{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px}
+  .yn-opt{position:relative; display:block; cursor:pointer}
+  .yn-opt input{position:absolute; opacity:0; width:1px; height:1px; pointer-events:none}
+  .yn-opt span{
+    display:flex; align-items:center; justify-content:center; gap:5px; height:46px;
+    border:1.5px solid var(--line-2); border-radius:12px; background:var(--field);
+    font-size:13.5px; font-weight:800; color:var(--ink-soft);
+    transition:all .15s;
+  }
+  .yn-opt span::before{
+    content:""; width:16px; height:16px; border-radius:50%; border:1.8px solid #C4B9A5; flex:0 0 auto; background:#fff;
+  }
+  .yn-opt input:checked + span{border-color:var(--navy); background:var(--navy); color:#fff}
+  .yn-opt input:checked + span::before{border-color:#fff; background:radial-gradient(circle, #fff 0 38%, transparent 42%)}
+  .yn-opt.yes input:checked + span{border-color:var(--gold); background:var(--gold); color:var(--navy)}
+  .yn-opt.yes input:checked + span::before{border-color:var(--navy); background:radial-gradient(circle, var(--navy) 0 38%, transparent 42%)}
+  .yn-opt input:focus-visible + span{outline:2px solid var(--gold); outline-offset:2px}
+  .yn.is-invalid .yn-opt span{border-color:#D58B7B}
+
+  .q-extra{margin-top:12px; padding:12px; border-radius:13px; background:var(--beige-2); border:1px dashed var(--line-2)}
+  .q-extra .flabel{margin-bottom:6px}
+  .flabel small{font-weight:700; color:var(--muted); font-size:11px}
+  .sub-title{font-size:11.5px; font-weight:800; color:var(--navy); margin:0 0 6px}
+  .sub-list{display:flex; flex-direction:column; gap:6px; margin-bottom:11px}
+
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:11px}
+  .chip{position:relative; cursor:pointer}
+  .chip input{position:absolute; opacity:0; width:1px; height:1px; pointer-events:none}
+  .chip span{
+    display:inline-flex; align-items:center; gap:4px; padding:8px 10px;
+    border-radius:10px; border:1.5px solid var(--line-2); background:#fff;
+    font-size:12px; font-weight:700; color:var(--ink-soft); line-height:1.3;
+    transition:all .15s;
+  }
+  .chip input:checked + span{background:var(--purple); border-color:var(--purple); color:#fff}
+  .chip input:focus-visible + span{outline:2px solid var(--gold); outline-offset:2px}
+  .chips.is-invalid .chip span{border-color:#D58B7B}
+
+  /* ── 확인사항 & 서명 ── */
+  .confirm-box{
+    background:var(--navy); color:#F2EADB; border-radius:16px; padding:14px 14px 13px;
+    position:relative; overflow:hidden;
+  }
+  .confirm-box::after{
+    content:"✓"; position:absolute; right:-8px; bottom:-24px; font-size:96px; font-weight:900;
+    color:rgba(200,155,84,.14); line-height:1;
+  }
+  .confirm-box .c-title{display:flex; align-items:center; gap:7px; font-size:14px; font-weight:800; color:var(--gold-2); letter-spacing:.02em}
+  .confirm-box .c-title i{
+    font-style:normal; width:22px; height:22px; border-radius:50%; background:var(--gold); color:var(--navy);
+    display:grid; place-items:center; font-size:12px; font-weight:900;
+  }
+  .confirm-box ul{margin-top:10px; display:flex; flex-direction:column; gap:7px; position:relative; z-index:1}
+  .confirm-box li{display:flex; align-items:flex-start; gap:8px; font-size:13px; line-height:1.6; word-break:keep-all}
+  .confirm-box li::before{content:"✓"; flex:0 0 auto; color:var(--gold-2); font-weight:900; font-size:12px; margin-top:1px}
+  .notice-line{
+    margin-top:13px; padding-top:11px; border-top:1px dashed var(--line);
+    font-size:11.5px; color:var(--muted); line-height:1.65; text-align:center; word-break:keep-all;
+  }
+
+  .sign-card{
+    margin-top:14px; padding:14px 13px; border-radius:16px;
+    background:var(--beige-2); border:1px solid var(--line);
+  }
+  .sign-card h3{font-size:14px; font-weight:800; color:var(--navy); margin-bottom:10px; letter-spacing:-0.02em}
+  .sign-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px}
+  .sign-card .field{margin-bottom:10px}
+  .date-ro{
+    height:44px; display:flex; align-items:center; padding:0 13px;
+    border:1.5px solid var(--line); border-radius:12px; background:#fff;
+    font-size:14px; font-weight:700; color:var(--ink-soft);
+  }
+  .sign-pad{
+    position:relative; height:190px; border-radius:14px; overflow:hidden;
+    background:var(--field); border:1.5px dashed #C6B69D;
+    box-shadow:inset 0 2px 6px rgba(20,35,60,.04);
+  }
+  .sign-pad.is-invalid{border-color:#D58B7B; background:var(--red-soft)}
+  .sign-pad canvas{position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:crosshair; display:block}
+  .sign-ph{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:6px;
+    color:#A89F8D; font-size:13px; font-weight:700; pointer-events:none; text-align:center; padding:0 14px;
+  }
+  .sign-ph.is-off{display:none}
+  .sign-tools{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px}
+  .btn-mini{
+    border:1.5px solid var(--line-2); background:#fff; border-radius:999px;
+    padding:6px 12px; font-size:11.5px; font-weight:800; color:var(--navy); white-space:nowrap;
+    transition:background .15s;
+  }
+  .btn-mini:hover{background:var(--beige)}
+
+  /* ── buttons ── */
+  .submit-wrap{margin-top:4px; padding-top:4px}
+  .btn-primary{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%;
+    min-height:56px; padding:0 22px; border:0; border-radius:16px;
+    background:linear-gradient(135deg, #14233C 0%, #24406A 100%); color:#F7F1E5;
+    font-size:16px; font-weight:800; letter-spacing:-0.02em;
+    box-shadow:0 16px 30px -18px rgba(20,35,60,.75);
+    transition:transform .12s, filter .15s;
+  }
+  .btn-primary:hover{filter:brightness(1.08)}
+  .btn-primary:active{transform:scale(.985)}
+  .btn-primary:disabled{opacity:.6; cursor:default}
+  .btn-primary.gold{background:linear-gradient(135deg, #C89B54 0%, #DDB271 100%); color:#14233C}
+  .btn-outline{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%;
+    min-height:50px; padding:0 18px; border-radius:15px;
+    background:#fff; border:1.5px solid var(--line-2); color:var(--navy);
+    font-size:14px; font-weight:800;
+    transition:background .15s;
+  }
+  .btn-outline:hover{background:var(--beige-2)}
+  .btn-ghost{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px; width:100%;
+    min-height:44px; padding:0 16px; border-radius:13px;
+    background:transparent; border:1px dashed var(--line-2); color:var(--ink-soft);
+    font-size:13px; font-weight:800;
+  }
+  .btn-ghost:hover{background:var(--beige-2)}
+  .submit-note{margin-top:9px; text-align:center; font-size:11.5px; color:var(--muted-2); line-height:1.6; word-break:keep-all}
+  .top-err{
+    margin-bottom:12px; padding:11px 13px; border-radius:13px;
+    background:var(--red-soft); border:1px solid #EFCEC6; color:var(--red);
+    font-size:12.5px; font-weight:800; line-height:1.55;
+  }
+
+  /* ── done ── */
+  .done-card{text-align:center; padding:24px 16px 20px; margin-top:6px}
+  .done-ico{
+    width:66px; height:66px; margin:0 auto; border-radius:50%;
+    display:grid; place-items:center; font-size:30px; font-weight:900;
+    background:linear-gradient(150deg, #F6EBD7, #E7C88E); color:var(--navy);
+    box-shadow:0 12px 24px -14px rgba(200,155,84,.9), inset 0 1px 0 #fff;
+  }
+  .done-card h2{margin-top:14px; font-size:23px; font-weight:800; color:var(--navy); letter-spacing:-0.04em}
+  .done-sub{margin-top:8px; font-size:13.5px; color:var(--ink-soft); line-height:1.7; word-break:keep-all}
+  .done-sub b{color:var(--navy); font-weight:800}
+  .done-summary{
+    margin-top:16px; text-align:left; border:1px solid var(--line); border-radius:15px;
+    background:var(--field); padding:4px 13px;
+  }
+  .done-summary .ds-row{
+    display:flex; justify-content:space-between; align-items:baseline; gap:10px;
+    padding:9px 0; border-bottom:1px dashed var(--line); font-size:12.5px;
+  }
+  .done-summary .ds-row:last-child{border-bottom:none}
+  .done-summary .ds-k{color:var(--muted); font-weight:700; flex:0 0 auto}
+  .done-summary .ds-v{font-weight:800; color:var(--ink); text-align:right; word-break:keep-all}
+  .done-summary .ds-v.no{color:var(--green)}
+  .done-summary .ds-v.yes{color:var(--orange)}
+  .done-lock{
+    margin-top:12px; padding:10px 12px; border-radius:13px;
+    background:var(--navy-soft); color:var(--navy); font-size:12px; font-weight:700; line-height:1.6;
+    word-break:keep-all; text-align:left;
+  }
+  .done-lock.is-pw{background:var(--gold-soft); color:var(--gold-ink)}
+  .done-actions{display:flex; flex-direction:column; gap:8px; margin-top:15px}
+  .code-box{margin-top:12px; text-align:left; border:1px solid var(--line); border-radius:13px; background:#fff; overflow:hidden}
+  .code-box summary{
+    list-style:none; cursor:pointer; padding:11px 13px; font-size:12.5px; font-weight:800; color:var(--navy);
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .code-box summary::-webkit-details-marker{display:none}
+  .code-box summary::after{content:"▾"; color:var(--gold-ink)}
+  .code-box[open] summary::after{transform:rotate(180deg)}
+  .code-box textarea{
+    display:block; width:100%; min-height:150px; border:0; border-top:1px dashed var(--line);
+    padding:11px 13px; font-size:11px; line-height:1.55; color:var(--ink-soft);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    word-break:break-all; resize:vertical; background:var(--field);
+  }
+  .done-foot{margin-top:13px; font-size:11.5px; color:var(--muted-2); line-height:1.65; word-break:keep-all}
+
+  /* ── footer & toast ── */
+  .site-foot{
+    max-width:600px; margin:0 auto; padding:22px 18px 34px; text-align:center;
+    font-size:11px; color:var(--muted-2); line-height:1.7; word-break:keep-all;
+  }
+  .site-foot b{color:var(--ink-soft); font-weight:800}
+  .toast{
+    position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translate(-50%,14px);
+    background:rgba(20,35,60,.95); color:#F7F1E5; font-size:12.5px; font-weight:800;
+    padding:11px 17px; border-radius:999px; z-index:90; opacity:0; pointer-events:none;
+    transition:opacity .2s, transform .2s; max-width:min(90vw,440px); text-align:center; line-height:1.5;
+    box-shadow:0 14px 30px -14px rgba(0,0,0,.5);
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+  .toast.err{background:rgba(177,67,47,.96)}
+
+  @media (min-width:480px){
+    .form-grid{grid-template-columns:1fr 1fr}
+    .form-grid .fg-full{grid-column:1 / -1}
+    .card{padding:20px 20px 21px}
+    .wrap{padding-left:20px; padding-right:20px}
+    .topbar-in{padding-left:20px; padding-right:20px}
+  }
+  @media (max-width:360px){
+    .brand-txt span{display:none}
+    .sign-grid{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms !important; transition-duration:.001ms !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#14233C"/><path d="M16 24.5c0-6.2 3.1-9.3 8.2-9.3-.9 6.2-4 9.3-8.2 9.3Zm0 0c0-6.2-3.1-9.3-8.2-9.3.9 6.2 4 9.3 8.2 9.3Z" fill="#E2BE7E"/></svg>
+      <div class="brand-txt"><b>보담</b><span>보상전문가 윤혜원</span></div>
+    </div>
+    <span class="lock-pill" id="lockPill">🔒 암호화 전송</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Bodam · Insurance Intake</p>
+    <h1>보험가입 전<br /><em>알릴의무 사항</em> 체크</h1>
+    <p class="hero-lead">정확한 계약 체결을 위해 아래 사항에 대해 모두 사실대로 알려주세요.</p>
+    <div class="hero-note" id="modeNote">작성하신 내용은 암호화되어 설계사에게만 전달돼요.</div>
+  </section>
+
+  <nav class="steps" aria-hidden="true">
+    <span><b>00</b>동의</span>
+    <span><b>01</b>기본 정보</span>
+    <span><b>02</b>알릴의무</span>
+    <span><b>03</b>서명</span>
+  </nav>
+
+  <form id="intakeForm" novalidate autocomplete="off">
+    <div class="top-err" id="topErr" hidden></div>
+
+    <!-- ── 00. 개인정보 수집·이용 동의 ── -->
+    <section class="card" id="sec0">
+      <div class="card-head">
+        <span class="step-badge gold">00</span>
+        <div>
+          <h2>개인정보 수집·이용 동의</h2>
+          <p>아래 내용을 확인하고 동의해 주세요 (필수)</p>
+        </div>
+      </div>
+
+      <details class="policy">
+        <summary>수집·이용 동의 내용 보기</summary>
+        <div class="policy-body">
+          <dl>
+            <div class="prow"><dt>수집·이용 목적</dt><dd>보험계약 인수 심사, 보험 설계 및 고객 상담</dd></div>
+            <div class="prow"><dt>수집 항목</dt><dd>성명, 주민등록번호(고유식별정보), 연락처, 직업, 주소, 질병력·진찰·검사·입원·수술·투약 이력(민감정보)</dd></div>
+            <div class="prow"><dt>보유·이용 기간</dt><dd>수집 목적 달성 시까지. 관계 법령에 따라 보관이 필요한 기간 동안 보관한 뒤 지체 없이 파기합니다.</dd></div>
+            <div class="prow"><dt>동의 거부 권리</dt><dd>동의를 거부할 수 있으나, 동의하지 않으면 보험계약 인수 심사 및 보험 설계가 어려울 수 있습니다.</dd></div>
+          </dl>
+          <p class="pnote">※ 본 질문서는 보험계약 인수 심사 및 설계를 위한 자료로만 활용되며, 그 외의 목적으로 사용되지 않습니다.</p>
+        </div>
+      </details>
+
+      <label class="check-row required-on" id="consentRow">
+        <input type="checkbox" id="cConsent" />
+        <span>위 내용을 확인했으며, <b>개인정보·고유식별정보(주민등록번호)·민감정보(질병력)</b>의 수집·이용에 동의합니다. <em>(필수)</em></span>
+      </label>
+      <p class="err" id="errConsent" hidden></p>
+    </section>
+
+    <!-- ── 01. 기본 정보 ── -->
+    <section class="card" id="sec1">
+      <div class="card-head">
+        <span class="step-badge">01</span>
+        <div>
+          <h2>기본 정보</h2>
+          <p>정확하게 입력해 주세요</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="iName">성함 <span class="req">*</span></label>
+          <input id="iName" type="text" maxlength="40" placeholder="예: 홍길동" autocomplete="off" />
+          <p class="err" id="errName" hidden></p>
+        </div>
+        <div class="field">
+          <label for="iPhone">연락처 <span class="req">*</span></label>
+          <input id="iPhone" type="tel" inputmode="tel" maxlength="13" placeholder="010-0000-0000" autocomplete="off" />
+          <p class="err" id="errPhone" hidden></p>
+        </div>
+        <div class="field fg-full">
+          <label for="iRrn">주민등록번호 <span class="req">*</span></label>
+          <input id="iRrn" type="text" inputmode="numeric" maxlength="14" placeholder="앞 6자리 - 뒤 7자리" autocomplete="off" />
+          <span class="hint">숫자만 입력하면 하이픈(-)이 자동으로 들어가요. 생년월일·상령일은 자동으로 계산돼요.</span>
+          <p class="err" id="errRrn" hidden></p>
+        </div>
+        <div class="field">
+          <label for="iJob">직업 <span class="opt">선택</span></label>
+          <input id="iJob" type="text" maxlength="40" placeholder="예: 회사원 / 교사 / 자영업" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="iAddr">주소 <span class="opt">선택</span></label>
+          <input id="iAddr" type="text" maxlength="120" placeholder="도로명 주소" autocomplete="off" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 02. 알릴의무 ── -->
+    <section class="card" id="sec2">
+      <div class="card-head">
+        <span class="step-badge">02</span>
+        <div>
+          <h2>보험가입 전 알릴의무 사항 체크</h2>
+          <p>해당 사항을 사실대로 빠짐없이 작성해 주세요</p>
+        </div>
+      </div>
+      <div class="q-intro">📌 정확한 계약 체결을 위해 아래 사항에 대해 <b>모두 사실대로</b> 알려주셔야 합니다.</div>
+
+      <!-- 01 -->
+      <article class="q-card q1" id="q1card">
+        <div class="q-head">
+          <span class="q-num">01</span>
+          <div class="q-head-txt">
+            <h3>3개월 내 진찰·검사 이력</h3>
+            <span class="q-term">최근 3개월 · 90일</span>
+          </div>
+        </div>
+        <p class="q-desc">최근 3개월(90일) 이내에 의사로부터 <b>진찰 또는 검사를 받았거나, 진찰 또는 검사를 권유받은 사실</b></p>
+        <div class="yn" id="yn1" role="radiogroup" aria-label="01 3개월 내 진찰·검사 이력">
+          <label class="yn-opt"><input type="radio" name="q1" value="none" /><span>해당 없음</span></label>
+          <label class="yn-opt yes"><input type="radio" name="q1" value="yes" /><span>해당 있음</span></label>
+        </div>
+        <div class="q-extra" id="extra1" hidden>
+          <label class="flabel" for="q1detail">내용 <small>(질병명/증상/검사명/병원명/일자 등)</small></label>
+          <textarea id="q1detail" maxlength="600" placeholder="예: 2026년 11월 감기로 ○○내과 진찰, 흉부 X-ray 검사"></textarea>
+        </div>
+        <p class="err" id="err-q1" hidden></p>
+      </article>
+
+      <!-- 02 -->
+      <article class="q-card q2" id="q2card">
+        <div class="q-head">
+          <span class="q-num">02</span>
+          <div class="q-head-txt">
+            <h3>1년 내 진찰·검사 받고 추가검사 이력</h3>
+            <span class="q-term">최근 1년 · 365일</span>
+          </div>
+        </div>
+        <p class="q-desc">최근 1년(365일) 이내에 <b>진찰 또는 검사를 받고 추가검사를 받은 사실</b></p>
+        <div class="yn" id="yn2" role="radiogroup" aria-label="02 1년 내 진찰·검사 받고 추가검사 이력">
+          <label class="yn-opt"><input type="radio" name="q2" value="none" /><span>해당 없음</span></label>
+          <label class="yn-opt yes"><input type="radio" name="q2" value="yes" /><span>해당 있음</span></label>
+        </div>
+        <div class="q-extra" id="extra2" hidden>
+          <label class="flabel" for="q2detail">내용 <small>(질병명/증상/검사명/병원명/일자 등)</small></label>
+          <textarea id="q2detail" maxlength="600" placeholder="예: 2026년 5월 건강검진 위내시경 후 조직검사 추가 시행"></textarea>
+        </div>
+        <p class="err" id="err-q2" hidden></p>
+      </article>
+
+      <!-- 03 -->
+      <article class="q-card q3" id="q3card">
+        <div class="q-head">
+          <span class="q-num">03</span>
+          <div class="q-head-txt">
+            <h3>5년 내 입원·수술·치료·투약 이력</h3>
+            <span class="q-term">최근 5년 · 1,825일</span>
+          </div>
+        </div>
+        <p class="q-desc">최근 5년(1,825일) 이내에 다음 중 하나에 해당하는 사실</p>
+        <ul class="q-bullets">
+          <li>입원한 사실</li>
+          <li>수술한 사실</li>
+          <li>계속하여 7일 이상 치료받은 사실</li>
+          <li>계속하여 30일 이상 투약받은 사실</li>
+        </ul>
+        <div class="yn" id="yn3" role="radiogroup" aria-label="03 5년 내 입원·수술·치료·투약 이력">
+          <label class="yn-opt"><input type="radio" name="q3" value="none" /><span>해당 없음</span></label>
+          <label class="yn-opt yes"><input type="radio" name="q3" value="yes" /><span>해당 있음</span></label>
+        </div>
+        <div class="q-extra" id="extra3" hidden>
+          <p class="sub-title">해당하는 항목을 모두 선택해 주세요</p>
+          <div class="sub-list" id="sub3">
+            <label class="check-row sm"><input type="checkbox" name="q3sub" value="hosp" /><span>입원한 사실</span></label>
+            <label class="check-row sm"><input type="checkbox" name="q3sub" value="surgery" /><span>수술한 사실</span></label>
+            <label class="check-row sm"><input type="checkbox" name="q3sub" value="care7" /><span>계속하여 7일 이상 치료받은 사실</span></label>
+            <label class="check-row sm"><input type="checkbox" name="q3sub" value="med30" /><span>계속하여 30일 이상 투약받은 사실</span></label>
+          </div>
+          <label class="flabel" for="q3detail">내용 <small>(질병명/기간/병원명 등)</small></label>
+          <textarea id="q3detail" maxlength="600" placeholder="예: 2024년 3월 맹장염으로 ○○병원 입원 후 수술 (5일 입원)"></textarea>
+        </div>
+        <p class="err" id="err-q3" hidden></p>
+      </article>
+
+      <!-- 04 -->
+      <article class="q-card q4" id="q4card">
+        <div class="q-head">
+          <span class="q-num">04</span>
+          <div class="q-head-txt">
+            <h3>5년 내 11대 질병 진찰·검사·의료행위 이력</h3>
+            <span class="q-term">최근 5년 · 1,825일</span>
+          </div>
+        </div>
+        <p class="q-desc">최근 5년(1,825일) 이내에 아래 <b>11대 질병</b>으로 진찰·검사 또는 의료행위를 받은 사실</p>
+        <div class="yn" id="yn4" role="radiogroup" aria-label="04 5년 내 11대 질병 진찰·검사·의료행위 이력">
+          <label class="yn-opt"><input type="radio" name="q4" value="none" /><span>해당 없음</span></label>
+          <label class="yn-opt yes"><input type="radio" name="q4" value="yes" /><span>해당 있음</span></label>
+        </div>
+        <div class="q-extra" id="extra4" hidden>
+          <p class="sub-title">해당하는 질병을 모두 선택해 주세요</p>
+          <div class="chips" id="chips4" role="group" aria-label="11대 질병">
+            <label class="chip"><input type="checkbox" name="q4dz" value="암" /><span>① 암</span></label>
+            <label class="chip"><input type="checkbox" name="q4dz" value="백혈병" /><span>② 백혈병</span></label>
+            <label class="chip"><input type="checkbox" name="q4dz" value="고혈압" /><span>③ 고혈압</span></label>
+            <label class="chip"><input type="checkbox" name="q4dz" value="협심증" /><span>④ 협심증</span></label>
+            <label class="chip"><input type="checkbox" name="q4dz" value="심근경색" /><span>⑤ 심근경색</span></label>
+            <label class="chip"><input type="checkbox" name="q4dz" value="심장판막증" /><span>⑥ 심장판막증</span></label>
+            <label class="chip"><input type="checkbox" name="q4dz" value="간경화증" /><span>⑦ 간경화증</span></label>
+            <label class="chip"><input type="checkbox" name="q4dz" value="뇌졸중증(뇌출혈, 뇌경색)" /><span>⑧ 뇌졸중증(뇌출혈, 뇌경색)</span></label>
+            <label class="chip"><input type="checkbox" name="q4dz" value="당뇨병" /><span>⑨ 당뇨병</span></label>
+            <label class="chip"><input type="checkbox" name="q4dz" value="에이즈 및 HIV 보균" /><span>⑩ 에이즈 및 HIV 보균</span></label>
+            <label class="chip"><input type="checkbox" name="q4dz" value="직장 또는 항문 관련질환" /><span>⑪ 직장 또는 항문 관련질환</span></label>
+          </div>
+          <label class="flabel" for="q4detail">내용 <small>(질병명/병원명/일자 등)</small></label>
+          <textarea id="q4detail" maxlength="600" placeholder="예: 2023년 6월 고혈압 진단, ○○내과 약 복용 중"></textarea>
+        </div>
+        <p class="err" id="err-q4" hidden></p>
+      </article>
+    </section>
+
+    <!-- ── 03. 확인사항 & 서명 ── -->
+    <section class="card" id="sec3">
+      <div class="card-head">
+        <span class="step-badge">03</span>
+        <div>
+          <h2>확인사항 및 고객 서명</h2>
+          <p>읽고 동의한 뒤 손가락으로 서명해 주세요</p>
+        </div>
+      </div>
+
+      <div class="confirm-box">
+        <div class="c-title"><i>✓</i>확인사항</div>
+        <ul>
+          <li>위 사항은 보험계약 체결 전 알릴의무 사항이며,</li>
+          <li>사실과 다르게 알린 경우 보험금 지급이 제한되거나 계약이 해지될 수 있습니다.</li>
+          <li>모든 내용을 빠짐없이, 정확하게 작성해 주시기 바랍니다.</li>
+        </ul>
+      </div>
+
+      <label class="check-row required-on" id="confirmRow">
+        <input type="checkbox" id="cConfirm" />
+        <span>위 확인사항을 모두 읽었으며, 작성한 내용이 <b>사실과 다름없음</b>을 확인합니다. <em>(필수)</em></span>
+      </label>
+      <p class="err" id="errConfirm" hidden></p>
+
+      <div class="sign-card">
+        <h3>고객 서명란</h3>
+        <div class="sign-grid">
+          <div class="field">
+            <label for="sName">성명 <span class="req">*</span></label>
+            <input id="sName" type="text" maxlength="40" placeholder="성명" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="sPhone">연락처 <span class="req">*</span></label>
+            <input id="sPhone" type="tel" inputmode="tel" maxlength="13" placeholder="010-0000-0000" autocomplete="off" />
+          </div>
+        </div>
+        <div class="field">
+          <label>작성일</label>
+          <div class="date-ro" id="sDate">—</div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label>서명 <span class="req">*</span></label>
+          <div class="sign-pad" id="signPad">
+            <canvas id="signCanvas" aria-label="고객 서명란 — 손가락으로 서명해 주세요"></canvas>
+            <span class="sign-ph" id="signPh">✍️ 여기에 손가락으로 서명해 주세요</span>
+          </div>
+          <div class="sign-tools">
+            <span class="hint" style="margin-top:0">손가락 또는 마우스로 서명해 주세요.</span>
+            <button type="button" class="btn-mini" id="signClear">↺ 다시 쓰기</button>
+          </div>
+          <p class="err" id="errSign" hidden></p>
+        </div>
+      </div>
+
+      <p class="notice-line">※ 본 질문서는 보험계약 인수 심사 및 설계를 위한 자료로만 활용되며, 그 외의 목적으로 사용되지 않습니다.</p>
+    </section>
+
+    <div class="submit-wrap">
+      <button type="submit" class="btn-primary" id="submitBtn">🔒 암호화해서 설계사에게 전달하기</button>
+      <p class="submit-note" id="submitNote">제출하면 내용이 암호화되어, 버튼 한 번으로 카카오톡에 보낼 수 있게 준비돼요.</p>
+    </div>
+  </form>
+
+  <!-- ── 완료 화면 ── -->
+  <section class="card done-card" id="doneView" hidden aria-live="polite">
+    <div class="done-ico" aria-hidden="true">✓</div>
+    <h2>작성 완료!</h2>
+    <p class="done-sub">이제 <b>카카오톡으로 보내기</b>만 남았어요.<br />아래 버튼을 누르고, 설계사 채팅방에 붙여넣어 주세요.</p>
+
+    <div class="done-summary" id="doneSummary"></div>
+    <div class="done-lock" id="doneLock"></div>
+
+    <div class="done-actions">
+      <button type="button" class="btn-primary gold" id="copyAllBtn">📋 카카오톡으로 보낼 내용 복사하기</button>
+      <button type="button" class="btn-outline" id="copyCodeBtn">🔐 암호화 코드만 복사</button>
+      <button type="button" class="btn-ghost" id="copyLinkBtn">🔗 링크만 복사</button>
+    </div>
+
+    <details class="code-box">
+      <summary>보낼 내용 보기 · 직접 복사</summary>
+      <textarea id="doneMsg" readonly rows="9" aria-label="카카오톡으로 보낼 내용"></textarea>
+    </details>
+
+    <p class="done-foot">전송을 마치면 이 화면을 닫아도 돼요.<br />카톡에서 링크가 잘려 보내지지 않으면 [🔐 암호화 코드만 복사]를 눌러 코드를 이어서 보내 주세요.</p>
+    <button type="button" class="btn-ghost" id="editAgainBtn" style="margin-top:10px">✏️ 뒤로 돌아가 고치기</button>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <b>보담</b> · 보상전문가 윤혜원 · 한국보험금융(주)<br />
+  본 질문서는 보험계약 인수 심사 및 설계를 위한 자료로만 활용되며, 그 외의 목적으로 사용되지 않습니다.
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  /* ────────────────────────────────────────────────
+     0. 작은 도구들
+     ──────────────────────────────────────────────── */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function digits(v) { return String(v == null ? '' : v).replace(/[^\d]/g, ''); }
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function todayKo() {
+    var d = new Date();
+    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+  }
+  function utf8Bytes(str) {
+    if (window.TextEncoder) return new TextEncoder().encode(str);
+    var esc = unescape(encodeURIComponent(str));
+    var b = new Uint8Array(esc.length);
+    for (var i = 0; i < esc.length; i++) b[i] = esc.charCodeAt(i);
+    return b;
+  }
+  function b64uFromBytes(bytes) {
+    var s = '';
+    for (var i = 0; i < bytes.length; i += 0x8000) {
+      s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    }
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function bytesFromB64u(str) {
+    var s = String(str || '').replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    var bin = atob(s);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function cryptoOK() {
+    return !!(window.isSecureContext && window.crypto && window.crypto.subtle && window.crypto.subtle.importKey);
+  }
+  function fmtPhone(v) {
+    var d = digits(v).slice(0, 11);
+    if (!d) return '';
+    if (d.slice(0, 2) === '01') {
+      if (d.length <= 3) return d;
+      if (d.length <= 7) return d.slice(0, 3) + '-' + d.slice(3);
+      return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+    }
+    if (d.slice(0, 2) === '02') {
+      if (d.length <= 2) return d;
+      if (d.length <= 6) return d.slice(0, 2) + '-' + d.slice(2);
+      if (d.length <= 10) return d.slice(0, 2) + '-' + d.slice(2, 6) + '-' + d.slice(6);
+      return d.slice(0, 2) + '-' + d.slice(2, 6) + '-' + d.slice(6);
+    }
+    if (d.length <= 3) return d;
+    if (d.length <= 7) return d.slice(0, 3) + '-' + d.slice(3);
+    if (d.length <= 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  }
+  function fmtRrn(v) {
+    var d = digits(v).slice(0, 13);
+    return d.length > 6 ? d.slice(0, 6) + '-' + d.slice(6) : d;
+  }
+  function rrnBirthISO(v) {
+    var d = digits(v);
+    if (d.length < 7) return '';
+    var yy = parseInt(d.slice(0, 2), 10);
+    var mm = parseInt(d.slice(2, 4), 10);
+    var dd = parseInt(d.slice(4, 6), 10);
+    var g = parseInt(d.slice(6, 7), 10);
+    var century = (g === 3 || g === 4 || g === 7 || g === 8) ? 2000 : 1900;
+    var y = century + yy;
+    var dt = new Date(y, mm - 1, dd);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mm - 1 || dt.getDate() !== dd) return '';
+    return y + '-' + pad2(mm) + '-' + pad2(dd);
+  }
+
+  var toastTimer = null;
+  function toast(msg, isErr) {
+    var t = $('#toast');
+    t.textContent = msg;
+    t.className = 'toast show' + (isErr ? ' err' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.className = 'toast' + (isErr ? ' err' : ''); }, 2600);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', 'readonly');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+
+  /* ────────────────────────────────────────────────
+     1. 모드: #pk= 공개키(ECDH) / 없으면 휴대폰 뒤 4자리 잠금
+     ──────────────────────────────────────────────── */
+  var state = { pk: '', pkError: '', code: '', link: '', msg: '', mode: '', lastPayload: null };
+
+  function readPk() {
+    var m = /[#&]pk=([A-Za-z0-9_\-]+)/.exec(location.hash || '');
+    return m ? m[1] : '';
+  }
+  async function importPk(pkB64) {
+    var raw = bytesFromB64u(pkB64);
+    if (raw.length !== 65 || raw[0] !== 4) throw new Error('BAD_PK');
+    return crypto.subtle.importKey('raw', raw, { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+  }
+  async function initMode() {
+    state.pk = '';
+    state.pkError = '';
+    var pk = readPk();
+    if (pk) {
+      if (!cryptoOK()) { state.pkError = '이 브라우저에서는 암호화를 지원하지 않아요.'; }
+      else {
+        try { await importPk(pk); state.pk = pk; }
+        catch (e) { state.pkError = '보낸 링크의 암호 키를 읽지 못해 휴대폰 뒤 4자리 잠금으로 대신 암호화해요.'; }
+      }
+    }
+    updateModeUI();
+  }
+  function updateModeUI() {
+    var pill = $('#lockPill');
+    var note = $('#modeNote');
+    pill.className = 'lock-pill';
+    note.className = 'hero-note';
+    if (!cryptoOK()) {
+      pill.classList.add('is-warn');
+      pill.textContent = '⚠️ 암호화 불가';
+      note.classList.add('is-warn');
+      note.innerHTML = '<b>지금 브라우저에서는 암호화를 지원하지 않아요.</b> 크롬·사파리 최신 버전으로 다시 열어 주세요.';
+      return;
+    }
+    if (state.pk) {
+      pill.textContent = '🔒 암호화 전송';
+      note.innerHTML = '<b>설계사가 보낸 안전한 링크예요.</b> 작성한 내용은 설계사만 열 수 있는 암호로 바뀌어 전달되고, 이 화면에는 남지 않아요.';
+    } else {
+      pill.classList.add('is-pw');
+      pill.textContent = '🔑 뒷4자리 잠금';
+      note.classList.add('is-warn');
+      note.innerHTML = (state.pkError ? '<b>' + state.pkError + '</b><br />' : '') +
+        '<b>설계사 링크 없이 열린 화면이에요.</b> 제출할 때 <b>휴대폰 뒤 4자리</b>로 잠가서 전달돼요. 가능하면 설계사가 카톡으로 보낸 링크로 다시 열어 주세요.';
+    }
+  }
+
+  /* ────────────────────────────────────────────────
+     2. 암호화 (ECDH P-256 + AES-GCM / PBKDF2 + AES-GCM)
+     ──────────────────────────────────────────────── */
+  async function packPayload(obj) {
+    var raw = utf8Bytes(JSON.stringify(obj));
+    if (typeof CompressionStream === 'function') {
+      try {
+        var cs = new CompressionStream('deflate-raw');
+        var buf = await new Response(new Blob([raw]).stream().pipeThrough(cs)).arrayBuffer();
+        var comp = new Uint8Array(buf);
+        if (comp.length + 8 < raw.length) return { bytes: comp, z: true };
+      } catch (e) { }
+    }
+    return { bytes: raw, z: false };
+  }
+  async function encryptWithPk(payload, pkB64) {
+    var pubKey = await importPk(pkB64);
+    var eph = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+    var bits = await crypto.subtle.deriveBits({ name: 'ECDH', public: pubKey }, eph.privateKey, 256);
+    var aesKey = await crypto.subtle.importKey('raw', bits, { name: 'AES-GCM' }, false, ['encrypt']);
+    var ephRaw = new Uint8Array(await crypto.subtle.exportKey('raw', eph.publicKey));
+    var packed = await packPayload(payload);
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    var ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, aesKey, packed.bytes));
+    var c = { v: 1, m: 'e', e: b64uFromBytes(ephRaw), i: b64uFromBytes(iv), c: b64uFromBytes(ct) };
+    if (packed.z) c.z = 1;
+    return 'BODAM1:' + b64uFromBytes(utf8Bytes(JSON.stringify(c)));
+  }
+  async function encryptWithPass(payload, pass) {
+    var salt = crypto.getRandomValues(new Uint8Array(16));
+    var iter = 120000;
+    var base = await crypto.subtle.importKey('raw', utf8Bytes(pass), 'PBKDF2', false, ['deriveKey']);
+    var aesKey = await crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: salt, iterations: iter, hash: 'SHA-256' },
+      base, { name: 'AES-GCM', length: 256 }, false, ['encrypt']
+    );
+    var packed = await packPayload(payload);
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    var ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, aesKey, packed.bytes));
+    var c = { v: 1, m: 'p', s: b64uFromBytes(salt), i: b64uFromBytes(iv), c: b64uFromBytes(ct), n: iter };
+    if (packed.z) c.z = 1;
+    return 'BODAM1:' + b64uFromBytes(utf8Bytes(JSON.stringify(c)));
+  }
+
+  /* ────────────────────────────────────────────────
+     3. 입력 자동 서식 · 오류 표시
+     ──────────────────────────────────────────────── */
+  var iName = $('#iName'), iPhone = $('#iPhone'), iRrn = $('#iRrn'), iJob = $('#iJob'), iAddr = $('#iAddr');
+  var sName = $('#sName'), sPhone = $('#sPhone');
+
+  iRrn.addEventListener('input', function () {
+    iRrn.value = fmtRrn(iRrn.value);
+    clearErr('errRrn', iRrn);
+  });
+  function onPhoneInput(el) {
+    el.addEventListener('input', function () {
+      el.value = fmtPhone(el.value);
+      clearErr(el === iPhone ? 'errPhone' : 'errSign', el);
+    });
+  }
+  onPhoneInput(iPhone); onPhoneInput(sPhone);
+
+  var signNameTouched = false, signPhoneTouched = false;
+  sName.addEventListener('input', function () { signNameTouched = true; clearErr('errSign', null); });
+  sPhone.addEventListener('input', function () { signPhoneTouched = true; });
+  iName.addEventListener('input', function () {
+    if (!signNameTouched) {
+      sName.value = iName.value;
+      if (sName.value.trim()) sName.classList.remove('is-invalid');
+    }
+    clearErr('errName', iName);
+  });
+  iPhone.addEventListener('input', function () {
+    if (!signPhoneTouched) {
+      sPhone.value = iPhone.value;
+      if (digits(sPhone.value).length >= 9) sPhone.classList.remove('is-invalid');
+    }
+  });
+
+  /* 입력을 고치기 시작하면 상단 요약 오류는 숨겁니다 */
+  ['input', 'change'].forEach(function (evt) {
+    $('#intakeForm').addEventListener(evt, function () {
+      var t = $('#topErr');
+      if (t && !t.hidden) t.hidden = true;
+    });
+  });
+
+  ['cConsent'].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener('change', function () { clearErr('errConsent', null); $('#consentRow').classList.remove('is-invalid'); });
+  });
+  $('#cConfirm').addEventListener('change', function () { clearErr('errConfirm', null); $('#confirmRow').classList.remove('is-invalid'); });
+
+  function setErr(id, msg) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (msg) { el.textContent = msg; el.hidden = false; }
+    else { el.textContent = ''; el.hidden = true; }
+  }
+  function clearErr(id, inputEl) {
+    setErr(id, '');
+    if (inputEl) inputEl.classList.remove('is-invalid');
+  }
+
+  /* 알릴의무 01~04 동작 */
+  var Q_META = {
+    q1: { num: '01', title: '3개월 내 진찰·검사 이력', extra: 'extra1', detail: 'q1detail', yn: 'yn1', card: 'q1card' },
+    q2: { num: '02', title: '1년 내 진찰·검사 받고 추가검사 이력', extra: 'extra2', detail: 'q2detail', yn: 'yn2', card: 'q2card' },
+    q3: { num: '03', title: '5년 내 입원·수술·치료·투약 이력', extra: 'extra3', detail: 'q3detail', yn: 'yn3', card: 'q3card' },
+    q4: { num: '04', title: '5년 내 11대 질병 진찰·검사·의료행위 이력', extra: 'extra4', detail: 'q4detail', yn: 'yn4', card: 'q4card' }
+  };
+  Object.keys(Q_META).forEach(function (k) {
+    var meta = Q_META[k];
+    $$('input[name="' + k + '"]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        var yes = r.value === 'yes' && r.checked;
+        var extra = document.getElementById(meta.extra);
+        if (r.checked) extra.hidden = !yes;
+        document.getElementById(meta.yn).classList.remove('is-invalid');
+        document.getElementById(meta.card).classList.remove('is-invalid');
+        clearErr('err-' + k, null);
+      });
+    });
+    var det = document.getElementById(meta.detail);
+    det.addEventListener('input', function () {
+      det.classList.remove('is-invalid');
+      clearErr('err-' + k, null);
+    });
+    $$('input[name="q3sub"]').forEach(function (cb) { cb.addEventListener('change', function () { clearErr('err-q3', null); }); });
+    $$('input[name="q4dz"]').forEach(function (cb) { cb.addEventListener('change', function () { $('#chips4').classList.remove('is-invalid'); clearErr('err-q4', null); }); });
+  });
+
+  /* ────────────────────────────────────────────────
+     4. 전자서명 캔버스
+     ──────────────────────────────────────────────── */
+  var SIGN_W = 640, SIGN_H = 220;
+  var sig = { canvas: $('#signCanvas'), ctx: null, strokes: [], drawing: false };
+  sig.ctx = sig.canvas.getContext('2d');
+  sig.canvas.width = SIGN_W; sig.canvas.height = SIGN_H;
+
+  function drawStrokes() {
+    var ctx = sig.ctx;
+    ctx.clearRect(0, 0, SIGN_W, SIGN_H);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 3.6; ctx.strokeStyle = '#14233C';
+    sig.strokes.forEach(function (st) {
+      if (!st.length) return;
+      ctx.beginPath();
+      ctx.moveTo(st[0].x, st[0].y);
+      if (st.length === 1) ctx.lineTo(st[0].x + 0.1, st[0].y + 0.1);
+      for (var i = 1; i < st.length; i++) ctx.lineTo(st[i].x, st[i].y);
+      ctx.stroke();
+    });
+    var has = sig.strokes.some(function (st) { return st.length > 0; });
+    $('#signPh').classList.toggle('is-off', has);
+  }
+  function sigPos(e) {
+    var r = sig.canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * (SIGN_W / Math.max(1, r.width)),
+      y: (e.clientY - r.top) * (SIGN_H / Math.max(1, r.height))
+    };
+  }
+  sig.canvas.addEventListener('pointerdown', function (e) {
+    e.preventDefault();
+    try { sig.canvas.setPointerCapture(e.pointerId); } catch (err) { }
+    sig.drawing = true;
+    sig.strokes.push([sigPos(e)]);
+    $('#signPad').classList.remove('is-invalid');
+    clearErr('errSign', null);
+    drawStrokes();
+  });
+  sig.canvas.addEventListener('pointermove', function (e) {
+    if (!sig.drawing) return;
+    e.preventDefault();
+    var st = sig.strokes[sig.strokes.length - 1];
+    if (!st) return;
+    var p = sigPos(e);
+    var last = st[st.length - 1];
+    if (Math.abs(p.x - last.x) + Math.abs(p.y - last.y) < 1.5) return;
+    st.push(p);
+    drawStrokes();
+  });
+  function sigEnd(e) {
+    if (!sig.drawing) return;
+    sig.drawing = false;
+    try { sig.canvas.releasePointerCapture(e.pointerId); } catch (err) { }
+  }
+  sig.canvas.addEventListener('pointerup', sigEnd);
+  sig.canvas.addEventListener('pointercancel', sigEnd);
+  $('#signClear').addEventListener('click', function () {
+    sig.strokes = [];
+    drawStrokes();
+    toast('서명을 지웠어요. 다시 써 주세요.');
+  });
+
+  function sigLength() {
+    var total = 0;
+    sig.strokes.forEach(function (st) {
+      for (var i = 1; i < st.length; i++) {
+        total += Math.sqrt(Math.pow(st[i].x - st[i - 1].x, 2) + Math.pow(st[i].y - st[i - 1].y, 2));
+      }
+    });
+    return total;
+  }
+  function sigHasInk() { return sig.strokes.some(function (st) { return st.length >= 2; }) && sigLength() > 16; }
+  function exportSignature() {
+    if (!sigHasInk()) return '';
+    var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    sig.strokes.forEach(function (st) {
+      st.forEach(function (p) {
+        if (p.x < minX) minX = p.x; if (p.y < minY) minY = p.y;
+        if (p.x > maxX) maxX = p.x; if (p.y > maxY) maxY = p.y;
+      });
+    });
+    var pad = 12;
+    var x0 = Math.max(0, Math.floor(minX - pad)), y0 = Math.max(0, Math.floor(minY - pad));
+    var x1 = Math.min(SIGN_W, Math.ceil(maxX + pad)), y1 = Math.min(SIGN_H, Math.ceil(maxY + pad));
+    var w = Math.max(2, x1 - x0), h = Math.max(2, y1 - y0);
+    var scale = Math.min(1, 380 / w);
+    var out = document.createElement('canvas');
+    out.width = Math.max(2, Math.round(w * scale));
+    out.height = Math.max(2, Math.round(h * scale));
+    var octx = out.getContext('2d');
+    octx.fillStyle = '#ffffff';
+    octx.fillRect(0, 0, out.width, out.height);
+    octx.scale(scale, scale);
+    octx.lineCap = 'round'; octx.lineJoin = 'round'; octx.lineWidth = 3.6; octx.strokeStyle = '#14233C';
+    sig.strokes.forEach(function (st) {
+      if (!st.length) return;
+      octx.beginPath();
+      octx.moveTo(st[0].x - x0, st[0].y - y0);
+      if (st.length === 1) octx.lineTo(st[0].x - x0 + 0.1, st[0].y - y0 + 0.1);
+      for (var i = 1; i < st.length; i++) octx.lineTo(st[i].x - x0, st[i].y - y0);
+      octx.stroke();
+    });
+    /* 카톡 링크가 너무 길어지지 않도록 서명은 작은 용량(WebP → JPEG)으로 */
+    try {
+      var webp = out.toDataURL('image/webp', 0.82);
+      if (webp && webp.indexOf('data:image/webp') === 0) return webp;
+    } catch (e) { }
+    return out.toDataURL('image/jpeg', 0.84);
+  }
+
+  /* ────────────────────────────────────────────────
+     5. 검증 · 데이터 수집
+     ──────────────────────────────────────────────── */
+  function checkedVal(name) {
+    var el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+  function checkedAll(name) {
+    return $$('input[name="' + name + '"]:checked').map(function (el) { return el.value; });
+  }
+  function readQ(k) {
+    var ans = checkedVal(k) === 'yes' ? 'yes' : (checkedVal(k) === 'none' ? 'none' : '');
+    var detail = '';
+    if (ans === 'yes') detail = document.getElementById(Q_META[k].detail).value.trim();
+    var out = { ans: ans || 'none', detail: detail };
+    if (k === 'q3') {
+      var sub = {};
+      if (ans === 'yes') {
+        checkedAll('q3sub').forEach(function (v) { sub[v] = true; });
+      }
+      out.sub = { hosp: !!sub.hosp, surgery: !!sub.surgery, care7: !!sub.care7, med30: !!sub.med30 };
+    }
+    if (k === 'q4') {
+      out.diseases = ans === 'yes' ? checkedAll('q4dz') : [];
+    }
+    return out;
+  }
+
+  function validateForm() {
+    var first = null;
+    function fail(el) { if (!first && el) first = el; }
+    $('#topErr').hidden = true;
+
+    if (!cryptoOK()) {
+      showTopErr('이 브라우저에서는 암호화할 수 없어요. 크롬·사파리 최신 버전으로 다시 열어 주세요.');
+      return null;
+    }
+    $('#cConsent').checked ? clearErr('errConsent') : (function () { setErr('errConsent', '개인정보 수집·이용 동의가 필요해요.'); $('#consentRow').classList.add('is-invalid'); fail($('#consentRow')); })();
+
+    // 이름
+    if (!iName.value.trim()) { setErr('errName', '성함을 입력해 주세요.'); iName.classList.add('is-invalid'); fail(iName); }
+    else clearErr('errName', iName);
+
+    // 주민등록번호
+    var rrnD = digits(iRrn.value);
+    if (rrnD.length !== 13) { setErr('errRrn', '주민등록번호 13자리를 모두 입력해 주세요.'); iRrn.classList.add('is-invalid'); fail(iRrn); }
+    else if (!rrnBirthISO(rrnD)) { setErr('errRrn', '주민등록번호 앞 6자리가 생년월일과 맞지 않아요.'); iRrn.classList.add('is-invalid'); fail(iRrn); }
+    else clearErr('errRrn', iRrn);
+
+    // 연락처
+    var phoneD = digits(iPhone.value);
+    if (phoneD.length < 9 || phoneD.length > 11) { setErr('errPhone', '연락처를 010-0000-0000 형식으로 입력해 주세요.'); iPhone.classList.add('is-invalid'); fail(iPhone); }
+    else clearErr('errPhone', iPhone);
+
+    // 알릴의무 01~04
+    Object.keys(Q_META).forEach(function (k) {
+      var meta = Q_META[k];
+      var ans = checkedVal(k);
+      var det = document.getElementById(meta.detail);
+      if (!ans) {
+        setErr('err-' + k, '해당 없음 / 해당 있음 중 하나를 선택해 주세요.');
+        document.getElementById(meta.yn).classList.add('is-invalid');
+        document.getElementById(meta.card).classList.add('is-invalid');
+        fail(document.getElementById(meta.yn));
+        return;
+      }
+      if (ans === 'yes') {
+        if (k === 'q3' && checkedAll('q3sub').length === 0) {
+          setErr('err-q3', '해당하는 항목을 하나 이상 선택해 주세요.');
+          fail(document.getElementById('sub3'));
+          return;
+        }
+        if (k === 'q4' && checkedAll('q4dz').length === 0) {
+          setErr('err-q4', '해당하는 질병을 하나 이상 선택해 주세요.');
+          $('#chips4').classList.add('is-invalid');
+          fail($('#chips4'));
+          return;
+        }
+        if (!det.value.trim()) {
+          setErr('err-' + k, '해당 있음을 선택하셨으면 내용을 적어 주세요.');
+          det.classList.add('is-invalid');
+          fail(det);
+          return;
+        }
+      }
+      clearErr('err-' + k, null);
+    });
+
+    // 확인사항
+    if (!$('#cConfirm').checked) {
+      setErr('errConfirm', '확인사항에 동의해 주세요.');
+      $('#confirmRow').classList.add('is-invalid');
+      fail($('#confirmRow'));
+    } else clearErr('errConfirm');
+
+    // 서명란
+    if (!sName.value.trim()) { setErr('errSign', '서명란에 성명을 입력해 주세요.'); sName.classList.add('is-invalid'); fail(sName); }
+    else sName.classList.remove('is-invalid');
+    var sPhoneD = digits(sPhone.value);
+    if (sPhoneD.length < 9) { setErr('errSign', '서명란에 연락처를 입력해 주세요.'); sPhone.classList.add('is-invalid'); fail(sPhone); }
+    else sPhone.classList.remove('is-invalid');
+    if (!sigHasInk()) {
+      setErr('errSign', '서명란에 손가락으로 서명해 주세요.');
+      $('#signPad').classList.add('is-invalid');
+      fail($('#signPad'));
+    } else {
+      $('#signPad').classList.remove('is-invalid');
+    }
+
+    if (first) {
+      var name = iName.value.trim();
+      var multi = [
+        !$('#cConsent').checked ? '동의' : '',
+        !name ? '기본 정보' : '',
+        rrnD.length !== 13 || !rrnBirthISO(rrnD) ? '주민등록번호' : '',
+        phoneD.length < 9 ? '연락처' : '',
+        Object.keys(Q_META).some(function (k) {
+          var ans = checkedVal(k);
+          if (!ans) return true;
+          if (ans === 'yes' && !document.getElementById(Q_META[k].detail).value.trim()) return true;
+          if (k === 'q3' && ans === 'yes' && checkedAll('q3sub').length === 0) return true;
+          if (k === 'q4' && ans === 'yes' && checkedAll('q4dz').length === 0) return true;
+          return false;
+        }) ? '알릴의무' : '',
+        !$('#cConfirm').checked ? '확인사항' : '',
+        !sigHasInk() ? '서명' : ''
+      ].filter(Boolean);
+      showTopErr('아직 확인이 필요한 항목이 있어요: ' + (multi.join(', ') || '입력 내용'));
+      try { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { }
+      try { if (first.focus) first.focus({ preventScroll: true }); } catch (e) { }
+      return null;
+    }
+    return buildPayload();
+  }
+  function showTopErr(msg) {
+    var t = $('#topErr');
+    t.textContent = '⚠ ' + msg;
+    t.hidden = false;
+    try { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { }
+  }
+
+  function buildPayload() {
+    return {
+      v: 1, kind: 'bodam-intake',
+      at: new Date().toISOString(),
+      name: iName.value.trim(),
+      rrn: fmtRrn(iRrn.value),
+      phone: fmtPhone(iPhone.value),
+      job: iJob.value.trim(),
+      addr: iAddr.value.trim(),
+      consent: $('#cConsent').checked,
+      notice: { q1: readQ('q1'), q2: readQ('q2'), q3: readQ('q3'), q4: readQ('q4') },
+      confirm: $('#cConfirm').checked,
+      sign: {
+        name: sName.value.trim(),
+        phone: fmtPhone(sPhone.value),
+        date: todayISO(),
+        img: exportSignature()
+      }
+    };
+  }
+
+  /* ────────────────────────────────────────────────
+     6. 제출 · 완료 화면
+     ──────────────────────────────────────────────── */
+  $('#intakeForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var payload = validateForm();
+    if (!payload) return;
+    var btn = $('#submitBtn');
+    btn.disabled = true;
+    var oldLabel = btn.textContent;
+    btn.textContent = '🔐 암호화하는 중…';
+    try {
+      var code = '';
+      var mode = '';
+      if (state.pk) {
+        code = await encryptWithPk(payload, state.pk);
+        mode = 'ecdh';
+      } else {
+        var last4 = digits(payload.phone).slice(-4);
+        if (last4.length !== 4) throw new Error('NO_PHONE4');
+        code = await encryptWithPass(payload, last4);
+        mode = 'pw';
+      }
+      state.mode = mode;
+      state.code = code;
+      var base = new URL('../crm/', location.href).href;
+      state.link = base + '#import=' + code;
+      state.msg = buildMessage(payload, mode, state.link, code);
+      state.lastPayload = payload;
+      showDone(payload, mode);
+    } catch (err) {
+      console.error(err);
+      toast('암호화하지 못했어요. 잠시 뒤 다시 시도해 주세요.', true);
+      showTopErr('암호화하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = oldLabel;
+    }
+  });
+
+  function buildMessage(payload, mode, link, code) {
+    var lines = [];
+    lines.push('[보담 고객정보 작성 완료]');
+    lines.push('성함: ' + payload.name);
+    if (mode === 'pw') lines.push('잠금: 휴대폰 뒤 4자리');
+    lines.push('');
+    lines.push('아래 링크를 그대로 보내 주세요.');
+    lines.push(link);
+    lines.push('');
+    lines.push('※ 링크가 잘려 보내지지 않으면 [🔐 암호화 코드만 복사] 버튼으로 복사한 코드를 이어서 보내 주세요.');
+    return lines.join('\n');
+  }
+
+  function showDone(payload, mode) {
+    var n = payload.notice;
+    function yn(q) { return q && q.ans === 'yes' ? '해당 있음' : '해당 없음'; }
+    var rows = [
+      ['성함', payload.name, ''],
+      ['연락처', payload.phone, ''],
+      ['01 · 3개월 내 진찰·검사', yn(n.q1), n.q1.ans === 'yes' ? 'yes' : 'no'],
+      ['02 · 1년 내 추가검사', yn(n.q2), n.q2.ans === 'yes' ? 'yes' : 'no'],
+      ['03 · 5년 내 입원·수술·치료·투약', yn(n.q3), n.q3.ans === 'yes' ? 'yes' : 'no'],
+      ['04 · 5년 내 11대 질병', yn(n.q4), n.q4.ans === 'yes' ? 'yes' : 'no']
+    ];
+    $('#doneSummary').innerHTML = rows.map(function (r) {
+      return '<div class="ds-row"><span class="ds-k">' + r[0] + '</span><span class="ds-v ' + r[2] + '">' + r[1].replace(/</g, '&lt;') + '</span></div>';
+    }).join('');
+    var lock = $('#doneLock');
+    if (mode === 'ecdh') {
+      lock.className = 'done-lock';
+      lock.textContent = '🔒 설계사 공개키로 암호화했어요. 이 링크를 받은 설계사(보담)만 열어 볼 수 있어요.';
+    } else {
+      lock.className = 'done-lock is-pw';
+      lock.textContent = '🔑 휴대폰 뒤 4자리로 잠근 코드예요. 설계사가 열 때 휴대폰 뒤 4자리를 입력해요.';
+    }
+    $('#doneMsg').value = state.msg;
+    $('#intakeForm').hidden = true;
+    $('#doneView').hidden = false;
+    $('#submitNote').hidden = true;
+    var hero = document.querySelector('.hero');
+    var steps = document.querySelector('.steps');
+    if (hero) hero.hidden = true;
+    if (steps) steps.hidden = true;
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    toast('작성 완료! 카톡으로 보낼 내용을 복사해 주세요.');
+  }
+
+  function flashCopied(btn, okText, failText) {
+    var prev = btn.getAttribute('data-label') || btn.textContent;
+    btn.setAttribute('data-label', prev);
+    if (okText) btn.textContent = okText;
+    toast(okText || failText, !okText);
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function () { btn.textContent = prev; }, 2600);
+  }
+
+  $('#copyAllBtn').addEventListener('click', async function () {
+    var ok = await copyText(state.msg);
+    if (ok) flashCopied(this, '✅ 복사했어요! 카톡에 붙여넣어 주세요', '');
+    else { $('#doneMsg').focus(); $('#doneMsg').select(); toast('자동 복사가 안 돼요. 아래 내용을 길게 눌러 복사해 주세요.', true); }
+  });
+  $('#copyCodeBtn').addEventListener('click', async function () {
+    var ok = await copyText(state.code);
+    if (ok) flashCopied(this, '✅ 암호화 코드를 복사했어요', '');
+    else { $('#doneMsg').focus(); $('#doneMsg').select(); toast('자동 복사가 안 돼요. 아래 내용을 길게 눌러 복사해 주세요.', true); }
+  });
+  $('#copyLinkBtn').addEventListener('click', async function () {
+    var ok = await copyText(state.link);
+    if (ok) flashCopied(this, '✅ 링크를 복사했어요', '');
+    else { $('#doneMsg').focus(); $('#doneMsg').select(); toast('자동 복사가 안 돼요. 아래 내용을 길게 눌러 복사해 주세요.', true); }
+  });
+  $('#editAgainBtn').addEventListener('click', function () {
+    $('#doneView').hidden = true;
+    $('#intakeForm').hidden = false;
+    $('#submitNote').hidden = false;
+    var hero = document.querySelector('.hero');
+    var steps = document.querySelector('.steps');
+    if (hero) hero.hidden = false;
+    if (steps) steps.hidden = false;
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  });
+
+  /* ────────────────────────────────────────────────
+     7. 시작
+     ──────────────────────────────────────────────── */
+  $('#sDate').textContent = todayKo();
+  drawStrokes();
+  initMode().catch(function () { updateModeUI(); });
+
+})();
+</script>
+</body>
+</html>
