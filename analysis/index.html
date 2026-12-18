@@ -1717,6 +1717,7 @@ body.customer-link .topbar,body.customer-link .subbar,body.customer-link #edWrap
   function showLinkError() {
     state = null;
     setCustomerLinkChrome(true, false);
+    document.title = '보담 보장분석 리포트';
     var app = $('#app');
     if (app) app.innerHTML = linkErrorHtml();
     window.scrollTo(0, 0);
