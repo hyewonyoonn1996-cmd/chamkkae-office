@@ -1242,7 +1242,7 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
       tModal = el('div', 'pg-modal pg-tmodal');
       tModal.innerHTML = '<div class="pg-modal-top"><span>표 크게 보기 · 좌우로 밀어 보세요</span><button class="pg-modal-x" type="button" aria-label="닫기">✕</button></div>' +
         '<div class="pg-tmstage"><div class="pg-tmbody"></div></div>' +
-        '<div class="pg-modal-tools"><button type="button" data-tm="out">−</button><span class="pg-tm-pct">100%</span><button type="button" data-tm="in">+</button><button type="button" data-tm="fit">맞춤</button></div>';
+        '<div class="pg-modal-tools"><button type="button" data-tm="out">−</button><span class="pg-tm-pct">100%</span><button type="button" data-tm="in">+</button><button type="button" data-tm="fit">처음</button></div>';
       modalRoot.appendChild(tModal);
       var stage = tModal.querySelector('.pg-tmstage');
       var close = function () { tModal.classList.remove('on'); };
