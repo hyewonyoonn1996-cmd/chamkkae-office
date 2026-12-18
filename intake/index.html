@@ -971,9 +971,15 @@
     var packed = await packPayload(payload);
     var iv = crypto.getRandomValues(new Uint8Array(12));
     var ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, aesKey, packed.bytes));
-    var c = { v: 1, m: 'e', e: b64uFromBytes(ephRaw), i: b64uFromBytes(iv), c: b64uFromBytes(ct) };
-    if (packed.z) c.z = 1;
-    return 'BODAM1:' + b64uFromBytes(utf8Bytes(JSON.stringify(c)));
+    /* 경량 v2 컨테이너(바이너리 → base64url 한 번):
+       [0]=2, [1]=모드|압축플래그, [2..67)=임시공개키(65), [67..79)=IV(12), [79..)=암호문 */
+    var out = new Uint8Array(2 + 65 + 12 + ct.length);
+    out[0] = 2;
+    out[1] = 1 | (packed.z ? 0x80 : 0);
+    out.set(ephRaw, 2);
+    out.set(iv, 2 + 65);
+    out.set(ct, 2 + 65 + 12);
+    return 'BODAM1:' + b64uFromBytes(out);
   }
   async function encryptWithPass(payload, pass) {
     var salt = crypto.getRandomValues(new Uint8Array(16));
@@ -986,9 +992,16 @@
     var packed = await packPayload(payload);
     var iv = crypto.getRandomValues(new Uint8Array(12));
     var ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, aesKey, packed.bytes));
-    var c = { v: 1, m: 'p', s: b64uFromBytes(salt), i: b64uFromBytes(iv), c: b64uFromBytes(ct), n: iter };
-    if (packed.z) c.z = 1;
-    return 'BODAM1:' + b64uFromBytes(utf8Bytes(JSON.stringify(c)));
+    /* 경량 v2 컨테이너(바이너리 → base64url 한 번):
+       [0]=2, [1]=모드|압축플래그(모드 2=뒤4자리), [2..18)=salt(16), [18..22)=반복수(4), [22..34)=IV(12), [34..)=암호문 */
+    var out = new Uint8Array(2 + 16 + 4 + 12 + ct.length);
+    out[0] = 2;
+    out[1] = 2 | (packed.z ? 0x80 : 0);
+    out.set(salt, 2);
+    new DataView(out.buffer).setUint32(2 + 16, iter, false);
+    out.set(iv, 2 + 16 + 4);
+    out.set(ct, 2 + 16 + 4 + 12);
+    return 'BODAM1:' + b64uFromBytes(out);
   }
 
   /* ────────────────────────────────────────────────
@@ -1154,42 +1167,100 @@
     return total;
   }
   function sigHasInk() { return sig.strokes.some(function (st) { return st.length >= 2; }) && sigLength() > 16; }
-  function exportSignature() {
-    if (!sigHasInk()) return '';
-    var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  /* 카톡 링크·암호화 코드(BODAM1:...)가 짧아지도록 서명은 이미지가 아니라
+     경량 좌표(strokes)로 내보냅니다.
+     - 점 간격 3px 미만 중복점 제거 + RDP 단순화(1.2px) + 전체 최대 32점
+     - 서명 영역(bbox) 기준 0~255 정수로 정규화하고, 복원에 필요한 영역 크기(w,h)만 함께 저장 */
+  var SIGN_MAX_PTS = 32;
+  function sigDist(a, b) { return Math.sqrt(Math.pow(a.x - b.x, 2) + Math.pow(a.y - b.y, 2)); }
+  function simplifyStrokePts(st, minDist) {
+    if (!st || !st.length) return [];
+    var out = [st[0]];
+    for (var i = 1; i < st.length; i++) {
+      if (sigDist(st[i], out[out.length - 1]) >= minDist) out.push(st[i]);
+    }
+    if (out.length === 1 && st.length > 1) out.push(st[st.length - 1]);
+    return out;
+  }
+  function rdpPts(pts, eps) {
+    if (pts.length < 3) return pts.slice();
+    var a = pts[0], b = pts[pts.length - 1];
+    var abx = b.x - a.x, aby = b.y - a.y;
+    var len = Math.sqrt(abx * abx + aby * aby);
+    var idx = -1, dmax = 0;
+    for (var i = 1; i < pts.length - 1; i++) {
+      var p = pts[i], d;
+      if (len < 1e-6) d = sigDist(p, a);
+      else d = Math.abs(abx * (p.y - a.y) - aby * (p.x - a.x)) / len;
+      if (d > dmax) { dmax = d; idx = i; }
+    }
+    if (dmax > eps && idx > 0) {
+      var left = rdpPts(pts.slice(0, idx + 1), eps);
+      var right = rdpPts(pts.slice(idx), eps);
+      return left.slice(0, -1).concat(right);
+    }
+    return [a, b];
+  }
+  function shrinkStroke(st, n) {
+    if (n >= st.length) return st;
+    if (n <= 2) return [st[0], st[st.length - 1]];
+    var sel = [];
+    for (var i = 0; i < n; i++) sel.push(st[Math.round(i * (st.length - 1) / (n - 1))]);
+    return sel;
+  }
+  function capStrokes(strokes, maxPts) {
+    var total = 0;
+    strokes.forEach(function (st) { total += st.length; });
+    if (total <= maxPts) return strokes;
+    var ratio = maxPts / total;
+    var out = strokes.map(function (st) {
+      if (st.length <= 2) return st;
+      return shrinkStroke(st, Math.max(2, Math.round(st.length * ratio)));
+    });
+    total = 0;
+    out.forEach(function (st) { total += st.length; });
+    while (total > maxPts) {
+      var li = -1;
+      for (var i = 0; i < out.length; i++) {
+        if (out[i].length > 2 && (li < 0 || out[i].length > out[li].length)) li = i;
+      }
+      if (li < 0) break;
+      out[li] = shrinkStroke(out[li], out[li].length - 1);
+      total -= 1;
+    }
+    return out;
+  }
+  function exportSignatureStrokes() {
+    if (!sigHasInk()) return null;
+    var simp = [];
     sig.strokes.forEach(function (st) {
+      var s = simplifyStrokePts(st, 3);
+      if (!s.length) return;
+      if (s.length > 2) s = rdpPts(s, 1.2);
+      if (s.length) simp.push(s);
+    });
+    if (!simp.length) return null;
+    simp = capStrokes(simp, SIGN_MAX_PTS);
+    var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    simp.forEach(function (st) {
       st.forEach(function (p) {
         if (p.x < minX) minX = p.x; if (p.y < minY) minY = p.y;
         if (p.x > maxX) maxX = p.x; if (p.y > maxY) maxY = p.y;
       });
     });
-    var pad = 12;
-    var x0 = Math.max(0, Math.floor(minX - pad)), y0 = Math.max(0, Math.floor(minY - pad));
-    var x1 = Math.min(SIGN_W, Math.ceil(maxX + pad)), y1 = Math.min(SIGN_H, Math.ceil(maxY + pad));
-    var w = Math.max(2, x1 - x0), h = Math.max(2, y1 - y0);
-    var scale = Math.min(1, 380 / w);
-    var out = document.createElement('canvas');
-    out.width = Math.max(2, Math.round(w * scale));
-    out.height = Math.max(2, Math.round(h * scale));
-    var octx = out.getContext('2d');
-    octx.fillStyle = '#ffffff';
-    octx.fillRect(0, 0, out.width, out.height);
-    octx.scale(scale, scale);
-    octx.lineCap = 'round'; octx.lineJoin = 'round'; octx.lineWidth = 3.6; octx.strokeStyle = '#14233C';
-    sig.strokes.forEach(function (st) {
-      if (!st.length) return;
-      octx.beginPath();
-      octx.moveTo(st[0].x - x0, st[0].y - y0);
-      if (st.length === 1) octx.lineTo(st[0].x - x0 + 0.1, st[0].y - y0 + 0.1);
-      for (var i = 1; i < st.length; i++) octx.lineTo(st[i].x - x0, st[i].y - y0);
-      octx.stroke();
+    var pad = 4;
+    var x0 = minX - pad, y0 = minY - pad;
+    var w = Math.max(4, (maxX - minX) + pad * 2), h = Math.max(4, (maxY - minY) + pad * 2);
+    var strokes = simp.map(function (st) {
+      var flat = [];
+      st.forEach(function (p) {
+        var nx = Math.round((p.x - x0) / w * 255);
+        var ny = Math.round((p.y - y0) / h * 255);
+        flat.push(Math.max(0, Math.min(255, nx)), Math.max(0, Math.min(255, ny)));
+      });
+      return flat;
     });
-    /* 카톡 링크가 너무 길어지지 않도록 서명은 작은 용량(WebP → JPEG)으로 */
-    try {
-      var webp = out.toDataURL('image/webp', 0.82);
-      if (webp && webp.indexOf('data:image/webp') === 0) return webp;
-    } catch (e) { }
-    return out.toDataURL('image/jpeg', 0.84);
+    return { w: Math.round(w), h: Math.round(h), strokes: strokes };
   }
 
   /* ────────────────────────────────────────────────
@@ -1343,24 +1414,44 @@
     try { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { }
   }
 
+  function encAnswer(k) {
+    var ans = checkedVal(k);
+    if (ans !== 'yes') return 'n';
+    var detail = document.getElementById(Q_META[k].detail).value.trim();
+    if (k === 'q3') {
+      var mask = 0;
+      checkedAll('q3sub').forEach(function (v) {
+        if (v === 'hosp') mask |= 1;
+        else if (v === 'surgery') mask |= 2;
+        else if (v === 'care7') mask |= 4;
+        else if (v === 'med30') mask |= 8;
+      });
+      return ['y', detail, mask];
+    }
+    if (k === 'q4') return ['y', detail, checkedAll('q4dz')];
+    return ['y', detail];
+  }
   function buildPayload() {
+    /* 경량 v2 payload — 짧은 키 + 서명 좌표(strokes). 카톡 링크를 짧게 유지합니다.
+       (동의·확인은 제출 검증을 통과해야만 여기 도달하므로 항상 true) */
+    var name = iName.value.trim();
+    var phoneD = digits(iPhone.value);
+    var sigData = exportSignatureStrokes() || { w: 0, h: 0, strokes: [] };
+    var sign = { w: sigData.w, h: sigData.h, strokes: sigData.strokes };
+    var signName = sName.value.trim();
+    var signPhoneD = digits(sPhone.value);
+    if (signName && signName !== name) sign.sn = signName;
+    if (signPhoneD && signPhoneD !== phoneD) sign.sp = signPhoneD;
     return {
-      v: 1, kind: 'bodam-intake',
-      at: new Date().toISOString(),
-      name: iName.value.trim(),
-      rrn: fmtRrn(iRrn.value),
-      phone: fmtPhone(iPhone.value),
-      job: iJob.value.trim(),
-      addr: iAddr.value.trim(),
-      consent: $('#cConsent').checked,
-      notice: { q1: readQ('q1'), q2: readQ('q2'), q3: readQ('q3'), q4: readQ('q4') },
-      confirm: $('#cConfirm').checked,
-      sign: {
-        name: sName.value.trim(),
-        phone: fmtPhone(sPhone.value),
-        date: todayISO(),
-        img: exportSignature()
-      }
+      v: 2,
+      t: Math.floor(Date.now() / 1000).toString(36),
+      n: name,
+      r: digits(iRrn.value),
+      p: phoneD,
+      j: iJob.value.trim(),
+      a: iAddr.value.trim(),
+      q: [encAnswer('q1'), encAnswer('q2'), encAnswer('q3'), encAnswer('q4')],
+      s: sign
     };
   }
 
@@ -1382,7 +1473,7 @@
         code = await encryptWithPk(payload, state.pk);
         mode = 'ecdh';
       } else {
-        var last4 = digits(payload.phone).slice(-4);
+        var last4 = digits(payload.p).slice(-4);
         if (last4.length !== 4) throw new Error('NO_PHONE4');
         code = await encryptWithPass(payload, last4);
         mode = 'pw';
@@ -1391,9 +1482,10 @@
       state.code = code;
       var base = new URL('../crm/', location.href).href;
       state.link = base + '#import=' + code;
-      state.msg = buildMessage(payload, mode, state.link, code);
+      var disp = payloadDisplay(payload);
+      state.msg = buildMessage(disp, mode, state.link, code);
       state.lastPayload = payload;
-      showDone(payload, mode);
+      showDone(disp, mode);
     } catch (err) {
       console.error(err);
       toast('암호화하지 못했어요. 잠시 뒤 다시 시도해 주세요.', true);
@@ -1409,12 +1501,21 @@
     lines.push('[보담 고객정보 작성 완료]');
     lines.push('성함: ' + payload.name);
     if (mode === 'pw') lines.push('잠금: 휴대폰 뒤 4자리');
-    lines.push('');
-    lines.push('아래 링크를 그대로 보내 주세요.');
     lines.push(link);
-    lines.push('');
-    lines.push('※ 링크가 잘려 보내지지 않으면 [🔐 암호화 코드만 복사] 버튼으로 복사한 코드를 이어서 보내 주세요.');
     return lines.join('\n');
+  }
+
+  function payloadDisplay(p) {
+    var q = Array.isArray(p.q) ? p.q : [];
+    function ansAt(i) { return (Array.isArray(q[i]) && q[i][0] === 'y') ? 'yes' : 'none'; }
+    return {
+      name: p.n,
+      phone: fmtPhone(p.p),
+      notice: {
+        q1: { ans: ansAt(0) }, q2: { ans: ansAt(1) },
+        q3: { ans: ansAt(2) }, q4: { ans: ansAt(3) }
+      }
+    };
   }
 
   function showDone(payload, mode) {

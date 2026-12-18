@@ -4656,10 +4656,43 @@
     var m = /BODAM1[:.]([A-Za-z0-9_\-]+)/.exec(String(text || ''));
     return m ? 'BODAM1:' + m[1] : null;
   }
+  /* 경량 바이너리 v2 컨테이너 해석 (intake와 동일 규격)
+     [0]=2, [1]=모드(1 ECDH / 2 뒤4자리)|0x80 압축, 이후 필드 */
+  function decodeIntakeBinaryContainer(raw) {
+    if (raw.length < 12) throw new Error('BAD_CODE');
+    var mode = raw[1] & 0x0f;
+    var z = (raw[1] & 0x80) ? 1 : 0;
+    var pos = 2;
+    var out = { v: 2, z: z };
+    if (mode === 1) {
+      if (raw.length < pos + 65 + 12 + 16) throw new Error('BAD_CODE');
+      out.m = 'e';
+      out.e = b64uFromBytes(raw.slice(pos, pos + 65)); pos += 65;
+      out.i = b64uFromBytes(raw.slice(pos, pos + 12)); pos += 12;
+      out.c = b64uFromBytes(raw.slice(pos));
+    } else if (mode === 2) {
+      if (raw.length < pos + 16 + 4 + 12 + 16) throw new Error('BAD_CODE');
+      out.m = 'p';
+      out.s = b64uFromBytes(raw.slice(pos, pos + 16)); pos += 16;
+      out.n = ((raw[pos] << 24) | (raw[pos + 1] << 16) | (raw[pos + 2] << 8) | raw[pos + 3]) >>> 0;
+      pos += 4;
+      out.i = b64uFromBytes(raw.slice(pos, pos + 12)); pos += 12;
+      out.c = b64uFromBytes(raw.slice(pos));
+    } else throw new Error('BAD_CODE');
+    if (!out.c || !out.i || !out.m) throw new Error('BAD_CODE');
+    return out;
+  }
   function parseIntakeContainer(code) {
     if (!/^BODAM1:/.test(code)) throw new Error('BAD_CODE');
-    var container = JSON.parse(utf8String(bytesFromB64u(code.slice(7))));
-    if (!container || container.v !== 1 || !container.c || !container.i || !container.m) throw new Error('BAD_CODE');
+    var raw = bytesFromB64u(code.slice(7));
+    var container = null;
+    if (raw.length > 4 && raw[0] === 2) {
+      container = decodeIntakeBinaryContainer(raw); /* 새 경량 v2 */
+    } else {
+      /* 기존 v1(JSON 컨테이너) 하위 호환 */
+      container = JSON.parse(utf8String(raw));
+      if (!container || container.v !== 1 || !container.c || !container.i || !container.m) throw new Error('BAD_CODE');
+    }
     return container;
   }
   async function inflateIntakeBytes(bytes) {
@@ -4668,12 +4701,87 @@
     var buf = await new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer();
     return new Uint8Array(buf);
   }
+  function intakeIsoDate(d) {
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  function decodeIntakeAnswersShort(q) {
+    var out = {};
+    var keys = ['q1', 'q2', 'q3', 'q4'];
+    var arr = Array.isArray(q) ? q : [];
+    keys.forEach(function (k, i) {
+      var v = arr[i];
+      var a = { ans: 'none', detail: '' };
+      if (v === 'y' || v === 'yes') { a.ans = 'yes'; }
+      else if (Array.isArray(v) && (v[0] === 'y' || v[0] === 'yes')) {
+        a.ans = 'yes';
+        a.detail = String(v[1] == null ? '' : v[1]);
+        if (k === 'q3') {
+          var mask = Number(v[2]) || 0;
+          a.sub = { hosp: !!(mask & 1), surgery: !!(mask & 2), care7: !!(mask & 4), med30: !!(mask & 8) };
+        }
+        if (k === 'q4') a.diseases = Array.isArray(v[2]) ? v[2].map(String) : [];
+      }
+      if (k === 'q3' && !a.sub) a.sub = { hosp: false, surgery: false, care7: false, med30: false };
+      if (k === 'q4' && !a.diseases) a.diseases = [];
+      out[k] = a;
+    });
+    return out;
+  }
+  /* v2(짧은 키·서명 strokes) / v1(긴 키·서명 이미지) 페이로드를 모두 읽어
+     기존 화면·등록 로직이 그대로 쓰는 표준 모양으로 돌려줍니다. */
+  function normalizeIntakePayload(obj) {
+    if (!obj || typeof obj !== 'object') return null;
+    if (obj.kind === 'bodam-intake' && obj.name) {
+      if (obj.sign) {
+        if (!obj.sign.img && obj.sign.sig) obj.sign.img = obj.sign.sig;
+      } else if (obj.sig) {
+        obj.sign = { img: obj.sig };
+      }
+      return obj;
+    }
+    if (obj.v !== 2 || !obj.n) return null;
+    var sec = parseInt(String(obj.t || ''), 36);
+    if (!isFinite(sec) || sec <= 0) sec = Math.floor(Date.now() / 1000);
+    var dt = new Date(sec * 1000);
+    var name = String(obj.n || '').trim();
+    if (!name) return null;
+    var phoneD = String(obj.p || '').replace(/[^\d]/g, '');
+    var rrnD = String(obj.r || '').replace(/[^\d]/g, '');
+    var sg = (obj.s && typeof obj.s === 'object') ? obj.s : {};
+    var sgName = String(sg.sn || '').trim() || name;
+    var sgPhoneD = String(sg.sp || '').replace(/[^\d]/g, '') || phoneD;
+    var strokes = Array.isArray(sg.strokes) ? sg.strokes.filter(function (st) { return Array.isArray(st) && st.length >= 2; }) : [];
+    var sign = {
+      name: sgName,
+      phone: fmtPhone(sgPhoneD),
+      date: intakeIsoDate(dt),
+      w: Math.max(0, Math.round(Number(sg.w) || 0)),
+      h: Math.max(0, Math.round(Number(sg.h) || 0)),
+      strokes: strokes
+    };
+    if (typeof sg.img === 'string') sign.img = sg.img;
+    return {
+      v: 1, kind: 'bodam-intake', shortForm: true,
+      at: dt.toISOString(),
+      name: name,
+      rrn: rrnD,
+      phone: phoneD,
+      job: String(obj.j || '').trim(),
+      addr: String(obj.a || '').trim(),
+      consent: true,
+      notice: decodeIntakeAnswersShort(obj.q),
+      confirm: true,
+      sign: sign
+    };
+  }
   async function intakePlainFromBytes(container, plainBuf) {
     var bytes = new Uint8Array(plainBuf);
     if (container.z) bytes = await inflateIntakeBytes(bytes);
     var obj = JSON.parse(utf8String(bytes));
-    if (!obj || obj.kind !== 'bodam-intake' || !obj.name) throw new Error('BAD_PAYLOAD');
-    return obj;
+    var norm = normalizeIntakePayload(obj);
+    if (!norm) throw new Error('BAD_PAYLOAD');
+    return norm;
   }
   async function decryptIntakeEcdh(container) {
     if (!S.intakeKeys || !S.intakeKeys.priv) throw new Error('NO_KEY');
@@ -4786,6 +4894,45 @@
   function safeSignImg(v) {
     return (typeof v === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v)) ? v : '';
   }
+  /* 경량 서명 좌표(strokes: 0~255 정규화)를 캔버스로 그려 PNG data URL로 복원합니다. */
+  function signStrokesToPng(sg) {
+    if (!sg || !Array.isArray(sg.strokes) || !sg.strokes.length) return '';
+    var w = Number(sg.w) || 0, h = Number(sg.h) || 0;
+    if (w <= 0 || h <= 0) return '';
+    try {
+      var scale = Math.max(1, Math.min(3, 760 / w));
+      var cv = document.createElement('canvas');
+      cv.width = Math.max(2, Math.round(w * scale));
+      cv.height = Math.max(2, Math.round(h * scale));
+      var ctx = cv.getContext('2d');
+      if (!ctx) return '';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.lineWidth = 3.6 * scale;
+      ctx.strokeStyle = '#14233C';
+      sg.strokes.forEach(function (st) {
+        if (!Array.isArray(st) || st.length < 2) return;
+        ctx.beginPath();
+        for (var i = 0; i + 1 < st.length; i += 2) {
+          var nx = Math.max(0, Math.min(255, Number(st[i]) || 0));
+          var ny = Math.max(0, Math.min(255, Number(st[i + 1]) || 0));
+          var x = (nx / 255) * w * scale;
+          var y = (ny / 255) * h * scale;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          if (st.length === 2) ctx.lineTo(x + 0.1, y + 0.1);
+        }
+        ctx.stroke();
+      });
+      return cv.toDataURL('image/png');
+    } catch (e) { return ''; }
+  }
+  /* 서명 표시용 이미지: 기존 이미지(img)가 있으면 그대로, 없으면 strokes를 즉시 복원 */
+  function intakeSignImg(sg) {
+    var img = safeSignImg(sg && (sg.img || sg.sig));
+    if (img) return img;
+    return signStrokesToPng(sg);
+  }
   function intakeQuestionsHTML(n) {
     n = n || {};
     return INTAKE_QS.map(function (q) {
@@ -4834,7 +4981,7 @@
     var it = c && c.intake;
     if (!it) return '';
     var sg = it.sign || {};
-    var img = safeSignImg(sg.img);
+    var img = intakeSignImg(sg);
     var signBlock = '';
     if (img) {
       signBlock = '<div class="ik-sign-box"><span class="ik-sign-lb">고객 서명</span>' +
@@ -4858,7 +5005,7 @@
     var it = c && c.intake;
     if (!it) return '';
     var sg = it.sign || {};
-    var img = safeSignImg(sg.img);
+    var img = intakeSignImg(sg);
     return pSection('고객 작성 질문서 (알릴의무·서명)',
       '<div class="p-box" style="white-space:pre-wrap">' + esc(c.medical.notice || '') + '</div>' +
       (img ? '<div style="margin-top:6px"><img src="' + esc(img) + '" alt="고객 서명" style="max-height:70px;display:block" /></div>' : '') +
@@ -4873,7 +5020,7 @@
     var sg = p.sign || {};
     var rrn = normalizeRRN(p.rrn || '');
     var phone = fmtPhone(p.phone || '');
-    var img = safeSignImg(sg.img);
+    var img = intakeSignImg(sg);
     var dupCount = S.customers.filter(function (c) { return samePerson(c, { name: p.name || '', mobile: phone, rrn: rrn }); }).length;
     function row(k, v) {
       return '<div class="setting-row"><span>' + esc(k) + '</span><b>' + esc(v || '-') + '</b></div>';
@@ -4919,16 +5066,25 @@
     c.job = String(p.job || '').trim();
     c.addrHome = String(p.addr || '').trim();
     c.medical.notice = intakeNoticeText(p);
+    var pSign = p.sign || {};
+    var signImg = intakeSignImg(pSign);
+    var signRec = {
+      name: String(pSign.name || p.name || '').trim(),
+      phone: fmtPhone(pSign.phone || p.phone || ''),
+      date: String(pSign.date || '').slice(0, 10),
+      img: signImg
+    };
+    /* 새 strokes 서명은 복원 이미지와 함께 원본 좌표도 보관 (기존 이미지 형식 호환 유지) */
+    if (Array.isArray(pSign.strokes) && pSign.strokes.length) {
+      signRec.strokes = pSign.strokes;
+      signRec.w = Math.round(Number(pSign.w) || 0);
+      signRec.h = Math.round(Number(pSign.h) || 0);
+    }
     c.intake = {
       v: 1, receivedAt: nowISO(), submittedAt: String(p.at || ''),
       consent: !!p.consent, confirm: !!p.confirm,
       notice: p.notice || {},
-      sign: {
-        name: String((p.sign && p.sign.name) || '').trim(),
-        phone: fmtPhone((p.sign && p.sign.phone) || ''),
-        date: String((p.sign && p.sign.date) || '').slice(0, 10),
-        img: safeSignImg(p.sign && p.sign.img)
-      }
+      sign: signRec
     };
     S.customers.unshift(c);
     try { persist(); } catch (e) { }
