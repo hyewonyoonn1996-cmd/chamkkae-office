@@ -418,6 +418,11 @@
     word-break:keep-all; text-align:left;
   }
   .done-lock.is-pw{background:var(--gold-soft); color:var(--gold-ink)}
+  .done-warn{
+    margin-top:12px; padding:11px 13px; border-radius:13px; text-align:left;
+    background:var(--red-soft); border:1px solid #EFCEC6; color:var(--red);
+    font-size:12.5px; font-weight:800; line-height:1.6; word-break:keep-all;
+  }
   .done-actions{display:flex; flex-direction:column; gap:8px; margin-top:15px}
   .code-box{margin-top:12px; text-align:left; border:1px solid var(--line); border-radius:13px; background:#fff; overflow:hidden}
   .code-box summary{
@@ -756,26 +761,45 @@
 
   <!-- ── 완료 화면 ── -->
   <section class="card done-card" id="doneView" hidden aria-live="polite">
-    <div class="done-ico" aria-hidden="true">✓</div>
-    <h2>작성 완료!</h2>
-    <p class="done-sub">이제 <b>카카오톡으로 보내기</b>만 남았어요.<br />아래 버튼을 누르고, 설계사 채팅방에 붙여넣어 주세요.</p>
+    <div class="done-ico" id="doneIco" aria-hidden="true">✓</div>
+    <h2 id="doneTitle">작성 완료!</h2>
+    <p class="done-sub" id="doneSub">이제 <b>카카오톡으로 보내기</b>만 남았어요.<br />아래 버튼을 누르고, 설계사 채팅방에 붙여넣어 주세요.</p>
+    <div class="done-warn" id="doneWarn" hidden></div>
 
     <div class="done-summary" id="doneSummary"></div>
     <div class="done-lock" id="doneLock"></div>
 
-    <div class="done-actions">
-      <button type="button" class="btn-primary gold" id="copyAllBtn">📋 카카오톡으로 보낼 내용 복사하기</button>
-      <button type="button" class="btn-outline" id="copyCodeBtn">🔐 암호화 코드만 복사</button>
-      <button type="button" class="btn-ghost" id="copyLinkBtn">🔗 링크만 복사</button>
+    <!-- 자동 전송(ep) 링크: 카톡 복사는 접이식 안으로 -->
+    <div id="doneAutoWrap" hidden>
+      <details class="code-box" id="doneFallback">
+        <summary>전송이 안 됐을 때 카톡으로 직접 보내기</summary>
+        <div class="done-actions" style="margin-top:12px; padding:0 13px">
+          <button type="button" class="btn-primary gold" id="copyAllBtn2">📋 카카오톡으로 보낼 내용 복사하기</button>
+          <button type="button" class="btn-outline" id="copyCodeBtn2">🔐 암호화 코드만 복사</button>
+          <button type="button" class="btn-ghost" id="copyLinkBtn2">🔗 링크만 복사</button>
+        </div>
+        <textarea id="doneMsg2" readonly rows="6" aria-label="카카오톡으로 보낼 내용" style="min-height:120px"></textarea>
+        <p class="done-foot" style="padding:0 13px 12px">전송을 마치면 이 화면을 닫아도 돼요.<br />카톡에서 링크가 잘려 보내지지 않으면 [🔐 암호화 코드만 복사]를 눌러 코드를 이어서 보내 주세요.</p>
+        <div style="padding:0 13px 12px"><button type="button" class="btn-ghost" id="editAgainBtn2">✏️ 뒤로 돌아가 고치기</button></div>
+      </details>
     </div>
 
-    <details class="code-box">
-      <summary>보낼 내용 보기 · 직접 복사</summary>
-      <textarea id="doneMsg" readonly rows="9" aria-label="카카오톡으로 보낼 내용"></textarea>
-    </details>
+    <!-- 기존(카톡 복사) 링크 -->
+    <div id="doneLegacyWrap">
+      <div class="done-actions">
+        <button type="button" class="btn-primary gold" id="copyAllBtn">📋 카카오톡으로 보낼 내용 복사하기</button>
+        <button type="button" class="btn-outline" id="copyCodeBtn">🔐 암호화 코드만 복사</button>
+        <button type="button" class="btn-ghost" id="copyLinkBtn">🔗 링크만 복사</button>
+      </div>
 
-    <p class="done-foot">전송을 마치면 이 화면을 닫아도 돼요.<br />카톡에서 링크가 잘려 보내지지 않으면 [🔐 암호화 코드만 복사]를 눌러 코드를 이어서 보내 주세요.</p>
-    <button type="button" class="btn-ghost" id="editAgainBtn" style="margin-top:10px">✏️ 뒤로 돌아가 고치기</button>
+      <details class="code-box">
+        <summary>보낼 내용 보기 · 직접 복사</summary>
+        <textarea id="doneMsg" readonly rows="9" aria-label="카카오톡으로 보낼 내용"></textarea>
+      </details>
+
+      <p class="done-foot">전송을 마치면 이 화면을 닫아도 돼요.<br />카톡에서 링크가 잘려 보내지지 않으면 [🔐 암호화 코드만 복사]를 눌러 코드를 이어서 보내 주세요.</p>
+      <button type="button" class="btn-ghost" id="editAgainBtn" style="margin-top:10px">✏️ 뒤로 돌아가 고치기</button>
+    </div>
   </section>
 </main>
 
@@ -899,11 +923,23 @@
   /* ────────────────────────────────────────────────
      1. 모드: #pk= 공개키(ECDH) / 없으면 휴대폰 뒤 4자리 잠금
      ──────────────────────────────────────────────── */
-  var state = { pk: '', pkError: '', code: '', link: '', msg: '', mode: '', lastPayload: null };
+  var state = { pk: '', pkError: '', ep: '', code: '', link: '', msg: '', mode: '', lastPayload: null };
 
   function readPk() {
     var m = /[#&]pk=([A-Za-z0-9_\-]+)/.exec(location.hash || '');
     return m ? m[1] : '';
+  }
+  /* ep = base64url(자동 전송용 Apps Script 웹 앱 주소). 토큰은 들어 있지 않아요. */
+  function readEp() {
+    var m = /[#&]ep=([A-Za-z0-9_\-]+)/.exec(location.hash || '');
+    if (!m) return '';
+    try {
+      var raw = bytesFromB64u(m[1]);
+      var u = window.TextDecoder ? new TextDecoder('utf-8').decode(raw) : decodeURIComponent(escape(String.fromCharCode.apply(null, raw)));
+      u = String(u || '').trim();
+      if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_\-]+\/exec$/.test(u)) return '';
+      return u;
+    } catch (e) { return ''; }
   }
   async function importPk(pkB64) {
     var raw = bytesFromB64u(pkB64);
@@ -913,6 +949,7 @@
   async function initMode() {
     state.pk = '';
     state.pkError = '';
+    state.ep = '';
     var pk = readPk();
     if (pk) {
       if (!cryptoOK()) { state.pkError = '이 브라우저에서는 암호화를 지원하지 않아요.'; }
@@ -921,6 +958,7 @@
         catch (e) { state.pkError = '보낸 링크의 암호 키를 읽지 못해 휴대폰 뒤 4자리 잠금으로 대신 암호화해요.'; }
       }
     }
+    state.ep = readEp();
     updateModeUI();
   }
   function updateModeUI() {
@@ -935,9 +973,20 @@
       note.innerHTML = '<b>지금 브라우저에서는 암호화를 지원하지 않아요.</b> 크롬·사파리 최신 버전으로 다시 열어 주세요.';
       return;
     }
+    var submitBtn = $('#submitBtn');
+    var submitNote = $('#submitNote');
+    if (submitBtn) submitBtn.textContent = state.ep ? '🔒 안전하게 제출하기' : '🔒 암호화해서 설계사에게 전달하기';
+    if (submitNote) submitNote.textContent = state.ep
+      ? '제출 버튼을 한 번 누르면 담당 설계사(보담)에게 안전하게 바로 전달돼요.'
+      : '제출하면 내용이 암호화되어, 버튼 한 번으로 카카오톡에 보낼 수 있게 준비돼요.';
     if (state.pk) {
-      pill.textContent = '🔒 암호화 전송';
-      note.innerHTML = '<b>설계사가 보낸 안전한 링크예요.</b> 작성한 내용은 설계사만 열 수 있는 암호로 바뀌어 전달되고, 이 화면에는 남지 않아요.';
+      if (state.ep) {
+        pill.textContent = '🔒 안전 전송';
+        note.innerHTML = '<b>설계사가 보낸 안전한 링크예요.</b> 작성한 내용은 설계사만 열 수 있는 암호로 바뀌어 <b>담당 설계사(보담)에게 바로 전달</b>돼요. 이 화면에는 남지 않아요.';
+      } else {
+        pill.textContent = '🔒 암호화 전송';
+        note.innerHTML = '<b>설계사가 보낸 안전한 링크예요.</b> 작성한 내용은 설계사만 열 수 있는 암호로 바뀌어 전달되고, 이 화면에는 남지 않아요.';
+      }
     } else {
       pill.classList.add('is-pw');
       pill.textContent = '🔑 뒷4자리 잠금';
@@ -1458,6 +1507,30 @@
   /* ────────────────────────────────────────────────
      6. 제출 · 완료 화면
      ──────────────────────────────────────────────── */
+  async function sendToEndpoint(payload, code) {
+    try {
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) { try { ctrl.abort(); } catch (e) { } } }, 20000);
+      var res;
+      try {
+        res = await fetch(state.ep, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ name: payload.n, mobile: fmtPhone(payload.p), payload: code }),
+          redirect: 'follow',
+          signal: ctrl ? ctrl.signal : undefined
+        });
+      } finally { clearTimeout(timer); }
+      var txt = await res.text();
+      var data = null;
+      try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = null; }
+      if (res.ok && data && data.ok === true) return { ok: true };
+      return { ok: false, error: (data && data.error) || ('http_' + res.status) };
+    } catch (err) {
+      return { ok: false, error: String((err && err.message) || err) };
+    }
+  }
+
   $('#intakeForm').addEventListener('submit', async function (e) {
     e.preventDefault();
     var payload = validateForm();
@@ -1485,7 +1558,14 @@
       var disp = payloadDisplay(payload);
       state.msg = buildMessage(disp, mode, state.link, code);
       state.lastPayload = payload;
-      showDone(disp, mode);
+      if (state.ep) {
+        btn.textContent = '📤 전송 중...';
+        var sent = await sendToEndpoint(payload, code);
+        if (!sent.ok) console.error('[보담] 자동 전송 실패', sent.error);
+        showDone(disp, mode, { auto: true, sent: sent.ok });
+      } else {
+        showDone(disp, mode);
+      }
     } catch (err) {
       console.error(err);
       toast('암호화하지 못했어요. 잠시 뒤 다시 시도해 주세요.', true);
@@ -1518,7 +1598,10 @@
     };
   }
 
-  function showDone(payload, mode) {
+  function showDone(payload, mode, opts) {
+    opts = opts || {};
+    var auto = !!opts.auto;
+    var sent = auto ? (opts.sent !== false) : false;
     var n = payload.notice;
     function yn(q) { return q && q.ans === 'yes' ? '해당 있음' : '해당 없음'; }
     var rows = [
@@ -1540,7 +1623,35 @@
       lock.className = 'done-lock is-pw';
       lock.textContent = '🔑 휴대폰 뒤 4자리로 잠근 코드예요. 설계사가 열 때 휴대폰 뒤 4자리를 입력해요.';
     }
-    $('#doneMsg').value = state.msg;
+    var titleEl = $('#doneTitle'), subEl = $('#doneSub'), warnEl = $('#doneWarn'), icoEl = $('#doneIco');
+    if (auto && sent) {
+      titleEl.textContent = '제출 완료!';
+      subEl.innerHTML = '담당 설계사(보담)에게 <b>안전하게 전달되었어요.</b>';
+      warnEl.hidden = true; warnEl.textContent = '';
+      if (icoEl) icoEl.textContent = '✓';
+    } else if (auto && !sent) {
+      titleEl.textContent = '거의 다 됐어요!';
+      subEl.innerHTML = '자동 전송이 되지 않았어요. 아래 <b>카카오톡으로 보내기</b>로 질문서를 전해 주세요.';
+      warnEl.hidden = false;
+      warnEl.textContent = '⚠️ 네트워크 문제로 자동 전송에 실패했어요. 작성하신 내용은 그대로 있으니, 아래 [카카오톡으로 보낼 내용 복사하기]를 눌러 설계사 채팅방에 붙여넣어 주세요.';
+      if (icoEl) icoEl.textContent = '!';
+    } else {
+      titleEl.textContent = '작성 완료!';
+      subEl.innerHTML = '이제 <b>카카오톡으로 보내기</b>만 남았어요.<br />아래 버튼을 누르고, 설계사 채팅방에 붙여넣어 주세요.';
+      warnEl.hidden = true; warnEl.textContent = '';
+      if (icoEl) icoEl.textContent = '✓';
+    }
+    var dm = $('#doneMsg'); if (dm) dm.value = state.msg;
+    var dm2 = $('#doneMsg2'); if (dm2) dm2.value = state.msg;
+    var legacy = $('#doneLegacyWrap'), autoWrap = $('#doneAutoWrap');
+    if (legacy) legacy.hidden = auto;
+    if (autoWrap) autoWrap.hidden = !auto;
+    if (auto) {
+      var det = $('#doneFallback');
+      if (det) det.open = !sent;
+      var e2 = $('#editAgainBtn2');
+      if (e2) e2.hidden = sent;
+    }
     $('#intakeForm').hidden = true;
     $('#doneView').hidden = false;
     $('#submitNote').hidden = true;
@@ -1549,7 +1660,9 @@
     if (hero) hero.hidden = true;
     if (steps) steps.hidden = true;
     window.scrollTo({ top: 0, behavior: 'auto' });
-    toast('작성 완료! 카톡으로 보낼 내용을 복사해 주세요.');
+    if (auto && sent) toast('제출 완료! 담당 설계사에게 안전하게 전달되었어요.');
+    else if (auto && !sent) toast('자동 전송이 안 됐어요. 카톡으로 보내 주세요.', true);
+    else toast('작성 완료! 카톡으로 보낼 내용을 복사해 주세요.');
   }
 
   function flashCopied(btn, okText, failText) {
@@ -1576,7 +1689,23 @@
     if (ok) flashCopied(this, '✅ 링크를 복사했어요', '');
     else { $('#doneMsg').focus(); $('#doneMsg').select(); toast('자동 복사가 안 돼요. 아래 내용을 길게 눌러 복사해 주세요.', true); }
   });
-  $('#editAgainBtn').addEventListener('click', function () {
+  /* 자동 전송 링크의 접이식 카톡 백업 버튼 */
+  $('#copyAllBtn2').addEventListener('click', async function () {
+    var ok = await copyText(state.msg);
+    if (ok) flashCopied(this, '✅ 복사했어요! 카톡에 붙여넣어 주세요', '');
+    else { var ta = $('#doneMsg2'); if (ta) { ta.focus(); ta.select(); } toast('자동 복사가 안 돼요. 아래 내용을 길게 눌러 복사해 주세요.', true); }
+  });
+  $('#copyCodeBtn2').addEventListener('click', async function () {
+    var ok = await copyText(state.code);
+    if (ok) flashCopied(this, '✅ 암호화 코드를 복사했어요', '');
+    else { var ta = $('#doneMsg2'); if (ta) { ta.focus(); ta.select(); } toast('자동 복사가 안 돼요. 아래 내용을 길게 눌러 복사해 주세요.', true); }
+  });
+  $('#copyLinkBtn2').addEventListener('click', async function () {
+    var ok = await copyText(state.link);
+    if (ok) flashCopied(this, '✅ 링크를 복사했어요', '');
+    else { var ta = $('#doneMsg2'); if (ta) { ta.focus(); ta.select(); } toast('자동 복사가 안 돼요. 아래 내용을 길게 눌러 복사해 주세요.', true); }
+  });
+  function backToForm() {
     $('#doneView').hidden = true;
     $('#intakeForm').hidden = false;
     $('#submitNote').hidden = false;
@@ -1585,7 +1714,9 @@
     if (hero) hero.hidden = false;
     if (steps) steps.hidden = false;
     window.scrollTo({ top: 0, behavior: 'auto' });
-  });
+  }
+  $('#editAgainBtn').addEventListener('click', backToForm);
+  $('#editAgainBtn2').addEventListener('click', backToForm);
 
   /* ────────────────────────────────────────────────
      7. 시작
