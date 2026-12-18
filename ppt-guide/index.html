@@ -512,6 +512,24 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
 .pg-cover .pg-title,.pg-cover .pg-title::after{display:none}
 .pg-cover .pg-points,.pg-cover .pg-tip,.pg-cover .pg-paras{margin-top:16px}
 
+/* 이미지 없는 표지 — 가운데 큰 타이포 (초대장·리포트 표지 톤) */
+.pg-cover-hero{align-items:center;text-align:center;min-height:460px;padding:8px 2px 0}
+.pg-cover-hero .pg-hero-top{display:flex;flex-direction:column;align-items:center;gap:12px}
+.pg-cover-hero .pg-cover-eyebrow{align-self:center}
+.pg-hero-kicker{font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--pg-coversub);opacity:.82;text-transform:uppercase;word-break:keep-all;overflow-wrap:anywhere}
+.pg-cover-hero .pg-hero-mid{margin:auto 0;width:100%;padding:30px 0 26px;display:flex;flex-direction:column;align-items:center}
+.pg-hero-title{width:100%;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+.pg-hero-ln{display:block;font-size:31px;line-height:1.35;font-weight:800;letter-spacing:-0.05em;color:var(--pg-coverink)}
+.pg-hero-ln + .pg-hero-ln{margin-top:4px}
+.pg-hero-ln-name{color:var(--pg-coveracc)}
+.pg-hero-mid-sm .pg-hero-ln{font-size:26px;letter-spacing:-0.04em}
+.pg-cover-hero .pg-cover-rule{width:42px;margin:18px auto 0}
+.pg-cover-hero .pg-hero-foot{width:100%;display:flex;flex-direction:column;align-items:center;padding-bottom:4px}
+.pg-cover-hero .pg-cover-meta{align-items:center;text-align:center;margin-top:0;padding-top:0;gap:5px}
+.pg-cover-hero .pg-hero-extra{width:100%;margin-top:20px;text-align:left}
+@media (min-height:640px){.pg-sec .pg-cover-hero{min-height:72vh}}
+@media (max-width:360px){.pg-hero-ln{font-size:28px}.pg-hero-mid-sm .pg-hero-ln{font-size:24px}}
+
 .pg-closing{justify-content:center;text-align:center;align-items:center;padding:10px 0 6px}
 .pg-closing .pg-cover-eyebrow{align-self:center}
 .pg-closing-title{font-size:28px;line-height:1.32;font-weight:800;letter-spacing:-0.045em;color:var(--pg-coverink);margin-top:16px;word-break:keep-all;overflow-wrap:anywhere}
@@ -888,7 +906,77 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
     return h;
   }
 
+  /* 표지 부제목 → 히어로 줄: 'ㅇㅇㅇ님' 뒤에서 나누고, 직접 넣은 줄바꿈은 그대로 살린다 */
+  function heroLines(t) {
+    t = String(t == null ? '' : t).trim();
+    if (!t) return [];
+    if (t.indexOf('\n') >= 0) {
+      return t.split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 4);
+    }
+    var m = t.match(/^(.{1,14}?님)\s+(.{1,34})$/);
+    if (m) return [m[1], m[2]];
+    return [t];
+  }
+  function coverHasImg(slide, ctx) {
+    return (slide.images || []).some(function (im) {
+      return im && im.on !== false && resolveSrc(im, ctx.media);
+    });
+  }
+
+  /* 이미지 없는 표지 — 위 배지·제목 캡션, 가운데 큰 두 줄, 아래 소속·상담일 */
+  function coverHeroInner(slide, i, ctx) {
+    var h = '<div class="pg-cover pg-cover-hero">', d;
+    var sub = String(slide.subtitle == null ? '' : slide.subtitle).trim();
+    var title = String(slide.title == null ? '' : slide.title).trim();
+    var kicker = sub ? title : '';
+    var lines = heroLines(sub || title);
+    var maxLen = 0;
+    lines.forEach(function (l) { if (l.length > maxLen) maxLen = l.length; });
+
+    if (slide.badge || kicker) {
+      h += '<div class="pg-hero-top">';
+      if (slide.badge) {
+        d = Math.min(ctx.d++, ANIM_DELAY_MAX);
+        h += '<span class="pg-cover-eyebrow ' + ctx.A + '" style="--d:' + d + '">' + esc(slide.badge) + '</span>';
+      }
+      if (kicker) {
+        d = Math.min(ctx.d++, ANIM_DELAY_MAX);
+        h += '<div class="pg-hero-kicker ' + ctx.A + '" style="--d:' + d + '">' + esc(kicker) + '</div>';
+      }
+      h += '</div>';
+    }
+
+    if (lines.length) {
+      d = Math.min(ctx.d++, ANIM_DELAY_MAX);
+      h += '<div class="pg-hero-mid' + (maxLen > 13 ? ' pg-hero-mid-sm' : '') + '">';
+      h += '<div class="pg-hero-title ' + ctx.A + '" style="--d:' + d + '">';
+      lines.forEach(function (ln, k) {
+        h += '<span class="pg-hero-ln' + (k === 0 && lines.length > 1 ? ' pg-hero-ln-name' : '') + '">' + esc(ln) + '</span>';
+      });
+      h += '</div>';
+      d = Math.min(ctx.d++, ANIM_DELAY_MAX);
+      h += '<div class="pg-cover-rule ' + ctx.A + '" style="--d:' + d + '"></div>';
+      h += '</div>';
+    }
+
+    var meta = strList(slide.paragraphs);
+    var extra = pointsHtml(slide.points, ctx) + qaHtml(slide.qa, ctx) + tipHtml(slide.tip, ctx) +
+      hlHtml(slide.highlights, ctx) + notesHtml(slide.notes, ctx);
+    if (meta.length || extra) {
+      h += '<div class="pg-hero-foot">';
+      if (meta.length) {
+        d = Math.min(ctx.d++, ANIM_DELAY_MAX);
+        h += '<div class="pg-cover-meta ' + ctx.A + '" style="--d:' + d + '">' +
+          meta.map(function (l) { return '<span>' + esc(l) + '</span>'; }).join('') + '</div>';
+      }
+      if (extra) h += '<div class="pg-hero-extra">' + extra + '</div>';
+      h += '</div>';
+    }
+    return h + '</div>';
+  }
+
   function coverInner(slide, i, ctx) {
+    if (!coverHasImg(slide, ctx)) return coverHeroInner(slide, i, ctx);
     var h = '<div class="pg-cover">', d;
     if (slide.badge) {
       d = Math.min(ctx.d++, ANIM_DELAY_MAX);
@@ -2482,7 +2570,9 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
       id: uid(), kind: kind, badge: '', subtitle: '', title: title,
       points: points, tip: tipFound && (tip.title || tip.items.length || tip.intro.length) ? tip : null,
       qa: qa, highlights: highlights, summary: summary, paragraphs: [], notes: uniqNotes,
-      tables: tables, images: images
+      tables: tables, images: images,
+      /* 표지는 기본이 '이미지 없음' — 가운데 큰 글자만으로 깔끔하게 (필요하면 편집 화면에서 고른다) */
+      imgPick: kind === 'cover' ? { t: 'none' } : null, coverCustom: null
     };
 
     if (kind === 'cover' || kind === 'closing') {
@@ -2603,6 +2693,7 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
     cover.title = '상담 제안서';
     cover.subtitle = '고객님 맞춤 보장 안내';
     cover.paragraphs = ['보상전문가 ○○○ 실장', '상담일 2026.00'];
+    cover.imgPick = { t: 'none' };
 
     var s1 = blankSlide('content');
     s1.title = '설계 요약';
@@ -3064,6 +3155,10 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
     var custom = (s.coverCustom && s.coverCustom.src) ? s.coverCustom : null;
     var h = '<div class="subhead">🖼️ 표지 이미지 <small style="font-weight:500;color:#938C7D">누르면 바로 바뀝니다</small></div>';
     h += '<div class="cpick" role="group" aria-label="표지 이미지 선택">';
+    /* 기본값인 '이미지 없음'을 맨 앞에 — 지금 고른 타일이 바로 보이게 */
+    var onN = pick.t === 'none';
+    h += '<button type="button" class="cp-it cp-none' + (onN ? ' on' : '') + '" data-cpick="none" aria-pressed="' + (onN ? 'true' : 'false') + '">' +
+      '<span class="cp-th"><span class="cp-ic" aria-hidden="true">⊘</span></span><span class="cp-lb">이미지 없음</span><span class="cp-ck" aria-hidden="true">✓</span></button>';
     COVER_ORDER.forEach(function (k) {
       var pr = COVER_PRESETS[k];
       if (!pr) return;
@@ -3085,14 +3180,11 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
       (orig.length ? ' data-cpick="ppt"' : ' disabled') + ' aria-pressed="' + (onP ? 'true' : 'false') + '">' +
       '<span class="cp-th">' + (orig.length ? '<img src="' + esc(orig[0].src) + '" alt="" draggable="false">' : '<span class="cp-ic" aria-hidden="true">🖼</span>') + '</span>' +
       '<span class="cp-lb">PPT 원본' + (orig.length ? '' : ' 없음') + '</span><span class="cp-ck" aria-hidden="true">✓</span></button>';
-    var onN = pick.t === 'none';
-    h += '<button type="button" class="cp-it cp-none' + (onN ? ' on' : '') + '" data-cpick="none" aria-pressed="' + (onN ? 'true' : 'false') + '">' +
-      '<span class="cp-th"><span class="cp-ic" aria-hidden="true">⊘</span></span><span class="cp-lb">이미지 없음</span><span class="cp-ck" aria-hidden="true">✓</span></button>';
     h += '</div>';
     h += '<input type="file" accept="image/*" hidden data-cpickfile>';
     var hint = pick.t === 'ppt'
       ? (orig.length ? '지금은 PPT 표지의 원본 이미지를 쓰고 있어요.' : 'PPT 표지에 이미지가 없어요. 위에서 고르거나 내 이미지를 추가해 보세요.')
-      : (pick.t === 'none' ? '표지 이미지를 뺐어요. 글자만 깔끔하게 보여요.' : '고른 이미지는 고객 화면과 저장한 HTML에 그대로 들어가요.');
+      : (pick.t === 'none' ? '지금은 표지 이미지 없이 글자만으로 깔끔하게 보여요. 필요할 때만 위에서 골라 주세요.' : '고른 이미지는 고객 화면과 저장한 HTML에 그대로 들어가요.');
     h += '<div class="hint cp-hint">' + hint + '</div>';
     return h;
   }
