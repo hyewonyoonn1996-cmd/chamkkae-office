@@ -1517,13 +1517,18 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
       if (pPr) { var dp = child(pPr, 'defRPr'); if (dp) defSz = parseInt(dp.getAttribute('sz'), 10) || 0; }
       var endR = child(pn, 'endParaRPr');
       var endSz = endR ? (parseInt(endR.getAttribute('sz'), 10) || 0) : 0;
-      var text = '', maxSz = 0, bold = false;
+      var text = '', maxSz = 0, bold = false, color = '';
       kids(pn).forEach(function (rn) {
         var ln = rn.localName;
         if (ln === 'r' || ln === 'fld') {
           var rPr = child(rn, 'rPr');
           var sz = rPr ? (parseInt(rPr.getAttribute('sz'), 10) || 0) : 0;
           if (rPr && (rPr.getAttribute('b') === '1' || rPr.getAttribute('b') === 'true')) bold = true;
+          if (rPr && !color) {
+            var sf = child(rPr, 'solidFill');
+            var c = sf ? readColor(kids(sf).filter(function (k) { return /Clr$/.test(k.localName); })[0]) : null;
+            if (c) color = c.color;
+          }
           if (sz > maxSz) maxSz = sz;
           var tn = child(rn, 't');
           if (tn) text += (tn.textContent || '');
@@ -1533,7 +1538,8 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
       });
       text = cleanWs(text);
       if (!maxSz) maxSz = defSz || endSz || 1800;
-      out.push({ text: text, sz: maxSz, bold: bold, bullet: bullet, lvl: lvl });
+      var algn = pPr ? (pPr.getAttribute('algn') || '') : '';
+      out.push({ text: text, sz: maxSz, bold: bold, color: color, algn: algn, bullet: bullet, lvl: lvl });
     });
     return out;
   }
@@ -1561,6 +1567,109 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
     return rows.length ? rows : null;
   }
 
+  /* ---------- shape style (fill / line / geometry) ---------- */
+  var SCHEME_COLOR = {
+    bg1: '#FFFFFF', tx1: '#000000', bg2: '#E7E6E6', tx2: '#44546A', dk1: '#000000', lt1: '#FFFFFF',
+    dk2: '#44546A', lt2: '#E7E6E6', accent1: '#4472C4', accent2: '#ED7D31', accent3: '#A5A5A5',
+    accent4: '#FFC000', accent5: '#5B9BD5', accent6: '#70AD47', hlink: '#0563C1', folHlink: '#954F72'
+  };
+  function readColor(node) {
+    if (!node) return null;
+    var name = node.localName, v = null;
+    if (name === 'srgbClr') v = node.getAttribute('val');
+    else if (name === 'sysClr') v = node.getAttribute('lastClr') || node.getAttribute('val');
+    else if (name === 'schemeClr') v = SCHEME_COLOR[node.getAttribute('val')] || null;
+    else if (name === 'scrgbClr') v = null;
+    if (!v || !/^[0-9a-fA-F]{6}$/.test(v)) return null;
+    var aEl = node.getElementsByTagNameNS('*', 'alpha')[0];
+    var alpha = aEl ? Math.max(0, Math.min(1, (parseInt(aEl.getAttribute('val'), 10) || 0) / 100000)) : 1;
+    return { color: '#' + v.toLowerCase(), alpha: alpha };
+  }
+  function firstColorIn(node) {
+    if (!node) return null;
+    var list = kids(node);
+    for (var i = 0; i < list.length; i++) {
+      if (/Clr$/.test(list[i].localName)) { var c = readColor(list[i]); if (c) return c; }
+    }
+    return null;
+  }
+  function readFill(spPr) {
+    if (!spPr) return null;
+    if (child(spPr, 'noFill')) return { none: true };
+    var sol = child(spPr, 'solidFill');
+    if (sol) { var c = firstColorIn(sol); return c || { none: true }; }
+    var grad = child(spPr, 'gradFill');
+    if (grad) {
+      var gs = grad.getElementsByTagNameNS('*', 'gs')[0];
+      var gc = gs ? firstColorIn(gs) : null;
+      if (gc) return gc;
+    }
+    return null;
+  }
+  function readLine(spPr) {
+    var ln = spPr ? child(spPr, 'ln') : null;
+    if (!ln) return null;
+    if (child(ln, 'noFill') && !firstColorIn(child(ln, 'solidFill') || ln)) return null;
+    var sol = child(ln, 'solidFill');
+    var c = sol ? firstColorIn(sol) : null;
+    if (!c) return null;
+    var w = parseFloat(ln.getAttribute('w'));
+    var dashEl = child(ln, 'prstDash');
+    var headEl = child(ln, 'headEnd'), tailEl = child(ln, 'tailEnd');
+    function endType(e) {
+      if (!e) return '';
+      var t = e.getAttribute('type') || 'none';
+      return (t === 'none' || t === '') ? '' : t;
+    }
+    return {
+      color: c.color, alpha: c.alpha,
+      w: isNaN(w) ? 1 : Math.max(0, w / 12700 / 72),     /* EMU -> inch */
+      dash: dashEl ? (dashEl.getAttribute('val') || '') : '',
+      head: endType(headEl), tail: endType(tailEl)
+    };
+  }
+  function readGeom(spPr) {
+    var g = spPr ? child(spPr, 'prstGeom') : null;
+    if (!g) return { prst: 'rect', adj: 0.16667 };
+    var prst = g.getAttribute('prst') || 'rect';
+    var adj = 0;
+    var gd = g.getElementsByTagNameNS('*', 'gd')[0];
+    if (gd) { var m = /val\s+(-?\d+)/.exec(gd.getAttribute('fmla') || ''); if (m) adj = Math.abs(parseInt(m[1], 10)) / 100000; }
+    return { prst: prst, adj: adj || 0.16667 };
+  }
+  function readAnchor(sp) {
+    var tx = child(sp, 'txBody');
+    var bp = tx ? child(tx, 'bodyPr') : null;
+    return bp ? (bp.getAttribute('anchor') || '') : '';
+  }
+  function xfrmOf(node) {
+    var spPr = child(node, 'spPr');
+    var xfrm = spPr ? child(spPr, 'xfrm') : null;
+    if (!xfrm) xfrm = child(node, 'xfrm');
+    return xfrm;
+  }
+  function picCrop(pic) {
+    var sr = pic.getElementsByTagNameNS('*', 'srcRect')[0];
+    var c = { l: 0, t: 0, r: 0, b: 0 };
+    if (!sr) return c;
+    ['l', 't', 'r', 'b'].forEach(function (k) {
+      var v = parseFloat(sr.getAttribute(k));
+      c[k] = (isNaN(v) ? 0 : v) / 100000;
+      if (c[k] < 0) c[k] = 0;
+      if (c[k] > 0.97) c[k] = 0.97;
+    });
+    if (c.l + c.r > 0.97) { var s = 0.97 / (c.l + c.r); c.l *= s; c.r *= s; }
+    if (c.t + c.b > 0.97) { var t = 0.97 / (c.t + c.b); c.t *= t; c.b *= t; }
+    return c;
+  }
+  function rotBox(b) {    var r = ((Number(b.rot) || 0) % 360 + 360) % 360;
+    if (!r) return b;
+    var swap = Math.abs(r - 90) < 1.5 || Math.abs(r - 270) < 1.5;
+    var w = swap ? b.h : b.w, h = swap ? b.w : b.h;
+    var cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+    return { x: cx - w / 2, y: cy - h / 2, w: w, h: h, rot: r };
+  }
+
   function collectShapes(root, rels) {
     var shapes = [];
     var rootTf = { ox: 0, oy: 0, sx: 1, sy: 1, cx: 0, cy: 0 };
@@ -1568,11 +1677,26 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
     function walk(node, tf) {
       kids(node).forEach(function (ch) {
         var ln = ch.localName;
-        if (ln === 'sp') {
+        if (ln === 'sp' || ln === 'cxnSp') {
           var box = shapeBox(ch, tf);
-          var paras = extractParas(ch);
+          var xfrm = xfrmOf(ch);
+          var nv = ch.getElementsByTagNameNS(NS_P, 'cNvPr')[0];
+          var spPr = child(ch, 'spPr');
+          var rec = {
+            x: box.x, y: box.y, w: box.w, h: box.h,
+            rot: xfrm ? (parseFloat(xfrm.getAttribute('rot')) || 0) / 60000 : 0,
+            flipH: !!(xfrm && xfrm.getAttribute('flipH') === '1'),
+            flipV: !!(xfrm && xfrm.getAttribute('flipV') === '1'),
+            geom: readGeom(spPr), fill: readFill(spPr), line: readLine(spPr),
+            anchor: readAnchor(ch), name: nv ? (nv.getAttribute('name') || '') : ''
+          };
+          var paras = ln === 'sp' ? extractParas(ch) : [];
           if (paras.some(function (p) { return p.text; })) {
-            shapes.push({ type: 'text', name: '', x: box.x, y: box.y, w: box.w, h: box.h, paras: paras });
+            rec.type = 'text'; rec.paras = paras;
+            shapes.push(rec);
+          } else if ((rec.line && rec.line.color) || (rec.fill && rec.fill.color)) {
+            rec.type = 'shape';
+            shapes.push(rec);
           }
         } else if (ln === 'pic') {
           var blips = ch.getElementsByTagNameNS(NS_A, 'blip');
@@ -1581,8 +1705,13 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
           var rel = embed && rels[embed];
           if (rel && !rel.ext && rel.target) {
             var pb = shapeBox(ch, tf);
-            var nv = ch.getElementsByTagNameNS(NS_P, 'cNvPr')[0];
-            shapes.push({ type: 'pic', target: rel.target, x: pb.x, y: pb.y, w: pb.w, h: pb.h, descr: nv ? (nv.getAttribute('descr') || '') : '' });
+            var nvp = ch.getElementsByTagNameNS(NS_P, 'cNvPr')[0];
+            shapes.push({
+              type: 'pic', target: rel.target, x: pb.x, y: pb.y, w: pb.w, h: pb.h,
+              crop: picCrop(ch),
+              descr: nvp ? (nvp.getAttribute('descr') || '') : '',
+              name: nvp ? (nvp.getAttribute('name') || '') : ''
+            });
           }
         } else if (ln === 'graphicFrame') {
           var rows = extractTableRows(ch);
@@ -1604,6 +1733,120 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
     var spTree = cSld ? child(cSld, 'spTree') : null;
     if (spTree) walk(spTree, rootTf);
     return shapes;
+  }
+
+  /* ------------------------------------------------------------
+     이미지 위에 얹힌 강조 도형(빨간 테두리·화살표·주석)을 캔버스용
+     오퍼레이션으로 바꾼다. 좌표는 모두 그림 영역(0~1) 기준.
+     ------------------------------------------------------------ */
+  function r4(v) { return Math.round((Number(v) || 0) * 10000) / 10000; }
+  function normBox(b, pic) {
+    return { x: r4((b.x - pic.x) / pic.w), y: r4((b.y - pic.y) / pic.h), w: r4(b.w / pic.w), h: r4(b.h / pic.h) };
+  }
+  function geomKind(s) {
+    var g = (s.geom && s.geom.prst) || 'rect';
+    if (g === 'roundRect') return 'roundRect';
+    if (g === 'ellipse' || g === 'oval' || g === 'donut') return 'ellipse';
+    if (g.indexOf('Connector') >= 0 || g === 'line') return 'line';
+    if (g === 'triangle') return 'triangle';
+    return 'rect';
+  }
+  /* 도형 하나는 그림 하나에만 얹는다 — 표 그림과 다이어그램 그림이
+     겹칠 때 작은 쪽(실제 대상)에 배정 */
+  function assignShapes(shapes) {
+    var pics = shapes.filter(function (s) { return s.type === 'pic' && Math.abs(s.w) > 0.01 && Math.abs(s.h) > 0.01; });
+    shapes.forEach(function (s) {
+      if (s.type === 'pic' || s.type === 'table') return;
+      var b = rotBox(s);
+      var sArea = Math.max(0.0001, Math.abs(s.w * s.h));
+      var best = null, bestCov = 0, bestArea = Infinity;
+      pics.forEach(function (p) {
+        var iw = Math.min(p.x + p.w, b.x + b.w) - Math.max(p.x, b.x);
+        var ih = Math.min(p.y + p.h, b.y + b.h) - Math.max(p.y, b.y);
+        if (iw <= 0.01 || ih <= 0.01) return;
+        var cov = (iw * ih) / sArea;
+        if (cov < 0.55) return;
+        var area = Math.abs(p.w * p.h);
+        if (cov > bestCov + 0.02 || (Math.abs(cov - bestCov) <= 0.02 && area < bestArea)) {
+          best = p; bestCov = cov; bestArea = area;
+        }
+      });
+      if (best) (best.assigned || (best.assigned = [])).push(s);
+    });
+  }
+  function picSig(p) {
+    var c = p.crop || {};
+    var r = function (v) { return Math.round((Number(v) || 0) * 1000) / 1000; };
+    return p.target + '|' + [c.l, c.t, c.r, c.b].map(r).join(',') + '|' + [p.x, p.y, p.w, p.h].map(r).join(',') + '|' +
+      (p.ops && p.ops.length ? JSON.stringify(p.ops) : '');
+  }
+  function buildOps(pic, list) {
+    var ops = [];
+    var pa = Math.max(0.0001, pic.w * pic.h);
+    list.forEach(function (s) {
+      if (s === pic) return;
+      var b = rotBox(s);
+      var iw = Math.min(pic.x + pic.w, b.x + b.w) - Math.max(pic.x, b.x);
+      var ih = Math.min(pic.y + pic.h, b.y + b.h) - Math.max(pic.y, b.y);
+      if (iw <= 0.01 || ih <= 0.01) return;                 /* 그림과 겹치지 않음 */
+      var sArea = Math.max(0.0001, Math.abs(s.w * s.h));
+      if (iw * ih / sArea < 0.55) return;                    /* 대부분 그림 밖 */
+      var hasLine = !!(s.line && s.line.color);
+      var hasFill = !!(s.fill && s.fill.color);
+      var kind = geomKind(s);
+
+      if (s.type === 'text') {
+        var maxSz = 0;
+        s.paras.forEach(function (q) { if ((q.sz || 0) > maxSz) maxSz = q.sz || 0; });
+        var tiny = sArea <= pa * 0.05;
+        var small = maxSz > 0 && maxSz <= 1000;              /* 10pt 이하 주석 */
+        if (!small && !tiny) return;                          /* 큰 설명 상자(Q&A·TIP)는 본문으로 */
+        var nb = normBox({ x: s.x, y: s.y, w: s.w, h: s.h }, pic);
+        var lines = [];
+        s.paras.forEach(function (q) {
+          var t = String(q.text || '').trim();
+          if (!t) return;
+          lines.push({
+            text: t,
+            sz: r4(((q.sz || 1000) / 100 / 72) / pic.w),          /* 그림 폭 대비 비율 */
+            bold: !!q.bold, color: q.color || '', algn: q.algn || ''
+          });
+        });
+        if (hasLine || hasFill) {
+          ops.push(opShape(s, nb, pic));
+        }
+        if (lines.length) {
+          ops.push({
+            t: 't', x: nb.x, y: nb.y, w: nb.w, h: nb.h, rot: r4(s.rot || 0),
+            anchor: s.anchor === 'ctr' ? 'ctr' : (s.anchor === 'b' ? 'b' : 't'),
+            lines: lines
+          });
+          s.overlay = true;                                   /* 본문 텍스트로 중복 추출 금지 */
+        }
+        return;
+      }
+
+      if (!hasLine && !hasFill) return;
+      if (hasFill && !hasLine && sArea > pa * 0.10) return;     /* 큰 배경 패널은 그리지 않음 */
+      var nb2 = normBox({ x: s.x, y: s.y, w: s.w, h: s.h }, pic);
+      var op = opShape(s, nb2, pic);
+      if (kind === 'line' && !hasLine) return;
+      if (kind === 'line') { op.flipH = !!s.flipH; op.flipV = !!s.flipV; }
+      ops.push(op);
+    });
+    return ops;
+  }
+  function opShape(s, nb, pic) {
+    var kind = geomKind(s);
+    var fill = (s.fill && s.fill.color) ? { color: s.fill.color, alpha: s.fill.alpha == null ? 1 : s.fill.alpha } : null;
+    var line = (s.line && s.line.color) ? {
+      color: s.line.color, alpha: s.line.alpha == null ? 1 : s.line.alpha,
+      w: r4((s.line.w || 0.01) / pic.w), dash: s.line.dash || '', head: s.line.head || '', tail: s.line.tail || ''
+    } : null;
+    return {
+      t: 's', x: nb.x, y: nb.y, w: nb.w, h: nb.h, rot: r4(s.rot || 0),
+      geom: kind, adj: (s.geom && s.geom.adj) || 0.16667, fill: fill, line: line
+    };
   }
 
   /* ---------- image encode ---------- */
@@ -1650,6 +1893,149 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
     x.drawImage(bmp, 0, 0, cw, ch);
     var out = c.toDataURL('image/jpeg', opt.q);
     return { src: out, w: cw, h: ch, origW: w0, origH: h0 };
+  }
+
+  /* ---------- 강조 도형을 캔버스에 그리기 ---------- */
+  var OVERLAY_FONT = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","NanumBarunGothic","Helvetica Neue",Arial,sans-serif';
+  function roundRectPath(ctx, x, y, w, h, r) {
+    r = Math.max(0, Math.min(r, Math.min(Math.abs(w), Math.abs(h)) / 2));
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+  function shapePath(ctx, o, x, y, w, h) {
+    ctx.beginPath();
+    if (o.geom === 'line') {
+      var x1 = x, y1 = y, x2 = x + w, y2 = y + h;
+      if (o.flipH) { var t1 = x1; x1 = x2; x2 = t1; }
+      if (o.flipV) { var t2 = y1; y1 = y2; y2 = t2; }
+      ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+      return;
+    }
+    if (o.geom === 'ellipse') {
+      ctx.ellipse(x + w / 2, y + h / 2, Math.abs(w) / 2, Math.abs(h) / 2, 0, 0, Math.PI * 2);
+      return;
+    }
+    if (o.geom === 'roundRect') {
+      roundRectPath(ctx, x, y, w, h, Math.min(Math.abs(w), Math.abs(h)) * (o.adj || 0.16667));
+      return;
+    }
+    if (o.geom === 'triangle') {
+      ctx.moveTo(x + w / 2, y); ctx.lineTo(x + w, y + h); ctx.lineTo(x, y + h); ctx.closePath();
+      return;
+    }
+    ctx.rect(x, y, w, h);
+  }
+  function dashArr(kind, lw) {
+    var u = Math.max(1, lw);
+    if (kind === 'dot' || kind === 'sysDot') return [u, u * 1.6];
+    if (kind === 'dash' || kind === 'sysDash') return [u * 4, u * 2.6];
+    if (kind === 'lgDash') return [u * 8, u * 3];
+    if (kind === 'dashDot' || kind === 'lgDashDot' || kind === 'sysDashDot') return [u * 4, u * 2.4, u, u * 2.4];
+    if (kind === 'lgDashDotDot') return [u * 8, u * 2.4, u, u * 2.4, u, u * 2.4];
+    return [];
+  }
+  function arrowAt(ctx, x1, y1, x2, y2, lw) {
+    var ang = Math.atan2(y2 - y1, x2 - x1);
+    var s = Math.max(4, lw * 3.4);
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - s * Math.cos(ang - 0.42), y2 - s * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - s * Math.cos(ang + 0.42), y2 - s * Math.sin(ang + 0.42));
+    ctx.closePath(); ctx.fill();
+  }
+  function drawOps(ctx, ops, W, H) {
+    ops.forEach(function (o) {
+      ctx.save();
+      var x = o.x * W, y = o.y * H, w = o.w * W, h = o.h * H;
+      if (o.rot) {
+        var cx = x + w / 2, cy = y + h / 2;
+        ctx.translate(cx, cy); ctx.rotate(o.rot * Math.PI / 180); ctx.translate(-cx, -cy);
+      }
+      if (o.fill && o.fill.color) {
+        ctx.save();
+        ctx.globalAlpha = o.fill.alpha == null ? 1 : o.fill.alpha;
+        ctx.fillStyle = o.fill.color;
+        shapePath(ctx, o, x, y, w, h);
+        ctx.fill();
+        ctx.restore();
+      }
+      if (o.line && o.line.color) {
+        ctx.save();
+        ctx.globalAlpha = o.line.alpha == null ? 1 : o.line.alpha;
+        ctx.strokeStyle = o.line.color;
+        ctx.lineWidth = Math.max(1, (o.line.w || 0.004) * W);
+        ctx.lineJoin = 'miter';
+        var da = dashArr(o.line.dash, ctx.lineWidth);
+        ctx.setLineDash(da);
+        shapePath(ctx, o, x, y, w, h);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        if (o.geom === 'line' && (o.line.head || o.line.tail)) {
+          ctx.fillStyle = o.line.color;
+          var x1 = o.flipH ? x + w : x, y1 = o.flipV ? y + h : y;
+          var x2 = o.flipH ? x : x + w, y2 = o.flipV ? y : y + h;
+          if (o.line.head) arrowAt(ctx, x2, y2, x1, y1, ctx.lineWidth);
+          if (o.line.tail) arrowAt(ctx, x1, y1, x2, y2, ctx.lineWidth);
+        }
+        ctx.restore();
+      }
+      if (o.t === 't' && o.lines && o.lines.length) {
+        var tot = 0;
+        o.lines.forEach(function (l) { tot += Math.max(6, l.sz * W) * 1.16; });
+        var ty = y;
+        if (o.anchor === 'ctr') ty = y + (h - tot) / 2;
+        else if (o.anchor === 'b') ty = y + h - tot;
+        ctx.textBaseline = 'top';
+        ctx.globalAlpha = 1;
+        o.lines.forEach(function (l) {
+          var px = Math.max(6, l.sz * W);
+          ctx.font = (l.bold ? '700 ' : '400 ') + px.toFixed(1) + 'px ' + OVERLAY_FONT;
+          ctx.fillStyle = l.color || '#1a1a1a';
+          var tx = x, align = 'left';
+          if (l.algn === 'ctr') { tx = x + w / 2; align = 'center'; }
+          else if (l.algn === 'r') { tx = x + w; align = 'right'; }
+          ctx.textAlign = align;
+          ctx.fillText(l.text, tx, ty);
+          ty += px * 1.16;
+        });
+      }
+      ctx.restore();
+    });
+  }
+
+  /* 그림을 srcRect 만큼 잘라내고, 그 위에 강조 도형을 그려 넣는다 */
+  async function renderPic(u8, mime, crop, ops, picW, picH, opt) {
+    opt = opt || QUALITY.std;
+    if (mime === 'image/svg+xml') return { src: bytesToDataUrl(u8, mime), w: 0, h: 0, origW: 0, origH: 0 };
+    var bmp = await decodeBlob(new Blob([u8], { type: mime }));
+    var sw = bmp.width || bmp.naturalWidth, sh = bmp.height || bmp.naturalHeight;
+    var c = crop || { l: 0, t: 0, r: 0, b: 0 };
+    var sx0 = Math.round(sw * (c.l || 0)), sy0 = Math.round(sh * (c.t || 0));
+    var sx1 = Math.max(sx0 + 1, Math.round(sw * (1 - (c.r || 0))));
+    var sy1 = Math.max(sy0 + 1, Math.round(sh * (1 - (c.b || 0))));
+    sx1 = Math.min(sw, sx1); sy1 = Math.min(sh, sy1);
+    var cw0 = sx1 - sx0, ch0 = sy1 - sy0;
+    var scale = Math.min(1, opt.max / Math.max(cw0, ch0));
+    var cw = Math.max(1, Math.round(cw0 * scale)), ch = Math.max(1, Math.round(ch0 * scale));
+    var cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
+    var cx = cv.getContext('2d');
+    cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, cw, ch);
+    cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high';
+    cx.drawImage(bmp, sx0, sy0, cw0, ch0, 0, 0, cw, ch);
+    var hasOps = !!(ops && ops.length);
+    if (hasOps) { try { drawOps(cx, ops, cw, ch); } catch (e) { console.warn('overlay draw failed', e); } }
+    var src = cv.toDataURL('image/jpeg', opt.q);
+    if (bmp.close) { try { bmp.close(); } catch (e) { } }
+    var cropped = (c.l || c.t || c.r || c.b);
+    if (!hasOps && !cropped && scale === 1 && u8.length < 380 * 1024) {
+      var orig = bytesToDataUrl(u8, mime);
+      if (orig.length < src.length) return { src: orig, w: sw, h: sh, origW: sw, origH: sh };
+    }
+    return { src: src, w: cw, h: ch, origW: sw, origH: sh };
   }
   async function optimizeBytes(u8, mime, qualityKey) {
     var opt = QUALITY[qualityKey] || QUALITY.std;
@@ -1720,22 +2106,28 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
   }
 
   function organizeSlide(shapes, index, total, mediaInfo) {
-    var textShapes = shapes.filter(function (s) { return s.type === 'text' && s.paras.some(function (p) { return p.text; }); });
+    var textShapes = shapes.filter(function (s) { return s.type === 'text' && !s.overlay && s.paras.some(function (p) { return p.text; }); });
     var pics = shapes.filter(function (s) { return s.type === 'pic'; }).sort(byPos);
     var tables = shapes.filter(function (s) { return s.type === 'table'; }).sort(byPos).map(function (s) {
       return { header: true, rows: s.rows, on: true };
     });
     textShapes.sort(byPos);
 
-    /* --- images (dedupe same media, keep first position) --- */
+    /* --- images: 크롭·위치가같은 경우만 중복으로 묶는다 --- */
     var images = [], seen = {};
     pics.forEach(function (p) {
-      var info = mediaInfo[p.target];
+      var key = p.jobKey || p.target;
+      var info = mediaInfo[key];
       if (!info) return;
-      if (seen[p.target]) { seen[p.target].dup = (seen[p.target].dup || 0) + 1; return; }
+      var sig = picSig(p);
+      if (seen[sig]) { seen[sig].dup = (seen[sig].dup || 0) + 1; return; }
       var name = String(p.target).split('/').pop();
-      var im = { id: uid(), ref: p.target, src: info.src, w: info.w, h: info.h, on: true, dup: 0, label: p.descr || name };
-      seen[p.target] = im; images.push(im);
+      var im = {
+        id: uid(), mk: key, ref: p.target, src: info.src, w: info.w, h: info.h, on: true, dup: 0,
+        label: p.descr || name,
+        crop: p.crop || { l: 0, t: 0, r: 0, b: 0 }, ops: p.ops || [], pw: p.w, ph: p.h
+      };
+      seen[sig] = im; images.push(im);
     });
 
     /* --- title: largest font, top-most on tie; skip pure numbers/symbols --- */
@@ -1910,30 +2302,42 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
       rawSlides.push(collectShapes(doc.documentElement, rels));
     }
 
-    /* collect unique media paths */
-    var refs = [];
+    /* 각 그림의 크롭(srcRect)·강조 도형을 먼저 계산하고,
+       같은 파일이라도 크롭·위치·오버레이가 다르면 각각 별도로 렌더한다 */
+    var jobs = [], jobIndex = {}, seq = 0;
     rawSlides.forEach(function (shapes) {
+      assignShapes(shapes);
       shapes.forEach(function (s) {
-        if (s.type === 'pic' && refs.indexOf(s.target) < 0) refs.push(s.target);
+        if (s.type !== 'pic') return;
+        if (!(Math.abs(s.w) > 0.01 && Math.abs(s.h) > 0.01)) return;
+        s.ops = buildOps(s, s.assigned || []);
+        var sig = picSig(s);
+        if (!(sig in jobIndex)) {
+          jobIndex[sig] = 'k' + (++seq);
+          jobs.push(s);
+        }
+        s.jobKey = jobIndex[sig];
       });
     });
 
-    var mediaInfo = {};
+    var mediaInfo = {}, mediaBytes = {};
     mediaStore = {};
-    for (var k = 0; k < refs.length; k++) {
-      var ref = refs[k];
-      if (onProgress) onProgress('이미지 정리 중… (' + (k + 1) + ' / ' + refs.length + ')');
-      var mime = mimeOf(ref);
+    var qOpt = QUALITY[qualityKey] || QUALITY.std;
+    for (var k = 0; k < jobs.length; k++) {
+      var job = jobs[k];
+      if (mediaInfo[job.jobKey]) continue;
+      if (onProgress) onProgress('이미지 정리 중… (' + (k + 1) + ' / ' + jobs.length + ')');
+      var mime = mimeOf(job.target);
       if (!mime) continue;
-      var mf = zip.file(ref);
+      var mf = zip.file(job.target);
       if (!mf) continue;
       try {
-        var u8 = await mf.async('uint8array');
-        mediaStore[ref] = { u8: u8, mime: mime };
-        var info = await optimizeBytes(u8, mime, qualityKey);
-        mediaInfo[ref] = info;
+        var u8 = mediaBytes[job.target];
+        if (!u8) { u8 = await mf.async('uint8array'); mediaBytes[job.target] = u8; }
+        mediaStore[job.target] = { u8: u8, mime: mime };
+        mediaInfo[job.jobKey] = await renderPic(u8, mime, job.crop, job.ops, job.w, job.h, qOpt);
       } catch (err) {
-        console.warn('skip image', ref, err);
+        console.warn('skip image', job.target, err);
       }
     }
 
@@ -2037,19 +2441,104 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
         paragraphs: Array.isArray(sl.paragraphs) ? sl.paragraphs : [],
         notes: Array.isArray(sl.notes) ? sl.notes : [],
         tables: Array.isArray(sl.tables) ? sl.tables.map(function (t) { return { header: t.header !== false, rows: t.rows || [], on: t.on !== false }; }) : [],
-        images: Array.isArray(sl.images) ? sl.images.map(function (im) { return { id: im.id || uid(), ref: im.ref || '', src: im.src || '', w: im.w || 0, h: im.h || 0, on: im.on !== false, dup: im.dup || 0, label: im.label || '' }; }) : []
+        images: Array.isArray(sl.images) ? sl.images.map(function (im) {
+          return {
+            id: im.id || uid(), mk: im.mk || im.ref || '', ref: im.ref || '', src: im.src || '',
+            w: im.w || 0, h: im.h || 0, on: im.on !== false, dup: im.dup || 0, label: im.label || '',
+            crop: im.crop && typeof im.crop === 'object' ? im.crop : { l: 0, t: 0, r: 0, b: 0 },
+            ops: Array.isArray(im.ops) ? im.ops : [],
+            pw: im.pw || 0, ph: im.ph || 0
+          };
+        }) : []
       };
       base.slides.push(o);
     });
     return base;
   }
+  /* ---------- 저장: IndexedDB 우선, localStorage 는 보조 ---------- */
+  var IDB_NAME = 'pptg_deck_v1', IDB_STORE = 'kv', IDB_KEY = 'deck';
+  var idbPromise = null;
+  function idbOpen() {
+    if (idbPromise) return idbPromise;
+    idbPromise = new Promise(function (resolve) {
+      try {
+        if (!window.indexedDB) { resolve(null); return; }
+        var req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = function () {
+          var db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+        };
+        req.onsuccess = function () { resolve(req.result); };
+        req.onerror = function () { resolve(null); };
+        req.onblocked = function () { resolve(null); };
+      } catch (e) { resolve(null); }
+    });
+    return idbPromise;
+  }
+  function idbSet(val) {
+    return idbOpen().then(function (db) {
+      return new Promise(function (res) {
+        if (!db) { res(false); return; }
+        try {
+          var tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(val, IDB_KEY);
+          tx.oncomplete = function () { res(true); };
+          tx.onerror = function () { res(false); };
+          tx.onabort = function () { res(false); };
+        } catch (e) { res(false); }
+      });
+    }).catch(function () { return false; });
+  }
+  function idbGet() {
+    return idbOpen().then(function (db) {
+      return new Promise(function (res) {
+        if (!db) { res(null); return; }
+        try {
+          var tx = db.transaction(IDB_STORE, 'readonly');
+          var rq = tx.objectStore(IDB_STORE).get(IDB_KEY);
+          rq.onsuccess = function () { res(rq.result || null); };
+          rq.onerror = function () { res(null); };
+        } catch (e) { res(null); }
+      });
+    }).catch(function () { return null; });
+  }
+  function idbDel() {
+    return idbOpen().then(function (db) {
+      if (!db) return false;
+      try { db.transaction(IDB_STORE, 'readwrite').objectStore(IDB_STORE).delete(IDB_KEY); return true; } catch (e) { return false; }
+    }).catch(function () { return false; });
+  }
+
+  var saving = false, savePending = false;
   function saveState() {
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(function () {
-      try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) { /* quota */ }
-    }, 400);
+    saveTimer = setTimeout(persistState, 400);
   }
-  function loadState() {
+  async function persistState() {
+    if (saving) { savePending = true; return; }
+    saving = true;
+    var json = null;
+    try { json = JSON.stringify(state); } catch (e) { saving = false; return; }
+    var ok = await idbSet(json);
+    if (json.length < 1200000) {
+      try { localStorage.setItem(LS_KEY, json); } catch (e) { /* quota */ }
+    } else if (ok) {
+      try { localStorage.removeItem(LS_KEY); } catch (e) { }
+    } else {
+      try { localStorage.setItem(LS_KEY, json); } catch (e) { /* 정말 저장 공간이 부족하면 포기 */ }
+    }
+    window.__pptgSaved = { at: Date.now(), size: json.length, idb: ok };
+    saving = false;
+    if (savePending) { savePending = false; saveState(); }
+  }
+  async function loadState() {
+    var json = await idbGet();
+    if (json) {
+      try {
+        var a = JSON.parse(json);
+        if (a && Array.isArray(a.slides)) return normalizeState(a);
+      } catch (e) { }
+    }
     try {
       var raw = localStorage.getItem(LS_KEY);
       if (!raw) return null;
@@ -2094,9 +2583,10 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
       var imgs = (s.images || []).filter(function (im) { return im.on !== false && im.src; });
       if (imgs.length) {
         o.images = imgs.map(function (im) {
-          if (im.ref) {
-            media[im.ref] = { src: im.src, w: im.w, h: im.h };
-            return { ref: im.ref };
+          var key = im.mk || im.ref || im.id;
+          if (key) {
+            media[key] = { src: im.src, w: im.w, h: im.h };
+            return { ref: key };
           }
           return { src: im.src, w: im.w, h: im.h };
         });
@@ -2567,7 +3057,7 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
     var jobs = [];
     state.slides.forEach(function (s) {
       (s.images || []).forEach(function (im) {
-        var key = im.ref || im.id;
+        var key = im.mk || im.ref || im.id;
         if (done[key]) { done[key].push(im); } else { done[key] = [im]; jobs.push(key); }
       });
     });
@@ -2580,8 +3070,12 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
         var first = list[0];
         var res = null;
         var st = first.ref && mediaStore[first.ref];
-        if (st) res = await optimizeBytes(st.u8, st.mime, q);
-        else res = await optimizeFromSrc(first.src, q);
+        if (st) {
+          try {
+            res = await renderPic(st.u8, st.mime, first.crop, first.ops || [], first.pw || 1, first.ph || 1, QUALITY[q]);
+          } catch (e) { res = null; }
+        }
+        if (!res) res = await optimizeFromSrc(first.src, q);
         list.forEach(function (im) { im.src = res.src; im.w = res.w; im.h = res.h; });
         changed = true;
       }
@@ -2715,7 +3209,7 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
   async function init() {
     if (await tryCustomerHash()) return;
 
-    var saved = loadState();
+    var saved = await loadState();
     state = saved || defaultDeck();
     state = normalizeState(state);
     window.PPTGuideEditor = {
