@@ -1423,25 +1423,29 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
     if (!id || !key || !/^[A-Za-z0-9]{6,32}$/.test(id) || !/^[A-Za-z0-9_-]{16,64}$/.test(key)) { fail(); return; }
 
     var encUrl = '../v/' + id + '.enc';
+    var rawKey = b64urlToBytes(key);
+    function decryptBytes(all) {
+      if (!all || all.length < 12 + 17) return Promise.reject(new Error('short'));
+      var iv = all.subarray(0, 12);
+      var ct = all.subarray(12);
+      return crypto.subtle.importKey('raw', rawKey, { name: 'AES-GCM' }, false, ['decrypt'])
+        .then(function (k) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, k, ct); });
+    }
     var pb = withTimeout(fetch(encUrl, { cache: 'no-store' }), 20000).then(function (res) {
       if (!res.ok) throw new Error('http ' + res.status);
       return res.arrayBuffer();
     }).then(function (buf) {
-      var text = new TextDecoder().decode(new Uint8Array(buf));
-      /* 파일 안의 공백·줄바꿈은 무시 (base64 본문만 사용) */
-      var b64 = text.replace(/[^A-Za-z0-9+/=]/g, '');
-      var all = b64ToBytes(b64);
-      if (all.length < 12 + 17) throw new Error('short');
-      var iv = all.subarray(0, 12);
-      var ct = all.subarray(12);
-      return crypto.subtle.importKey('raw', b64urlToBytes(key), { name: 'AES-GCM' }, false, ['decrypt'])
-        .then(function (k) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, k, ct); })
-        .then(function (pt) {
-          var b = new Uint8Array(pt);
-          if (!b.length) throw new Error('empty');
-          if (b[0] === FORMAT_JSON) b = b.subarray(1);
-          return JSON.parse(new TextDecoder().decode(b));
-        });
+      var raw = new Uint8Array(buf);
+      return decryptBytes(raw).catch(function () {
+        var text = new TextDecoder().decode(raw);
+        var b64 = text.replace(/[^A-Za-z0-9+/=]/g, '');
+        return decryptBytes(b64ToBytes(b64));
+      });
+    }).then(function (pt) {
+      var b = new Uint8Array(pt);
+      if (!b.length) throw new Error('empty');
+      if (b[0] === FORMAT_JSON) b = b.subarray(1);
+      return JSON.parse(new TextDecoder().decode(b));
     });
 
     withTimeout(pb, 45000).then(function (data) {
