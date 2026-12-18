@@ -1725,7 +1725,10 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
         if (tc.localName !== 'tc') return;
         var cs = Math.max(1, parseInt(tc.getAttribute('gridSpan'), 10) || 1);
         var rs = Math.max(1, parseInt(tc.getAttribute('rowSpan'), 10) || 1);
+        var vm = tc.getAttribute('vMerge'), hm = tc.getAttribute('hMerge');
+        var cont = (vm === '1' || vm === 'true' || hm === '1' || hm === 'true');
         while (taken[r + ':' + c]) c++;
+        if (cont) return;   // 병합으로 가려진 자리 — 이미 위/왼쪽 셀이 차지함
         var lines = [];
         var ps = tc.getElementsByTagNameNS(NS_A, 'p');
         Array.prototype.forEach.call(ps, function (p) {
