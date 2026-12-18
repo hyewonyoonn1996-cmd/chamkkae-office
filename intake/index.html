@@ -555,12 +555,14 @@
           <p class="err" id="errRrn" hidden></p>
         </div>
         <div class="field">
-          <label for="iJob">직업 <span class="opt">선택</span></label>
+          <label for="iJob">직업 <span class="req">*</span></label>
           <input id="iJob" type="text" maxlength="40" placeholder="예: 회사원 / 교사 / 자영업" autocomplete="off" />
+          <p class="err" id="errJob" hidden></p>
         </div>
         <div class="field">
-          <label for="iAddr">주소 <span class="opt">선택</span></label>
+          <label for="iAddr">주소 <span class="req">*</span></label>
           <input id="iAddr" type="text" maxlength="120" placeholder="도로명 주소" autocomplete="off" />
+          <p class="err" id="errAddr" hidden></p>
         </div>
       </div>
     </section>
@@ -1023,6 +1025,8 @@
       if (digits(sPhone.value).length >= 9) sPhone.classList.remove('is-invalid');
     }
   });
+  iJob.addEventListener('input', function () { clearErr('errJob', iJob); });
+  iAddr.addEventListener('input', function () { clearErr('errAddr', iAddr); });
 
   /* 입력을 고치기 시작하면 상단 요약 오류는 숨겁니다 */
   ['input', 'change'].forEach(function (evt) {
@@ -1242,6 +1246,14 @@
     if (phoneD.length < 9 || phoneD.length > 11) { setErr('errPhone', '연락처를 010-0000-0000 형식으로 입력해 주세요.'); iPhone.classList.add('is-invalid'); fail(iPhone); }
     else clearErr('errPhone', iPhone);
 
+    // 직업
+    if (!iJob.value.trim()) { setErr('errJob', '직업을 입력해 주세요.'); iJob.classList.add('is-invalid'); fail(iJob); }
+    else clearErr('errJob', iJob);
+
+    // 주소
+    if (!iAddr.value.trim()) { setErr('errAddr', '주소를 입력해 주세요.'); iAddr.classList.add('is-invalid'); fail(iAddr); }
+    else clearErr('errAddr', iAddr);
+
     // 알릴의무 01~04
     Object.keys(Q_META).forEach(function (k) {
       var meta = Q_META[k];
@@ -1304,6 +1316,8 @@
         !name ? '기본 정보' : '',
         rrnD.length !== 13 || !rrnBirthISO(rrnD) ? '주민등록번호' : '',
         phoneD.length < 9 ? '연락처' : '',
+        !iJob.value.trim() ? '직업' : '',
+        !iAddr.value.trim() ? '주소' : '',
         Object.keys(Q_META).some(function (k) {
           var ans = checkedVal(k);
           if (!ans) return true;
