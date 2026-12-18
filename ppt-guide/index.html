@@ -527,7 +527,8 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
 .pg-cover-hero .pg-hero-foot{width:100%;display:flex;flex-direction:column;align-items:center;padding-bottom:4px}
 .pg-cover-hero .pg-cover-meta{align-items:center;text-align:center;margin-top:0;padding-top:0;gap:5px}
 .pg-cover-hero .pg-hero-extra{width:100%;margin-top:20px;text-align:left}
-@media (min-height:640px){.pg-sec .pg-cover-hero{min-height:72vh}}
+/* 스크롤형 첫 장은 화면 높이에 맞춰 — 아래 카드가 살짝 보이게 (--pg-vh 는 viewer가 채운다) */
+.pg-sec .pg-cover-hero{min-height:calc(var(--pg-vh,620px) - 132px)}
 @media (max-width:360px){.pg-hero-ln{font-size:28px}.pg-hero-mid-sm .pg-hero-ln{font-size:24px}}
 
 .pg-closing{justify-content:center;text-align:center;align-items:center;padding:10px 0 6px}
@@ -1246,8 +1247,7 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
       var prevTop = 0;
       var oldScroll = app.querySelector('.pg-scroll');
       if (keepScroll && oldScroll) prevTop = oldScroll.scrollTop;
-      app.className = 'pg-app pg-mode-scroll pg-theme-' + theme();
-      if (!n) {
+      app.className = 'pg-app pg-mode-scroll pg-theme-' + theme();      if (!n) {
         app.innerHTML = '<div class="pg-empty">표시할 장이 없습니다.</div>';
         return;
       }
@@ -1255,6 +1255,7 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
       app.innerHTML = topHtml('scroll') + '<div class="pg-scroll">' + body +
         '<div class="pg-foot"><b>' + esc(state.data.brand || '보담') + '</b> · 고객 안내서</div></div>';
       var sc = app.querySelector('.pg-scroll');
+      setScrollH();
       sc.addEventListener('scroll', onScroll, { passive: true });
       if (io) { try { io.disconnect(); } catch (e) { } }
       io = new IntersectionObserver(function (entries) {
@@ -1281,6 +1282,14 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
       requestAnimationFrame(function () { updateScrollUI(); });
       setTimeout(function () { if (mode === 'scroll' && app && app.querySelector('.pg-scroll')) updateScrollUI(); }, 300);
       scheduleFit();
+    }
+
+    /* 스크롤 영역 높이를 표지(이미지 없음) 첫 장에 알려 준다 — 화면을 꽉 채우되 다음 카드가 살짝 보이게 */
+    function setScrollH() {
+      if (!app) return;
+      var sc = app.querySelector('.pg-scroll');
+      if (!sc || !sc.clientHeight) return;
+      app.style.setProperty('--pg-vh', Math.max(560, Math.round(sc.clientHeight)) + 'px');
     }
 
     function jumpToSection(i, smooth) {
@@ -1577,7 +1586,7 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
       app.addEventListener('click', onAppClick);
       var onResize = function () {
         clearTimeout(rzTimer);
-        rzTimer = setTimeout(function () { if (!destroyed) fitTables(app); }, 120);
+        rzTimer = setTimeout(function () { if (!destroyed) { fitTables(app); if (mode === 'scroll') setScrollH(); } }, 120);
       };
       window.addEventListener('resize', onResize);
       window.addEventListener('orientationchange', onResize);
