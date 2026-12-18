@@ -3302,7 +3302,7 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
       console.error(e); hideBusy();
       if (e.status === 401) { openTokenModal({ msg: '토큰이 만료됐거나 잘못됐어요. 새 토큰을 만들어 다시 넣어 주세요.' }); return; }
       if (e.status === 403) { openTokenModal({ msg: '토큰에 권한이 없어요. 토큰을 만들 때 public_repo 권한을 체크했는지 확인해 주세요.' }); return; }
-      if (e.status === 404) { toast('저장소를 찾지 못했어요 — 설정을 확인해 주세요'); return; }
+      if (e.status === 404) { openTokenModal({ msg: '토큰에 이 저장소에 쓸 권한이 없어요. 토큰을 만들 때 public_repo 권한을 체크했는지 확인하고, 새 토큰을 넣어 주세요.' }); return; }
       if (e.status === 422) { toast('이미 있는 링크와 겹쳤어요. 한 번만 더 눌러 주세요'); return; }
       toast('올리지 못했어요 — 인터넷 연결을 확인해 주세요');
       return;
