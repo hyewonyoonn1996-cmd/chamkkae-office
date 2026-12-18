@@ -1198,7 +1198,8 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
     function jumpToSection(i, smooth) {
       var sc = app.querySelector('.pg-scroll'); if (!sc) return;
       var sec = sc.querySelector('#pg-sec-' + i); if (!sec) return;
-      sc.scrollTo({ top: Math.max(0, sec.offsetTop - 4), behavior: smooth ? 'smooth' : 'auto' });
+      var top = i === 0 ? 0 : Math.max(0, sec.offsetTop - 4);
+      sc.scrollTo({ top: top, behavior: smooth ? 'smooth' : 'auto' });
     }
 
     function activeSection() {
@@ -1209,6 +1210,8 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
       for (var i = 0; i < secs.length; i++) {
         if (secs[i].offsetTop <= line) act = i;
       }
+      /* 맨 위에 있을 때는 42% 선이 짧은 첫 장(이미지 없는 표지 등)을 지나도 첫 장을 유지 */
+      if (sc.scrollTop < 2) act = 0;
       return act;
     }
 
@@ -1254,9 +1257,10 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
       var fromIdx = idx;
       mode = m;
       if (mode === 'scroll') {
+        var target = keepIdx !== false ? fromIdx : idx;
         if (keepIdx !== false) idx = fromIdx;
         renderScroll(false);
-        if (keepIdx !== false) jumpToSection(idx, false);
+        if (keepIdx !== false) jumpToSection(target, false);
       } else {
         if (keepIdx === false) idx = fromIdx;
         renderCard();
