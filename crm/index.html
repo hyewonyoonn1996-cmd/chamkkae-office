@@ -4805,6 +4805,17 @@
   var intakeInbox = { items: [], loading: false, error: '', lastAt: 0 };
   function intakeItemRow(it) { return Number(it && it.row) || 0; }
   function intakeItemCode(it) { return extractIntakeCode(it && it.payload) || ''; }
+  function fmtInboxTime(v) {
+    var s = String(v || '').trim();
+    if (!s) return '';
+    /* 'yyyy-MM-dd HH:mm:ss' 형식이면 그대로 짧게 */
+    var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(s);
+    if (m) return Number(m[2]) + '.' + Number(m[3]) + ' ' + m[4] + ':' + m[5];
+    /* 시트가 날짜로 읽어 Date 문자열로 돌려준 경우 */
+    var d = new Date(s);
+    if (!isNaN(d.getTime())) return (d.getMonth() + 1) + '.' + d.getDate() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    return s;
+  }
   function intakeRowRegisteredLocally(row) {
     var r = Number(row) || 0;
     if (!r) return false;
@@ -4836,7 +4847,7 @@
     return items.map(function (it) {
       var row = intakeItemRow(it);
       var done = intakeRowRegisteredLocally(row);
-      var sub = [fmtPhone(it.mobile || ''), String(it.submittedAt || '')].filter(Boolean).join(' · ');
+      var sub = [fmtPhone(it.mobile || ''), fmtInboxTime(it.submittedAt)].filter(Boolean).join(' · ');
       return '<div class="ik-inbox-item" data-inbox-row="' + row + '">' +
         '<div class="ik-inbox-main"><div class="ik-inbox-name">' + esc(it.name || '이름 없음') + (done ? ' <span class="ik-inbox-done">이미 등록됨</span>' : '') + '</div>' +
         '<div class="ik-inbox-sub">' + esc(sub || ('시트 ' + row + '행')) + '</div></div>' +
