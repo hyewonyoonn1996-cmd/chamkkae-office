@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-19 06:10",
+  "updatedAt": "2026-12-19 09:10",
   "planDate": "2026-12-19",
   "dateLabel": "12.19",
   "weekdayLabel": "토요일",
-  "greeting": "천안 09시 구름조금 -3° · 12시 구름많음 0° · 15시 흐림 1° · 18시 구름많음 -1°\n오늘 일정: 14:00 리뉴스킨(신부동) · 19:00 둥이생파",
+  "greeting": "천안 09시 구름많음 -4° · 12시 구름많음 0° · 15시 흐림 1° · 18시 구름많음 -1°\n오늘 일정: 14:00 리뉴스킨(신부동) · 19:00 둥이생파",
   "todayCount": 2,
   "todaySummary": "리뉴스킨 · 둥이생파 있는 하루",
   "nextEventTitle": "리뉴스킨(신부동)",
@@ -11,31 +11,6 @@
   "nextEventRange": "12/19(토)",
   "nextEventMeta": "14:00 · 오전 9시 알림",
   "events": [
-    {
-      "date": "2026-12-17",
-      "endDate": "2026-12-18",
-      "dateLabel": "12/17",
-      "weekday": "목",
-      "title": "12월 DM 준비",
-      "meta": "12/17(목)~12/18(금) · 구간 일정",
-      "accent": "mustard"
-    },
-    {
-      "date": "2026-12-18",
-      "dateLabel": "12/18",
-      "weekday": "금",
-      "title": "NRD설계팀모임",
-      "meta": "종일 · 오전 9시 알림",
-      "accent": "lav"
-    },
-    {
-      "date": "2026-12-18",
-      "dateLabel": "12/18",
-      "weekday": "금",
-      "title": "📱",
-      "meta": "종일 · 오전 9시 알림",
-      "accent": "mustard"
-    },
     {
       "date": "2026-12-19",
       "dateLabel": "12/19",
