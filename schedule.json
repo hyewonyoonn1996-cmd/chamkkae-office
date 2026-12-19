@@ -1,32 +1,16 @@
 {
-  "updatedAt": "2026-12-19 22:08",
-  "planDate": "2026-12-19",
-  "dateLabel": "12.19",
-  "weekdayLabel": "토요일",
-  "greeting": "천안 09시 구름조금 -3° · 12시 구름많음 0° · 15시 흐림 2° · 18시 흐림 0°\n오늘 일정: 14:00 리뉴스킨(신부동) · 19:00 둥이생파",
-  "todayCount": 2,
-  "todaySummary": "리뉴스킨 · 둥이생파 있는 하루",
-  "nextEventTitle": "리뉴스킨(신부동)",
-  "nextEventDate": "2026-12-19",
-  "nextEventRange": "12/19(토)",
-  "nextEventMeta": "14:00 · 오전 9시 알림",
+  "updatedAt": "2026-12-20 06:07",
+  "planDate": "2026-12-20",
+  "dateLabel": "12.20",
+  "weekdayLabel": "일요일",
+  "greeting": "천안 09시 구름조금 -5° · 12시 구름조금 0° · 15시 대체로 맑음 3° · 18시 맑음 0°\n오늘 일정: 자동차교육 복습 (12/20~23)",
+  "todayCount": 1,
+  "todaySummary": "자동차교육 복습 시작하는 하루",
+  "nextEventTitle": "자동차교육 복습",
+  "nextEventDate": "2026-12-20",
+  "nextEventRange": "12/20(일)~12/23(수)",
+  "nextEventMeta": "구간 일정 · 오늘 시작",
   "events": [
-    {
-      "date": "2026-12-19",
-      "dateLabel": "12/19",
-      "weekday": "토",
-      "title": "리뉴스킨(신부동)",
-      "meta": "14:00 · 오전 9시 알림",
-      "accent": "lav"
-    },
-    {
-      "date": "2026-12-19",
-      "dateLabel": "12/19",
-      "weekday": "토",
-      "title": "둥이생파 🎂",
-      "meta": "19:00 · 오전 9시 알림",
-      "accent": "pink"
-    },
     {
       "date": "2026-12-20",
       "endDate": "2026-12-23",
@@ -229,9 +213,9 @@
       "done": true
     },
     {
-      "date": "2026-12-19",
-      "dateLabel": "12/19",
-      "weekday": "토",
+      "date": "2026-12-20",
+      "dateLabel": "12/20",
+      "weekday": "일",
       "title": "헬스장",
       "meta": "할일",
       "done": false
