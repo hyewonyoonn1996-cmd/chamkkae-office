@@ -448,6 +448,53 @@ body.modal-open{overflow:hidden}
 .open-btn:hover{filter:brightness(1.1)}
 .open-btn:active{transform:scale(.96)}
 .t-data b{font-weight:700;font-size:12.5px;color:var(--text)}
+/* 도구 표 접기/펼치기 */
+.table-head-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.table-head-actions .card-note{padding-top:0}
+.tbl-toggle{
+  display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:9px;
+  border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);
+  font-size:12px;font-weight:800;white-space:nowrap;line-height:1;
+  transition:background .15s ease,border-color .15s ease,transform .1s ease;
+}
+.tbl-toggle:hover{background:var(--accent-soft);border-color:var(--accent)}
+.tbl-toggle:active{transform:scale(.96)}
+.tbl-toggle .tt-arrow{font-size:10px;line-height:1;color:var(--muted)}
+.tool-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .24s ease,visibility 0s linear 0s}
+.table-card.is-collapsed .tool-body{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .24s ease,visibility 0s linear .24s}
+.tool-body-inner{min-height:0;overflow:hidden}
+.tool-cat{margin-top:8px}
+.tool-cat-head{
+  display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;
+  width:100%;margin:0;padding:8px 10px;border:0;border-radius:11px;background:var(--surface-2);
+  color:var(--text);text-align:left;font-family:inherit;
+  transition:background .15s ease,color .15s ease;
+}
+.tool-cat-head:hover{background:var(--accent-soft)}
+.tool-cat-head:focus-visible{outline:3px solid var(--ring);outline-offset:1px}
+.tch-left{display:flex;align-items:center;gap:4px;min-width:0;white-space:nowrap}
+.tch-name{font-size:12.5px;font-weight:800;letter-spacing:.01em;color:var(--text)}
+.tch-count{font-size:11.5px;font-weight:700;color:var(--muted)}
+.tch-right{display:flex;align-items:center;gap:10px;margin-left:auto;min-width:0}
+.tch-stat{font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tch-stat b{font-size:12.5px;font-weight:800;color:var(--text);margin-left:4px}
+.tch-arrow{flex:0 0 14px;width:14px;text-align:center;font-size:11px;line-height:1;color:var(--muted)}
+.tool-cat.is-collapsed .tch-arrow{color:var(--accent)}
+.tool-cat-list{display:grid;grid-template-rows:1fr;transition:grid-template-rows .24s ease,visibility 0s linear 0s}
+.tool-cat.is-collapsed .tool-cat-list{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .24s ease,visibility 0s linear .24s}
+.tool-cat-inner{min-height:0;overflow:hidden}
+@media(prefers-reduced-motion:reduce){
+  .tool-body,.table-card.is-collapsed .tool-body,.tool-cat-list,.tool-cat.is-collapsed .tool-cat-list{transition:none}
+}
+@media(max-width:420px){
+  .tbl-toggle{height:28px;padding:0 9px;font-size:11.5px}
+  .tool-cat-head{padding:8px 9px;gap:4px 8px}
+  .tch-name{font-size:11.5px}
+  .tch-count{font-size:10.5px}
+  .tch-right{gap:7px}
+  .tch-stat{font-size:10.5px}
+  .tch-stat b{font-size:11px;margin-left:3px}
+}
 @media(max-width:820px){
   .tool-head{display:none}
   .tool-row{
@@ -711,18 +758,25 @@ body.modal-open{overflow:hidden}
           </article>
         </div>
 
-        <section class="card table-card">
+        <section class="card table-card" id="toolCard">
           <div class="card-head">
             <div>
               <h3 class="card-title">📊 도구별 실적 &amp; 사용 현황</h3>
               <div class="card-sub">탭을 열면 사용 횟수가, 저장·복사·내보내기·발행 버튼을 누르면 제작·전달 건수가 자동 기록돼요.</div>
             </div>
-            <div class="card-note" id="tableNote"></div>
+            <div class="table-head-actions">
+              <div class="card-note" id="tableNote"></div>
+              <button type="button" class="tbl-toggle" id="tableToggle" aria-expanded="true" aria-controls="toolTableBody" title="표 접기"><span class="tt-label">접기</span><span class="tt-arrow" aria-hidden="true">▾</span></button>
+            </div>
           </div>
-          <div class="tool-head" aria-hidden="true">
-            <span>도구</span><span>이번 주 사용</span><span>제작·전달</span><span>보유 데이터</span><span>최근 사용</span><span></span>
+          <div class="tool-body" id="toolTableBody">
+            <div class="tool-body-inner">
+              <div class="tool-head" aria-hidden="true">
+                <span>도구</span><span>이번 주 사용</span><span>제작·전달</span><span>보유 데이터</span><span>최근 사용</span><span></span>
+              </div>
+              <div id="toolTable"></div>
+            </div>
           </div>
-          <div id="toolTable"></div>
         </section>
 
         <div class="grid-2 bottom-row">
@@ -832,6 +886,7 @@ body.modal-open{overflow:hidden}
     stats: 'bodam_hub_stats_v1',
     side:  'bodam_hub_sidebar_v1',
     groups:'bodam_hub_collapsed_groups_v1',
+    table: 'bodam_hub_table_collapse_v1',
     remote:'bodam_hub_remote_v1',
     schedCache: 'bodam_hub_schedule_cache_v1'
   };
@@ -1280,6 +1335,7 @@ body.modal-open{overflow:hidden}
      5. 상태
      ============================================================ */
   var stats = loadStats();
+  var tableCollapse = loadTableCollapse();
   var currentTab = 'dashboard';
   var frames = {};
   var resetArmed = false;
@@ -1350,6 +1406,62 @@ body.modal-open{overflow:hidden}
       else list = list.filter(function (g) { return g !== group; });
       saveCollapsedGroups(list);
     }
+  }
+
+  /* 도구 표 접기/펼치기 상태 (bodam_hub_table_collapse_v1) */
+  function loadTableCollapse() {
+    var raw = readLS(K.table);
+    var out = { section: false, cats: [] };
+    if (!raw || typeof raw !== 'object') return out;
+    out.section = !!raw.section;
+    if (Array.isArray(raw.cats)) out.cats = GROUPS.filter(function (g) { return raw.cats.indexOf(g) !== -1; });
+    return out;
+  }
+  function saveTableCollapse(o) {
+    try {
+      localStorage.setItem(K.table, JSON.stringify({
+        section: !!o.section,
+        cats: GROUPS.filter(function (g) { return o.cats.indexOf(g) !== -1; })
+      }));
+    } catch (e) {}
+  }
+  function applyTableCollapseUI() {
+    var card = $('#toolCard');
+    if (card) card.classList.toggle('is-collapsed', !!tableCollapse.section);
+    var btn = $('#tableToggle');
+    if (btn) {
+      var col = !!tableCollapse.section;
+      btn.setAttribute('aria-expanded', col ? 'false' : 'true');
+      btn.title = col ? '표 펼치기' : '표 접기';
+      var lbl = btn.querySelector('.tt-label');
+      if (lbl) lbl.textContent = col ? '펼치기' : '접기';
+      var arr = btn.querySelector('.tt-arrow');
+      if (arr) arr.textContent = col ? '▸' : '▾';
+    }
+    $$('#toolTable .tool-cat').forEach(function (el) {
+      var g = el.getAttribute('data-cat');
+      var c = tableCollapse.cats.indexOf(g) !== -1;
+      el.classList.toggle('is-collapsed', c);
+      var h = el.querySelector('[data-cat-toggle]');
+      if (h) {
+        h.setAttribute('aria-expanded', c ? 'false' : 'true');
+        h.title = g + (c ? ' 펼치기' : ' 접기');
+        var a = h.querySelector('.tch-arrow');
+        if (a) a.textContent = c ? '▸' : '▾';
+      }
+    });
+  }
+  function setTableCollapsed(collapsed, opts) {
+    tableCollapse.section = !!collapsed;
+    applyTableCollapseUI();
+    if (!opts || !opts.silent) saveTableCollapse(tableCollapse);
+  }
+  function setCatCollapsed(group, collapsed, opts) {
+    tableCollapse.cats = tableCollapse.cats.filter(function (g) { return g !== group; });
+    if (collapsed) tableCollapse.cats.push(group);
+    tableCollapse.cats = GROUPS.filter(function (g) { return tableCollapse.cats.indexOf(g) !== -1; });
+    applyTableCollapseUI();
+    if (!opts || !opts.silent) saveTableCollapse(tableCollapse);
   }
 
   function buildNav() {
@@ -1746,28 +1858,49 @@ body.modal-open{overflow:hidden}
 
   function renderToolTable(week) {
     var html = '';
-    APPS.forEach(function (a) {
-      var w = week.perApp[a.id];
-      var auto = appAuto(a.id), owned = appOwned(a.id), man = appManual(a.id);
-      var total = appTotal(a.id);
-      var snap = snapshot[a.id] || { metric:'—', lastAt:null };
-      var lastUsed = Math.max(Number(stats.lastUsed[a.id]) || 0, Number(snap.lastAt) || 0) || null;
-      var parts = [];
-      if (owned) parts.push('보유 ' + owned);
-      if (auto) parts.push('자동 ' + auto);
-      if (man) parts.push('보정 ' + (man > 0 ? '+' : '') + man);
-      html += '<div class="tool-row" data-app="' + a.id + '">' +
-        '<div class="t-name"><span class="t-ico" aria-hidden="true">' + a.icon + '</span>' +
-          '<div><b>' + esc(a.name) + '</b><em>' + esc(a.group) + ' · ' + esc(a.desc) + '</em></div></div>' +
-        '<div class="t-cell"><span class="t-label">이번 주 사용</span><b>' + fmtNum(w.total) + '회</b><em>열기 ' + w.opens + ' · 액션 ' + w.actions + '</em></div>' +
-        '<div class="t-cell"><span class="t-label">제작·전달</span><b>' + fmtNum(total) + '건</b><em>' + esc(parts.length ? parts.join(' · ') : '기록 없음') + '</em></div>' +
-        '<div class="t-cell t-data"><span class="t-label">보유 데이터</span><b>' + esc(snap.metric || '—') + '</b></div>' +
-        '<div class="t-cell"><span class="t-label">최근 사용</span><b style="font-size:12.5px">' + esc(fmtRelative(lastUsed)) + '</b><em>' + (lastUsed ? '자동 감지' : '기록 없음') + '</em></div>' +
-        '<button type="button" class="open-btn" data-open-app="' + a.id + '">열기</button>' +
-      '</div>';
+    GROUPS.forEach(function (g, gi) {
+      var apps = APPS.filter(function (a) { return a.group === g; });
+      var catWeek = 0, catTotal = 0;
+      apps.forEach(function (a) {
+        catWeek += (week.perApp[a.id] ? week.perApp[a.id].total : 0);
+        catTotal += appTotal(a.id);
+      });
+      var listId = 'toolCatList' + gi;
+      html += '<div class="tool-cat" data-cat="' + esc(g) + '">' +
+        '<button type="button" class="tool-cat-head" data-cat-toggle="' + esc(g) + '" aria-expanded="true" aria-controls="' + listId + '">' +
+          '<span class="tch-left"><span class="tch-name">' + esc(g) + '</span><span class="tch-count">· ' + apps.length + '개</span></span>' +
+          '<span class="tch-right">' +
+            '<span class="tch-stat">이번 주<b>' + fmtNum(catWeek) + '회</b></span>' +
+            '<span class="tch-stat">제작·전달<b>' + fmtNum(catTotal) + '건</b></span>' +
+            '<span class="tch-arrow" aria-hidden="true">▾</span>' +
+          '</span>' +
+        '</button>' +
+        '<div class="tool-cat-list" id="' + listId + '"><div class="tool-cat-inner">';
+      apps.forEach(function (a) {
+        var w = week.perApp[a.id];
+        var auto = appAuto(a.id), owned = appOwned(a.id), man = appManual(a.id);
+        var total = appTotal(a.id);
+        var snap = snapshot[a.id] || { metric:'—', lastAt:null };
+        var lastUsed = Math.max(Number(stats.lastUsed[a.id]) || 0, Number(snap.lastAt) || 0) || null;
+        var parts = [];
+        if (owned) parts.push('보유 ' + owned);
+        if (auto) parts.push('자동 ' + auto);
+        if (man) parts.push('보정 ' + (man > 0 ? '+' : '') + man);
+        html += '<div class="tool-row" data-app="' + a.id + '">' +
+          '<div class="t-name"><span class="t-ico" aria-hidden="true">' + a.icon + '</span>' +
+            '<div><b>' + esc(a.name) + '</b><em>' + esc(a.group) + ' · ' + esc(a.desc) + '</em></div></div>' +
+          '<div class="t-cell"><span class="t-label">이번 주 사용</span><b>' + fmtNum(w.total) + '회</b><em>열기 ' + w.opens + ' · 액션 ' + w.actions + '</em></div>' +
+          '<div class="t-cell"><span class="t-label">제작·전달</span><b>' + fmtNum(total) + '건</b><em>' + esc(parts.length ? parts.join(' · ') : '기록 없음') + '</em></div>' +
+          '<div class="t-cell t-data"><span class="t-label">보유 데이터</span><b>' + esc(snap.metric || '—') + '</b></div>' +
+          '<div class="t-cell"><span class="t-label">최근 사용</span><b style="font-size:12.5px">' + esc(fmtRelative(lastUsed)) + '</b><em>' + (lastUsed ? '자동 감지' : '기록 없음') + '</em></div>' +
+          '<button type="button" class="open-btn" data-open-app="' + a.id + '">열기</button>' +
+        '</div>';
+      });
+      html += '</div></div></div>';
     });
     $('#toolTable').innerHTML = html;
     $('#tableNote').textContent = '앱 ' + APPS.length + '개';
+    applyTableCollapseUI();
   }
 
   function ddayBetween(fromStr, toStr) {
@@ -2020,6 +2153,16 @@ body.modal-open{overflow:hidden}
 
     /* 대시보드 위임 클릭 */
     $('#view-dashboard').addEventListener('click', function (e) {
+      if (e.target.closest('#tableToggle')) {
+        setTableCollapsed(!tableCollapse.section);
+        return;
+      }
+      var catTg = e.target.closest('[data-cat-toggle]');
+      if (catTg) {
+        var cg = catTg.getAttribute('data-cat-toggle');
+        setCatCollapsed(cg, tableCollapse.cats.indexOf(cg) === -1);
+        return;
+      }
       var openBtn = e.target.closest('[data-open-app]');
       if (openBtn) { openTab(openBtn.getAttribute('data-open-app')); return; }
       if (e.target.closest('#retrySchedule')) {
@@ -2128,6 +2271,9 @@ body.modal-open{overflow:hidden}
       } else if (e.key === K.groups) {
         var col = loadCollapsedGroups();
         GROUPS.forEach(function (g) { setGroupCollapsed(g, col.indexOf(g) !== -1, { silent:true }); });
+      } else if (e.key === K.table) {
+        tableCollapse = loadTableCollapse();
+        applyTableCollapseUI();
       }
     });
   }
@@ -2137,6 +2283,7 @@ body.modal-open{overflow:hidden}
      ============================================================ */
   function init() {
     stats = loadStats();
+    tableCollapse = loadTableCollapse();
     remote = loadRemote();
 
     /* 저장된 테마 적용 (유효성 검사 포함) */
