@@ -183,8 +183,8 @@ body.modal-open{overflow:hidden}
 .sf-label{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--side-muted);padding:0 6px 8px}
 .theme-list{display:grid;grid-template-columns:1fr 1fr;gap:2px 3px}
 .theme-opt{
-  display:flex;align-items:center;gap:6px;width:100%;padding:5px 6px;border:0;border-radius:9px;
-  background:transparent;color:var(--side-fg);font-size:11.5px;font-weight:600;text-align:left;
+  display:flex;align-items:center;gap:5px;width:100%;padding:5px 5px;border:0;border-radius:9px;
+  background:transparent;color:var(--side-fg);font-size:11px;font-weight:600;text-align:left;
   transition:background .15s ease;
 }
 .theme-opt:nth-child(5){grid-column:1 / -1}
@@ -192,12 +192,12 @@ body.modal-open{overflow:hidden}
 .theme-opt.active{background:var(--side-hover)}
 .theme-opt .to-name{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .theme-opt .to-check{
-  opacity:0;font-size:10px;font-weight:800;width:16px;height:16px;border-radius:50%;
-  background:var(--side-active-bg);color:var(--side-active-fg);display:grid;place-items:center;flex:0 0 16px;
+  opacity:0;font-size:9px;font-weight:800;width:14px;height:14px;border-radius:50%;
+  background:var(--side-active-bg);color:var(--side-active-fg);display:grid;place-items:center;flex:0 0 14px;
 }
 .theme-opt.active .to-check{opacity:1}
 .sw{
-  width:16px;height:16px;border-radius:50%;flex:0 0 16px;border:1px solid rgba(0,0,0,.14);
+  width:14px;height:14px;border-radius:50%;flex:0 0 14px;border:1px solid rgba(0,0,0,.14);
   box-shadow:inset 0 0 0 2px rgba(255,255,255,.32);
 }
 .sw-bodam{background:linear-gradient(135deg,#1B3150 0 50%,#EFE4D0 50% 100%)}
@@ -782,7 +782,7 @@ body.modal-open{overflow:hidden}
     { id:'proposal', icon:'📋', name:'스마트 보장 안내서',  group:'제안서·안내서', url:'../proposal/index.html', desc:'A4 보험 설계제안서' },
     { id:'analysis', icon:'🩺', name:'보장분석 리포트',     group:'제안서·안내서', url:'../analysis/index.html', desc:'7축 레이더 보장분석' },
     { id:'ppt',      icon:'🎞️', name:'PPT 안내서 변환기',   group:'제안서·안내서', url:'../ppt-guide/index.html', desc:'PPT를 고객 안내 HTML로' },
-    { id:'pdfppt',   icon:'📄', name:'PDF → PPT 변환기',   group:'제안서·안내서', url:'https://pickle.com/m/w4Cf5QWKbHOLXDiAEl8d4A', desc:'PDF를 발표용 PPT로 변환 (공유 미니앱)', external:true, embedBlocked:true },
+    { id:'pdfppt',   icon:'📄', name:'PDF → PPT 변환기',   group:'제안서·안내서', url:'https://pickle.com/m/w4Cf5QWKbHOLXDiAEl8d4A', desc:'PDF를 발표용 PPT로 변환 (공유 미니앱)', extDesc:'PDF 문서를 발표용 PPT로 바꿔 주는 공유 미니앱이에요.', external:true, embedBlocked:true },
     { id:'pet',      icon:'🐾', name:'펫보험 안내서',       group:'제안서·안내서', url:'../pet/index.html',      desc:'고객 맞춤 펫보험 안내' },
     { id:'taea',     icon:'👶', name:'태아보험 가입증서',    group:'제안서·안내서', url:'../taea/index.html',     desc:'A4 10쪽 가입증서' },
     { id:'threads',  icon:'🧵', name:'스레드 보험 연구소',  group:'마케팅·심의',   url:'../threads/index.html',  desc:'아이디어·아카이브·작성기' },
@@ -1390,7 +1390,7 @@ body.modal-open{overflow:hidden}
     var icon = $('#extIcon'), title = $('#extTitle'), desc = $('#extDesc'), url = $('#extUrl'), btn = $('#extOpenBtn');
     if (icon) icon.textContent = app.icon;
     if (title) title.textContent = app.name;
-    if (desc) desc.textContent = app.desc + '. 새 창으로 열어 바로 사용해 주세요.';
+    if (desc) desc.textContent = app.extDesc || (app.desc + '. 새 창으로 열어 바로 사용해 주세요.');
     if (url) url.textContent = app.url;
     if (btn) btn.setAttribute('href', app.url);
   }
