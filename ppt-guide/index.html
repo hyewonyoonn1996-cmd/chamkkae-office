@@ -168,15 +168,21 @@ img{display:block;max-width:100%}
 .addslide{margin-top:4px}
 
 .imgs{display:flex;flex-wrap:wrap;gap:8px}
-.img-it{width:112px;background:var(--soft);border:1px solid #E8E0D0;border-radius:11px;padding:5px;display:flex;flex-direction:column;gap:4px;font-size:10px;color:var(--sub)}
-.img-it img{width:100%;height:70px;object-fit:cover;border-radius:7px;border:1px solid #ECE5D8;background:#fff}
+.img-it{width:128px;background:var(--soft);border:1px solid #E8E0D0;border-radius:11px;padding:5px;display:flex;flex-direction:column;gap:4px;font-size:10px;color:var(--sub)}
+.img-it img{width:100%;height:74px;object-fit:cover;border-radius:7px;border:1px solid #ECE5D8;background:#fff}
 .img-it.off img{opacity:.35;filter:grayscale(.6)}
-.img-meta{display:flex;justify-content:space-between;gap:2px;font-size:9.5px;line-height:1.3}
+.img-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px;font-size:9.5px;line-height:1.3}
 .img-meta .dup{color:var(--gold);font-weight:800}
-.img-ctl{display:flex;align-items:center;justify-content:space-between;gap:4px}
-.img-ctl label{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;color:var(--navy2);cursor:pointer}
+.img-ctl{display:flex;align-items:center;flex-wrap:wrap;gap:4px;row-gap:3px}
+.img-ctl label{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;color:var(--navy2);cursor:pointer;margin-right:auto;white-space:nowrap}
 .img-ctl input{accent-color:var(--navy);width:13px;height:13px;margin:0}
-.img-ctl button{border:0;background:none;font-size:10px;font-weight:700;color:var(--danger);padding:1px 2px}
+.img-ctl button{border:0;background:none;font-size:10px;font-weight:700;color:var(--danger);padding:1px 2px;line-height:1.2;white-space:nowrap}
+.img-ctl .img-ord{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto}
+.img-ctl button.img-mv{width:20px;height:20px;border-radius:6px;background:var(--soft2);color:var(--navy);font-size:8px;display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:1}
+.img-ctl button.img-mv:hover{background:#E6DDCB}
+.img-ctl button.img-mv:active{transform:scale(.94)}
+.img-ctl button.img-mv[disabled]{opacity:.28;pointer-events:none}
+.img-ctl .img-del{flex:0 0 auto}
 .subhead{font-size:11px;font-weight:800;color:var(--sub);display:flex;align-items:center;gap:6px;margin-top:2px}
 .subhead::after{content:"";flex:1;height:1px;background:var(--line)}
 
@@ -300,6 +306,10 @@ img{display:block;max-width:100%}
 .pdf-meta{flex:0 0 auto;font-size:10px;font-weight:700;color:var(--sub);white-space:nowrap;max-width:92px;overflow:hidden;text-overflow:ellipsis}
 .pdf-x{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:0;background:#F6E2DF;color:var(--danger);font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;line-height:1;padding:0}
 .pdf-x:active{transform:scale(.95)}
+.pdf-mv{flex:0 0 auto;width:24px;height:26px;border-radius:7px;border:0;background:var(--soft2);color:var(--navy2);font-size:8px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;line-height:1;padding:0}
+.pdf-mv:hover{background:#E6DDCB;color:var(--navy)}
+.pdf-mv:active{transform:scale(.95)}
+.pdf-mv[disabled]{opacity:.28;pointer-events:none}
 .pdf-btns{display:flex;gap:6px}
 .pdf-btns .pdf-add{flex:1 1 0}
 .pdf-lf{display:flex;flex-direction:column}
@@ -311,6 +321,15 @@ img{display:block;max-width:100%}
 .sl-body .pdf-form input[type="text"]:focus,.sl-body .pdf-form input[type="url"]:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(21,37,61,.09);background:#fff}
 .pdf-ladd{height:36px;border-radius:9px;border:0;background:var(--navy);color:#fff;font-size:12.5px;font-weight:800}
 .pdf-ladd:active{transform:scale(.98);background:var(--navy2)}
+
+/* ---------- Mobile: 이미지·PDF 순서 버튼이 겹치지 않게 ---------- */
+@media (max-width:560px){
+  .img-it{width:calc(50% - 4px)}
+  .img-it img{height:86px}
+  .img-ctl button.img-mv{width:24px;height:24px;font-size:9px;border-radius:7px}
+  .pdf-it{gap:4px;padding:5px 5px 5px 8px}
+  .pdf-meta{max-width:56px}
+}
 
 </style>
 <style id="viewerCss">
@@ -3918,11 +3937,19 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
         h += '<div class="hint">지금은 위에서 고른 표지 이미지가 보여요. ‘PPT 원본’을 고르면 아래 PPT 원본 이미지가 다시 나와요.</div>';
       }
       h += '<div class="imgs">';
+      var nImg = s.images.length;
       s.images.forEach(function (im, k) {
         h += '<div class="img-it' + (im.on === false ? ' off' : '') + '" data-imgitem="' + k + '">' +
           '<img src="' + esc(im.src) + '" alt="">' +
           '<div class="img-meta"><span>' + (im.w || '?') + '×' + (im.h || '?') + '</span>' + (im.dup ? '<span class="dup">' + (im.dup + 1) + '곳 중복→1장</span>' : '') + '</div>' +
-          '<div class="img-ctl"><label><input type="checkbox" data-imgtoggle="' + k + '"' + (im.on !== false ? ' checked' : '') + '> 표시</label><button type="button" data-imgdel="' + k + '">삭제</button></div></div>';
+          '<div class="img-ctl">' +
+            (nImg > 1 ? '<span class="img-ord">' +
+              '<button type="button" class="img-mv" data-imgleft="' + k + '"' + (k === 0 ? ' disabled' : '') + ' aria-label="앞으로 이동" title="앞으로">◀</button>' +
+              '<button type="button" class="img-mv" data-imgright="' + k + '"' + (k === nImg - 1 ? ' disabled' : '') + ' aria-label="뒤로 이동" title="뒤로">▶</button>' +
+            '</span>' : '') +
+            '<label><input type="checkbox" data-imgtoggle="' + k + '"' + (im.on !== false ? ' checked' : '') + '> 표시</label>' +
+            '<button type="button" class="img-del" data-imgdel="' + k + '">삭제</button>' +
+          '</div></div>';
       });
       h += '</div>';
     }
@@ -3935,6 +3962,7 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
     h += '<div class="subhead">📎 PDF 첨부 <small style="font-weight:500;color:#938C7D">고객 화면에 ‘바로 열기’로 보여요</small></div>';
     h += '<div class="pdfs">';
     if (s.pdfs && s.pdfs.length) {
+      var nPdf = s.pdfs.length;
       s.pdfs.forEach(function (p, k) {
         var isFile = p.kind === 'file';
         var meta = isFile ? ('PDF · ' + fmtBytes(p.size || 0)) : ('링크' + (urlHost(p.url) ? ' · ' + urlHost(p.url) : ''));
@@ -3942,6 +3970,8 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
           '<span class="pdf-kind" aria-hidden="true">' + (isFile ? '📄' : '🔗') + '</span>' +
           '<input type="text" class="pdf-nm" data-pdfname="' + k + '" value="' + esc(p.name || '') + '" placeholder="표시 이름" aria-label="PDF 표시 이름">' +
           '<span class="pdf-meta" title="' + esc(isFile ? p.name || '' : p.url || '') + '">' + esc(meta) + '</span>' +
+          (nPdf > 1 ? '<button type="button" class="pdf-mv" data-pdfup="' + k + '"' + (k === 0 ? ' disabled' : '') + ' aria-label="PDF 위로 이동" title="위로">▲</button>' +
+            '<button type="button" class="pdf-mv" data-pdfdown="' + k + '"' + (k === nPdf - 1 ? ' disabled' : '') + ' aria-label="PDF 아래로 이동" title="아래로">▼</button>' : '') +
           '<button type="button" class="pdf-x" data-pdfdel="' + k + '" aria-label="PDF 첨부 삭제" title="삭제">×</button>' +
         '</div>';
       });
@@ -4103,6 +4133,26 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
       var pdi = parseInt(btn.getAttribute('data-pdfdel'), 10);
       if (s.pdfs) s.pdfs.splice(pdi, 1);
       renderSlides(); reopenSlide(id); saveState(); schedulePreview(); return;
+    }
+    if (btn.hasAttribute('data-pdfup') || btn.hasAttribute('data-pdfdown')) {
+      e.preventDefault();
+      var pmv = parseInt(btn.getAttribute(btn.hasAttribute('data-pdfup') ? 'data-pdfup' : 'data-pdfdown'), 10);
+      var pdj = pmv + (btn.hasAttribute('data-pdfup') ? -1 : 1);
+      if (s.pdfs && s.pdfs[pmv] && s.pdfs[pdj] && pmv !== pdj) {
+        var ptmp = s.pdfs[pmv]; s.pdfs[pmv] = s.pdfs[pdj]; s.pdfs[pdj] = ptmp;
+        renderSlides(); reopenSlide(id); saveState(); schedulePreview();
+      }
+      return;
+    }
+    if (btn.hasAttribute('data-imgleft') || btn.hasAttribute('data-imgright')) {
+      e.preventDefault();
+      var imv = parseInt(btn.getAttribute(btn.hasAttribute('data-imgleft') ? 'data-imgleft' : 'data-imgright'), 10);
+      var imj = imv + (btn.hasAttribute('data-imgleft') ? -1 : 1);
+      if (s.images && s.images[imv] && s.images[imj] && imv !== imj) {
+        var itmp = s.images[imv]; s.images[imv] = s.images[imj]; s.images[imj] = itmp;
+        renderSlides(); reopenSlide(id); saveState(); schedulePreview();
+      }
+      return;
     }
     if (btn.hasAttribute('data-pdflinkadd')) {
       var lf = btn.closest('.pdf-form');
