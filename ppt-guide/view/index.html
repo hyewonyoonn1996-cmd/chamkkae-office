@@ -332,6 +332,52 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
 .pg-tmodal .pg-table .pg-tc-wrap{max-width:260px}
 .pg-tm-pct{min-width:46px;text-align:center;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.82)}
 
+/* ---------- PDF 첨부 (슬라이드 아래 '함께 보면 좋은 자료') ---------- */
+.pg-pdfs{margin-top:16px;border-radius:18px;padding:12px 12px 11px;background:var(--pg-accTint);border:1px solid var(--pg-line2);box-shadow:var(--pg-shadow2)}
+.pg-cover .pg-pdfs,.pg-closing .pg-pdfs{width:100%;text-align:left}
+.pg-pdfs-head{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--pg-acc);margin:0 2px 9px}
+.pg-pdfs-ic{font-size:12.5px;line-height:1}
+.pg-pdf-row{display:flex;align-items:center;gap:9px;padding:10px 10px 10px 11px;border-radius:14px;background:var(--pg-surface);border:1px solid var(--pg-line)}
+.pg-pdf-row + .pg-pdf-row{margin-top:7px}
+.pg-pdf-info{flex:1 1 auto;min-width:0}
+.pg-pdf-name{display:flex;align-items:flex-start;gap:5px;font-size:13px;font-weight:800;letter-spacing:-.02em;color:var(--pg-ink);line-height:1.38}
+.pg-pdf-ico{flex:0 0 auto;font-size:12.5px;line-height:1.45}
+.pg-pdf-nm{min-width:0;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pg-pdf-sub{margin-top:2px;padding-left:18px;font-size:10.5px;font-weight:600;color:var(--pg-sub);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-app .pg-pdf-open{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 13px;border-radius:99px;background:var(--pg-acc);color:#fff!important;font-size:12px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;text-decoration:none!important;box-shadow:0 10px 18px -12px rgba(10,20,35,.65);transition:transform .15s,background .2s;-webkit-tap-highlight-color:transparent}
+.pg-app .pg-pdf-open:active{transform:scale(.96)}
+
+/* ---------- PDF viewer modal ---------- */
+.pg-pmodal .pg-modal-top{padding:10px 12px 10px 16px}
+.pg-pm-title{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:10px;color:#F3EBDA}
+.pg-pmstage{flex:1 1 auto;min-height:0;position:relative;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px;background:rgba(255,255,255,.035)}
+.pg-pm-pages{display:flex;flex-direction:column;align-items:center;gap:12px;margin:0 auto}
+.pg-pm-page{position:relative;flex:0 0 auto;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 16px 34px -18px rgba(0,0,0,.85);line-height:0}
+.pg-pm-page canvas{display:block;width:100%;height:auto;background:#fff}
+.pg-pm-load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:12.5px;font-weight:700;color:rgba(255,255,255,.82);pointer-events:none}
+.pg-pm-spin{width:30px;height:30px;border-radius:50%;border:3px solid rgba(220,194,148,.25);border-top-color:#DCC294;animation:pgpmsp .8s linear infinite}
+@keyframes pgpmsp{to{transform:rotate(360deg)}}
+.pg-pm-fallback{width:min(320px,calc(100vw - 48px));margin:26px auto 0;padding:24px 18px 20px;text-align:center;font-family:inherit;color:#F3EBDA;font-size:12.5px;line-height:1.7}
+.pg-pm-fbico{font-size:30px;margin-bottom:8px}
+.pg-pm-fallback p{margin:0 0 14px;color:rgba(243,235,218,.86)}
+.pg-pm-fallback b{color:#DCC294;font-weight:800}
+.pg-pm-fbbtn{height:40px;padding:0 18px;border-radius:99px;background:#DCC294;color:#15253D;font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.pg-pmbar{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:5px;padding:10px 8px calc(14px + env(safe-area-inset-bottom,0px));background:rgba(8,12,20,.6)}
+.pg-pmbar button{height:38px;min-width:38px;padding:0 10px;border:0;border-radius:99px;background:rgba(255,255,255,.12);color:#fff;font-family:inherit;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pg-pmbar button:active{background:rgba(255,255,255,.24)}
+.pg-pmbar button:disabled{opacity:.32;pointer-events:none}
+.pg-pm-pct{min-width:42px;text-align:center;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.82)}
+.pg-pm-pind{min-width:46px;text-align:center;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.92)}
+.pg-pm-sep{width:1px;height:20px;background:rgba(255,255,255,.16);flex:0 0 auto;margin:0 1px}
+.pg-pmbar button.pg-pm-save{background:#DCC294;color:#15253D;font-weight:800;margin-left:1px}
+.pg-pmbar button.pg-pm-save:active{background:#EAD3AC}
+@media (max-width:360px){
+  .pg-pmbar{gap:3px;padding-left:5px;padding-right:5px}
+  .pg-pmbar button{padding:0 8px;min-width:34px}
+  .pg-pm-sep{display:none}
+  .pg-app .pg-pdf-open{padding:0 11px;font-size:11.5px}
+}
+
 /* ---------- Small screens ---------- */
 @media (max-width:360px){
   .pg-cin{padding:18px 15px 22px}
@@ -577,6 +623,76 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
       notes.map(function (p) { return '<span class="pg-note">' + esc(p) + '</span>'; }).join('') + '</div>';
   }
 
+  /* ---------- PDF 첨부 (파일 직접 첨부 · 외부 링크) ---------- */
+  function fmtBytes(n) {
+    n = Number(n) || 0;
+    if (n < 1024) return n + 'B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(n < 10240 ? 1 : 0) + 'KB';
+    return (n / 1024 / 1024).toFixed(1) + 'MB';
+  }
+  function urlHost(u) {
+    try { return String(new URL(u).hostname || '').replace(/^www\./, ''); } catch (e) { return ''; }
+  }
+  function pdfList(slide) {
+    return ((slide && slide.pdfs) || []).filter(function (p) {
+      return p && ((p.kind === 'file' && p.dataUrl) || (p.kind === 'link' && /^https?:\/\//i.test(String(p.url || ''))));
+    });
+  }
+  function pdfsHtml(slide, ctx) {
+    var pdfs = pdfList(slide);
+    if (!pdfs.length) return '';
+    var d = Math.min(ctx.d++, ANIM_DELAY_MAX);
+    var h = '<div class="pg-pdfs ' + ctx.A + '" style="--d:' + d + '">';
+    h += '<div class="pg-pdfs-head"><span class="pg-pdfs-ic">📎</span><span>함께 보면 좋은 자료</span></div>';
+    pdfs.forEach(function (p, k) {
+      var isFile = p.kind === 'file';
+      var host = isFile ? '' : urlHost(p.url);
+      var sub = isFile ? ('PDF · ' + fmtBytes(p.size || 0)) : ('외부 문서' + (host ? ' · ' + host : ''));
+      h += '<div class="pg-pdf-row">' +
+        '<div class="pg-pdf-info">' +
+          '<div class="pg-pdf-name"><span class="pg-pdf-ico">' + (isFile ? '📄' : '🔗') + '</span><span class="pg-pdf-nm">' + esc(p.name || 'PDF 문서') + '</span></div>' +
+          '<div class="pg-pdf-sub">' + esc(sub) + '</div>' +
+        '</div>';
+      if (isFile) {
+        h += '<button class="pg-pdf-open" type="button" data-pdf-open="' + k + '">바로 열기</button>';
+      } else {
+        h += '<a class="pg-pdf-open" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">바로 열기</a>';
+      }
+      h += '</div>';
+    });
+    return h + '</div>';
+  }
+
+  /* pdf.js (jsDelivr) — 첫 PDF 열기 때 한 번만 불러온다 */
+  var PDFJS_CDN = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/';
+  var pdfjsPromise = null;
+  function loadPdfJs() {
+    if (global.pdfjsLib) return Promise.resolve(global.pdfjsLib);
+    if (pdfjsPromise) return pdfjsPromise;
+    pdfjsPromise = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = PDFJS_CDN + 'pdf.min.js';
+      s.async = true;
+      s.onload = function () {
+        if (global.pdfjsLib) {
+          try { global.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_CDN + 'pdf.worker.min.js'; } catch (e) { }
+          resolve(global.pdfjsLib);
+        } else { pdfjsPromise = null; reject(new Error('pdfjs missing')); }
+      };
+      s.onerror = function () { pdfjsPromise = null; reject(new Error('pdfjs load failed')); };
+      document.head.appendChild(s);
+    });
+    return pdfjsPromise;
+  }
+  function dataUrlBytes(dataUrl) {
+    var str = String(dataUrl || '');
+    var i = str.indexOf(',');
+    var bin = atob(i >= 0 ? str.slice(i + 1) : '');
+    var out = new Uint8Array(bin.length);
+    for (var k = 0; k < bin.length; k++) out[k] = bin.charCodeAt(k);
+    return out;
+  }
+
   /* 표 한 칸의 HTML — 긴 괄호 부연은 작은 둘째 줄로 내려 폭을 줄인다 */
   function tableCellHtml(text, sp, tag) {
     var t = String(text == null ? '' : text).trim();
@@ -642,6 +758,7 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
     h += hlHtml(slide.highlights, ctx);
     h += parasHtml(slide.paragraphs, ctx);
     h += notesHtml(slide.notes, ctx);
+    h += pdfsHtml(slide, ctx);
     return h;
   }
 
@@ -711,6 +828,7 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
       if (extra) h += '<div class="pg-hero-extra">' + extra + '</div>';
       h += '</div>';
     }
+    h += pdfsHtml(slide, ctx);
     return h + '</div>';
   }
 
@@ -743,6 +861,7 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
     h += tipHtml(slide.tip, ctx);
     h += hlHtml(slide.highlights, ctx);
     h += notesHtml(slide.notes, ctx);
+    h += pdfsHtml(slide, ctx);
     return h + '</div>';
   }
 
@@ -789,6 +908,7 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
     h += qaHtml(slide.qa, ctx);
     h += tipHtml(slide.tip, ctx);
     h += notesHtml(slide.notes, ctx);
+    h += pdfsHtml(slide, ctx);
     return h + '</div>';
   }
 
@@ -813,6 +933,8 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
     var modal = null;
     var mz = { s: 1, x: 0, y: 0 };
     var tModal = null, tfs = 12;
+    var pModal = null, pdfScrollRaf = 0;
+    var pState = { pdf: null, doc: null, key: '', zoom: 1, cur: 1, pageEls: [], token: 0 };
     var rzTimer = 0, appRO = null;
     var scrollRaf = 0;
     var suppressFigClickUntil = 0;
@@ -1149,6 +1271,227 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
       stage.scrollTop = 0; stage.scrollLeft = 0;
     }
 
+    /* ---------- PDF 첨부 뷰어 모달 (pdf.js 캔버스 렌더링) ---------- */
+    function ensurePdfModal() {
+      if (pModal) return pModal;
+      pModal = el('div', 'pg-modal pg-pmodal');
+      pModal.innerHTML = '<div class="pg-modal-top"><span class="pg-pm-title">📄 PDF</span><button class="pg-modal-x pg-pm-x" type="button" aria-label="닫기">✕</button></div>' +
+        '<div class="pg-pmstage"><div class="pg-pm-pages"></div><div class="pg-pm-load"><div class="pg-pm-spin"></div><span class="pg-pm-loadt">PDF를 불러오는 중…</span></div></div>' +
+        '<div class="pg-pmbar">' +
+          '<button type="button" data-pm="out" aria-label="축소">−</button><span class="pg-pm-pct">100%</span><button type="button" data-pm="in" aria-label="확대">+</button>' +
+          '<span class="pg-pm-sep"></span>' +
+          '<button type="button" data-pm="prev" aria-label="이전 페이지">‹</button><span class="pg-pm-pind">– / –</span><button type="button" data-pm="next" aria-label="다음 페이지">›</button>' +
+          '<span class="pg-pm-sep"></span>' +
+          '<button type="button" class="pg-pm-save" data-pm="save">⬇ 저장</button>' +
+        '</div>';
+      modalRoot.appendChild(pModal);
+      pModal.querySelector('.pg-pm-x').addEventListener('click', closePdfModal);
+      pModal.querySelectorAll('.pg-pmbar button').forEach(function (b) {
+        b.addEventListener('click', function () { onPdfTool(b.getAttribute('data-pm')); });
+      });
+      var stage = pModal.querySelector('.pg-pmstage');
+      stage.addEventListener('scroll', function () {
+        if (pdfScrollRaf) return;
+        pdfScrollRaf = requestAnimationFrame(function () { pdfScrollRaf = 0; updatePdfPageInd(); });
+      }, { passive: true });
+      return pModal;
+    }
+
+    function updatePdfPageInd() {
+      if (!pModal || !pState.pageEls.length) return;
+      var stage = pModal.querySelector('.pg-pmstage');
+      var sr = stage.getBoundingClientRect();
+      var line = sr.top + sr.height * 0.45;
+      var cur = 1;
+      for (var i = 0; i < pState.pageEls.length; i++) {
+        if (pState.pageEls[i].wrap.getBoundingClientRect().top <= line) cur = i + 1;
+      }
+      pState.cur = cur;
+      var ind = pModal.querySelector('.pg-pm-pind');
+      if (ind) ind.textContent = cur + ' / ' + pState.pageEls.length;
+      var prev = pModal.querySelector('[data-pm="prev"]'), next = pModal.querySelector('[data-pm="next"]');
+      if (prev) prev.disabled = cur <= 1;
+      if (next) next.disabled = cur >= pState.pageEls.length;
+    }
+
+    function renderPdfPages() {
+      if (!pModal || !pState.pageEls.length) return;
+      var token = ++pState.token;
+      var stage = pModal.querySelector('.pg-pmstage');
+      var pagesEl = pModal.querySelector('.pg-pm-pages');
+      var baseW = Math.max(180, (stage ? stage.clientWidth : 320) - 24);
+      var dpr = Math.min(3, Math.max(1, global.devicePixelRatio || 1));
+      var cssW = Math.round(baseW * pState.zoom);
+      pagesEl.style.width = cssW + 'px';
+      var chain = Promise.resolve();
+      pState.pageEls.forEach(function (pg) {
+        chain = chain.then(function () {
+          if (token !== pState.token || !pModal || !pModal.classList.contains('on')) return;
+          var vp1 = pg.page.getViewport({ scale: 1 });
+          var vp = pg.page.getViewport({ scale: (cssW / vp1.width) * dpr });
+          var canvas = pg.canvas;
+          canvas.width = Math.max(1, Math.round(vp.width));
+          canvas.height = Math.max(1, Math.round(vp.height));
+          canvas.style.width = cssW + 'px';
+          canvas.style.height = 'auto';
+          if (pg.task) { try { pg.task.cancel(); } catch (e) { } pg.task = null; }
+          var ctx = canvas.getContext('2d');
+          var task = pg.page.render({ canvasContext: ctx, viewport: vp });
+          pg.task = task;
+          return task.promise.then(function () { if (pg.task === task) pg.task = null; },
+            function () { if (pg.task === task) pg.task = null; });
+        });
+      });
+      chain.then(function () {
+        if (token === pState.token) updatePdfPageInd();
+      });
+    }
+
+    function renderPdfDoc(doc) {
+      var pagesEl = pModal.querySelector('.pg-pm-pages');
+      var loadEl = pModal.querySelector('.pg-pm-load');
+      pagesEl.innerHTML = '';
+      pState.pageEls = [];
+      var jobs = [];
+      for (var i = 1; i <= doc.numPages; i++) jobs.push(doc.getPage(i));
+      return Promise.all(jobs).then(function (list) {
+        if (!pModal || pState.doc !== doc || !pModal.classList.contains('on')) return;
+        list.forEach(function (page, i) {
+          var wrap = el('div', 'pg-pm-page');
+          var canvas = document.createElement('canvas');
+          canvas.setAttribute('aria-label', (i + 1) + ' / ' + doc.numPages + '페이지');
+          wrap.appendChild(canvas);
+          pagesEl.appendChild(wrap);
+          pState.pageEls.push({ page: page, canvas: canvas, wrap: wrap, task: null });
+        });
+        loadEl.style.display = 'none';
+        updatePdfPageInd();
+        renderPdfPages();
+      });
+    }
+
+    function showPdfFallback() {
+      if (!pModal) return;
+      pModal.querySelector('.pg-pm-load').style.display = 'none';
+      var pagesEl = pModal.querySelector('.pg-pm-pages');
+      pagesEl.style.width = '';
+      pagesEl.innerHTML = '<div class="pg-pm-fallback"><div class="pg-pm-fbico">📄</div><p>PDF 미리보기를 불러오지 못했어요.<br>아래 <b>저장</b> 버튼으로 파일을 내려받거나<br>새 탭에서 열어 주세요.</p><button type="button" class="pg-pm-fbbtn" data-pm-fbopen>새 탭에서 열기</button></div>';
+      var ob = pagesEl.querySelector('[data-pm-fbopen]');
+      if (ob) ob.addEventListener('click', function () {
+        if (pState.pdf && pState.pdf.dataUrl) { try { global.open(pState.pdf.dataUrl, '_blank', 'noopener'); } catch (e) { } }
+      });
+      var ind = pModal.querySelector('.pg-pm-pind'); if (ind) ind.textContent = '– / –';
+    }
+
+    function openPdfModal(pdf) {
+      if (!pdf || !pdf.dataUrl) return;
+      var m = ensurePdfModal();
+      pState.pdf = pdf;
+      pState.zoom = 1;
+      pState.cur = 1;
+      m.querySelector('.pg-pm-title').textContent = '📄 ' + (pdf.name || 'PDF 문서');
+      m.querySelector('.pg-pm-pct').textContent = '100%';
+      m.querySelector('.pg-pm-pind').textContent = '– / –';
+      var prev = m.querySelector('[data-pm="prev"]'), next = m.querySelector('[data-pm="next"]');
+      if (prev) prev.disabled = true;
+      if (next) next.disabled = true;
+      var stage = m.querySelector('.pg-pmstage');
+      var pagesEl = m.querySelector('.pg-pm-pages');
+      pagesEl.innerHTML = '';
+      pagesEl.style.width = '';
+      pState.pageEls = [];
+      pState.token++;
+      var loadEl = m.querySelector('.pg-pm-load');
+      loadEl.style.display = '';
+      loadEl.querySelector('.pg-pm-loadt').textContent = 'PDF를 불러오는 중…';
+      m.classList.add('on');
+      stage.scrollTop = 0; stage.scrollLeft = 0;
+      var key = pdf.id || pdf.name || '';
+      var docP = (pState.doc && pState.key === key) ? Promise.resolve(pState.doc)
+        : loadPdfJs().then(function (lib) {
+            return lib.getDocument({ data: dataUrlBytes(pdf.dataUrl) }).promise;
+          });
+      docP.then(function (doc) {
+        if (pState.pdf !== pdf) return;
+        pState.doc = doc; pState.key = key;
+        loadEl.querySelector('.pg-pm-loadt').textContent = 'PDF를 그리는 중…';
+        return renderPdfDoc(doc);
+      }).catch(function (e) {
+        if (pState.pdf !== pdf) return;
+        try { console.warn('[ppt-guide pdf]', e && e.message); } catch (x) { }
+        showPdfFallback();
+      });
+    }
+
+    function closePdfModal() {
+      if (!pModal) return;
+      pState.token++;
+      pModal.classList.remove('on');
+      pState.pageEls.forEach(function (pg) { if (pg.task) { try { pg.task.cancel(); } catch (e) { } pg.task = null; } });
+    }
+
+    function onPdfTool(a) {
+      if (a === 'in') setPdfZoom(pState.zoom * 1.25);
+      else if (a === 'out') setPdfZoom(pState.zoom / 1.25);
+      else if (a === 'prev' || a === 'next') goPdfPage(pState.cur + (a === 'next' ? 1 : -1));
+      else if (a === 'save') savePdfFile();
+    }
+
+    function setPdfZoom(z) {
+      z = Math.round(Math.max(0.5, Math.min(3, z)) * 100) / 100;
+      if (z === pState.zoom || !pModal) return;
+      var stage = pModal.querySelector('.pg-pmstage');
+      var sw = Math.max(1, stage.scrollWidth);
+      var ratio = (stage.scrollLeft + stage.clientWidth / 2) / sw;
+      var top = stage.scrollTop;
+      pState.zoom = z;
+      pModal.querySelector('.pg-pm-pct').textContent = Math.round(z * 100) + '%';
+      renderPdfPages();
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          if (!pModal) return;
+          stage.scrollLeft = Math.max(0, ratio * stage.scrollWidth - stage.clientWidth / 2);
+          stage.scrollTop = top;
+        });
+      });
+    }
+
+    function goPdfPage(n) {
+      if (!pModal || !pState.pageEls.length) return;
+      n = Math.max(1, Math.min(pState.pageEls.length, n));
+      var stage = pModal.querySelector('.pg-pmstage');
+      var w = pState.pageEls[n - 1].wrap;
+      var sr = stage.getBoundingClientRect(), wr = w.getBoundingClientRect();
+      var dest = Math.max(0, stage.scrollTop + (wr.top - sr.top) - 12);
+      try { stage.scrollTo({ top: dest, behavior: 'smooth' }); } catch (e) { stage.scrollTop = dest; }
+      pState.cur = n;
+      var ind = pModal.querySelector('.pg-pm-pind'); if (ind) ind.textContent = n + ' / ' + pState.pageEls.length;
+      var prev = pModal.querySelector('[data-pm="prev"]'), next = pModal.querySelector('[data-pm="next"]');
+      if (prev) prev.disabled = n <= 1;
+      if (next) next.disabled = n >= pState.pageEls.length;
+    }
+
+    function savePdfFile() {
+      var pdf = pState.pdf;
+      if (!pdf || !pdf.dataUrl) return;
+      var name = String(pdf.name || '문서').replace(/[\\/:*?"<>|\r\n]+/g, ' ').trim() || '문서';
+      if (!/\.pdf$/i.test(name)) name += '.pdf';
+      var url = '';
+      try {
+        var blob = new Blob([dataUrlBytes(pdf.dataUrl)], { type: 'application/pdf' });
+        url = URL.createObjectURL(blob);
+      } catch (e) { url = pdf.dataUrl; }
+      try {
+        var a = document.createElement('a');
+        a.href = url; a.download = name; a.rel = 'noopener';
+        document.body.appendChild(a); a.click();
+        setTimeout(function () {
+          a.remove();
+          if (url && url.indexOf('blob:') === 0) { try { URL.revokeObjectURL(url); } catch (e) { } }
+        }, 4000);
+      } catch (e) { }
+    }
+
     /* ---------- modal ---------- */
     function ensureModal() {
       if (modal) return modal;
@@ -1276,6 +1619,16 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
     /* ---------- delegation ---------- */
     function onAppClick(e) {
       var t = e.target;
+      var pbtn = t.closest ? t.closest('[data-pdf-open]') : null;
+      if (pbtn) {
+        if (Date.now() < suppressFigClickUntil) return;
+        var phost = pbtn.closest('[data-i]');
+        var psi = phost ? parseInt(phost.getAttribute('data-i'), 10) : (mode === 'card' ? idx : 0);
+        var plist = pdfList(slides()[psi]);
+        var pk = parseInt(pbtn.getAttribute('data-pdf-open'), 10) || 0;
+        if (plist[pk]) openPdfModal(plist[pk]);
+        return;
+      }
       var fig = t.closest ? t.closest('.pg-fig') : null;
       if (fig) {
         if (Date.now() < suppressFigClickUntil) return;
@@ -1306,6 +1659,7 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
 
     /* ---------- public ---------- */
     function applyData(d, keepPos) {
+      if (pModal) closePdfModal();
       state.data = d || { slides: [] };
       if (!state.data.slides) state.data.slides = [];
       var want = state.data.mode === 'scroll' ? 'scroll' : 'card';
@@ -1362,6 +1716,11 @@ html.pg-html,body.pg-body{margin:0;padding:0;height:100%;overflow:hidden;backgro
         if (io) { try { io.disconnect(); } catch (e) { } }
         if (modal && modal.parentNode) modal.parentNode.removeChild(modal);
         if (tModal && tModal.parentNode) tModal.parentNode.removeChild(tModal);
+        closePdfModal();
+        if (pModal && pModal.parentNode) pModal.parentNode.removeChild(pModal);
+        pModal = null;
+        if (pState.doc && pState.doc.destroy) { try { pState.doc.destroy(); } catch (e) { } }
+        pState.doc = null; pState.pageEls = [];
         container.innerHTML = '';
       }
     };
