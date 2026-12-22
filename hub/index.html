@@ -5,7 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>보담·참깨 통합 워크스페이스</title>
 <meta name="theme-color" content="#152740">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A9%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="보담 비서실">
+<meta name="mobile-web-app-capable" content="yes">
 <script>
   try { var __savedTheme = localStorage.getItem('bodam_hub_theme_v1'); if (__savedTheme) document.documentElement.setAttribute('data-theme', __savedTheme); } catch (e) {}
 </script>
@@ -673,6 +679,25 @@ body.modal-open{overflow:hidden}
   .adj-row{grid-template-columns:minmax(0,1fr) 70px 44px;gap:7px}
   .adj-name em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+
+/* ===================== 홈 화면 설치(PWA) ===================== */
+#installBtn[hidden]{display:none}
+#installBtn.ready{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-soft-fg)}
+.modal.install-modal{width:min(460px,100%)}
+.install-steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.install-steps li{
+  display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border:1px solid var(--border);border-radius:13px;
+  background:var(--surface-2);font-size:13px;font-weight:600;line-height:1.55;color:var(--text);word-break:keep-all;
+}
+.install-steps li b{font-weight:800;color:var(--accent)}
+.install-num{
+  width:22px;height:22px;flex:0 0 22px;border-radius:50%;background:var(--accent);color:var(--accent-fg);
+  font-size:11.5px;font-weight:800;display:grid;place-items:center;margin-top:1px;
+}
+.install-note{
+  margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--accent-soft);color:var(--accent-soft-fg);
+  font-size:12px;font-weight:700;line-height:1.55;word-break:keep-all;
+}
 </style>
 </head>
 <body>
@@ -707,6 +732,9 @@ body.modal-open{overflow:hidden}
         </div>
       </div>
       <div class="top-actions">
+        <button type="button" class="tbtn" id="installBtn" hidden title="홈 화면에 설치" aria-label="홈 화면에 설치" aria-haspopup="dialog">
+          <span class="tb-ico" aria-hidden="true">📲</span><span class="tb-label">홈 화면에 설치</span>
+        </button>
         <button type="button" class="tbtn" id="themeBtn" aria-haspopup="true" aria-expanded="false" title="테마 변경">
           <span class="tb-ico" aria-hidden="true">🎨</span><span class="tb-label" id="themeBtnLabel">보담</span>
         </button>
@@ -835,6 +863,21 @@ body.modal-open{overflow:hidden}
       <div class="mf-right">
         <button type="button" class="ghost-btn" id="adjustCloseBtn">닫기</button>
         <button type="button" class="primary-btn" id="adjustApplyBtn">보정 적용</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 홈 화면 설치 안내 모달 (iOS Safari · beforeinstallprompt 미지원 브라우저용) -->
+<div class="modal-back" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installTitle" aria-hidden="true">
+  <div class="modal install-modal">
+    <h3 id="installTitle">📲 홈 화면에 설치</h3>
+    <p class="modal-desc">보담 비서실을 홈 화면에 추가하면 주소창 없이 앱처럼 한 번에 열려요. 아래 순서대로 눌러 주세요.</p>
+    <ol class="install-steps" id="installSteps"></ol>
+    <p class="install-note" id="installNote"></p>
+    <div class="modal-foot">
+      <div class="mf-right">
+        <button type="button" class="primary-btn" id="installCloseBtn">확인</button>
       </div>
     </div>
   </div>
@@ -2109,6 +2152,158 @@ body.modal-open{overflow:hidden}
   }
 
   /* ============================================================
+     11-B. 홈 화면 설치 (PWA) · 서비스 워커
+     ============================================================ */
+  var deferredInstall = null;
+
+  function isStandalone() {
+    try {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+             (window.matchMedia && window.matchMedia('(display-mode: fullscreen)').matches) ||
+             window.navigator.standalone === true;
+    } catch (e) { return false; }
+  }
+
+  function isIOS() {
+    var ua = navigator.userAgent || '';
+    return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+
+  function installGuide() {
+    if (isIOS()) {
+      return {
+        note: '아이폰·아이패드는 Safari에서 이 주소를 연 다음 홈 화면에 추가할 수 있어요.',
+        steps: [
+          'Safari 하단(또는 상단)의 <b>공유 버튼</b>(⬆︎)을 눌러요.',
+          '메뉴를 내려 <b>홈 화면에 추가</b>를 선택해요.',
+          '오른쪽 위 <b>추가</b>를 누르면 끝! 홈 화면에 <b>보담 비서실</b> 아이콘이 생겨요.'
+        ]
+      };
+    }
+    var ua = navigator.userAgent || '';
+    if (/Android/i.test(ua) && /Chrome/i.test(ua)) {
+      return {
+        note: '안드로이드 크롬에서는 주소창 메뉴에서 바로 설치할 수 있어요.',
+        steps: [
+          '오른쪽 위 <b>⋮ 메뉴</b>를 눌러요.',
+          '<b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 선택해요.',
+          '<b>설치</b>를 누르면 끝! 홈 화면에 <b>보담 비서실</b> 아이콘이 생겨요.'
+        ]
+      };
+    }
+    if (/Chrome|Chromium|Edg\//i.test(ua)) {
+      return {
+        note: 'PC 크롬·엣지에서는 주소창 오른쪽의 설치 아이콘으로 바로 설치할 수 있어요.',
+        steps: [
+          '주소창 오른쪽의 <b>컴퓨터 모양 설치 아이콘</b>을 눌러요. (안 보이면 <b>⋮ 메뉴 → 앱 설치</b>)',
+          '<b>설치</b>를 선택해요.',
+          '새 창이나 작업표시줄에서 다른 앱처럼 열려요.'
+        ]
+      };
+    }
+    return {
+      note: '크롬·엣지 브라우저에서 이 주소를 열면 주소창에서 바로 앱으로 설치할 수 있어요.',
+      steps: [
+        '크롬·엣지에서 이 주소를 열어요.',
+        '주소창 오른쪽 <b>설치 아이콘</b> 또는 <b>메뉴 → 앱 설치 / 홈 화면에 추가</b>를 선택해요.',
+        '<b>설치</b>를 누르면 끝!'
+      ]
+    };
+  }
+
+  function showInstallGuide() {
+    var g = installGuide();
+    $('#installSteps').innerHTML = g.steps.map(function (s, i) {
+      return '<li><span class="install-num" aria-hidden="true">' + (i + 1) + '</span><span>' + s + '</span></li>';
+    }).join('');
+    $('#installNote').textContent = g.note;
+    var m = $('#installModal');
+    m.classList.add('open');
+    m.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+  }
+
+  function closeInstallGuide() {
+    var m = $('#installModal');
+    m.classList.remove('open');
+    m.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+  }
+
+  function updateInstallUI() {
+    var btn = $('#installBtn');
+    if (!btn) return;
+    // 이미 standalone(설치된 앱 창)으로 실행 중이면 설치 버튼을 숨겨요.
+    if (isStandalone()) { btn.hidden = true; return; }
+    btn.hidden = false;
+    btn.classList.toggle('ready', !!deferredInstall);
+  }
+
+  function bindInstallEvents() {
+    var btn = $('#installBtn');
+    if (!btn) return;
+
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredInstall = e;
+      updateInstallUI();
+    });
+
+    window.addEventListener('appinstalled', function () {
+      deferredInstall = null;
+      btn.hidden = true;
+      btn.classList.remove('ready');
+      showToast('홈 화면에 설치되었어요');
+    });
+
+    btn.addEventListener('click', function () {
+      if (deferredInstall) {
+        var ev = deferredInstall;
+        deferredInstall = null;
+        btn.classList.remove('ready');
+        try {
+          ev.prompt();
+          if (ev.userChoice && ev.userChoice.then) {
+            ev.userChoice.then(function (choice) {
+              if (choice && choice.outcome === 'accepted') {
+                btn.hidden = true;
+                showToast('홈 화면에 설치되었어요');
+              }
+            }).catch(function () {});
+          }
+        } catch (err) {
+          showInstallGuide();
+        }
+        return;
+      }
+      // iOS Safari 등 beforeinstallprompt를 지원하지 않는 브라우저 → 단계별 안내
+      showInstallGuide();
+    });
+
+    $('#installCloseBtn').addEventListener('click', closeInstallGuide);
+    $('#installModal').addEventListener('click', function (e) {
+      if (e.target === this) closeInstallGuide();
+    });
+
+    updateInstallUI();
+    try {
+      var mq = window.matchMedia('(display-mode: standalone)');
+      if (mq && mq.addEventListener) mq.addEventListener('change', updateInstallUI);
+      else if (mq && mq.addListener) mq.addListener(updateInstallUI);
+    } catch (e) {}
+  }
+
+  function registerServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
+    var doReg = function () {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+    };
+    if (document.readyState === 'complete') doReg();
+    else window.addEventListener('load', doReg);
+  }
+
+  /* ============================================================
      12. 이벤트 바인딩
      ============================================================ */
   function closeThemePop() {
@@ -2245,6 +2440,8 @@ body.modal-open{overflow:hidden}
       closeThemePop();
       var m = $('#adjustModal');
       if (m.classList.contains('open')) closeAdjust();
+      var im = $('#installModal');
+      if (im && im.classList.contains('open')) closeInstallGuide();
       if (document.body.classList.contains('drawer-open')) closeDrawer();
     });
 
@@ -2304,6 +2501,8 @@ body.modal-open{overflow:hidden}
     $('#themeListPop').innerHTML = themeOptionsHTML('pop-opt');
     applyTheme(document.documentElement.getAttribute('data-theme') || 'bodam', { silent:true });
     bindEvents();
+    bindInstallEvents();
+    registerServiceWorker();
 
     /* 첫 렌더 */
     refreshSnapshot();
