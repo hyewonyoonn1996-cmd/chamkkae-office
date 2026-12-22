@@ -3,7 +3,7 @@
    - 오프라인일 때만 캐시된 파일(없으면 index.html 셸)을 보여 줍니다.
    - hub/ 밖의 요청(../schedule.json, 하위 앱 iframe, pickle.com·google·jsdelivr 등 외부 도메인)은
      이 스코프 밖이므로 손대지 않습니다. (fetch 핸들러에서도 한 번 더 경로를 확인) */
-const CACHE = "chamkkae-hub-v1";
+const CACHE = "chamkkae-hub-v2";
 const HUB_PATH = new URL("./", self.location.href).pathname; // "/chamkkae-office/hub/"
 const CORE = [
   "./",
