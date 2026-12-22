@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-22 06:10",
+  "updatedAt": "2026-12-22 09:14",
   "planDate": "2026-12-22",
   "dateLabel": "12.22",
   "weekdayLabel": "화요일",
-  "greeting": "천안 09시 구름조금 0° · 12시 흐림 5° · 15시 대체로 흐림 7° · 18시 대체로 흐림 4°\n오늘 일정: 자동차교육 복습 (12/20~23)",
+  "greeting": "천안 09시 구름조금 0° · 12시 흐림 5° · 15시 대체로 흐림 6° · 18시 대체로 흐림 4°\n오늘 일정: 자동차교육 복습 (12/20~23)",
   "todayCount": 1,
   "todaySummary": "자동차교육 복습 이어가는 하루",
-  "nextEventTitle": "네일제거(셀프)",
+  "nextEventTitle": "현",
   "nextEventDate": "2026-12-24",
   "nextEventRange": "12/24(목)",
   "nextEventMeta": "종일 · 오전 9시 알림",
@@ -18,14 +18,6 @@
       "weekday": "일",
       "title": "자동차교육 복습",
       "meta": "12/20(일)~12/23(수) · 구간 일정",
-      "accent": "mustard"
-    },
-    {
-      "date": "2026-12-24",
-      "dateLabel": "12/24",
-      "weekday": "목",
-      "title": "네일제거(셀프)",
-      "meta": "종일 · 오전 9시 알림",
       "accent": "mustard"
     },
     {
