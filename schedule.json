@@ -1,25 +1,16 @@
 {
-  "updatedAt": "2026-12-24 17:10",
+  "updatedAt": "2026-12-24 20:14",
   "planDate": "2026-12-24",
   "dateLabel": "12.24",
   "weekdayLabel": "목요일",
-  "greeting": "천안 09시 구름많음 1° · 12시 대체로 맑음 5° · 15시 구름많음 7° · 18시 흐림 4°\n오늘 일정: 1월 심의자료 만들기 (12/24~28)",
-  "todayCount": 1,
-  "todaySummary": "1월 심의자료 만들기 (12/24~28)",
+  "greeting": "천안 09시 구름많음 1° · 12시 대체로 맑음 6° · 15시 구름조금 7° · 18시 흐림 5°\n오늘 일정 없음",
+  "todayCount": 0,
+  "todaySummary": "여유로운 하루",
   "nextEventTitle": "크리스마스",
   "nextEventDate": "2026-12-25",
   "nextEventRange": "12/25(금)",
   "nextEventMeta": "공휴일",
   "events": [
-    {
-      "date": "2026-12-24",
-      "endDate": "2026-12-28",
-      "dateLabel": "12/24",
-      "weekday": "목",
-      "title": "1월 심의자료 만들기",
-      "meta": "12/24(목)~12/28(월) · 구간 일정",
-      "accent": "pink"
-    },
     {
       "date": "2026-12-25",
       "dateLabel": "12/25",
@@ -27,6 +18,23 @@
       "title": "크리스마스 🎄",
       "meta": "공휴일",
       "accent": "sage"
+    },
+    {
+      "date": "2026-12-26",
+      "dateLabel": "12/26",
+      "weekday": "토",
+      "title": "리아주",
+      "meta": "16:40 · 오전 9시 알림",
+      "accent": "mustard"
+    },
+    {
+      "date": "2026-12-26",
+      "endDate": "2026-12-30",
+      "dateLabel": "12/26",
+      "weekday": "토",
+      "title": "1월 심의자료 만들기",
+      "meta": "12/26(토)~12/30(수) · 구간 일정",
+      "accent": "pink"
     },
     {
       "date": "2026-12-27",
@@ -62,21 +70,21 @@
       "accent": "lav"
     },
     {
-      "date": "2026-12-29",
-      "endDate": "2026-12-31",
-      "dateLabel": "12/29",
-      "weekday": "화",
-      "title": "1월 DM 자료제작",
-      "meta": "12/29(화)~12/31(목) · 구간 일정",
-      "accent": "mustard"
-    },
-    {
       "date": "2027-01-01",
       "dateLabel": "1/1",
       "weekday": "금",
       "title": "새해 첫날",
       "meta": "공휴일",
       "accent": "sage"
+    },
+    {
+      "date": "2027-01-01",
+      "endDate": "2027-01-03",
+      "dateLabel": "1/1",
+      "weekday": "금",
+      "title": "1월 DM 자료제작",
+      "meta": "1/1(금)~1/3(일) · 구간 일정",
+      "accent": "mustard"
     },
     {
       "date": "2027-01-02",
