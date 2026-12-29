@@ -1,25 +1,16 @@
 {
-  "updatedAt": "2026-12-29 17:09",
+  "updatedAt": "2026-12-29 20:10",
   "planDate": "2026-12-29",
   "dateLabel": "12.29",
   "weekdayLabel": "화요일",
-  "greeting": "천안 09시 맑음 -4° · 12시 맑음 2° · 15시 맑음 3° · 18시 대체로 맑음 1°\n오늘 일정: JK송년회 · 1월 심의자료 만들기 (12/26~30)",
-  "todayCount": 2,
-  "todaySummary": "JK송년회 · 1월 심의자료 만들기(12/26~30)",
+  "greeting": "천안 09시 맑음 -5° · 12시 맑음 1° · 15시 맑음 3° · 18시 구름조금 1°\n오늘 일정: JK송년회",
+  "todayCount": 1,
+  "todaySummary": "JK송년회",
   "nextEventTitle": "연말정산 취합",
   "nextEventDate": "2026-12-30",
   "nextEventRange": "12/30(수)~12/31(목)",
   "nextEventMeta": "구간 일정",
   "events": [
-    {
-      "date": "2026-12-26",
-      "endDate": "2026-12-30",
-      "dateLabel": "12/26",
-      "weekday": "토",
-      "title": "1월 심의자료 만들기",
-      "meta": "12/26(토)~12/30(수) · 구간 일정",
-      "accent": "pink"
-    },
     {
       "date": "2026-12-29",
       "dateLabel": "12/29",
@@ -46,15 +37,6 @@
       "accent": "sage"
     },
     {
-      "date": "2027-01-01",
-      "endDate": "2027-01-03",
-      "dateLabel": "1/1",
-      "weekday": "금",
-      "title": "1월 DM 자료제작",
-      "meta": "1/1(금)~1/3(일) · 구간 일정",
-      "accent": "mustard"
-    },
-    {
       "date": "2027-01-02",
       "dateLabel": "1/2",
       "weekday": "토",
@@ -71,12 +53,38 @@
       "accent": "sage"
     },
     {
+      "date": "2027-01-03",
+      "endDate": "2027-01-05",
+      "dateLabel": "1/3",
+      "weekday": "일",
+      "title": "1월 DM 자료제작",
+      "meta": "1/3(일)~1/5(화) · 구간 일정",
+      "accent": "mustard"
+    },
+    {
       "date": "2027-01-04",
-      "endDate": "2027-01-06",
       "dateLabel": "1/4",
       "weekday": "월",
+      "title": "JK태조산",
+      "meta": "종일 · 오전 9시 알림",
+      "accent": "lav"
+    },
+    {
+      "date": "2027-01-05",
+      "endDate": "2027-01-09",
+      "dateLabel": "1/5",
+      "weekday": "화",
+      "title": "1월 심의자료 만들기",
+      "meta": "1/5(화)~1/9(토) · 구간 일정",
+      "accent": "pink"
+    },
+    {
+      "date": "2027-01-06",
+      "endDate": "2027-01-08",
+      "dateLabel": "1/6",
+      "weekday": "수",
       "title": "1월 DM자료 발송",
-      "meta": "1/4(월)~1/6(수) · 구간 일정",
+      "meta": "1/6(수)~1/8(금) · 구간 일정",
       "accent": "mustard"
     },
     {
