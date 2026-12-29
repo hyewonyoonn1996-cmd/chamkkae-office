@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-29 15:07",
+  "updatedAt": "2026-12-29 17:09",
   "planDate": "2026-12-29",
   "dateLabel": "12.29",
   "weekdayLabel": "화요일",
-  "greeting": "천안 09시 맑음 -4° · 12시 맑음 1° · 15시 맑음 3° · 18시 대체로 맑음 1°\n오늘 일정: JK송년회 · 1월 심의자료 만들기 (12/26~30) · 연말정산 취합 (12/28~31)",
-  "todayCount": 3,
-  "todaySummary": "JK송년회 · 1월 심의자료 만들기(12/26~30) · 연말정산 취합(12/28~31)",
-  "nextEventTitle": "새해 첫날",
-  "nextEventDate": "2027-01-01",
-  "nextEventRange": "1/1(금)",
-  "nextEventMeta": "공휴일",
+  "greeting": "천안 09시 맑음 -4° · 12시 맑음 2° · 15시 맑음 3° · 18시 대체로 맑음 1°\n오늘 일정: JK송년회 · 1월 심의자료 만들기 (12/26~30)",
+  "todayCount": 2,
+  "todaySummary": "JK송년회 · 1월 심의자료 만들기(12/26~30)",
+  "nextEventTitle": "연말정산 취합",
+  "nextEventDate": "2026-12-30",
+  "nextEventRange": "12/30(수)~12/31(목)",
+  "nextEventMeta": "구간 일정",
   "events": [
     {
       "date": "2026-12-26",
@@ -21,21 +21,21 @@
       "accent": "pink"
     },
     {
-      "date": "2026-12-28",
-      "endDate": "2026-12-31",
-      "dateLabel": "12/28",
-      "weekday": "월",
-      "title": "연말정산 취합",
-      "meta": "12/28(월)~12/31(목) · 구간 일정",
-      "accent": "mustard"
-    },
-    {
       "date": "2026-12-29",
       "dateLabel": "12/29",
       "weekday": "화",
       "title": "JK송년회",
       "meta": "종일 · 오전 9시 알림",
       "accent": "lav"
+    },
+    {
+      "date": "2026-12-30",
+      "endDate": "2026-12-31",
+      "dateLabel": "12/30",
+      "weekday": "수",
+      "title": "연말정산 취합",
+      "meta": "12/30(수)~12/31(목) · 구간 일정",
+      "accent": "mustard"
     },
     {
       "date": "2027-01-01",
