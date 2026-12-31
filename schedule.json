@@ -1,25 +1,16 @@
 {
-  "updatedAt": "2026-12-31 22:05",
-  "planDate": "2026-12-31",
-  "dateLabel": "12.31",
-  "weekdayLabel": "목요일",
-  "greeting": "천안 09시 구름많음 -1° · 12시 구름조금 4° · 15시 흐림 3° · 18시 진눈깨비 1°\n오늘 일정: 연말정산 취합 (12/30~31)",
+  "updatedAt": "2027-01-01 06:11",
+  "planDate": "2027-01-01",
+  "dateLabel": "1.1",
+  "weekdayLabel": "금요일",
+  "greeting": "천안 09시 맑음 -10° · 12시 맑음 -6° · 15시 대체로 맑음 -5° · 18시 흐림 -6°\n오늘 일정: 새해 첫날 (공휴일)",
   "todayCount": 1,
-  "todaySummary": "연말정산 취합 (12/30~31)",
-  "nextEventTitle": "새해 첫날",
-  "nextEventDate": "2027-01-01",
-  "nextEventRange": "1/1(금)",
-  "nextEventMeta": "공휴일",
+  "todaySummary": "새해 첫날 (공휴일)",
+  "nextEventTitle": "만반잘부 예정일",
+  "nextEventDate": "2027-01-02",
+  "nextEventRange": "1/2(토)",
+  "nextEventMeta": "종일",
   "events": [
-    {
-      "date": "2026-12-30",
-      "endDate": "2026-12-31",
-      "dateLabel": "12/30",
-      "weekday": "수",
-      "title": "연말정산 취합",
-      "meta": "12/30(수)~12/31(목) · 구간 일정",
-      "accent": "mustard"
-    },
     {
       "date": "2027-01-01",
       "dateLabel": "1/1",
@@ -144,6 +135,40 @@
       "title": "다정생파 🎂",
       "meta": "종일 · 오전 9시 알림",
       "accent": "pink"
+    },
+    {
+      "date": "2027-02-06",
+      "endDate": "2027-02-09",
+      "dateLabel": "2/6",
+      "weekday": "토",
+      "title": "설날 연휴",
+      "meta": "2/6(토)~2/9(화) · 공휴일",
+      "accent": "sage"
+    },
+    {
+      "date": "2027-02-12",
+      "endDate": "2027-02-13",
+      "dateLabel": "2/12",
+      "weekday": "금",
+      "title": "다혜집들이(외박)",
+      "meta": "20:00 · 2/12(금)~2/13(토) · 구간 일정",
+      "accent": "lav"
+    },
+    {
+      "date": "2027-02-17",
+      "dateLabel": "2/17",
+      "weekday": "수",
+      "title": "다혜생일 🎂",
+      "meta": "종일 · 오전 9시 알림",
+      "accent": "pink"
+    },
+    {
+      "date": "2027-02-17",
+      "dateLabel": "2/17",
+      "weekday": "수",
+      "title": "연차예정",
+      "meta": "종일 · 오전 9시 알림",
+      "accent": "mustard"
     }
   ],
   "todos": [
