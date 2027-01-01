@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2027-01-01 17:07",
+  "updatedAt": "2027-01-01 20:08",
   "planDate": "2027-01-01",
   "dateLabel": "1.1",
   "weekdayLabel": "금요일",
-  "greeting": "천안 09시 대체로 맑음 -9° · 12시 맑음 -6° · 15시 대체로 맑음 -5° · 18시 흐림 -6°\n오늘 일정: 새해 첫날 (공휴일)",
+  "greeting": "천안 09시 대체로 맑음 -10° · 12시 맑음 -6° · 15시 대체로 맑음 -5° · 18시 흐림 -6°\n오늘 일정: 새해 첫날 (공휴일)",
   "todayCount": 1,
   "todaySummary": "새해 첫날 (공휴일)",
   "nextEventTitle": "만반잘부 예정일",
@@ -28,20 +28,20 @@
       "accent": "sage"
     },
     {
+      "date": "2027-01-02",
+      "dateLabel": "1/2",
+      "weekday": "토",
+      "title": "피부관리",
+      "meta": "11:00 · 오전 9시 알림",
+      "accent": "mustard"
+    },
+    {
       "date": "2027-01-03",
       "dateLabel": "1/3",
       "weekday": "일",
       "title": "할아버지제사",
       "meta": "음력 반복 · 오전 9시 알림",
       "accent": "sage"
-    },
-    {
-      "date": "2027-01-03",
-      "dateLabel": "1/3",
-      "weekday": "일",
-      "title": "피부관리",
-      "meta": "16:00 · 오전 9시 알림",
-      "accent": "mustard"
     },
     {
       "date": "2027-01-03",
